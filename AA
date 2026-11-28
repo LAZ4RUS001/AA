@@ -1091,7 +1091,7 @@ end TextButton5.MouseButton1Click:Connect(minimizeToBubble) TextButton6.MouseBut
   if UserInputService.TouchEnabled then
     minimizeToBubble() fn21("พับหน้าต่างเรียบร้อยแล้ว", "แตะปุ่ม Street Hub ลอยเพื่อเปิดหน้าต่างอีกครั้ง")
   else
-    Frame6.Visible = false TextButton.Visible = false fn21("Street Hub: ซ่อนหน้าต่างแล้ว", "กด RightControl เพื่อเปิดหรือปิดเมนู")
+    Frame6.Visible = false TextButton.Visible = false fn21("Street Hub: ซ่อนหน้าต่างแล้ว", "กด LeftControl เพื่อเปิดหรือปิดเมนู")
   end
 end) do
   local flag, position, position2 Frame7.InputBegan:Connect(function (input)
@@ -1131,7 +1131,7 @@ end do
     end
   end))
 end fn20(UserInputService.InputBegan:Connect(function (input, gameProcessed)
-  if not gameProcessed and input.KeyCode == Enum.KeyCode.RightControl then
+  if not gameProcessed and (input.KeyCode == Enum.KeyCode.LeftControl or input.KeyCode == Enum.KeyCode.RightControl) then
     if Frame6.Visible then
       Frame6.Visible = false
     else
@@ -1165,7 +1165,7 @@ end) TextLabel3 = fn12("TextLabel", {Position = UDim2.fromOffset(30, 0), Size = 
       TextLabel6.Text = text2
     end
   end
-end fn12("TextLabel", {Position = UDim2.new(1, - 172, 0, 0), Size = UDim2.fromOffset(154, 30), BackgroundTransparency = 1, Font = Enum.Font.GothamMedium, TextSize = 10, TextColor3 = tbl.Subtle, TextXAlignment = Enum.TextXAlignment.Right, Text = "RightControl to hide", ZIndex = 7 }, Frame12)
+end fn12("TextLabel", {Position = UDim2.new(1, - 172, 0, 0), Size = UDim2.fromOffset(154, 30), BackgroundTransparency = 1, Font = Enum.Font.GothamMedium, TextSize = 10, TextColor3 = tbl.Subtle, TextXAlignment = Enum.TextXAlignment.Right, Text = "LeftControl to hide", ZIndex = 7 }, Frame12)
 local Frame14 = fn12("Frame", {Position = UDim2.fromOffset(126, 56), Size = UDim2.new(1, - 134, 1, - 90), BackgroundTransparency = 1, ZIndex = 3 }, Frame6)
 local tbl21 = {["Home & 1-Click"] = {Kind = "home", ShortTH = "หน้าหลัก", ShortEN = "Main" }, ["Farm & Team"] = {Kind = "team", ShortTH = "ฟาร์ม/ทีม", ShortEN = "Team" }, ["Placement"] = {Kind = "place", ShortTH = "วางตัว", ShortEN = "Place" }, ["Party"] = {Kind = "party", ShortTH = "ปาร์ตี้", ShortEN = "Party" }, ["Cards & Buffs"] = {Kind = "cards", ShortTH = "การ์ดบัพ", ShortEN = "Cards" }, ["Relic"] = {Kind = "relic", ShortTH = "Relic", ShortEN = "Relic" }, ["Settings"] = {Kind = "settings", ShortTH = "ตั้งค่า", ShortEN = "Settings" } }
 local function fn29(arg, arg2)
