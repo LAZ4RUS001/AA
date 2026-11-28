@@ -6731,9 +6731,9 @@ local fn45, fn46, fn47, tbl32, fn48 do
           local v25 = loadData and loadData[v24.UnitId]
           local v26 = string.lower(tostring((type(v25) == "table" and v25.name) or v24.UnitId or ""))
           local n16 = (type(v25) == "table" and tonumber(v25.cost)) or 1500
-          local n17 = (type(v25) == "table" and (tonumber(v25.spawn_cap) or tonumber(v25.max_spawn_units))) or 3
-          if v24.IsUnique == true or (type(v25) == "table" and v25.unique == true) then
-            n17 = 1
+          local n17 = tbl32._getUnitPlaceCap(v24, v25)
+          if isFarmUnit(v24.UnitId) then
+            n17 = math.min(n17, 4)
           end
           local n18 = (type(v25) == "table" and (tonumber(v25.damage) or tonumber(v25.dmg))) or 0
           local n19 = math.max(0.5, (type(v25) == "table" and (tonumber(v25.attack_cooldown) or tonumber(v25.cooldown))) or 6)
@@ -6823,7 +6823,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
         end
         local n16 = 1
         for i, v25 in ipairs(tbl41) do
-          fn82(v25, n16, 1, 1, v25.Cap, v25.MaxUpg, false, false) n16 = n16 + 1
+          fn82(v25, n16, 1, 1, math.min(v25.Cap, 4), v25.MaxUpg, false, false) n16 = n16 + 1
         end
         local n17 = math.min(#tbl43, (#tbl42 > 0) and 2 or #tbl43)
         for i = 1, n17 do
@@ -6843,7 +6843,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
         end
         for i, v25 in ipairs(tbl42) do
           local n18 = flag3 and 3 or 2
-          local n19 = math.min(v25.Cap, (v25.Cap >= 4) and 3 or v25.Cap) fn82(v25, n16, n18, n18 + 1, n19, 0, true, false) n16 = n16 + 1
+          fn82(v25, n16, n18, n18 + 1, v25.Cap, 0, true, false) n16 = n16 + 1
         end
         for i = n17 + 1, #tbl43 do
           local v25 = tbl43[i]
@@ -6924,6 +6924,22 @@ local fn45, fn46, fn47, tbl32, fn48 do
                   pcall(fn46, v24.Slot)
                 end fn9()
               end
+            end
+            local realCap = tbl32._getUnitPlaceCap(v24, v26)
+            if isFarmUnit(v24.UnitId) then
+              realCap = math.min(realCap, 4)
+              if v25.MaxCount and v25.MaxCount > 4 then
+                v25.MaxCount = 4
+                if fn46 then
+                  pcall(fn46, v24.Slot)
+                end fn9()
+              end
+            end
+            if v25.MaxCount and v25.MaxCount < realCap and not (v24.IsUnique == true or (type(v26) == "table" and v26.unique == true)) then
+              v25.MaxCount = realCap
+              if fn46 then
+                pcall(fn46, v24.Slot)
+              end fn9()
             end
             if tbl31[v24.Slot] ~= v24.UnitId then
               tbl33[v24.Slot] = v24.UnitId
@@ -8607,7 +8623,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
                 local v30 = fn3(v29.Slot)
                 local v31 = loadData[v29.UnitId]
                 local v32 = tbl32._getUnitPlaceCap(v29, v31, tbl36.uniqueLock)
-                local n25 = math.min(v32, (v30 and v30.MaxCount) or v32)
+                local n25 = math.min(math.min(v32, 4), (v30 and v30.MaxCount) or v32)
                 local n26 = tbl50[v29.Uuid] or tbl51[v29.UnitId] or 0
                 local startWave = (v30 and v30.StartWave) or 1
                 if ((not v30) or v30.Enabled ~= false) and type(v31) == "table" and v31.cost and v24 >= startWave and n26 < n25 and (tbl36.streak[v29.Uuid] or 0) < 2 then
@@ -8640,7 +8656,13 @@ local fn45, fn46, fn47, tbl32, fn48 do
             local startWave = (tbl32._dungeonAdaptFastPlace and not v32 and 1) or ((v31 and v31.StartWave) or 1)
             local v33 = loadData[v30.UnitId]
             local v34 = tbl32._getUnitPlaceCap(v30, v33, tbl36.uniqueLock)
+            if v32 then
+              v34 = math.min(v34, 4)
+            end
             local n26 = math.min(v34, (v31 and v31.MaxCount) or v34)
+            if v32 then
+              n26 = math.min(n26, 4)
+            end
             local num = type(v33) == "table" and tonumber(v33.cost) or nil
             local v35 = num and math.ceil(num * n17) or nil
             local n27 = tbl50[v30.Uuid] or tbl51[v30.UnitId] or 0
@@ -8651,7 +8673,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             local flag17 = ((v31 and v31.BuffLoop) or isBuffUnit(v30.UnitId, v33)) and not isSlowLoopUnit(v30.UnitId, v33)
             local priority = (v31 and v31.Priority) or v30.Slot or 99
             local flag18 = flag16 and flag15 and v35 ~= nil and v24 >= startWave and n28 > 0 and not (v32 and flag8)
-            local n29 = (flag17 and n28 > 1 and v35) and (v35 * n28) or v35
+            local n29 = v35
             local flag19 = tbl2.FocusFarm and flag11 and not (#tbl44 == 0 and v24 >= 3)
             local flag20 = tostring((v33 and v33.name) or v30.UnitId or ""):lower():find("elyssia", 1, true) ~= nil
             local flag21 = (flag19 and not v32) or (flag14 and not v32 and not flag20 and n25 <= priority) or false
@@ -9794,7 +9816,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             elseif n17 == 2 then
               n19 = math.clamp(n18 * 0.5, 20.0, 26.0)
             else
-              n19 = math.clamp(n18 / n17, 18.0, 24.0)
+              n19 = math.clamp(n18 / n17, 8.0, 24.0)
             end
             local n20 = obj2["_lastGroup_" .. k] or - 1e9
             if (now - n20) >= n19 then
