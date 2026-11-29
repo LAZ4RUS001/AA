@@ -2410,6 +2410,41 @@ local fn45, fn46, fn47, tbl32, fn48 do
         end
         return false
       end tbl32._isSlowLoopUnit = isSlowLoopUnit
+      local function getUnitDamageScore(uid, def)
+        if isFarmUnit(uid) then
+          return 0
+        end
+        local maxDmg = 0
+        local minCd = 10
+        if type(def) == "table" then
+          maxDmg = tonumber(def.damage) or tonumber(def.dmg) or 0
+          minCd = tonumber(def.attack_cooldown) or tonumber(def.cooldown) or 6
+          if type(def.upgrade) == "table" then
+            for _, up in pairs(def.upgrade) do
+              if type(up) == "table" then
+                if tonumber(up.damage) and tonumber(up.damage) > maxDmg then
+                  maxDmg = tonumber(up.damage)
+                end
+                if tonumber(up.attack_cooldown) and tonumber(up.attack_cooldown) > 0 and tonumber(up.attack_cooldown) < minCd then
+                  minCd = tonumber(up.attack_cooldown)
+                end
+              end
+            end
+          end
+        end
+        local uidLow = tostring(uid or ""):lower()
+        local nameLow = tostring((type(def) == "table" and def.name) or ""):lower()
+        local isElyssia = uidLow:find("elyssia", 1, true) ~= nil or nameLow:find("elyssia", 1, true) ~= nil
+        local isBuff = isBuffUnit(uid, def)
+        if isElyssia then
+          return maxDmg * 100 + 10000000
+        end
+        if isBuff then
+          return math.max(0.01, maxDmg * 0.0001)
+        end
+        local dps = maxDmg / math.max(0.5, minCd)
+        return dps * 10 + maxDmg
+      end tbl32._GetUnitDamageScore = getUnitDamageScore
       local function fn65(arg, arg2)
         local v10 = arg[1]
         for i = 2, #arg do
@@ -6698,23 +6733,9 @@ local fn45, fn46, fn47, tbl32, fn48 do
         end
         return v23
       end tbl32._getUnitPlaceCap = function (arg, arg2, arg3)
-        local n16 = (type(arg2) == "table" and (tonumber(arg2.spawn_cap) or tonumber(arg2.max_spawn_units))) or 5
+        local n16 = (type(arg2) == "table" and (tonumber(arg2.spawn_cap) or tonumber(arg2.max_spawn_units))) or 6
         if (type(arg2) == "table" and arg2.unique == true) or (type(arg) == "table" and arg.IsUnique == true) then
           n16 = 1
-        end
-        local slot = type(arg) == "table" and arg.Slot
-        if slot then
-          local playerGui = localPlayer and localPlayer:FindFirstChild("PlayerGui")
-          local spawnUnits = playerGui and playerGui:FindFirstChild("spawn_units")
-          local lives = spawnUnits and spawnUnits:FindFirstChild("Lives")
-          local frame = lives and lives:FindFirstChild("Frame")
-          local units = frame and frame:FindFirstChild("Units")
-          local v23 = units and units:FindFirstChild(tostring(slot))
-          local placementText = v23 and v23:FindFirstChild("placement_text")
-          local num = placementText and placementText:IsA("TextLabel") and tonumber(tostring(placementText.Text):match("/%s*(%d+)")) or nil
-          if num and num > 0 then
-            n16 = math.min(n16, num)
-          end
         end
         local uuid = type(arg) == "table" and arg.Uuid
         if uuid and type(arg3) == "table" and tonumber(arg3[uuid]) then
@@ -8274,7 +8295,10 @@ local fn45, fn46, fn47, tbl32, fn48 do
               local num3 = type(flag9) == "table" and tonumber(flag9.cost) or nil
               local flag10 = (num2 and num2 > 0 and num2 < 1e9 and num2) or (num3 and num3 > 0 and num3 < 1e9 and math.ceil(num3 * n17)) or nil
               if v24 >= upgradeWave and n18 < n21 and flag10 ~= nil and now >= (tbl36.upg[v27] or 0) then
-                table.insert(tbl44, {Model = v27, Cost = flag10, Lvl = n18, Def = v29, Uid = v28, Farm = isFarmUnit(v28) == true, Prio = (v31 and v31.Priority) or v30 or 99, Slot = v30 or 99 })
+                local isFarm = isFarmUnit(v28) == true
+                local isBuff = isBuffUnit(v28, v29) == true
+                local dmgScore = getUnitDamageScore(v28, v29)
+                table.insert(tbl44, {Model = v27, Cost = flag10, Lvl = n18, MaxLvl = n21, Def = v29, Uid = v28, Farm = isFarm, Buff = isBuff, Dmg = dmgScore, Prio = (v31 and v31.Priority) or v30 or 99, Slot = v30 or 99 })
               end
             end
           end
@@ -9121,19 +9145,27 @@ local fn45, fn46, fn47, tbl32, fn48 do
         end
         if tbl2.AutoUpgrade and now >= n7 then
           local flag13 = (not flag12 and v27) or fn82(fn64())
-          local n20 = fn58() table.sort(flag13, function (arg, arg2)
+          local n20 = fn58()
+          table.sort(flag13, function (arg, arg2)
             if arg.Farm ~= arg2.Farm then
-              if tbl2.FocusFarm then
-                return arg.Farm
-              else
-                return not arg.Farm
-              end
+              return arg.Farm
             end
-            if flag10 and arg.Prio ~= arg2.Prio then
-              return arg.Prio < arg2.Prio
+            if arg.Farm and arg2.Farm then
+              if arg.Lvl ~= arg2.Lvl then
+                return arg.Lvl > arg2.Lvl
+              end
+              return arg.Cost < arg2.Cost
+            end
+            if (arg.Buff == true) ~= (arg2.Buff == true) then
+              return not arg.Buff
+            end
+            local d1 = arg.Dmg or 0
+            local d2 = arg2.Dmg or 0
+            if math.abs(d1 - d2) > 0.001 then
+              return d1 > d2
             end
             if arg.Lvl ~= arg2.Lvl then
-              return arg.Lvl < arg2.Lvl
+              return arg.Lvl > arg2.Lvl
             end
             if arg.Cost ~= arg2.Cost then
               return arg.Cost < arg2.Cost
@@ -9164,106 +9196,59 @@ local fn45, fn46, fn47, tbl32, fn48 do
                   table.insert(tbl46, v28)
                 end
               end
-            end flag13 = tbl46
+            end
+            flag13 = tbl46
           end
-          local huge2 = math.huge
-          if v24 < 10 then
-            for i, v28 in ipairs(tbl45) do
-              if v28.Buff and v28.Cost > n20 then
-                local n24 = flag9 and fn83(n20, v28.Cost) or math.max(0, n20 - v28.Cost) huge2 = math.min(huge2, n24)
+          if #flag13 > 0 then
+            local hasFarm = false
+            local hasDps = false
+            for _, v in ipairs(flag13) do
+              if v.Farm then
+                hasFarm = true
+              elseif not v.Buff then
+                hasDps = true
               end
             end
-          end
-          if flag10 then
             for i = 1, 8 do
               local v28 = nil
-              local huge3 = math.huge
               for i2, v29 in ipairs(flag13) do
-                if not v29._upgraded then
-                  local n24 = huge3
-                  if not (tbl2.FocusFarm and v29.Farm) then
-                    for i3, v30 in ipairs(tbl45) do
-                      if v30.Cost > n20 then
-                        if v30.Buff and v24 < 10 and v29.Prio >= v30.Prio then
-                          n24 = math.min(n24, huge2)
-                        elseif not v30.Buff and not v30.Farm and ((v29.Farm and not tbl2.FocusFarm) or v29.Prio > v30.Prio or v30.FirstCopy) then
-                          local n25 = (v30.FirstCopy and 0) or (flag9 and fn83(n20, v30.Cost)) or 0 n24 = math.min(n24, n25)
-                        end
-                      end
-                    end
-                  end
-                  if n20 >= v29.Cost and v29.Cost <= n24 then
+                if not v29._upgraded and n20 >= v29.Cost then
+                  if v29.Buff and (hasFarm or hasDps) then
+                    -- Buffers wait until all Farm and DPS units are maxed!
+                  else
                     v28 = v29
                     break
-                  elseif n20 < v29.Cost then
-                    if not flag9 then
-                      break
-                    end
-                    local v30 = fn83(n20, v29.Cost)
-                    if v30 < huge3 then
-                      huge3 = v30
-                    end
-                    if huge3 <= 0 then
-                      break
-                    end
                   end
                 end
               end
               if not v28 then
                 break
-              end v28._upgraded = true
+              end
+              v28._upgraded = true
               local upgradeUnitIngame, v29 = invokeEndpoint("upgrade_unit_ingame", v28.Model)
-              if upgradeUnitIngame and v29 ~= false then
-                n21 = n21 + 1 n20 = math.min(fn58(), math.max(0, n20 - v28.Cost)) fn23("Upgraded " .. tostring((v28.Def and v28.Def.name) or v28.Uid) .. " -> Lv." .. tostring(v28.Lvl + 1), tbl.Accent)
+              if upgradeUnitIngame and v29 ~= false and v29 ~= nil then
+                n21 = n21 + 1
+                n20 = math.min(fn58(), math.max(0, n20 - v28.Cost))
+                fn23("Upgraded " .. tostring((v28.Def and v28.Def.name) or v28.Uid) .. " -> Lv." .. tostring(v28.Lvl + 1), tbl.Accent)
+                if v28.Farm then
+                  local anyFarmLeft = false
+                  for _, f in ipairs(flag13) do
+                    if f.Farm and not f._upgraded then anyFarmLeft = true break end
+                  end
+                  hasFarm = anyFarmLeft
+                elseif not v28.Buff then
+                  local anyDpsLeft = false
+                  for _, f in ipairs(flag13) do
+                    if not f.Farm and not f.Buff and not f._upgraded then anyDpsLeft = true break end
+                  end
+                  hasDps = anyDpsLeft
+                end
                 if n21 >= 4 then
                   break
-                end task.wait(0.08)
+                end
+                task.wait(0.08)
               else
                 tbl36.upg[v28.Model] = now + 5.0
-              end
-            end
-            if n21 == 0 and tbl2.LateSpareUpgrade and ((n16 > 0 and v24 >= math.max(10, n16 - 3)) or v24 >= 12) then
-              local tbl46 = {}
-              for i, v28 in ipairs(flag13) do
-                if not v28._upgraded and not v28.Farm and n20 >= v28.Cost then
-                  table.insert(tbl46, v28)
-                end
-              end table.sort(tbl46, function (arg, arg2)
-                if arg.Lvl ~= arg2.Lvl then
-                  return arg.Lvl < arg2.Lvl
-                end
-                if arg.Cost ~= arg2.Cost then
-                  return arg.Cost < arg2.Cost
-                end
-                return arg.Prio < arg2.Prio
-              end)
-              for i, v28 in ipairs(tbl46) do
-                if n20 >= v28.Cost then
-                  v28._upgraded = true
-                  local upgradeUnitIngame, v29 = invokeEndpoint("upgrade_unit_ingame", v28.Model)
-                  if upgradeUnitIngame and v29 ~= false and v29 ~= nil then
-                    n21 = n21 + 1 n20 = math.min(fn58(), math.max(0, n20 - v28.Cost)) fn23("Upgraded " .. tostring((v28.Def and v28.Def.name) or v28.Uid) .. " -> Lv." .. tostring(v28.Lvl + 1), tbl.Accent)
-                    if n21 >= 4 then
-                      break
-                    end task.wait(0.08)
-                  else
-                    tbl36.upg[v28.Model] = now + 5.0
-                  end
-                end
-              end
-            end
-          else
-            for i, v28 in ipairs(flag13) do
-              if n20 >= v28.Cost then
-                local upgradeUnitIngame, v29 = invokeEndpoint("upgrade_unit_ingame", v28.Model)
-                if upgradeUnitIngame and v29 ~= false and v29 ~= nil then
-                  n21 = n21 + 1 n20 = math.min(fn58(), math.max(0, n20 - v28.Cost)) fn23("Upgraded " .. tostring((v28.Def and v28.Def.name) or v28.Uid) .. " -> Lv." .. tostring(v28.Lvl + 1), tbl.Accent)
-                  if n21 >= 4 then
-                    break
-                  end task.wait(0.08)
-                else
-                  tbl36.upg[v28.Model] = now + 5.0
-                end
               end
             end
           end
