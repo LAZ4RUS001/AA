@@ -39,7 +39,7 @@ end
 local str = ""
 local str2 = "streethub_aa_config_" .. tostring(localPlayer.UserId) .. ".json"
 local tbl = {Bg = Color3.fromRGB(13, 14, 18), Topbar = Color3.fromRGB(18, 19, 24), TabBar = Color3.fromRGB(15, 16, 21), Card = Color3.fromRGB(20, 19, 25), CardHeader = Color3.fromRGB(30, 24, 30), Control = Color3.fromRGB(18, 17, 23), ControlActive = Color3.fromRGB(60, 20, 28), ControlHover = Color3.fromRGB(42, 22, 30), Accent = Color3.fromRGB(235, 38, 52), AccentBright = Color3.fromRGB(255, 75, 90), Aurora = Color3.fromRGB(245, 105, 45), Frost = Color3.fromRGB(255, 240, 242), Emerald = Color3.fromRGB(16, 185, 129), Amber = Color3.fromRGB(245, 158, 11), Danger = Color3.fromRGB(244, 63, 94), Text = Color3.fromRGB(250, 250, 252), Muted = Color3.fromRGB(175, 170, 180), Subtle = Color3.fromRGB(125, 115, 125), Border = Color3.fromRGB(75, 32, 42) }
-local tbl2 = {Language = "TH", UiScale = 100, ActiveProfile = 0, DailyClearedUtc = "", _loaderSig = "", Enabled = false, AutoHideMenu = false, SeparateModeUnitSets = true, ActiveSetMode = "", TargetMode = "Story", Priority2 = "Daily Challenge", Priority3 = "Infinite", Priority4 = "None", Priority5 = "None", Priority6 = "None", Priority7 = "None", Priority8 = "None", StopDungeonLastLife = true, MaxLossesFallback = 3, Difficulty = "Normal", PlayPartyMode = "Solo", TargetLevel = "namek_infinite", RaidLevel = "None", AutoNextStory = false, ChallengeRewardFilter = "Any", AutoNextPortal = false, PortalName = "Any", PortalTierOrder = "Highest first", PortalMinTier = 0, PortalMaxTier = 0, PortalSkipTier = 0, PortalExcludeModifiers = {}, PortalExcludeLanes = {}, PortalExcludeTiers = {}, InfinityMansionDifficulty = "Normal", InfinityMansionMaxRoom = 0, SwordsmithTimeFilter = "Auto", SwordsmithAutoSwitch = true, SwordsmithUseBuffDefenses = true, SwordsmithInterruptNight = false, SwordsmithNightTarget = "Night + Blood Moon", SwordsmithInterruptTiming = "Wait Match End", SwordsmithIgnoreNightModifiers = false, SwordsmithExcludeModifiers = {}, SwordsmithAutoPlaceDefenses = true, SwordsmithDefenseTimeFilter = {}, SwordsmithAutoRepairDefenses = true, SwordsmithAutoDiscardBelow = "Off (ปิด)", SwordsmithDefenseStartWave = 1, SwordsmithDefenseRelocateWave = 0, AutoNextFloor = true, EventTowerMaxFloor = 0, AutoVillageEnabled = false, AutoVillageSellSwords = true, AutoVillageUpgrade = true, AutoVillageFeedForge = true, AutoVillageProfitOnly = true, AutoVillageUpgradeOrder = "Cheapest First", AutoVillageTakeBack = true, AutoVillageMaxForgeOre = 10, AutoVillageBuyShop = false, AutoVillageShopItems = {}, AutoVillageShopMaxPrice = 0, KeepScarletOre = 0, AutoSummonEnabled = false, _InterruptCooldowns = {}, SummonSpeed = "x2", SummonActiveBanner = "Summer2026", AutoSummerShopItems = {}, AutoSummerShopKeepPearls = 0, DungeonMinKeys = 0, DungeonWaitX2Event = false, DisplayCurrencies = {SummerPearls = true, Gems = true, Gold = true, Tickets = true, GemsLegacy = true, DawnCoins = true, ScarletOre = true }, SummonBanners = {Summer2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, EventClover = {Enabled = false, Mode = "x10", UseTickets = true, KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Legacy = {Enabled = false, Mode = "x10", KeepCurrency = 0, AutoExchange = false, KeepGems = 500, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, MistyVillage = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} } }, AutoVoteStart = true, AutoSkipWave = true, AutoReplay = true, AutoLeaveDefeat = false, RestartDelay = 2, LobbyEntryDelay = 4, LeaveMatchDelay = 3, AutoPlace = true, AutoUpgrade = true, LateSpareUpgrade = true, SequentialUpgrade = false, FocusFarm = true, UpgradeMode = "Spend All", NormalZone = "Inner Ring", FarmZone = "Outer Ring", UnitEdgeMode = "Near Path Edge", FarmEdgeMode = "Far from Path", UpgradePriority = "Farm First", AutoAbilities = true, AutoBuffLoop = true, SkillPosMode = "Best Cluster (Most Enemies)", MaxWaveStop = 0, AutoSellFarm = false, SellFarmWave = 0, GemGoal = 0, AutoClaimQuests = true, AutoQuestTabs = {["Daily"] = true, ["Infinite"] = true, ["Story"] = true }, AutoQuestSkipInf = {}, AutoQuestInfRewards = {}, AutoQuestSummonBanner = "EventClover (Ticket > Gems)", AutoQuestMinGems = 0, _ActiveQuestRun = {}, _QuestFailCounts = {}, _DungeonAdapt = {}, _DungeonOrigTeam = {}, PartyEnabled = false, PartyMode = "Cluster Code", PartyCode = "", PartyWantMode = "Sky Portal", PartyAutoHub = true, AutoRelicCraft = false, TargetRelicId = "", RelicTargetOwned = 1, RelicCraftGoal = 1, UsePathPercent = true, PathPercent = 50, FarmPathPercent = 65, MultiPathMode = "Cover All Paths", MultiPathGroundPct = 50, MultiPathHillPct = 50, MultiPathBuffPct = 50, MultiPathFarmPct = 10, MultiPathRadius = 18, ShowArea = true, UnitRingSize = 14, FarmRing = true, FarmRingSize = 26, HasCustomArea = false, CustomX = 0, CustomY = 0, CustomZ = 0, FollowAllies = false, FollowMode = "Main Carry (Auto)", FollowZone = "Front of Allies", FollowPlayerName = "", FollowRoleFilter = "DPS Only", FollowFallback = "Use Own Path %", FollowIgnoreOffPath = true, WalkToUnits = false, WalkTarget = "Top Damage", WalkTargetSlot = 1, WalkNoclip = true, WalkAutoJump = true, AutoPickCards = true, CardStrategy = "Reward Boost", CardFallback = "Bad first (more pearls)", AntiAfk = true, BlackScreen = false, BlackScreenStartEpoch = 0, FastMode = false, CustomFps = false, FpsLimit = 10, ClearMap = false, HideEntities = {}, IsCustomConfig = false, ShowUnitTelemetry = true, ShowDungeonHud = true, HideIdentity = false, SpoofMode = "Custom Name & Lv", SpoofName = "StreetHub", SpoofLevel = "999", QuickPin1 = "", QuickPin2 = "", QuickPin3 = "", QuickPin4 = "", WebhookEnabled = false, WebhookCompact = true, WebhookUrl = "", WebhookUserId = "", WebhookSecretPing = false, RemoteEnabled = false, RemoteSiteToken = "", SessionStartUnix = 0, SessionElapsed = 0, SessionRuns = 0, SessionWins = 0, SessionLosses = 0, SessionWaves = 0, LastCountedMatchKey = "" }
+local tbl2 = {Language = "TH", UiScale = 100, ActiveProfile = 0, DailyClearedUtc = "", _loaderSig = "", Enabled = false, AutoHideMenu = false, SeparateModeUnitSets = true, ActiveSetMode = "", TargetMode = "Story", Priority2 = "Daily Challenge", Priority3 = "Infinite", Priority4 = "None", Priority5 = "None", Priority6 = "None", Priority7 = "None", Priority8 = "None", StopDungeonLastLife = true, MaxLossesFallback = 3, Difficulty = "Normal", PlayPartyMode = "Solo", TargetLevel = "namek_infinite", RaidLevel = "None", AutoNextStory = false, ChallengeRewardFilter = "Any", AutoNextPortal = false, PortalName = "Any", PortalTierOrder = "Highest first", PortalMinTier = 0, PortalMaxTier = 0, PortalSkipTier = 0, PortalExcludeModifiers = {}, PortalExcludeLanes = {}, PortalExcludeTiers = {}, InfinityMansionDifficulty = "Normal", InfinityMansionMaxRoom = 0, SwordsmithTimeFilter = "Auto", SwordsmithAutoSwitch = true, SwordsmithUseBuffDefenses = true, SwordsmithInterruptNight = false, SwordsmithNightTarget = "Night + Blood Moon", SwordsmithInterruptTiming = "Wait Match End", SwordsmithIgnoreNightModifiers = false, SwordsmithExcludeModifiers = {}, SwordsmithAutoPlaceDefenses = true, SwordsmithDefenseTimeFilter = {}, SwordsmithAutoRepairDefenses = true, SwordsmithAutoDiscardBelow = "Off (ปิด)", SwordsmithDefenseStartWave = 1, SwordsmithDefenseRelocateWave = 0, AutoNextFloor = true, EventTowerMaxFloor = 0, AutoVillageEnabled = false, AutoVillageSellSwords = true, AutoVillageUpgrade = true, AutoVillageFeedForge = true, AutoVillageProfitOnly = true, AutoVillageUpgradeOrder = "Cheapest First", AutoVillageTakeBack = true, AutoVillageMaxForgeOre = 10, AutoVillageBuyShop = false, AutoVillageShopItems = {}, AutoVillageShopMaxPrice = 0, KeepScarletOre = 0, AutoSummonEnabled = false, _InterruptCooldowns = {}, SummonSpeed = "x2", SummonActiveBanner = "Summer2026", AutoSummerShopItems = {}, AutoSummerShopKeepPearls = 0, DungeonMinKeys = 0, DungeonWaitX2Event = false, DisplayCurrencies = {SummerPearls = true, Gems = true, Gold = true, Tickets = true, GemsLegacy = true, DawnCoins = true, ScarletOre = true }, SummonBanners = {Summer2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, EventClover = {Enabled = false, Mode = "x10", UseTickets = true, KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Legacy = {Enabled = false, Mode = "x10", KeepCurrency = 0, AutoExchange = false, KeepGems = 500, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, MistyVillage = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} } }, AutoVoteStart = true, AutoSkipWave = true, AutoReplay = true, AutoLeaveDefeat = false, RestartDelay = 2, LobbyEntryDelay = 4, LeaveMatchDelay = 3, AutoPlace = true, AutoUpgrade = true, LateSpareUpgrade = true, SequentialUpgrade = false, FocusFarm = true, UpgradeMode = "Spend All", NormalZone = "Inner Ring", FarmZone = "Outer Ring", UnitEdgeMode = "Near Path Edge", FarmEdgeMode = "Far from Path", UpgradePriority = "Farm First", AutoAbilities = true, AutoBuffLoop = true, SkillPosMode = "Best Cluster (Most Enemies)", MaxWaveStop = 0, AutoSellFarm = false, SellFarmWave = 0, GemGoal = 0, AutoClaimQuests = true, AutoQuestTabs = {["Daily"] = true, ["Infinite"] = true, ["Story"] = true }, AutoQuestSkipInf = {}, AutoQuestInfRewards = {}, AutoQuestSummonBanner = "EventClover (Ticket > Gems)", AutoQuestMinGems = 0, _ActiveQuestRun = {}, _QuestFailCounts = {}, _DungeonAdapt = {}, _DungeonOrigTeam = {}, PartyEnabled = false, PartyMode = "Cluster Code", PartyCode = "", PartyWantMode = "Sky Portal", PartyAutoHub = true, AutoRelicCraft = false, TargetRelicId = "", RelicTargetOwned = 1, RelicCraftGoal = 1, UsePathPercent = true, PathPercent = 50, FarmPathPercent = 65, MultiPathMode = "Cover All Paths", MultiPathGroundPct = 50, MultiPathHillPct = 50, MultiPathBuffPct = 50, MultiPathFarmPct = 10, MultiPathRadius = 18, ShowArea = false, UnitRingSize = 14, FarmRing = true, FarmRingSize = 26, HasCustomArea = false, CustomX = 0, CustomY = 0, CustomZ = 0, FollowAllies = false, FollowMode = "Main Carry (Auto)", FollowZone = "Front of Allies", FollowPlayerName = "", FollowRoleFilter = "DPS Only", FollowFallback = "Use Own Path %", FollowIgnoreOffPath = true, WalkToUnits = false, WalkTarget = "Top Damage", WalkTargetSlot = 1, WalkNoclip = true, WalkAutoJump = true, AutoPickCards = true, CardStrategy = "Reward Boost", CardFallback = "Bad first (more pearls)", AntiAfk = true, BlackScreen = false, BlackScreenStartEpoch = 0, FastMode = false, CustomFps = false, FpsLimit = 10, ClearMap = false, HideEntities = {}, IsCustomConfig = false, ShowUnitTelemetry = true, ShowDungeonHud = true, HideIdentity = false, SpoofMode = "Custom Name & Lv", SpoofName = "StreetHub", SpoofLevel = "999", QuickPin1 = "", QuickPin2 = "", QuickPin3 = "", QuickPin4 = "", WebhookEnabled = false, WebhookCompact = true, WebhookUrl = "", WebhookUserId = "", WebhookSecretPing = false, RemoteEnabled = false, RemoteSiteToken = "", SessionStartUnix = 0, SessionElapsed = 0, SessionRuns = 0, SessionWins = 0, SessionLosses = 0, SessionWaves = 0, LastCountedMatchKey = "" }
 local tbl3 = {{Id = "range", Name = "Range", Desc = "+15/25/35% Range (I/II/III)", Keywords = {"range" }, Unit = "%", Step = 15, MaxCap = 200, Tiers = 3, Prio = 2, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "attack", Name = "Attack", Desc = "+12/25/40% Damage (I/II/III)", Keywords = {"attack", "damage", "atk" }, Unit = "%", Step = 15, MaxCap = 300, Tiers = 3, Prio = 4, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "cooldown", Name = "Cooldown", Desc = "-5/10/15% Attack Cooldown (I/II/III)", Keywords = {"cooldown", "spa" }, Unit = "%", Step = 5, MaxCap = 50, Tiers = 3, Prio = 5, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "boss_dmg", Name = "Boss Damage", Desc = "+35/50% Boss Damage (I/II)", Keywords = {"boss damage", "boss dmg" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "yen", Name = "Yen", Desc = "+3000/6000/12000 Yen (I/II/III)", Keywords = {"yen", "cash", "money" }, Unit = "", Step = 3000, MaxCap = 30000, Tiers = 3, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "blessings", Name = "Random Blessings", Desc = "2 Random T1/2 Blessings (I/II)", Keywords = {"blessing" }, Unit = "", Step = 1, MaxCap = 10, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "double_atk", Name = "Double Attack", Desc = "Doubles Damage", Keywords = {"double attack", "doubles damage" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 6, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "base_hp", Name = "Base Shield / HP", Desc = "+25/50% Base Health or Shield", Keywords = {"base health", "base hp", "base shield" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "enemy_hp", Name = "Enemy Health", Desc = "+50/100/200% Enemy HP, +30/70/150% Pearls", Keywords = {"enemy health", "enemy hp" }, Unit = "%", Step = 50, MaxCap = 600, Tiers = 3, Prio = 1, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "enemy_regen", Name = "Enemy Regen", Desc = "+0.5/2.0/5.0% Enemy Regen, +30/70/150% Pearls", Keywords = {"enemy regen", "regen" }, Unit = "%", Step = 0.5, MaxCap = 15, Tiers = 3, Prio = 3, MaxBuff = 2, Never = false, Kind = "Debuff" }, {Id = "enemy_spd", Name = "Enemy Speed", Desc = "+25/50/100% Enemy Speed, +30/70/150% Pearls", Keywords = {"enemy speed" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 3, Prio = 7, MaxBuff = 75, Never = false, Kind = "Debuff" }, {Id = "enemy_shd", Name = "Enemy Shield", Desc = "+3/6/10 Enemy Shield, +30/70/150% Pearls", Keywords = {"enemy shield", "sand armor" }, Unit = "", Step = 3, MaxCap = 30, Tiers = 3, Prio = 8, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "explosive", Name = "Explosive Deaths", Desc = "+6/12/24 Explosion Range, +30/70/150% Pearls", Keywords = {"explosive", "explode" }, Unit = "", Step = 6, MaxCap = 48, Tiers = 3, Prio = 9, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "resistant", Name = "Resistant Enemies", Desc = "+50/100/200 Enemy Resist, +30/70/150% Pearls", Keywords = {"resistant", "enemy resist" }, Unit = "", Step = 50, MaxCap = 400, Tiers = 3, Prio = 10, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "spellproof", Name = "Spellproof Enemies", Desc = "+75/150/300 Magic Resist, +30/70/150% Pearls", Keywords = {"spellproof", "magic resist" }, Unit = "", Step = 75, MaxCap = 600, Tiers = 3, Prio = 11, MaxBuff = 225, Never = false, Kind = "Debuff" }, {Id = "plated", Name = "Plated Enemies", Desc = "+75/150/300 Physical Resist, +30/70/150% Pearls", Keywords = {"plated", "physical resist", "arcane storm" }, Unit = "", Step = 75, MaxCap = 600, Tiers = 3, Prio = 12, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "curses", Name = "Random Curses", Desc = "2 Random T1/2 Curses, +Pearls", Keywords = {"random curse", "curses" }, Unit = "", Step = 1, MaxCap = 10, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "swarm", Name = "Enemy Swarm", Desc = "+More Enemies / Fast Spawn, +Pearls", Keywords = {"swarm", "fast spawn", "double" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 3, Prio = 0, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "inferno", Name = "Inferno / Burning", Desc = "Path Burning, +Pearls", Keywords = {"inferno", "burning", "fire" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 0, MaxBuff = 0, Never = true, Kind = "Debuff" }, {Id = "dodge", Name = "Dodge / Immune", Desc = "Enemy Dodge or Immunity, +Pearls", Keywords = {"dodge", "immune", "evade" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 0, MaxBuff = 0, Never = true, Kind = "Debuff" } }
 local tbl4 = {}
 for i, v in ipairs(tbl3) do
@@ -9123,8 +9123,12 @@ local fn45, fn46, fn47, tbl32, fn48 do
                       local n34 = n27 + n33
                       local str5 = tostring(v39 or ""):lower()
                       local flag27 = n34 >= 1 and (os.clock() - (tbl36._lastUniqueToastAt or 0)) < 1.5
-                      if str5:find("unique", 1, true) or flag27 or (tbl32._getUnitPlaceCap(v30, v33, tbl36.uniqueLock) <= n34) then
-                        tbl36.uniqueLock = tbl36.uniqueLock or {} tbl36.uniqueLock[v30.Uuid] = math.max(1, n34)
+                      local isCapMsg = str5:find("unique", 1, true) or str5:find("more than", 1, true) or str5:find("cannot place", 1, true) or str5:find("limit", 1, true)
+                      if isCapMsg or flag27 or (tbl32._getUnitPlaceCap(v30, v33, tbl36.uniqueLock) <= n34) then
+                        local capNum = tonumber(str5:match("more than (%d+)")) or tonumber(str5:match("(%d+)")) or math.max(1, n34)
+                        tbl36.uniqueLock = tbl36.uniqueLock or {}
+                        tbl36.uniqueLock[v30.Uuid] = capNum
+                        tbl39[v30.Uuid] = now + 999999
                         break
                       end n31 = n31 + 1
                       if n31 >= 4 then
@@ -10266,11 +10270,19 @@ local fn45, fn46, fn47, tbl32, fn48 do
               tbl25.trackConn(v27.OnClientEvent:Connect(function (arg, arg2)
                 local str3 = type(arg) == "table" and tostring(arg.text or arg.message or arg[1] or "") or tostring(arg or arg2 or "")
                 local str4 = str3:lower()
-                if str4:find("unique", 1, true) and (str4:find("placed", 1, true) or str4:find("kind", 1, true) or str4:find("only be one", 1, true)) then
+                local isCapMsg = (str4:find("unique", 1, true) and (str4:find("placed", 1, true) or str4:find("kind", 1, true) or str4:find("only be one", 1, true)))
+                  or str4:find("cannot place more than", 1, true)
+                  or str4:find("more than", 1, true)
+                  or str4:find("limit reached", 1, true)
+                if isCapMsg then
                   local now2 = os.clock() tbl36._lastUniqueToastAt = now2
+                  local capNum = tonumber(str4:match("more than (%d+)"))
                   local lastPlaceAttempt = tbl36._lastPlaceAttempt
-                  if type(lastPlaceAttempt) == "table" and lastPlaceAttempt.Uuid and (now2 - (lastPlaceAttempt.At or 0)) < 2.5 and (lastPlaceAttempt.Count or 0) >= 1 then
-                    tbl36.uniqueLock = tbl36.uniqueLock or {} tbl36.uniqueLock[lastPlaceAttempt.Uuid] = math.max(1, lastPlaceAttempt.Count)
+                  if type(lastPlaceAttempt) == "table" and lastPlaceAttempt.Uuid and (now2 - (lastPlaceAttempt.At or 0)) < 2.5 then
+                    local lockedCount = capNum or math.max(1, lastPlaceAttempt.Count or 1)
+                    tbl36.uniqueLock = tbl36.uniqueLock or {}
+                    tbl36.uniqueLock[lastPlaceAttempt.Uuid] = lockedCount
+                    tbl39[lastPlaceAttempt.Uuid] = now2 + 999999
                   end
                 end
               end))
@@ -15981,6 +15993,62 @@ end do
       pcall(function ()
         fn17(Frame4, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(0.5, 0, 1, 0) }) task.wait(0.45) TextLabel2.Text = "Ready!" fn17(Frame4, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(1, 0, 1, 0) }) task.wait(0.45)
       end) fn56()
+    end)
+    task.spawn(function()
+      local function cleanGUIFX(guifx)
+        if not guifx then return end
+        local effects = guifx:WaitForChild("Effects", 5)
+        if not effects then return end
+        for _, c in ipairs(effects:GetChildren()) do
+          if c.Name == "out" then
+            pcall(function() c:Destroy() end)
+          end
+        end
+        effects.ChildAdded:Connect(function(child)
+          if child.Name == "out" then
+            task.delay(0.2, function()
+              if child and child.Parent then
+                pcall(function() child:Destroy() end)
+              end
+            end)
+          end
+        end)
+      end
+      local function filterMessageGui(msgGui)
+        if not msgGui then return end
+        local function checkMessage(child)
+          if not child:IsA("GuiObject") then return end
+          local txt = child:FindFirstChild("MessageText", true)
+          if txt and (txt.Text:find("Cannot place") or txt.Text:find("more than") or txt.Text:lower():find("cannot place more than")) then
+            pcall(function() child:Destroy() end)
+          else
+            child.DescendantAdded:Connect(function(d)
+              if d:IsA("TextLabel") and (d.Text:find("Cannot place") or d.Text:find("more than")) then
+                pcall(function() child:Destroy() end)
+              end
+            end)
+          end
+        end
+        for _, name in ipairs({"messages", "messages_quick", "top_messages"}) do
+          local f = msgGui:FindFirstChild(name)
+          if f then
+            for _, c in ipairs(f:GetChildren()) do checkMessage(c) end
+            f.ChildAdded:Connect(checkMessage)
+          end
+        end
+      end
+      local pgui = localPlayer:WaitForChild("PlayerGui", 10)
+      if pgui then
+        cleanGUIFX(pgui:FindFirstChild("GUIFX"))
+        filterMessageGui(pgui:FindFirstChild("MessageGui"))
+        pgui.ChildAdded:Connect(function(child)
+          if child.Name == "GUIFX" then
+            cleanGUIFX(child)
+          elseif child.Name == "MessageGui" then
+            filterMessageGui(child)
+          end
+        end)
+      end
     end)
   end fn49()
 end
