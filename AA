@@ -32,40 +32,22 @@ while not localPlayer and (os.clock() - pWaitStart < 8) do
   localPlayer = Players.LocalPlayer
 end
 
--- Automatic Stuck Loading Screen & Transition Watchdog
+-- Immediate Loading Screen & Transition Watchdog
 task.spawn(function()
-  local rf = game:GetService("ReplicatedFirst")
-  for i = 1, 120 do
-    task.wait(0.5)
+  for i = 1, 30 do
     local pgui = localPlayer and localPlayer:FindFirstChild("PlayerGui")
     local loading = pgui and pgui:FindFirstChild("Loading")
     if loading then
-      local char = localPlayer.Character
-      local hasChar = char and (char:FindFirstChild("HumanoidRootPart") or char:FindFirstChild("Humanoid"))
-      local hasGame = workspace:FindFirstChild("_LOBBIES") or workspace:FindFirstChild("_wave_num") or workspace:FindFirstChild("_UNITS") or workspace:FindFirstChild("_DATA")
-      if hasChar or hasGame or i > 8 then
-        pcall(function()
-          local util = rf:FindFirstChild("LoadingScreenUtil")
-          if util then
-            local LoadingScreenUtil = require(util)
-            if LoadingScreenUtil and type(LoadingScreenUtil.tween_out) == "function" then
-              LoadingScreenUtil.tween_out(loading)
-            end
-          end
-        end)
-        task.wait(1.0)
-        if loading and loading.Parent then
-          loading:Destroy()
-        end
-      end
+      pcall(function() loading:Destroy() end)
     end
     local tr = pgui and pgui:FindFirstChild("TransitionUI")
-    if tr and tr:FindFirstChild("square") and i > 6 then
+    if tr and tr:FindFirstChild("square") then
       local sq = tr.square
-      if sq.BackgroundTransparency < 0.9 and (workspace:FindFirstChild("_wave_num") or workspace:FindFirstChild("_LOBBIES")) then
+      if sq.BackgroundTransparency < 0.95 then
         sq.BackgroundTransparency = 1
       end
     end
+    task.wait(0.1)
   end
 end)
 local hui = (gethui and gethui()) or game:GetService("CoreGui") _G.__SH_RT = _G.__SH_RT or {} _G.__SH_RT._hadExistingUI = false _G.__SH_RT.uiReady = false
@@ -17157,7 +17139,7 @@ end do
       updateStatusUI()
       updateInfoUI()
     end
-    local flag = falselocal flag = false
+    local flag = false
     local v21 = ScreenGui
     local function fn56()
       if Frame and Frame.Parent then
@@ -17170,18 +17152,9 @@ end do
       end flag = true
       local snowHubConfig = _G and (_G.SnowHubConfig or _G.SnowHubLoader)
       if Frame6 and Frame6.Parent then
-        local lastIsLobby = workspace:FindFirstChild("_LOBBIES") ~= nil
-        local flag2 = (type(snowHubConfig) == "table" and snowHubConfig.HideUI == true)
-        local flag3 = (_G.__SH_RT._hadExistingUI == true)
-        local flag4 = flag2 or (tbl2.AutoHideMenu == true and not lastIsLobby and not flag3) _G.__SH_RT._lastIsLobby = lastIsLobby
-        if flag4 then
-          minimizeToBubble()
-          if not flag2 and type(fn21) == "function" then
-            fn21("STREET HUB พร้อมใช้งาน", "แตะปุ่ม Street Hub ลอยเพื่อเปิดหรือพับหน้าต่าง", tbl.Accent)
-          end
-        else
-          restoreFromBubble()
-        end
+        restoreFromBubble()
+        Frame6.Visible = true
+        _G.__SH_RT._lastIsLobby = workspace:FindFirstChild("_LOBBIES") ~= nil
       end _G.__SH_RT = _G.__SH_RT or {}
       if type(snowHubConfig) == "table" and snowHubConfig.AutoQuickPriority == true and not _G.__SH_RT.didAutoPrio then
         _G.__SH_RT.didAutoPrio = true task.spawn(function ()
@@ -17195,11 +17168,9 @@ end do
           end
         end)
       end _G.__SH_RT = _G.__SH_RT or {} _G.__SH_RT.uiReady = true
-    end task.delay(2.2, fn56) task.spawn(function ()
-      pcall(function ()
-        fn17(Frame4, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(0.5, 0, 1, 0) }) task.wait(0.45) TextLabel2.Text = "Ready!" fn17(Frame4, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(1, 0, 1, 0) }) task.wait(0.45)
-      end) fn56()
-    end)
+    end
+    -- Instant UI Display without waiting for slow intro animations
+    fn56()
     task.spawn(function()
       local function cleanGUIFX(guifx)
         if not guifx then return end
