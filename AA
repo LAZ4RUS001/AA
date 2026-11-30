@@ -11,7 +11,10 @@ pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/LAZ4
     ========================================================================
 ]]
 if not game:IsLoaded() then
-  game.Loaded:Wait()
+  local loadWaitStart = os.clock()
+  repeat
+    task.wait(0.1)
+  until game:IsLoaded() or (os.clock() - loadWaitStart > 8)
 end
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -23,9 +26,48 @@ local CollectionService = game:GetService("CollectionService")
 local VirtualUser = game:GetService("VirtualUser")
 local HttpService = game:GetService("HttpService")
 local localPlayer = Players.LocalPlayer
-while not localPlayer do
-  Players:GetPropertyChangedSignal("LocalPlayer"):Wait() localPlayer = Players.LocalPlayer
+local pWaitStart = os.clock()
+while not localPlayer and (os.clock() - pWaitStart < 8) do
+  task.wait(0.1)
+  localPlayer = Players.LocalPlayer
 end
+
+-- Automatic Stuck Loading Screen & Transition Watchdog
+task.spawn(function()
+  local rf = game:GetService("ReplicatedFirst")
+  for i = 1, 120 do
+    task.wait(0.5)
+    local pgui = localPlayer and localPlayer:FindFirstChild("PlayerGui")
+    local loading = pgui and pgui:FindFirstChild("Loading")
+    if loading then
+      local char = localPlayer.Character
+      local hasChar = char and (char:FindFirstChild("HumanoidRootPart") or char:FindFirstChild("Humanoid"))
+      local hasGame = workspace:FindFirstChild("_LOBBIES") or workspace:FindFirstChild("_wave_num") or workspace:FindFirstChild("_UNITS") or workspace:FindFirstChild("_DATA")
+      if hasChar or hasGame or i > 8 then
+        pcall(function()
+          local util = rf:FindFirstChild("LoadingScreenUtil")
+          if util then
+            local LoadingScreenUtil = require(util)
+            if LoadingScreenUtil and type(LoadingScreenUtil.tween_out) == "function" then
+              LoadingScreenUtil.tween_out(loading)
+            end
+          end
+        end)
+        task.wait(1.0)
+        if loading and loading.Parent then
+          loading:Destroy()
+        end
+      end
+    end
+    local tr = pgui and pgui:FindFirstChild("TransitionUI")
+    if tr and tr:FindFirstChild("square") and i > 6 then
+      local sq = tr.square
+      if sq.BackgroundTransparency < 0.9 and (workspace:FindFirstChild("_wave_num") or workspace:FindFirstChild("_LOBBIES")) then
+        sq.BackgroundTransparency = 1
+      end
+    end
+  end
+end)
 local hui = (gethui and gethui()) or game:GetService("CoreGui") _G.__SH_RT = _G.__SH_RT or {} _G.__SH_RT._hadExistingUI = false _G.__SH_RT.uiReady = false
 if type(_G.__SH_CLEANUP) == "function" then
   pcall(_G.__SH_CLEANUP) _G.__SH_CLEANUP = nil
