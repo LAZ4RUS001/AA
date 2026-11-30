@@ -8,12 +8,14 @@
     |  • Full Combat, Dungeon, Portal, Infinite & Village Automation       |
     ========================================================================
 ]]
+-- Wait for Game Engine & Networking to fully load
 if not game:IsLoaded() then
-  local loadWaitStart = os.clock()
-  repeat
-    task.wait(0.1)
-  until game:IsLoaded() or (os.clock() - loadWaitStart > 8)
+  pcall(function() game.Loaded:Wait() end)
+  while not game:IsLoaded() do
+    task.wait(0.2)
+  end
 end
+
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Stats = game:GetService("Stats")
@@ -23,14 +25,53 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local CollectionService = game:GetService("CollectionService")
 local VirtualUser = game:GetService("VirtualUser")
 local HttpService = game:GetService("HttpService")
+
 local localPlayer = Players.LocalPlayer
-local pWaitStart = os.clock()
-while not localPlayer and (os.clock() - pWaitStart < 8) do
-  task.wait(0.1)
+while not localPlayer do
+  task.wait(0.2)
   localPlayer = Players.LocalPlayer
 end
 
--- Permanent Loading Screen & Transition Watchdog
+-- Wait for PlayerGui
+local pgui = localPlayer:WaitForChild("PlayerGui", 60)
+
+-- Wait for Character and HumanoidRootPart to fully spawn
+local char = localPlayer.Character or localPlayer.CharacterAdded:Wait()
+if char then
+  pcall(function() char:WaitForChild("HumanoidRootPart", 60) end)
+end
+
+-- Wait until the Game's native Loading screen finishes and disappears
+if pgui then
+  local loadStart = os.clock()
+  while pgui:FindFirstChild("Loading") and (os.clock() - loadStart < 60) do
+    task.wait(0.3)
+  end
+  local tr = pgui:FindFirstChild("TransitionUI")
+  if tr and tr:FindFirstChild("square") then
+    local sq = tr.square
+    local trStart = os.clock()
+    while sq and sq.Parent and sq.BackgroundTransparency < 0.85 and (os.clock() - trStart < 15) do
+      task.wait(0.2)
+    end
+  end
+end
+
+-- Wait for either Lobby elements OR Match elements to confirm world is fully ready
+local workspace = game:GetService("Workspace")
+local worldWaitStart = os.clock()
+repeat
+  local isLobby = workspace:FindFirstChild("_LOBBIES") ~= nil
+  local isMatch = (workspace:FindFirstChild("_MAP_CONFIG") ~= nil) or (workspace:FindFirstChild("_ENEMIES") ~= nil)
+  local hasStats = localPlayer:FindFirstChild("_stats") ~= nil
+  local hasSpawnUnits = pgui and pgui:FindFirstChild("spawn_units") ~= nil
+  if (isLobby or isMatch) and (hasStats or hasSpawnUnits) then
+    break
+  end
+  task.wait(0.4)
+until (os.clock() - worldWaitStart > 45)
+
+-- Clean watchdog for any residual loading/transition screens & auto vote start in match
 task.spawn(function()
   local function purgeScreen(child)
     if not child then return end
@@ -43,30 +84,31 @@ task.spawn(function()
       end
     elseif child.Name == "VoteStart" then
       pcall(function()
-        local rep = game:GetService("ReplicatedStorage")
-        local ep = rep:FindFirstChild("endpoints") and rep.endpoints:FindFirstChild("client_to_server")
+        local ep = ReplicatedStorage:FindFirstChild("endpoints") and ReplicatedStorage.endpoints:FindFirstChild("client_to_server")
         if ep and ep:FindFirstChild("vote_start") then
           ep.vote_start:InvokeServer()
         end
       end)
     end
   end
-  local pgui = localPlayer and (localPlayer:FindFirstChild("PlayerGui") or localPlayer:WaitForChild("PlayerGui", 10))
   if pgui then
     purgeScreen(pgui:FindFirstChild("Loading"))
     purgeScreen(pgui:FindFirstChild("TransitionUI"))
     purgeScreen(pgui:FindFirstChild("VoteStart"))
     pgui.ChildAdded:Connect(purgeScreen)
   end
-  for i = 1, 120 do
+  for i = 1, 60 do
     if pgui then
       purgeScreen(pgui:FindFirstChild("Loading"))
       purgeScreen(pgui:FindFirstChild("TransitionUI"))
       purgeScreen(pgui:FindFirstChild("VoteStart"))
     end
-    task.wait(0.5)
+    task.wait(1)
   end
 end)
+
+-- Buffer pause to let native UI animations, camera tweens and assets finish settling
+task.wait(1.5)
 local hui = (gethui and gethui()) or game:GetService("CoreGui") _G.__SH_RT = _G.__SH_RT or {} _G.__SH_RT._hadExistingUI = false _G.__SH_RT.uiReady = false
 if type(_G.__SH_CLEANUP) == "function" then
   pcall(_G.__SH_CLEANUP) _G.__SH_CLEANUP = nil
