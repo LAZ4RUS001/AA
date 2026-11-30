@@ -39,7 +39,7 @@ end
 local str = ""
 local str2 = "streethub_aa_config_" .. tostring(localPlayer.UserId) .. ".json"
 local tbl = {Bg = Color3.fromRGB(13, 14, 18), Topbar = Color3.fromRGB(18, 19, 24), TabBar = Color3.fromRGB(15, 16, 21), Card = Color3.fromRGB(20, 19, 25), CardHeader = Color3.fromRGB(30, 24, 30), Control = Color3.fromRGB(18, 17, 23), ControlActive = Color3.fromRGB(60, 20, 28), ControlHover = Color3.fromRGB(42, 22, 30), Accent = Color3.fromRGB(235, 38, 52), AccentBright = Color3.fromRGB(255, 75, 90), Aurora = Color3.fromRGB(245, 105, 45), Frost = Color3.fromRGB(255, 240, 242), Emerald = Color3.fromRGB(16, 185, 129), Amber = Color3.fromRGB(245, 158, 11), Danger = Color3.fromRGB(244, 63, 94), Text = Color3.fromRGB(250, 250, 252), Muted = Color3.fromRGB(175, 170, 180), Subtle = Color3.fromRGB(125, 115, 125), Border = Color3.fromRGB(75, 32, 42) }
-local tbl2 = {Language = "TH", UiScale = 100, ActiveProfile = 0, DailyClearedUtc = "", _loaderSig = "", Enabled = false, AutoHideMenu = false, SeparateModeUnitSets = true, ActiveSetMode = "", TargetMode = "Story", Priority2 = "Daily Challenge", Priority3 = "Infinite", Priority4 = "None", Priority5 = "None", Priority6 = "None", Priority7 = "None", Priority8 = "None", StopDungeonLastLife = true, MaxLossesFallback = 3, Difficulty = "Normal", PlayPartyMode = "Solo", TargetLevel = "namek_infinite", RaidLevel = "None", AutoNextStory = false, ChallengeRewardFilter = "Any", AutoNextPortal = false, PortalName = "Any", PortalTierOrder = "Highest first", PortalMinTier = 0, PortalMaxTier = 0, PortalSkipTier = 0, PortalExcludeModifiers = {}, PortalExcludeLanes = {}, PortalExcludeTiers = {}, InfinityMansionDifficulty = "Normal", InfinityMansionMaxRoom = 0, SwordsmithTimeFilter = "Auto", SwordsmithAutoSwitch = true, SwordsmithUseBuffDefenses = true, SwordsmithInterruptNight = false, SwordsmithNightTarget = "Night + Blood Moon", SwordsmithInterruptTiming = "Wait Match End", SwordsmithIgnoreNightModifiers = false, SwordsmithExcludeModifiers = {}, SwordsmithAutoPlaceDefenses = true, SwordsmithDefenseTimeFilter = {}, SwordsmithAutoRepairDefenses = true, SwordsmithAutoDiscardBelow = "Off (ปิด)", SwordsmithDefenseStartWave = 1, SwordsmithDefenseRelocateWave = 0, AutoNextFloor = true, EventTowerMaxFloor = 0, AutoVillageEnabled = false, AutoVillageSellSwords = true, AutoVillageUpgrade = true, AutoVillageFeedForge = true, AutoVillageProfitOnly = true, AutoVillageUpgradeOrder = "Cheapest First", AutoVillageTakeBack = true, AutoVillageMaxForgeOre = 10, AutoVillageBuyShop = false, AutoVillageShopItems = {}, AutoVillageShopMaxPrice = 0, KeepScarletOre = 0, AutoSummonEnabled = false, _InterruptCooldowns = {}, SummonSpeed = "x2", SummonActiveBanner = "Summer2026", AutoSummerShopItems = {}, AutoSummerShopKeepPearls = 0, DungeonMinKeys = 0, DungeonWaitX2Event = false, DisplayCurrencies = {SummerPearls = true, Gems = true, Gold = true, Tickets = true, GemsLegacy = true, DawnCoins = true, ScarletOre = true }, SummonBanners = {Summer2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, EventClover = {Enabled = false, Mode = "x10", UseTickets = true, KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Legacy = {Enabled = false, Mode = "x10", KeepCurrency = 0, AutoExchange = false, KeepGems = 500, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, MistyVillage = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} } }, AutoVoteStart = true, AutoSkipWave = true, AutoReplay = true, AutoLeaveDefeat = false, RestartDelay = 2, LobbyEntryDelay = 4, LeaveMatchDelay = 3, AutoPlace = true, AutoUpgrade = true, LateSpareUpgrade = true, SequentialUpgrade = false, FocusFarm = true, UpgradeMode = "Spend All", NormalZone = "Inner Ring", FarmZone = "Outer Ring", UnitEdgeMode = "Near Path Edge", FarmEdgeMode = "Far from Path", UpgradePriority = "Farm First", AutoAbilities = true, AutoBuffLoop = true, SkillPosMode = "Best Cluster (Most Enemies)", MaxWaveStop = 0, AutoSellFarm = false, SellFarmWave = 0, GemGoal = 0, AutoClaimQuests = true, AutoQuestTabs = {["Daily"] = true, ["Infinite"] = true, ["Story"] = true }, AutoQuestSkipInf = {}, AutoQuestInfRewards = {}, AutoQuestSummonBanner = "EventClover (Ticket > Gems)", AutoQuestMinGems = 0, _ActiveQuestRun = {}, _QuestFailCounts = {}, _DungeonAdapt = {}, _DungeonOrigTeam = {}, PartyEnabled = false, PartyMode = "Cluster Code", PartyCode = "", PartyWantMode = "Sky Portal", PartyAutoHub = true, AutoRelicCraft = false, TargetRelicId = "", RelicTargetOwned = 1, RelicCraftGoal = 1, UsePathPercent = true, PathPercent = 50, FarmPathPercent = 65, MultiPathMode = "Cover All Paths", MultiPathGroundPct = 50, MultiPathHillPct = 50, MultiPathBuffPct = 50, MultiPathFarmPct = 10, MultiPathRadius = 18, ShowArea = false, UnitRingSize = 14, FarmRing = true, FarmRingSize = 26, HasCustomArea = false, CustomX = 0, CustomY = 0, CustomZ = 0, FollowAllies = false, FollowMode = "Main Carry (Auto)", FollowZone = "Front of Allies", FollowPlayerName = "", FollowRoleFilter = "DPS Only", FollowFallback = "Use Own Path %", FollowIgnoreOffPath = true, WalkToUnits = false, WalkTarget = "Top Damage", WalkTargetSlot = 1, WalkNoclip = true, WalkAutoJump = true, AutoPickCards = true, CardStrategy = "Reward Boost", CardFallback = "Bad first (more pearls)", AntiAfk = true, BlackScreen = false, BlackScreenStartEpoch = 0, FastMode = false, CustomFps = false, FpsLimit = 10, ClearMap = false, HideEntities = {}, IsCustomConfig = false, ShowUnitTelemetry = true, ShowDungeonHud = true, HideIdentity = false, SpoofMode = "Custom Name & Lv", SpoofName = "StreetHub", SpoofLevel = "999", QuickPin1 = "", QuickPin2 = "", QuickPin3 = "", QuickPin4 = "", WebhookEnabled = false, WebhookCompact = true, WebhookUrl = "", WebhookUserId = "", WebhookSecretPing = false, RemoteEnabled = false, RemoteSiteToken = "", SessionStartUnix = 0, SessionElapsed = 0, SessionRuns = 0, SessionWins = 0, SessionLosses = 0, SessionWaves = 0, LastCountedMatchKey = "" }
+local tbl2 = {Language = "TH", UiScale = 100, ActiveProfile = 0, DailyClearedUtc = "", _loaderSig = "", Enabled = false, AutoHideMenu = false, SeparateModeUnitSets = true, ActiveSetMode = "", TargetMode = "Story", Priority2 = "Daily Challenge", Priority3 = "Infinite", Priority4 = "None", Priority5 = "None", Priority6 = "None", Priority7 = "None", Priority8 = "None", StopDungeonLastLife = true, MaxLossesFallback = 3, Difficulty = "Normal", PlayPartyMode = "Solo", TargetLevel = "namek_infinite", RaidLevel = "None", AutoNextStory = false, ChallengeRewardFilter = "Any", AutoNextPortal = false, PortalName = "Any", PortalTierOrder = "Highest first", PortalMinTier = 0, PortalMaxTier = 0, PortalSkipTier = 0, PortalExcludeModifiers = {}, PortalExcludeLanes = {}, PortalExcludeTiers = {}, InfinityMansionDifficulty = "Normal", InfinityMansionMaxRoom = 0, SwordsmithTimeFilter = "Auto", SwordsmithAutoSwitch = true, SwordsmithUseBuffDefenses = true, SwordsmithInterruptNight = false, SwordsmithNightTarget = "Night + Blood Moon", SwordsmithInterruptTiming = "Wait Match End", SwordsmithIgnoreNightModifiers = false, SwordsmithExcludeModifiers = {}, SwordsmithAutoPlaceDefenses = true, SwordsmithDefenseTimeFilter = {}, SwordsmithAutoRepairDefenses = true, SwordsmithAutoDiscardBelow = "Off (ปิด)", SwordsmithDefenseStartWave = 1, SwordsmithDefenseRelocateWave = 0, AutoNextFloor = true, EventTowerMaxFloor = 0, AutoVillageEnabled = false, AutoVillageSellSwords = true, AutoVillageUpgrade = true, AutoVillageFeedForge = true, AutoVillageProfitOnly = true, AutoVillageUpgradeOrder = "Cheapest First", AutoVillageTakeBack = true, AutoVillageMaxForgeOre = 10, AutoVillageBuyShop = false, AutoVillageShopItems = {}, AutoVillageShopMaxPrice = 0, KeepScarletOre = 0, AutoSummonEnabled = false, _InterruptCooldowns = {}, SummonSpeed = "x2", SummonActiveBanner = "Summer2026", AutoSummerShopItems = {}, AutoSummerShopKeepPearls = 0, DungeonMinKeys = 0, DungeonWaitX2Event = false, DisplayCurrencies = {SummerPearls = true, Gems = true, Gold = true, Tickets = true, GemsLegacy = true, DawnCoins = true, ScarletOre = true }, SummonBanners = {Summer2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, EventClover = {Enabled = false, Mode = "x10", UseTickets = true, KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Legacy = {Enabled = false, Mode = "x10", KeepCurrency = 0, AutoExchange = false, KeepGems = 500, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, MistyVillage = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} } }, AutoVoteStart = true, AutoSkipWave = true, AutoReplay = true, AutoLeaveDefeat = false, RestartDelay = 2, LobbyEntryDelay = 4, LeaveMatchDelay = 3, AutoPlace = true, AutoUpgrade = true, LateSpareUpgrade = true, SequentialUpgrade = false, FocusFarm = true, UpgradeMode = "Spend All", NormalZone = "Inner Ring", FarmZone = "Outer Ring", UnitEdgeMode = "Near Path Edge", FarmEdgeMode = "Far from Path", UpgradePriority = "Farm First", AutoAbilities = true, AutoBuffLoop = true, SkillPosMode = "Best Cluster (Most Enemies)", MaxWaveStop = 0, AutoSellFarm = false, SellFarmWave = 0, GemGoal = 0, AutoClaimQuests = true, AutoQuestTabs = {["Daily"] = true, ["Infinite"] = true, ["Story"] = true }, AutoQuestSkipInf = {}, AutoQuestInfRewards = {}, AutoQuestSummonBanner = "EventClover (Ticket > Gems)", AutoQuestMinGems = 0, _ActiveQuestRun = {}, _QuestFailCounts = {}, _DungeonAdapt = {}, _DungeonOrigTeam = {}, PartyEnabled = false, PartyMode = "Cluster Code", PartyCode = "", PartyWantMode = "Sky Portal", PartyAutoHub = true, AutoRelicCraft = false, TargetRelicId = "", RelicTargetOwned = 1, RelicCraftGoal = 1, UsePathPercent = true, PathPercent = 50, FarmPathPercent = 65, MultiPathMode = "Cover All Paths", MultiPathGroundPct = 50, MultiPathHillPct = 50, MultiPathBuffPct = 50, MultiPathFarmPct = 10, MultiPathRadius = 18, ShowArea = false, UnitRingSize = 14, FarmRing = true, FarmRingSize = 26, HasCustomArea = false, CustomX = 0, CustomY = 0, CustomZ = 0, FollowAllies = false, FollowMode = "Main Carry (Auto)", FollowZone = "Front of Allies", FollowPlayerName = "", FollowRoleFilter = "DPS Only", FollowFallback = "Use Own Path %", FollowIgnoreOffPath = true, WalkToUnits = false, WalkTarget = "Top Damage", WalkTargetSlot = 1, WalkNoclip = true, WalkAutoJump = true, AutoPickCards = true, CardStrategy = "Reward Boost", CardFallback = "Bad first (more pearls)", AntiAfk = true, BlackScreen = false, BlackScreenStartEpoch = 0, FastMode = false, CustomFps = false, FpsLimit = 10, ClearMap = false, HideEntities = {}, IsCustomConfig = false, ShowUnitTelemetry = true, ShowDungeonHud = true, HideIdentity = false, SpoofMode = "Custom Name & Lv", SpoofName = "StreetHub", SpoofLevel = "999", QuickPin1 = "", QuickPin2 = "", QuickPin3 = "", QuickPin4 = "", WebhookEnabled = false, WebhookCompact = true, WebhookUrl = "", WebhookUserId = "", WebhookSecretPing = false, RemoteEnabled = false, RemoteSiteToken = "", SessionStartUnix = 0, SessionElapsed = 0, SessionRuns = 0, SessionWins = 0, SessionLosses = 0, SessionWaves = 0, LastCountedMatchKey = "", FarmPlacementMode = "AI", MacroAutoEquip = false, MacroAutoSelected = "" }
 local tbl3 = {{Id = "range", Name = "Range", Desc = "+15/25/35% Range (I/II/III)", Keywords = {"range" }, Unit = "%", Step = 15, MaxCap = 200, Tiers = 3, Prio = 2, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "attack", Name = "Attack", Desc = "+12/25/40% Damage (I/II/III)", Keywords = {"attack", "damage", "atk" }, Unit = "%", Step = 15, MaxCap = 300, Tiers = 3, Prio = 4, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "cooldown", Name = "Cooldown", Desc = "-5/10/15% Attack Cooldown (I/II/III)", Keywords = {"cooldown", "spa" }, Unit = "%", Step = 5, MaxCap = 50, Tiers = 3, Prio = 5, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "boss_dmg", Name = "Boss Damage", Desc = "+35/50% Boss Damage (I/II)", Keywords = {"boss damage", "boss dmg" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "yen", Name = "Yen", Desc = "+3000/6000/12000 Yen (I/II/III)", Keywords = {"yen", "cash", "money" }, Unit = "", Step = 3000, MaxCap = 30000, Tiers = 3, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "blessings", Name = "Random Blessings", Desc = "2 Random T1/2 Blessings (I/II)", Keywords = {"blessing" }, Unit = "", Step = 1, MaxCap = 10, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "double_atk", Name = "Double Attack", Desc = "Doubles Damage", Keywords = {"double attack", "doubles damage" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 6, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "base_hp", Name = "Base Shield / HP", Desc = "+25/50% Base Health or Shield", Keywords = {"base health", "base hp", "base shield" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "enemy_hp", Name = "Enemy Health", Desc = "+50/100/200% Enemy HP, +30/70/150% Pearls", Keywords = {"enemy health", "enemy hp" }, Unit = "%", Step = 50, MaxCap = 600, Tiers = 3, Prio = 1, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "enemy_regen", Name = "Enemy Regen", Desc = "+0.5/2.0/5.0% Enemy Regen, +30/70/150% Pearls", Keywords = {"enemy regen", "regen" }, Unit = "%", Step = 0.5, MaxCap = 15, Tiers = 3, Prio = 3, MaxBuff = 2, Never = false, Kind = "Debuff" }, {Id = "enemy_spd", Name = "Enemy Speed", Desc = "+25/50/100% Enemy Speed, +30/70/150% Pearls", Keywords = {"enemy speed" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 3, Prio = 7, MaxBuff = 75, Never = false, Kind = "Debuff" }, {Id = "enemy_shd", Name = "Enemy Shield", Desc = "+3/6/10 Enemy Shield, +30/70/150% Pearls", Keywords = {"enemy shield", "sand armor" }, Unit = "", Step = 3, MaxCap = 30, Tiers = 3, Prio = 8, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "explosive", Name = "Explosive Deaths", Desc = "+6/12/24 Explosion Range, +30/70/150% Pearls", Keywords = {"explosive", "explode" }, Unit = "", Step = 6, MaxCap = 48, Tiers = 3, Prio = 9, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "resistant", Name = "Resistant Enemies", Desc = "+50/100/200 Enemy Resist, +30/70/150% Pearls", Keywords = {"resistant", "enemy resist" }, Unit = "", Step = 50, MaxCap = 400, Tiers = 3, Prio = 10, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "spellproof", Name = "Spellproof Enemies", Desc = "+75/150/300 Magic Resist, +30/70/150% Pearls", Keywords = {"spellproof", "magic resist" }, Unit = "", Step = 75, MaxCap = 600, Tiers = 3, Prio = 11, MaxBuff = 225, Never = false, Kind = "Debuff" }, {Id = "plated", Name = "Plated Enemies", Desc = "+75/150/300 Physical Resist, +30/70/150% Pearls", Keywords = {"plated", "physical resist", "arcane storm" }, Unit = "", Step = 75, MaxCap = 600, Tiers = 3, Prio = 12, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "curses", Name = "Random Curses", Desc = "2 Random T1/2 Curses, +Pearls", Keywords = {"random curse", "curses" }, Unit = "", Step = 1, MaxCap = 10, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "swarm", Name = "Enemy Swarm", Desc = "+More Enemies / Fast Spawn, +Pearls", Keywords = {"swarm", "fast spawn", "double" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 3, Prio = 0, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "inferno", Name = "Inferno / Burning", Desc = "Path Burning, +Pearls", Keywords = {"inferno", "burning", "fire" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 0, MaxBuff = 0, Never = true, Kind = "Debuff" }, {Id = "dodge", Name = "Dodge / Immune", Desc = "Enemy Dodge or Immunity, +Pearls", Keywords = {"dodge", "immune", "evade" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 0, MaxBuff = 0, Never = true, Kind = "Debuff" } }
 local tbl4 = {}
 for i, v in ipairs(tbl3) do
@@ -726,7 +726,7 @@ local function fn19(arg, arg2, round)
   table.insert(tbl14, {Holder = Frame, Img = ImageLabel })
   return Frame
 end
-local ScreenGui = fn12("ScreenGui", {Name = "StreetHubUI", ResetOnSpawn = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, IgnoreGuiInset = true }, hui)
+local ScreenGui = fn12("ScreenGui", {Name = "StreetHubUI", ResetOnSpawn = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, IgnoreGuiInset = true, DisplayOrder = 999999 }, hui)
 local fn20 do
   local tbl15 = {}
   local function shCleanup()
@@ -894,7 +894,7 @@ local function refreshAllControls()
     pcall(v6)
   end
 end _G.__SH_RT = _G.__SH_RT or {} _G.__SH_RT.refreshAllControls = refreshAllControls
-local Frame6 = fn12("Frame", {Name = "Window", Size = UDim2.fromOffset(1060, 580), Position = UDim2.new(0.5, - 530, 0.5, - 290), BackgroundColor3 = tbl.Bg, BackgroundTransparency = 0.08, ClipsDescendants = true, Visible = false }, ScreenGui) fn13(Frame6, 14) do
+local Frame6 = fn12("Frame", {Name = "Window", Size = UDim2.fromOffset(1060, 580), Position = UDim2.new(0.5, - 530, 0.5, - 290), BackgroundColor3 = tbl.Bg, BackgroundTransparency = 0.08, ClipsDescendants = true, Visible = true }, ScreenGui) fn13(Frame6, 14) do
   local v6 = fn14(Frame6, tbl.Accent, 0.18, 1.6)
   local UIGradient = fn12("UIGradient", {Color = ColorSequence.new({ColorSequenceKeypoint.new(0, tbl.Frost), ColorSequenceKeypoint.new(0.32, tbl.Accent), ColorSequenceKeypoint.new(0.68, tbl.Aurora), ColorSequenceKeypoint.new(1, tbl.Frost) }), Rotation = 25 }, v6) task.spawn(function ()
     local rotation = 25
@@ -1014,7 +1014,8 @@ end)
 local TextLabel4 = fn12("TextLabel", {Position = UDim2.fromOffset(25, 0), Size = UDim2.new(1, - 34, 1, 0), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = tbl2.Enabled and tbl.Emerald or tbl.AccentBright, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = tbl2.Enabled and "RUNNING  ·  ..." or "STANDBY  ·  ...", ZIndex = 8 }, Frame9) task.spawn(function ()
   while ScreenGui and ScreenGui.Parent do
     if Frame6.Visible and not tbl2.BlackScreen then
-      local str3 = tbl2.Enabled and "RUNNING" or "STANDBY"
+      local modeTag = (tbl2.FarmPlacementMode == "Macro") and " [Macro]" or " [AI]"
+      local str3 = tbl2.Enabled and ("RUNNING" .. modeTag) or "STANDBY"
       local flag = workspace:FindFirstChild("_LOBBIES") ~= nil
       local detectMatchMode = (not flag and _G.__SH_RT and _G.__SH_RT.detectMatchMode and _G.__SH_RT.detectMatchMode()) or tbl2.TargetMode or "Story"
       local v8 = fn25(tostring(detectMatchMode))
@@ -1169,7 +1170,7 @@ end) TextLabel3 = fn12("TextLabel", {Position = UDim2.fromOffset(30, 0), Size = 
   end
 end fn12("TextLabel", {Position = UDim2.new(1, - 172, 0, 0), Size = UDim2.fromOffset(154, 30), BackgroundTransparency = 1, Font = Enum.Font.GothamMedium, TextSize = 10, TextColor3 = tbl.Subtle, TextXAlignment = Enum.TextXAlignment.Right, Text = "LeftControl to hide", ZIndex = 7 }, Frame12)
 local Frame14 = fn12("Frame", {Position = UDim2.fromOffset(126, 56), Size = UDim2.new(1, - 134, 1, - 90), BackgroundTransparency = 1, ZIndex = 3 }, Frame6)
-local tbl21 = {["Home & 1-Click"] = {Kind = "home", ShortTH = "หน้าหลัก", ShortEN = "Main" }, ["Farm & Team"] = {Kind = "team", ShortTH = "ฟาร์ม/ทีม", ShortEN = "Team" }, ["Placement"] = {Kind = "place", ShortTH = "วางตัว", ShortEN = "Place" }, ["Party"] = {Kind = "party", ShortTH = "ปาร์ตี้", ShortEN = "Party" }, ["Cards & Buffs"] = {Kind = "cards", ShortTH = "การ์ดบัพ", ShortEN = "Cards" }, ["Relic"] = {Kind = "relic", ShortTH = "Relic", ShortEN = "Relic" }, ["Settings"] = {Kind = "settings", ShortTH = "ตั้งค่า", ShortEN = "Settings" } }
+local tbl21 = {["Home & 1-Click"] = {Kind = "home", ShortTH = "หน้าหลัก", ShortEN = "Main" }, ["Farm & Team"] = {Kind = "team", ShortTH = "ฟาร์ม/ทีม", ShortEN = "Team" }, ["Placement"] = {Kind = "place", ShortTH = "วางตัว", ShortEN = "Place" }, ["Party"] = {Kind = "party", ShortTH = "ปาร์ตี้", ShortEN = "Party" }, ["Cards & Buffs"] = {Kind = "cards", ShortTH = "การ์ดบัพ", ShortEN = "Cards" }, ["Relic"] = {Kind = "relic", ShortTH = "Relic", ShortEN = "Relic" }, ["Macro"] = {Kind = "macro", ShortTH = "มาโคร", ShortEN = "Macro" }, ["Settings"] = {Kind = "settings", ShortTH = "ตั้งค่า", ShortEN = "Settings" } }
 local function fn29(arg, arg2)
   local tbl22 = {}
   local function fn30(arg3, arg4, arg5, arg6, arg7, arg8, arg9)
@@ -1192,6 +1193,8 @@ local function fn29(arg, arg2)
     fn30(6, 6, 8, 8, 2, 45, true) fn30(8, 8, 4, 4, 2, 45, false)
   elseif arg2 == "settings" then
     fn30(2, 4, 16, 2, 1) fn30(11, 2, 4, 6, 2) fn30(2, 10, 16, 2, 1) fn30(5, 8, 4, 6, 2) fn30(2, 16, 16, 2, 1) fn30(12, 14, 4, 6, 2)
+  elseif arg2 == "macro" then
+    fn30(3, 4, 14, 12, 3, 0, true) fn30(7, 7, 6, 6, 2, 0, false)
   else
     fn30(2, 5, 11, 13, 2, - 8, true) fn30(7, 2, 11, 13, 2, 6, false)
   end
@@ -2165,14 +2168,24 @@ local fn45, fn46, fn47, tbl32, fn48 do
         local flag = false
         local flag2, str3 = false, nil
         local value = select("#", ...)
-        local tbl35 = {... } task.spawn(function ()
+        local tbl35 = {... }
+        task.spawn(function ()
           local ok, result = pcall(arg2, table.unpack(tbl35, 1, value))
           if not flag then
-            flag = true flag2, str3 = ok, result pcall(task.spawn, v8)
+            flag = true
+            flag2, str3 = ok, result
+            if coroutine.status(v8) == "suspended" then
+              pcall(task.spawn, v8)
+            end
           end
-        end) task.delay(arg or 6, function ()
+        end)
+        task.delay(arg or 6, function ()
           if not flag then
-            flag = true flag2, str3 = false, "timeout" pcall(task.spawn, v8)
+            flag = true
+            flag2, str3 = false, "timeout"
+            if coroutine.status(v8) == "suspended" then
+              pcall(task.spawn, v8)
+            end
           end
         end)
         if not flag then
@@ -6733,7 +6746,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
         end
         return v23
       end tbl32._getUnitPlaceCap = function (arg, arg2, arg3)
-        local n16 = (type(arg2) == "table" and (tonumber(arg2.spawn_cap) or tonumber(arg2.max_spawn_units))) or 6
+        local n16 = (type(arg2) == "table" and (tonumber(arg2.spawn_cap) or tonumber(arg2.max_spawn_units))) or 4
         if (type(arg2) == "table" and arg2.unique == true) or (type(arg) == "table" and arg.IsUnique == true) then
           n16 = 1
         end
@@ -6986,6 +6999,15 @@ local fn45, fn46, fn47, tbl32, fn48 do
           end
         elseif not tbl32._wasInLobby then
           tbl32._wasInLobby = true tbl32._mmState = nil
+          tbl32._macroMatchPlayed = nil
+          if tbl2.Enabled and tbl2.FarmPlacementMode == "Macro" and tbl2.MacroAutoEquip then
+            task.spawn(function()
+              task.wait(2.5)
+              if tbl32.EquipMacroUnits then
+                pcall(tbl32.EquipMacroUnits)
+              end
+            end)
+          end
           local n16 = math.max(3, tonumber(tbl2.LobbyEntryDelay) or 4) n8 = now + n16
           if n16 > 0 then
             fn23("Lobby: รอ " .. tostring(n16) .. "s (กัน DataStore PSS4) ก่อนเริ่มเกม", tbl.Muted)
@@ -7557,8 +7579,9 @@ local fn45, fn46, fn47, tbl32, fn48 do
             local v28 = fn83(targetMode .. ":" .. tostring(raidLevel), flag6)
             local flag7 = not v28
             if v28 then
-              if v26 or (loadClientService3 and loadClientService3.current_lobby) then
-                pcall(invokeEndpoint, "request_leave_lobby") task.wait(0.25)
+              local curLobby = (loadClientService3 and loadClientService3.current_lobby) or (v25 and v25.Name)
+              if (v26 or (loadClientService3 and loadClientService3.current_lobby)) and curLobby then
+                pcall(invokeEndpoint, "request_leave_lobby", curLobby) task.wait(0.25)
               end
               local tries = (tbl32._mmState and tbl32._mmState.tries) or 1
               local n16 = math.floor(os.clock() - ((tbl32._mmState and tbl32._mmState.attemptAt) or os.clock())) fn23(string.format("Lobby: Finding match for %s (%s) [ครั้งที่ %d/3 · %ds/120s]...", targetMode, tostring(raidLevel), tries, n16), tbl.Accent)
@@ -7569,7 +7592,40 @@ local fn45, fn46, fn47, tbl32, fn48 do
               end
             end
             if not v26 then
-              fn23("Lobby: Joining " .. targetMode .. " (" .. v25.Name .. ")...", tbl.Accent) invokeEndpoint("request_join_lobby", v25.Name) task.wait(0.6)
+              local char = localPlayer.Character
+              local root = char and char:FindFirstChild("HumanoidRootPart")
+              local door = v25:FindFirstChild("Door")
+              local tPart = v25:FindFirstChild("Teleport") or v25:FindFirstChild("primary") or v25.PrimaryPart
+              if root then
+                for _, b in ipairs(v25:GetDescendants()) do
+                  if b:IsA("BasePart") and (b.Name:lower():find("barrier") or b.Name:lower():find("glass") or b.Name:lower():find("door")) then
+                    pcall(function() b.CanCollide = false end)
+                  end
+                end
+                local insideCf = (tPart and (tPart.CFrame + Vector3.new(0, 2, 0))) or (door and (door.CFrame * CFrame.new(0, 0, -2)))
+                if insideCf then
+                  pcall(function()
+                    root.CFrame = insideCf
+                  end)
+                end
+                if door and firetouchinterest then
+                  pcall(function()
+                    firetouchinterest(root, door, 0)
+                    task.wait(0.04)
+                    firetouchinterest(root, door, 1)
+                  end)
+                end
+                task.wait(0.15)
+              end
+              fn23("Lobby: Joining " .. targetMode .. " (" .. v25.Name .. ")...", tbl.Accent)
+              invokeEndpoint("request_join_lobby", v25.Name)
+              task.wait(0.35)
+              if root and tPart then
+                pcall(function()
+                  root.CFrame = tPart.CFrame + Vector3.new(0, 2, 0)
+                end)
+                task.wait(0.15)
+              end
             end
             if targetMode == "Story" or targetMode == "Infinite" or targetMode == "Raid" then
               local difficulty = (targetMode == "Infinite" or tostring(raidLevel):lower():find("infinite", 1, true)) and "Hard" or (v27.Difficulty or tbl2.Difficulty or "Normal")
@@ -7604,6 +7660,20 @@ local fn45, fn46, fn47, tbl32, fn48 do
           return
         end
         local playerGui = localPlayer:FindFirstChild("PlayerGui")
+        if not fn57("GameFinished") and tbl2.Enabled and tbl2.FarmPlacementMode == "Macro" then
+          local matchKey = tostring(game.JobId) .. ":" .. tostring(tbl32._roundSeq or 1)
+          if tbl32._macroMatchPlayed ~= matchKey then
+            tbl32._macroMatchPlayed = matchKey
+            task.spawn(function()
+              task.wait(2.0)
+              if not fn57("GameFinished") and tbl2.Enabled and tbl2.FarmPlacementMode == "Macro" then
+                if tbl32.StartMacroPlayback then
+                  tbl32.StartMacroPlayback(true)
+                end
+              end
+            end)
+          end
+        end
         if not fn57("GameFinished") and not tbl32._swModLeft and tbl32.DetectMatchMode and tbl32.DetectMatchMode() == "Swordsmith Stage" and tbl32.HasExcludedSwordsmithModifier then
           local v24 = tbl32.HasExcludedSwordsmithModifier()
           if v24 then
@@ -7639,6 +7709,12 @@ local fn45, fn46, fn47, tbl32, fn48 do
         if fn57("GameFinished") then
           if tbl32.StepAutoVillageShop then
             pcall(tbl32.StepAutoVillageShop, true)
+          end
+          if tbl32.StopMacroPlayback then
+            pcall(tbl32.StopMacroPlayback)
+          end
+          tbl32._macroMatchPlayed = nil
+          if tbl32.StepAutoVillageShop then
           end
           local resultsUI = playerGui and playerGui:FindFirstChild("ResultsUI") do
             local n16 = os.clock() + 3.2
@@ -7698,6 +7774,12 @@ local fn45, fn46, fn47, tbl32, fn48 do
           end task.wait(math.max(0, tbl2.RestartDelay))
           if tbl32.StepAutoVillageShop then
             pcall(tbl32.StepAutoVillageShop, true)
+          end
+          if tbl32.StopMacroPlayback then
+            pcall(tbl32.StopMacroPlayback)
+          end
+          tbl32._macroMatchPlayed = nil
+          if tbl32.StepAutoVillageShop then
           end resultsUI = playerGui and playerGui:FindFirstChild("ResultsUI") title = resultsUI and resultsUI:FindFirstChild("Holder") and resultsUI.Holder:FindFirstChild("Title") sessionCountedAsDefeat = title and title:IsA("TextLabel") and tostring(title.Text):upper():find("DEFEAT", 1, true) ~= nil
           local v26 = fn(tbl32._activeEnteredMode or tbl2.TargetMode)
           local maxWaveStop = (v26.MaxWaveStop and v26.MaxWaveStop > 0) and v26.MaxWaveStop or (tbl2.MaxWaveStop or 0)
@@ -8319,7 +8401,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
         local n19 = 0
         local tbl45 = {}
         local flag12 = false
-        if not flag7 and tbl2.AutoPlace and now >= n6 and loadData then
+        if not flag7 and tbl2.AutoPlace and (tbl2.FarmPlacementMode ~= "Macro") and now >= n6 and loadData then
           local map = workspace:FindFirstChild("_map")
           local road = workspace:FindFirstChild("_road")
           if map ~= v21 or road ~= v22 or v24 < n14 then
@@ -8717,7 +8799,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             end
             local flag22 = (#tbl44 < n18)
             if flag10 and #tbl44 >= 1 and not v32 and v35 ~= nil then
-              if tbl2.AutoUpgrade and not flag22 then
+              if tbl2.AutoUpgrade and (tbl2.FarmPlacementMode ~= "Macro") and not flag22 then
                 for i2, v36 in ipairs(v27) do
                   local farm = (tbl2.FocusFarm and v36.Farm)
                   local flag23 = (not v36.Farm and n27 >= 1 and v36.Prio < priority and v36.Cost <= v35 * 1.8)
@@ -9105,7 +9187,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
                       tbl39[v30.Uuid] = now + 1.5
                       break
                     end tbl36.attempts = tbl36.attempts + 1
-                    if not tbl2.Enabled or not tbl2.AutoPlace then
+                    if not tbl2.Enabled or not tbl2.AutoPlace or (tbl2.FarmPlacementMode == "Macro") then
                       break
                     end tbl36._lastPlaceAttempt = {Uuid = v30.Uuid, At = os.clock(), Count = n27 + n33 }
                     local spawnUnit, v39 = invokeEndpoint("spawn_unit", v30.Uuid, v38.CFrame)
@@ -9147,7 +9229,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             pcall(tbl32.StepAutoPlaceDefenses, v28, v10)
           end
         end
-        if tbl2.AutoUpgrade and now >= n7 then
+        if tbl2.AutoUpgrade and (tbl2.FarmPlacementMode ~= "Macro") and now >= n7 then
           local flag13 = (not flag12 and v27) or fn82(fn64())
           local n20 = fn58()
           table.sort(flag13, function (arg, arg2)
@@ -9392,7 +9474,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             end
           end
         end
-        if tbl2.AutoAbilities then
+        if tbl2.AutoAbilities and (tbl2.FarmPlacementMode ~= "Macro") then
           for i, v28 in ipairs(fn64()) do
             local v29 = unitBaseId(v28)
             local v30 = tbl41[tostring(statVal(v28, "uuid") or "")] or tbl42[tostring(v29 or "")]
@@ -12266,7 +12348,18 @@ local fn45, fn46, fn47, tbl32, fn48 do
       end
       if Frame10 then
         local emerald = tbl2.Enabled and tbl.Emerald or tbl.Accent Frame10.BackgroundColor3 = emerald v7.Color = emerald TextLabel4.TextColor3 = tbl2.Enabled and tbl.Emerald or tbl.AccentBright TextLabel4.Text = tbl2.Enabled and "RUNNING" or "STANDBY"
-      end fn23(tbl2.Enabled and ("Auto Farm RUNNING (" .. tbl2.TargetMode .. ")") or "Auto Farm IDLE", tbl2.Enabled and tbl.Emerald or tbl.Amber)
+      end
+      local modeStr = (tbl2.FarmPlacementMode == "Macro") and "Macro" or "AI"
+      fn23(tbl2.Enabled and ("Auto Farm RUNNING (" .. tbl2.TargetMode .. " · " .. modeStr .. ")") or "Auto Farm IDLE", tbl2.Enabled and tbl.Emerald or tbl.Amber)
+      if tbl2.Enabled and tbl2.FarmPlacementMode == "Macro" then
+        local sel = _G.__SH_MacroSelected
+        if not sel or sel == "" or sel == "(ไม่มีมาโคร)" then
+          fn23("คำเตือน: โหมดฟาร์มเป็น Macro แต่ยังไม่ได้เลือกไฟล์มาโคร!", tbl.Amber)
+        end
+      end
+      if not tbl2.Enabled and tbl32.StopMacroPlayback then
+        pcall(tbl32.StopMacroPlayback)
+      end
     end) tbl32.SwitchModeSet = function (arg)
       local activeSetMode = tostring(arg or "")
       if activeSetMode == "" or activeSetMode == "None" then
@@ -12423,7 +12516,8 @@ end do
     end
     local Relic = fn31("Relic", 5)
     local Summon = fn31("Summon", 6)
-    local Settings = fn31("Settings", 7)
+    local MacroPage = fn31("Macro", 7)
+    local Settings = fn31("Settings", 8)
     local v12, v13, v14 = fn33(v9, 1)
     local tbl33 = {"Auto Quests", "Summer Event", "Swordsmith Stage", "Misty Tower", "Dungeon", "Raid", "Portal", "Daily Challenge", "Normal Challenge", "Story", "Infinite", "Infinity Mansion", "Relic Craft" }
     local tbl34 = {"None", "Auto Quests", "Summer Event", "Swordsmith Stage", "Misty Tower", "Dungeon", "Raid", "Portal", "Daily Challenge", "Normal Challenge", "Story", "Infinite", "Infinity Mansion", "Relic Craft" }
@@ -15941,17 +16035,1087 @@ end do
               local str3 = tostring((lastPartyResp.rules and lastPartyResp.rules.mode) or tbl2.PartyWantMode or "Sky Portal")
               local flag = (str3 == "Sky Portal" or str3 == "Portal") TextLabel8.Text = string.format("เชื่อมต่อแล้ว: %s (สมาชิก %d คน)", tostring(lastPartyResp.partyCode or "-"), tostring(assignment.assignedSquad or "-"), tonumber(assignment.squadMemberCount) or 0, tonumber(stats.onlineCount) or 0, flag and (assignment.isOpener and "คนเปิดประตู (Opener)" or "ลูกตี้ (Member)") or "สมาชิกปาร์ตี้", assignment.isHubHost and " + Hub Host" or "", tostring(assignment.assignedHubId ~= "" and assignment.assignedHubId or "Public/Sync"), flag and string.format("Pod เป้าหมาย: %s · ประตูมิติ", tostring(assignment.targetPodName ~= "" and assignment.targetPodName or "-"), tonumber(stats.totalDoors) or 0) or ("โหมดทีม: " .. str3 .. " (ไม่ใช้ประตู)")) TextLabel8.TextColor3 = assignment.auditPass and tbl.AccentBright or tbl.Amber
             elseif tbl32 and tbl32._lastPartyErr then
-              TextLabel8.Text = "เชื่อมต่อไม่ได้: " .. tostring(tbl32._lastPartyErr) .. "\nกรุณาตรวจสอบโค้ดหรือการเชื่อมต่อ" TextLabel8.TextColor3 = tbl.Red
+              TextLabel8.Text = "เชื่อมต่อไม่ได้: " .. tostring(tbl32._lastPartyErr) .. "\r\nกรุณาตรวจสอบโค้ดหรือการเชื่อมต่อ" TextLabel8.TextColor3 = tbl.Red
             elseif tostring(tbl2.PartyCode or "") ~= "" then
-              TextLabel8.Text = "โค้ดที่ตั้งไว้: " .. tostring(tbl2.PartyCode) .. "\nกด 'เชื่อมต่อ / ซิงค์ปาร์ตี้' เพื่อเริ่มค้นหา" TextLabel8.TextColor3 = tbl.Text
+              TextLabel8.Text = "โค้ดที่ตั้งไว้: " .. tostring(tbl2.PartyCode) .. "\r\nกด 'เชื่อมต่อ / ซิงค์ปาร์ตี้' เพื่อเริ่มค้นหา" TextLabel8.TextColor3 = tbl.Text
             else
               TextLabel8.Text = "ยังไม่ได้เชื่อมต่อปาร์ตี้ กรุณาใส่โค้ดหรือค้นหาห้อง" TextLabel8.TextColor3 = tbl.Muted
             end
           end task.wait(2.5)
         end
       end)
+    end do
+      -- =========================================================
+      -- MACRO ENGINE & UI (Anime Adventures)
+      -- =========================================================
+      local MACRO_FOLDER = "streethub/macros"
+      if makefolder and not isfolder(MACRO_FOLDER) then pcall(makefolder, MACRO_FOLDER) end
+
+      local MacroState = {
+        Status = "IDLE",
+        SelectedMacro = "",
+        NewMacroName = "Macro_" .. tostring(os.date("%m%d_%H%M")),
+        MacroList = {"(ไม่มีมาโคร)"},
+        ActivePlayback = nil,
+        ActiveRecord = nil,
+        StepIndex = 0,
+        TotalSteps = 0,
+        ElapsedSeconds = 0,
+        LastDuration = 0,
+        LiveDetail = "-"
+      }
+
+      -- Safe Direct Endpoint Invoker for Macro Engine
+      local function callEndpoint(epName, ...)
+        local ok, Loader = pcall(require, game.ReplicatedStorage.src.Loader)
+        local epClient = ok and Loader and Loader.load_client_service(nil, "EndpointsClient")
+        if epClient and type(epClient.invoke_server) == "function" then
+          local ok2, res2 = pcall(epClient.invoke_server, epName, ...)
+          if ok2 then return true, res2 end
+        end
+        local endpoints = game.ReplicatedStorage:FindFirstChild("endpoints")
+        local clientToServer = endpoints and endpoints:FindFirstChild("client_to_server")
+        local r = clientToServer and clientToServer:FindFirstChild(epName)
+        if r and r:IsA("RemoteFunction") then
+          local ok2, res2 = pcall(function(...) return r:InvokeServer(...) end, ...)
+          return ok2, res2
+        elseif r and r:IsA("RemoteEvent") then
+          r:FireServer(...)
+          return true, true
+        end
+        return false, nil
+      end
+
+      -- Robust Collection Data Fetcher
+      local function getCollectionData()
+        local owned, equipped = {}, {}
+        pcall(function()
+          local Loader = require(game.ReplicatedStorage.src.Loader)
+          local epClient = Loader.load_client_service(nil, "EndpointsClient")
+          local sess = (epClient and epClient.session) or (loadClientService and loadClientService.session)
+          local coll = sess and sess.collection
+          local prof = (coll and coll.collection_profile_data) or (sess and sess.profile_data and sess.profile_data.collection) or coll
+          if prof then
+            owned = prof.owned_units or {}
+            equipped = prof.equipped_units or {}
+          end
+        end)
+        if not next(equipped) then
+          pcall(function()
+            local v9 = fn60()
+            local coll = v9 and v9.collection
+            local prof = (coll and coll.collection_profile_data) or coll
+            if prof then
+              owned = prof.owned_units or owned
+              equipped = prof.equipped_units or equipped
+            end
+          end)
+        end
+        return owned, equipped
+      end
+
+      local function listSavedMacros()
+        local list = {}
+        if listfiles and isfolder and isfolder(MACRO_FOLDER) then
+          local files = listfiles(MACRO_FOLDER)
+          for _, f in ipairs(files) do
+            if f:sub(-5) == ".json" then
+              local n = f:match("([^/\\]+)%.json$") or f:match("([^/\\]+)$"):gsub("%.json$", "")
+              if n and n ~= "" then table.insert(list, n) end
+            end
+          end
+        end
+        table.sort(list)
+        if #list == 0 then table.insert(list, "(ไม่มีมาโคร)") end
+        table.clear(MacroState.MacroList)
+        for _, n in ipairs(list) do
+          table.insert(MacroState.MacroList, n)
+        end
+        if MacroState.SelectedMacro == "" or not table.find(MacroState.MacroList, MacroState.SelectedMacro) then
+          MacroState.SelectedMacro = MacroState.MacroList[1]
+        end
+        return MacroState.MacroList
+      end
+      listSavedMacros()
+
+      local macroCol1, macroCol2 = fn32(MacroPage, 1)
+      local macroNewCard = fn36(macroCol1, "Create New Macro (สร้างมาโครใหม่)", 1, tbl.Accent)
+      local macroCtrlCard = fn36(macroCol1, "Record & Playback (อัดและเล่นมาโคร)", 2, tbl.AccentBright)
+      local macroFileCard = fn36(macroCol1, "Macro Selection & Loadout (เลือกมาโคร)", 3, tbl.Emerald)
+      local macroStatusCard = fn36(macroCol2, "Live Macro Status (สถานะการทำงาน)", 1, tbl.Aurora)
+      local macroInfoCard = fn36(macroCol2, "Macro File Info (ข้อมูลมาโคร)", 2, tbl.Amber)
+
+      -- Status & Info Labels
+      local StatusBadge = fn12("TextLabel", {Size = UDim2.new(1, 0, 0, 116), BackgroundColor3 = tbl.Bg, Font = Enum.Font.GothamMedium, TextSize = 12, TextColor3 = tbl.Frost, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, Text = "Status: IDLE\r\nProgress: -\r\nLive Action: -", LayoutOrder = macroStatusCard[2]() }, macroStatusCard[1])
+      fn13(StatusBadge, 8) fn14(StatusBadge, tbl.Border, 0.5, 1) fn15(StatusBadge, 10, 8, 10, 8)
+
+      local InfoBadge = fn12("TextLabel", {Size = UDim2.new(1, 0, 0, 110), BackgroundColor3 = tbl.Bg, Font = Enum.Font.GothamMedium, TextSize = 11.5, TextColor3 = tbl.Muted, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, Text = "เลือกมาโครเพื่อดูรายละเอียด", LayoutOrder = macroInfoCard[2]() }, macroInfoCard[1])
+      fn13(InfoBadge, 8) fn14(InfoBadge, tbl.Border, 0.5, 1) fn15(InfoBadge, 10, 8, 10, 8)
+
+      local function updateStatusUI()
+        if not StatusBadge or not StatusBadge.Parent then return end
+        local timeLine = ""
+        if MacroState.Status == "RECORDING" or MacroState.Status == "PLAYING" then
+          local sec = MacroState.ElapsedSeconds or 0
+          local m = math.floor(sec / 60)
+          local s = sec % 60
+          timeLine = string.format("\r\nTime: %02d:%02d (%d วินาที)", m, s, sec)
+        elseif MacroState.LastDuration and MacroState.LastDuration > 0 then
+          local sec = MacroState.LastDuration
+          local m = math.floor(sec / 60)
+          local s = sec % 60
+          timeLine = string.format("\r\nTime: %02d:%02d (%d วินาที)", m, s, sec)
+        end
+        local modeStr = (tbl2.FarmPlacementMode == "Macro") and "Macro Playback (รันตามมาโคร)" or "AI Auto-Place (AI วางตัว)"
+        local txt = string.format("Farm Engine: %s\r\nStatus: %s%s\r\nProgress: Step %d/%d\r\nDetail: %s", modeStr, tostring(MacroState.Status), timeLine, MacroState.StepIndex or 0, MacroState.TotalSteps or 0, tostring(MacroState.LiveDetail or "-"))
+        StatusBadge.Text = txt
+        if MacroState.Status == "RECORDING" then
+          StatusBadge.TextColor3 = tbl.Danger
+        elseif MacroState.Status == "PLAYING" then
+          StatusBadge.TextColor3 = tbl.Emerald
+        elseif MacroState.Status == "COMPLETED" then
+          StatusBadge.TextColor3 = tbl.AccentBright
+        else
+          StatusBadge.TextColor3 = tbl.Frost
+        end
+      end
+
+      local function updateInfoUI()
+        if not InfoBadge or not InfoBadge.Parent then return end
+        local target = MacroState.SelectedMacro
+        if not target or target == "" or target == "(ไม่มีมาโคร)" then
+          InfoBadge.Text = "ยังไม่มีไฟล์มาโครที่เลือก\r\nกด 'Record Macro' เพื่อเริ่มอัด หรือเลือกจากรายการ"
+          InfoBadge.TextColor3 = tbl.Muted
+          return
+        end
+        local path = MACRO_FOLDER .. "/" .. target .. ".json"
+        if not (isfile and isfile(path)) then
+          InfoBadge.Text = "ไม่พบไฟล์: " .. target
+          return
+        end
+        local ok, data = pcall(function() return HttpService:JSONDecode(readfile(path)) end)
+        if not ok or type(data) ~= "table" then
+          InfoBadge.Text = "ไฟล์ข้อมูลเสียหาย: " .. target
+          return
+        end
+        local uList = {}
+        for _, u in ipairs(data.units or {}) do
+          table.insert(uList, string.format("#%s: %s", tostring(u.slot or "-"), tostring(u.unitId or u.name or "-")))
+        end
+        local dur = tonumber(data.duration) or 0
+        local durStr = dur > 0 and string.format(" | Time: %d วินาที", dur) or ""
+        local infoTxt = string.format("Name: %s\r\nMap: %s | Actions: %d steps%s\r\nUnits: %s", tostring(data.name or target), tostring(data.map or "-"), #(data.actions or {}), durStr, #uList > 0 and table.concat(uList, ", ") or "-")
+        InfoBadge.Text = infoTxt
+        InfoBadge.TextColor3 = tbl.Frost
+      end
+
+      -- Action Interceptor Helpers
+      local function isNear2D(p1, p2, maxDistXZ, maxDistY)
+        if not p1 or not p2 then return false end
+        local dx = p1.X - p2.X
+        local dz = p1.Z - p2.Z
+        local dy = math.abs(p1.Y - p2.Y)
+        return (dx*dx + dz*dz) <= (maxDistXZ * maxDistXZ) and dy <= (maxDistY or 15)
+      end
+
+      local function isMyUnit(m)
+        if not (m and m:IsA("Model")) then return false end
+        local s = m:FindFirstChild("_stats")
+        if not s then return false end
+        local pVal = s:FindFirstChild("player")
+        if pVal and (pVal.Value == game.Players.LocalPlayer or tostring(pVal.Value) == game.Players.LocalPlayer.Name) then
+          return true
+        end
+        return false
+      end
+
+      local _lastActionHash = ""
+      local _lastActionClock = 0
+      local function recordMacroAction(epName, args)
+        local rec = MacroState.ActiveRecord
+        if not rec or rec.stopped then return end
+        local now = os.clock()
+        local hash = epName .. "_" .. tostring(args and args[1])
+        if hash == _lastActionHash and (now - _lastActionClock) < 0.08 then
+          return
+        end
+        _lastActionHash = hash
+        _lastActionClock = now
+
+        local nowTime = math.floor((now - rec.startClock) * 10) / 10
+        local currentWave = workspace:FindFirstChild("_wave_num") and tonumber(workspace._wave_num.Value) or 1
+
+        local function findTagForModel(model)
+          if not model or typeof(model) ~= "Instance" then return nil end
+          if rec.tagByModel[model] then return rec.tagByModel[model] end
+          local root = model.PrimaryPart or model:FindFirstChild("HumanoidRootPart") or model:FindFirstChild("_hitbox") or model:FindFirstChildWhichIsA("BasePart")
+          local mPos = root and root.Position or (model:IsA("Model") and model:GetPivot().Position)
+          if not mPos then return nil end
+          local bestTag = nil
+          local bestDist = 6.5
+          if rec.tagPositions then
+            for t, pos in pairs(rec.tagPositions) do
+              local dx = pos.X - mPos.X
+              local dz = pos.Z - mPos.Z
+              local dy = math.abs(pos.Y - mPos.Y)
+              local d2d = math.sqrt(dx*dx + dz*dz)
+              if d2d < bestDist and dy < 12.0 then
+                bestDist = d2d
+                bestTag = t
+              end
+            end
+          end
+          if bestTag then
+            rec.tagByModel[model] = bestTag
+            rec.modelByTag[bestTag] = model
+            return bestTag
+          end
+          return nil
+        end
+
+        if epName == "spawn_unit" then
+          local uuid = tostring(args[1] or "")
+          local cf = args[2]
+          local cfTable = typeof(cf) == "CFrame" and {cf:GetComponents()} or (typeof(cf) == "Vector3" and {cf.X, cf.Y, cf.Z, 1,0,0, 0,1,0, 0,0,1} or {0,0,0})
+          local pos = typeof(cf) == "CFrame" and cf.Position or (typeof(cf) == "Vector3" and cf or Vector3.new(0,0,0))
+
+          local slot = 1
+          local unitId = "unknown"
+          for _, u in ipairs(rec.units or {}) do
+            if tostring(u.uuid) == uuid then
+              slot = u.slot
+              unitId = u.unitId or u.name
+              break
+            end
+          end
+
+          rec.tagCount = (rec.tagCount or 0) + 1
+          local tag = "u" .. tostring(rec.tagCount)
+          local act = {
+            type = "place",
+            tag = tag,
+            slot = slot,
+            unitId = unitId,
+            uuid = uuid,
+            cf = cfTable,
+            wave = currentWave,
+            t = nowTime
+          }
+          table.insert(rec.actions, act)
+          rec.tagPositions[tag] = pos
+          MacroState.TotalSteps = #rec.actions
+          MacroState.LiveDetail = string.format("วางยูนิต %s (#%d %s) [รวม %d ขั้นตอน]", tag, slot, unitId, #rec.actions)
+          updateStatusUI()
+
+          task.spawn(function()
+            local uFolder = workspace:FindFirstChild("_UNITS")
+            if not uFolder then return end
+            for w = 1, 35 do
+              task.wait(0.1)
+              if rec.stopped then break end
+              if not rec.modelByTag[tag] then
+                for _, m in ipairs(uFolder:GetChildren()) do
+                  if m:IsA("Model") and not rec.tagByModel[m] and isMyUnit(m) then
+                    local mPos = m:GetPivot().Position
+                    if isNear2D(mPos, pos, 5.0, 12) then
+                      rec.tagByModel[m] = tag
+                      rec.modelByTag[tag] = m
+                      break
+                    end
+                  end
+                end
+              else
+                break
+              end
+            end
+          end)
+
+        elseif epName == "upgrade_unit_ingame" then
+          local model = args[1]
+          if typeof(model) == "Instance" then
+            local tag = findTagForModel(model)
+            local root = model.PrimaryPart or model:FindFirstChild("HumanoidRootPart") or model:FindFirstChild("_hitbox")
+            local cfTable = root and {root.CFrame:GetComponents()} or nil
+            local mPos = root and root.Position or (model:IsA("Model") and model:GetPivot().Position)
+
+            if not tag then
+              rec.tagCount = (rec.tagCount or 0) + 1
+              tag = "u" .. tostring(rec.tagCount)
+              rec.tagByModel[model] = tag
+              rec.modelByTag[tag] = model
+              if mPos then
+                rec.tagPositions[tag] = mPos
+              end
+            end
+
+            local act = {
+              type = "upgrade",
+              tag = tag,
+              cf = cfTable or (rec.tagPositions[tag] and {rec.tagPositions[tag].X, rec.tagPositions[tag].Y, rec.tagPositions[tag].Z, 1,0,0, 0,1,0, 0,0,1}),
+              wave = currentWave,
+              t = nowTime
+            }
+            table.insert(rec.actions, act)
+            MacroState.TotalSteps = #rec.actions
+            MacroState.LiveDetail = string.format("อัปเกรด %s [รวม %d ขั้นตอน]", tag, #rec.actions)
+            updateStatusUI()
+          end
+
+        elseif epName == "use_active_attack" then
+          local model = args[1]
+          if typeof(model) == "Instance" then
+            local tag = findTagForModel(model) or "u?"
+            local root = model.PrimaryPart or model:FindFirstChild("HumanoidRootPart") or model:FindFirstChild("_hitbox")
+            local cfTable = root and {root.CFrame:GetComponents()} or nil
+            local act = {
+              type = "ability",
+              tag = tag,
+              cf = cfTable or (rec.tagPositions[tag] and {rec.tagPositions[tag].X, rec.tagPositions[tag].Y, rec.tagPositions[tag].Z, 1,0,0, 0,1,0, 0,0,1}),
+              wave = currentWave,
+              t = nowTime
+            }
+            table.insert(rec.actions, act)
+            MacroState.TotalSteps = #rec.actions
+            MacroState.LiveDetail = string.format("ใช้สกิล %s [รวม %d ขั้นตอน]", tag, #rec.actions)
+            updateStatusUI()
+          end
+
+        elseif epName == "sell_unit_ingame" then
+          local model = args[1]
+          if typeof(model) == "Instance" then
+            local tag = findTagForModel(model) or "u?"
+            local root = model.PrimaryPart or model:FindFirstChild("HumanoidRootPart") or model:FindFirstChild("_hitbox")
+            local cfTable = root and {root.CFrame:GetComponents()} or nil
+            local mPos = root and root.Position or (model:IsA("Model") and model:GetPivot().Position)
+
+            local act = {
+              type = "sell",
+              tag = tag,
+              cf = cfTable or (rec.tagPositions[tag] and {rec.tagPositions[tag].X, rec.tagPositions[tag].Y, rec.tagPositions[tag].Z, 1,0,0, 0,1,0, 0,0,1}),
+              wave = currentWave,
+              t = nowTime
+            }
+            table.insert(rec.actions, act)
+            rec.tagByModel[model] = nil
+            rec.modelByTag[tag] = nil
+            MacroState.TotalSteps = #rec.actions
+            MacroState.LiveDetail = string.format("ขายยูนิต %s [รวม %d ขั้นตอน]", tag, #rec.actions)
+            updateStatusUI()
+          end
+
+        elseif epName == "change_priority" then
+          local model = args[1]
+          local prio = tostring(args[2] or "First")
+          if typeof(model) == "Instance" then
+            local tag = findTagForModel(model) or "u?"
+            local root = model.PrimaryPart or model:FindFirstChild("HumanoidRootPart") or model:FindFirstChild("_hitbox")
+            local cfTable = root and {root.CFrame:GetComponents()} or nil
+            local act = {
+              type = "priority",
+              tag = tag,
+              priority = prio,
+              cf = cfTable or (rec.tagPositions[tag] and {rec.tagPositions[tag].X, rec.tagPositions[tag].Y, rec.tagPositions[tag].Z, 1,0,0, 0,1,0, 0,0,1}),
+              wave = currentWave,
+              t = nowTime
+            }
+            table.insert(rec.actions, act)
+            MacroState.TotalSteps = #rec.actions
+            MacroState.LiveDetail = string.format("เปลี่ยนเป้าหมาย %s -> %s [รวม %d ขั้นตอน]", tag, prio, #rec.actions)
+            updateStatusUI()
+          end
+        end
+      end
+
+      -- Always register active action callback to global
+      _G.__SH_RecordMacroAction = recordMacroAction
+
+      -- Direct EndpointsClient hook for 100% reliable action recording without breaking namecall
+      pcall(function()
+        local Loader = require(game.ReplicatedStorage.src.Loader)
+        local epClient = Loader.load_client_service(nil, "EndpointsClient")
+        if epClient and type(epClient.invoke_server) == "function" and not _G.__SH_EP_HOOKED then
+          _G.__SH_EP_HOOKED = true
+          local oldInvoke = epClient.invoke_server
+          epClient.invoke_server = function(epName, ...)
+            if _G.__SH_RecordMacroAction then
+              pcall(_G.__SH_RecordMacroAction, epName, {...})
+            end
+            return oldInvoke(epName, ...)
+          end
+        end
+      end)
+
+      -- Hook Metamethod __namecall safely
+      if not _G.__SH_NAMECALL_HOOKED and hookmetamethod then
+        _G.__SH_NAMECALL_HOOKED = true
+        local oldNamecall
+        oldNamecall = hookmetamethod(game, "__namecall", newcclosure(function(self, ...)
+          local method = getnamecallmethod()
+          if (method == "InvokeServer" or method == "invokeServer") and typeof(self) == "Instance" and self.ClassName == "RemoteFunction" then
+            if _G.__SH_RecordMacroAction then
+              pcall(_G.__SH_RecordMacroAction, self.Name, {...})
+            end
+          end
+          return oldNamecall(self, ...)
+        end))
+      end
+
+      -- Functions
+      local function stopRecord()
+        local rec = MacroState.ActiveRecord
+        if not rec then return end
+        rec.stopped = true
+        local totalDuration = math.floor(os.clock() - rec.startClock)
+        local exp = {
+          name = rec.name,
+          map = rec.map,
+          createdAt = os.time(),
+          duration = totalDuration,
+          units = rec.units,
+          actions = rec.actions
+        }
+        local path = MACRO_FOLDER .. "/" .. rec.name .. ".json"
+        if writefile then
+          writefile(path, HttpService:JSONEncode(exp))
+        end
+        MacroState.ActiveRecord = nil
+        MacroState.Status = "IDLE"
+        MacroState.LastDuration = totalDuration
+        MacroState.ElapsedSeconds = 0
+        MacroState.LiveDetail = string.format("บันทึกเสร็จสิ้น: %s (%d steps ใน %d วินาที)", rec.name, #rec.actions, totalDuration)
+        listSavedMacros()
+        MacroState.SelectedMacro = rec.name
+        pcall(refreshAllControls)
+        updateStatusUI()
+        updateInfoUI()
+        fn23(string.format("บันทึกมาโคร %s สำเร็จ (%d steps / %d วินาที)", rec.name, #rec.actions, totalDuration), tbl.Emerald)
+      end
+
+      local function startRecord()
+        if MacroState.ActiveRecord then
+          stopRecord()
+          return
+        end
+        if MacroState.ActivePlayback then
+          fn23("กรุณาหยุดเล่นมาโครก่อนอัด", tbl.Amber)
+          return
+        end
+        if tbl2.Enabled and tbl2.FarmPlacementMode == "AI" then
+          fn23("กรุณากดหยุดฟาร์ม (STOP FARM) ก่อนอัดมาโคร เพื่อไม่ให้ AI แย่งวางตัว", tbl.Amber)
+          return
+        end
+        if workspace:FindFirstChild("_LOBBIES") ~= nil then
+          fn23("⚠️ ไม่สามารถอัดมาโครในล็อบบี้ได้! กรุณากดเริ่มฟาร์มเข้าด่านก่อนเริ่มอัด", tbl.Danger)
+          return
+        end
+        local ownedUnits, equippedUnits = getCollectionData()
+        local recUnits = {}
+        for slot = 1, 6 do
+          local uuid = equippedUnits[tostring(slot)] or equippedUnits[slot]
+          if uuid then
+            local cleanUuid = tostring(uuid):gsub("[{}]", "")
+            local u = ownedUnits[uuid] or ownedUnits[cleanUuid] or ownedUnits["{" .. cleanUuid .. "}"]
+            local uid = u and (u.unit_id or u.id) or ("unit_slot_" .. tostring(slot))
+            table.insert(recUnits, {slot = slot, unitId = tostring(uid), uuid = tostring(uuid), name = tostring(uid)})
+          end
+        end
+        local currentMap = "Match"
+        pcall(function()
+          local data = workspace:FindFirstChild("_DATA")
+          local lvlVal = data and data:FindFirstChild("Level")
+          if lvlVal and tostring(lvlVal.Value) ~= "" then
+            currentMap = tostring(lvlVal.Value)
+          else
+            local cfg = workspace:FindFirstChild("_MAP_CONFIG")
+            local mapVal = cfg and cfg:FindFirstChild("Map")
+            if mapVal and tostring(mapVal.Value) ~= "" then
+              currentMap = tostring(mapVal.Value)
+            elseif workspace:FindFirstChild("_LOBBIES") then
+              currentMap = "Lobby"
+            end
+          end
+        end)
+        local name = (MacroState.SelectedMacro ~= "" and MacroState.SelectedMacro ~= "(ไม่มีมาโคร)") and MacroState.SelectedMacro or (MacroState.NewMacroName ~= "" and MacroState.NewMacroName or ("Macro_" .. os.date("%m%d_%H%M")))
+        local rec = {
+          name = name,
+          map = currentMap,
+          units = recUnits,
+          actions = {},
+          startClock = os.clock(),
+          tagByModel = {},
+          modelByTag = {},
+          tagPositions = {},
+          tagCount = 0,
+          stopped = false
+        }
+        local uFolder = workspace:FindFirstChild("_UNITS")
+        if uFolder then
+          for _, m in ipairs(uFolder:GetChildren()) do
+            if m:IsA("Model") then
+              local pVal = m:FindFirstChild("_stats") and m._stats:FindFirstChild("player")
+              if pVal and pVal.Value == localPlayer.Name then
+                rec.tagCount = rec.tagCount + 1
+                local tag = "u" .. tostring(rec.tagCount)
+                rec.tagByModel[m] = tag
+                rec.modelByTag[tag] = m
+                local root = m.PrimaryPart or m:FindFirstChild("HumanoidRootPart") or m:FindFirstChild("_hitbox")
+                if root then
+                  rec.tagPositions[tag] = root.Position
+                end
+              end
+            end
+          end
+        end
+
+        MacroState.ActiveRecord = rec
+        MacroState.Status = "RECORDING"
+        MacroState.StepIndex = 0
+        MacroState.TotalSteps = 0
+        MacroState.ElapsedSeconds = 0
+        MacroState.LiveDetail = "กำลังอัดมาโคร... วาง/อัปเกรดยูนิตเพื่อบันทึก"
+        updateStatusUI()
+        fn23("เริ่มอัดมาโคร: " .. name, tbl.Accent)
+
+        task.spawn(function()
+          while MacroState.ActiveRecord == rec and not rec.stopped do
+            MacroState.ElapsedSeconds = math.floor(os.clock() - rec.startClock)
+            updateStatusUI()
+            task.wait(1)
+          end
+        end)
+      end
+
+      local function stopPlayback()
+        if MacroState.ActivePlayback then
+          MacroState.ActivePlayback.stopped = true
+          MacroState.ActivePlayback = nil
+          MacroState.Status = "IDLE"
+          MacroState.LiveDetail = "หยุดการเล่นแล้ว"
+          updateStatusUI()
+          fn23("หยุดเล่นมาโครแล้ว", tbl.Amber)
+        end
+      end
+
+      local function startPlayback(forceStart)
+        if MacroState.ActivePlayback then
+          if not forceStart then
+            stopPlayback()
+          end
+          return
+        end
+        if MacroState.ActiveRecord then
+          fn23("กรุณาหยุดอัดมาโครก่อนเล่น", tbl.Amber)
+          return
+        end
+        local target = MacroState.SelectedMacro
+        if not target or target == "" or target == "(ไม่มีมาโคร)" then
+          fn23("กรุณาเลือกไฟล์มาโครก่อน", tbl.Amber)
+          return
+        end
+        local path = MACRO_FOLDER .. "/" .. target .. ".json"
+        if not (isfile and isfile(path)) then
+          fn23("ไม่พบไฟล์มาโคร: " .. target, tbl.Danger)
+          return
+        end
+        local ok, data = pcall(function() return HttpService:JSONDecode(readfile(path)) end)
+        if not ok or type(data) ~= "table" or type(data.actions) ~= "table" then
+          fn23("ไฟล์มาโครไม่ถูกต้อง", tbl.Danger)
+          return
+        end
+        local actions = data.actions
+        if #actions == 0 then
+          MacroState.LiveDetail = "ไฟล์นี้ไม่มีขั้นตอน (0 steps) กรุณากด Record Macro เพื่ออัดก่อน"
+          updateStatusUI()
+          fn23("ไฟล์นี้ไม่มีขั้นตอน (0 steps) กรุณากด Record Macro เพื่ออัดก่อน", tbl.Amber)
+          return
+        end
+        local playState = {
+          name = target,
+          actions = actions,
+          tagToModel = {},
+          stopped = false
+        }
+        MacroState.ActivePlayback = playState
+        MacroState.Status = "PLAYING"
+        MacroState.StepIndex = 0
+        MacroState.TotalSteps = #actions
+        MacroState.ElapsedSeconds = 0
+        MacroState.LiveDetail = "เริ่มเล่นมาโคร: " .. target
+        updateStatusUI()
+        fn23("เริ่มเล่นมาโคร: " .. target, tbl.Emerald)
+
+        local playStart = os.clock()
+        task.spawn(function()
+          while MacroState.ActivePlayback == playState and not playState.stopped do
+            MacroState.ElapsedSeconds = math.floor(os.clock() - playStart)
+            updateStatusUI()
+            task.wait(1)
+          end
+        end)
+
+        task.spawn(function()
+          local wasAutoPlace = tbl2.AutoPlace
+          local wasAutoUpgrade = tbl2.AutoUpgrade
+          tbl2.AutoPlace = false
+          tbl2.AutoUpgrade = false
+          playState.tagPositions = {}
+          local ownedUnits, equippedUnits = getCollectionData()
+          local unitIdToUuid = {}
+          local slotToUuid = {}
+          for slot = 1, 6 do
+            local uUuid = equippedUnits[tostring(slot)] or equippedUnits[slot]
+            if uUuid then
+              slotToUuid[slot] = uUuid
+              local cleanU = tostring(uUuid):gsub("[{}]", "")
+              local uObj = ownedUnits[uUuid] or ownedUnits[cleanU] or ownedUnits["{" .. cleanU .. "}"]
+              local uid = uObj and (uObj.unit_id or uObj.id)
+              if uid then
+                unitIdToUuid[tostring(uid)] = uUuid
+              end
+            end
+          end
+
+          local lastActionT = 0
+          for idx, act in ipairs(actions) do
+            if playState.stopped then break end
+            MacroState.StepIndex = idx
+            MacroState.LiveDetail = string.format("[%d/%d] %s (Wave %d)", idx, #actions, tostring(act.type), tonumber(act.wave) or 1)
+            updateStatusUI()
+
+            -- 1. Wait for Wave if action wave is higher than current
+            local actWave = tonumber(act.wave) or 0
+            if actWave > 1 then
+              while not playState.stopped do
+                local curWave = workspace:FindFirstChild("_wave_num") and tonumber(workspace._wave_num.Value) or 0
+                if curWave >= actWave then break end
+                MacroState.LiveDetail = string.format("[%d/%d] รอ Wave %d (ปัจจุบัน %d)", idx, #actions, actWave, curWave)
+                updateStatusUI()
+                task.wait(0.5)
+              end
+            end
+            if playState.stopped then break end
+
+            -- 2. Respect Recorded Delay between actions to match recording timing & natural money accumulation
+            local actT = tonumber(act.t) or 0
+            local delay = math.max(0.15, actT - lastActionT)
+            if idx > 1 and delay > 0.25 then
+              local waitEnd = os.clock() + delay
+              while not playState.stopped and os.clock() < waitEnd do
+                local rem = waitEnd - os.clock()
+                MacroState.LiveDetail = string.format("[%d/%d] รอจังหวะเวลา %.1fs (%s)", idx, #actions, rem, tostring(act.type))
+                updateStatusUI()
+                task.wait(math.min(0.25, rem))
+              end
+            end
+            lastActionT = actT
+            if playState.stopped then break end
+
+            -- 3. Execute Action
+            if act.type == "place" and act.cf then
+              local cf = CFrame.new(unpack(act.cf))
+              local uuid = (act.unitId and unitIdToUuid[act.unitId]) or (act.slot and slotToUuid[act.slot]) or act.uuid
+              local targetPos = cf.Position
+              playState.tagPositions[act.tag] = targetPos
+              local uFolder = workspace:FindFirstChild("_UNITS")
+
+              -- Check if unit is already at target position
+              local placedModel = nil
+              if uFolder then
+                for _, m in ipairs(uFolder:GetChildren()) do
+                  if m:IsA("Model") and isMyUnit(m) and isNear2D(m:GetPivot().Position, targetPos, 4.5, 12) then
+                    placedModel = m
+                    break
+                  end
+                end
+              end
+
+              if not placedModel then
+                local placeTries = 0
+                while not playState.stopped and not placedModel and placeTries < 150 do
+                  placeTries = placeTries + 1
+                  local curMoney = fn58 and fn58() or 0
+                  callEndpoint("spawn_unit", uuid, cf)
+
+                  -- Check if model appeared in workspace
+                  task.wait(0.35)
+                  if uFolder then
+                    for _, m in ipairs(uFolder:GetChildren()) do
+                      if m:IsA("Model") and isMyUnit(m) and isNear2D(m:GetPivot().Position, targetPos, 4.5, 12) then
+                        placedModel = m
+                        break
+                      end
+                    end
+                  end
+                  if placedModel then break end
+
+                  MacroState.LiveDetail = string.format("[%d/%d] รอเงินวาง %s (เงิน: %d)", idx, #actions, tostring(act.unitId or act.tag), math.floor(curMoney))
+                  updateStatusUI()
+                  task.wait(0.35)
+                end
+              end
+
+              if placedModel then
+                playState.tagToModel[act.tag] = placedModel
+                MacroState.LiveDetail = string.format("[%d/%d] วางยูนิตสำเร็จ: %s", idx, #actions, tostring(act.unitId or act.tag))
+                updateStatusUI()
+              end
+
+            elseif act.type == "upgrade" then
+              local targetPos = (act.cf and Vector3.new(act.cf[1], act.cf[2], act.cf[3])) or (playState.tagPositions and playState.tagPositions[act.tag])
+              local model = playState.tagToModel[act.tag]
+              local uFolder = workspace:FindFirstChild("_UNITS")
+
+              local function resolveModel()
+                if model and model.Parent then return model end
+                if targetPos and uFolder then
+                  for _, m in ipairs(uFolder:GetChildren()) do
+                    if m:IsA("Model") and isMyUnit(m) and isNear2D(m:GetPivot().Position, targetPos, 5.0, 12) then
+                      model = m
+                      playState.tagToModel[act.tag] = m
+                      return m
+                    end
+                  end
+                end
+                return nil
+              end
+
+              model = resolveModel()
+
+              -- If model not placed yet or not loaded, wait up to 15s for it
+              if not model then
+                for w = 1, 30 do
+                  if playState.stopped then break end
+                  task.wait(0.5)
+                  model = resolveModel()
+                  if model then break end
+                end
+              end
+
+              if model and model.Parent then
+                local sFolder = model:FindFirstChild("_stats")
+                local upgVal = sFolder and sFolder:FindFirstChild("upgrade")
+                local maxUpgVal = sFolder and sFolder:FindFirstChild("max_upgrade")
+                local maxUpg = maxUpgVal and maxUpgVal.Value or 99
+                local startUpg = upgVal and upgVal.Value or 0
+
+                if startUpg >= maxUpg then
+                  MacroState.LiveDetail = string.format("[%d/%d] ยูนิต %s อัปเกรดเต็มแล้ว (Lv.%d)", idx, #actions, tostring(act.tag), startUpg)
+                  updateStatusUI()
+                else
+                  local targetUpg = startUpg + 1
+                  local upgTries = 0
+
+                  while not playState.stopped and upgTries < 180 do
+                    upgTries = upgTries + 1
+                    local curMoney = fn58 and fn58() or 0
+                    local curUpg = upgVal and upgVal.Value or 0
+
+                    if curUpg >= targetUpg then
+                      break
+                    end
+
+                    local ok, res = callEndpoint("upgrade_unit_ingame", model)
+                    curUpg = upgVal and upgVal.Value or 0
+
+                    if (ok and res == true) or (curUpg >= targetUpg) then
+                      MacroState.LiveDetail = string.format("[%d/%d] อัปเกรดสำเร็จ: %s (Lv.%d)", idx, #actions, tostring(act.tag), curUpg >= targetUpg and curUpg or targetUpg)
+                      updateStatusUI()
+                      break
+                    end
+
+                    MacroState.LiveDetail = string.format("[%d/%d] รอเงินอัปเกรด %s -> Lv.%d (เงิน: %d)", idx, #actions, tostring(act.tag), targetUpg, math.floor(curMoney))
+                    updateStatusUI()
+                    task.wait(0.5)
+                  end
+                end
+              end
+
+            elseif act.type == "ability" then
+              local targetPos = (act.cf and Vector3.new(act.cf[1], act.cf[2], act.cf[3])) or (playState.tagPositions and playState.tagPositions[act.tag])
+              local model = playState.tagToModel[act.tag]
+              local uFolder = workspace:FindFirstChild("_UNITS")
+
+              local function resolveModel()
+                if model and model.Parent then return model end
+                if targetPos and uFolder then
+                  for _, m in ipairs(uFolder:GetChildren()) do
+                    if m:IsA("Model") and isMyUnit(m) and isNear2D(m:GetPivot().Position, targetPos, 5.0, 12) then
+                      model = m
+                      playState.tagToModel[act.tag] = m
+                      return m
+                    end
+                  end
+                end
+                return nil
+              end
+
+              model = resolveModel()
+              if model and model.Parent then
+                callEndpoint("use_active_attack", model)
+                MacroState.LiveDetail = string.format("[%d/%d] ใช้สกิล: %s", idx, #actions, tostring(act.tag))
+                updateStatusUI()
+              end
+
+            elseif act.type == "sell" then
+              local targetPos = (act.cf and Vector3.new(act.cf[1], act.cf[2], act.cf[3])) or (playState.tagPositions and playState.tagPositions[act.tag])
+              local model = playState.tagToModel[act.tag]
+              local uFolder = workspace:FindFirstChild("_UNITS")
+
+              local function resolveModel()
+                if model and model.Parent then return model end
+                if targetPos and uFolder then
+                  for _, m in ipairs(uFolder:GetChildren()) do
+                    if m:IsA("Model") and isMyUnit(m) and isNear2D(m:GetPivot().Position, targetPos, 5.0, 12) then
+                      model = m
+                      return m
+                    end
+                  end
+                end
+                return nil
+              end
+
+              model = resolveModel()
+
+              if model and model.Parent then
+                local sellTries = 0
+                while not playState.stopped and model and model.Parent and sellTries < 25 do
+                  sellTries = sellTries + 1
+                  local ok, res = callEndpoint("sell_unit_ingame", model)
+                  task.wait(0.35)
+                  if not model.Parent or not model:IsDescendantOf(workspace) or (ok and res == true) then
+                    break
+                  end
+                end
+                playState.tagToModel[act.tag] = nil
+                MacroState.LiveDetail = string.format("[%d/%d] ขายยูนิตสำเร็จ: %s", idx, #actions, tostring(act.tag))
+                updateStatusUI()
+              end
+
+            elseif act.type == "priority" then
+              local targetPos = (act.cf and Vector3.new(act.cf[1], act.cf[2], act.cf[3])) or (playState.tagPositions and playState.tagPositions[act.tag])
+              local model = playState.tagToModel[act.tag]
+              local uFolder = workspace:FindFirstChild("_UNITS")
+
+              local function resolveModel()
+                if model and model.Parent then return model end
+                if targetPos and uFolder then
+                  for _, m in ipairs(uFolder:GetChildren()) do
+                    if m:IsA("Model") and isMyUnit(m) and isNear2D(m:GetPivot().Position, targetPos, 5.0, 12) then
+                      model = m
+                      playState.tagToModel[act.tag] = m
+                      return m
+                    end
+                  end
+                end
+                return nil
+              end
+
+              model = resolveModel()
+              if model and model.Parent and act.priority then
+                callEndpoint("change_priority", model, act.priority)
+                MacroState.LiveDetail = string.format("[%d/%d] เปลี่ยนเป้าหมาย: %s -> %s", idx, #actions, tostring(act.tag), tostring(act.priority))
+                updateStatusUI()
+              end
+            end
+            task.wait(0.35)
+          end
+
+          tbl2.AutoPlace = wasAutoPlace
+          tbl2.AutoUpgrade = wasAutoUpgrade
+
+          if not playState.stopped then
+            MacroState.Status = "COMPLETED"
+            MacroState.LastDuration = math.floor(os.clock() - playStart)
+            MacroState.LiveDetail = string.format("เล่นมาโครเสร็จสิ้น: %s (%d steps ใน %d วินาที)", target, #actions, MacroState.LastDuration)
+            updateStatusUI()
+            fn23("เล่นมาโครเสร็จสมบูรณ์!", tbl.Emerald)
+          end
+          MacroState.ActivePlayback = nil
+          tbl2.AutoPlace = wasAutoPlace
+          tbl2.AutoUpgrade = wasAutoUpgrade
+        end)
+      end
+
+      local function equipMacroUnits()
+        local target = MacroState.SelectedMacro
+        if not target or target == "" or target == "(ไม่มีมาโคร)" then
+          fn23("กรุณาเลือกไฟล์มาโครก่อน", tbl.Amber)
+          return
+        end
+        local path = MACRO_FOLDER .. "/" .. target .. ".json"
+        if not (isfile and isfile(path)) then
+          fn23("ไม่พบไฟล์มาโคร", tbl.Danger)
+          return
+        end
+        local ok, data = pcall(function() return HttpService:JSONDecode(readfile(path)) end)
+        if not ok or type(data) ~= "table" or type(data.units) ~= "table" then
+          fn23("ไฟล์มาโครไม่ถูกต้อง", tbl.Danger)
+          return
+        end
+        if workspace:FindFirstChild("_LOBBIES") == nil then
+          fn23("⚠️ สามารถจัดตัวละครได้เฉพาะตอนอยู่ในล็อบบี้เท่านั้น", tbl.Amber)
+          return
+        end
+        local ownedUnits, _ = getCollectionData()
+        fn23(string.format("กำลังจัดตัวตามมาโคร %s...", target), tbl.Frost)
+        pcall(callEndpoint, "unequip_all")
+        task.wait(0.35)
+        local count = 0
+        for _, u in ipairs(data.units) do
+          local targetUuid = nil
+          for uuid, uData in pairs(ownedUnits) do
+            if type(uData) == "table" and (uData.unit_id == u.unitId or tostring(uData.id) == tostring(u.unitId) or tostring(uData.unit_id) == tostring(u.name)) then
+              targetUuid = uuid
+              break
+            end
+          end
+          if targetUuid then
+            local eqOk = pcall(callEndpoint, "equip_unit", targetUuid)
+            if eqOk then count = count + 1 end
+            task.wait(0.2)
+          end
+        end
+        fn23(string.format("จัดตัวละครตามมาโครสำเร็จ (%d ตัว)", count), tbl.Emerald)
+      end
+
+      -- Card 1: Create New Macro
+      local newNameBox = tbl25.addTextInput(macroNewCard, "New Macro Name (ชื่อมาโครใหม่)", "Macro_Name", function() return MacroState.NewMacroName end, function(v)
+        MacroState.NewMacroName = tostring(v):gsub("[^%w_%-]", "_")
+      end)
+
+      local function createMacroFile()
+        local rawText = newNameBox and newNameBox.Text
+        if rawText and rawText ~= "" and rawText ~= "Macro_Name" then
+          MacroState.NewMacroName = tostring(rawText):gsub("[^%w_%-]", "_")
+        end
+        local name = MacroState.NewMacroName
+        if not name or name == "" or name == "Macro_Name" then
+          name = "Macro_" .. tostring(os.date("%m%d_%H%M"))
+          MacroState.NewMacroName = name
+        end
+        local path = MACRO_FOLDER .. "/" .. name .. ".json"
+        if isfile and isfile(path) then
+          MacroState.SelectedMacro = name
+        _G.__SH_MacroSelected = name
+        tbl2.MacroAutoSelected = name
+        fn9()
+          listSavedMacros()
+          pcall(refreshAllControls)
+          updateStatusUI()
+          updateInfoUI()
+          fn23("เลือกไฟล์ที่มีอยู่แล้ว: " .. name, tbl.Amber)
+          return
+        end
+        local ownedUnits, equippedUnits = getCollectionData()
+        local curUnits = {}
+        for slot = 1, 6 do
+          local uUuid = equippedUnits[tostring(slot)] or equippedUnits[slot]
+          if uUuid and ownedUnits[uUuid] then
+            local u = ownedUnits[uUuid]
+            table.insert(curUnits, {slot = slot, unitId = u.unit_id, uuid = uUuid, name = tostring(u.unit_id)})
+          end
+        end
+        local currentMap = "Match"
+        pcall(function()
+          local m = workspace:FindFirstChild("_map") or workspace:FindFirstChild("_MAP_CONFIG")
+          if m then currentMap = m.Name end
+        end)
+        local newMacroData = {
+          name = name,
+          map = currentMap,
+          createdAt = os.time(),
+          units = curUnits,
+          actions = {}
+        }
+        if writefile then
+          writefile(path, HttpService:JSONEncode(newMacroData))
+        end
+        listSavedMacros()
+        MacroState.SelectedMacro = name
+        _G.__SH_MacroSelected = name
+        tbl2.MacroAutoSelected = name
+        fn9()
+        pcall(refreshAllControls)
+        updateStatusUI()
+        updateInfoUI()
+        fn23("สร้างไฟล์มาโครสำเร็จ: " .. name, tbl.Emerald)
+      end
+
+      fn43(macroNewCard, "Create Macro File (สร้างไฟล์มาโคร)", true, function()
+        createMacroFile()
+      end)
+
+      -- Expose to Engine
+      tbl32.StartMacroPlayback = startPlayback
+      tbl32.StopMacroPlayback = stopPlayback
+      tbl32.EquipMacroUnits = equipMacroUnits
+      _G.__SH_MacroSelected = MacroState.SelectedMacro
+
+      -- Card 2: Record & Playback
+      local farmModeChoices = {"AI วางตัวอัตโนมัติ (AI Auto-Place)", "รันตามมาโคร (Macro Playback)"}
+      local curModeIdx = (tbl2.FarmPlacementMode == "Macro") and 2 or 1
+      fn41(macroCtrlCard, "โหมดเมื่อกดเริ่มฟาร์ม (Farm Mode)", farmModeChoices, curModeIdx, function(sel)
+        tbl2.FarmPlacementMode = (tostring(sel):find("Macro") and "Macro" or "AI")
+        fn9()
+        updateStatusUI()
+        fn23("โหมดฟาร์ม: " .. (tbl2.FarmPlacementMode == "Macro" and "รันตามมาโคร (Macro)" or "AI วางตัว (AI Auto-Place)"), tbl.Emerald)
+      end, function()
+        return (tbl2.FarmPlacementMode == "Macro") and farmModeChoices[2] or farmModeChoices[1]
+      end)
+
+      local btnRecord = fn43(macroCtrlCard, "Record Macro (เริ่ม / หยุดอัด)", true, function()
+        if MacroState.ActiveRecord then
+          stopRecord()
+        else
+          startRecord()
+        end
+      end)
+
+      fn43(macroCtrlCard, "จัดตัวตามมาโครในล็อบบี้ (Auto Equip)", true, function()
+        task.spawn(equipMacroUnits)
+      end)
+
+      -- Card 3: File & Units
+      fn41(macroFileCard, "Select Macro (เลือกมาโคร)", MacroState.MacroList, fn44(MacroState.MacroList, MacroState.SelectedMacro) or 1, function(sel)
+        MacroState.SelectedMacro = sel
+        _G.__SH_MacroSelected = sel
+        tbl2.MacroAutoSelected = sel
+        fn9()
+        updateInfoUI()
+        updateStatusUI()
+      end, function() return MacroState.SelectedMacro end)
+
+      fn43(macroFileCard, "Equip Macro Units (จัดตัวตามมาโคร)", true, function()
+        task.spawn(equipMacroUnits)
+      end)
+
+      fn43(macroFileCard, "Refresh Macro List (รีเฟรชรายการ)", false, function()
+        listSavedMacros()
+        pcall(refreshAllControls)
+        updateStatusUI()
+        updateInfoUI()
+        fn23(string.format("รีเฟรชสำเร็จ พบ %d ไฟล์", #MacroState.MacroList), tbl.Emerald)
+      end)
+
+      fn43(macroFileCard, "Delete Macro (ลบมาโครที่เลือก)", false, function()
+        local target = MacroState.SelectedMacro
+        if target and target ~= "" and target ~= "(ไม่มีมาโคร)" then
+          local p = MACRO_FOLDER .. "/" .. target .. ".json"
+          if isfile and isfile(p) and delfile then
+            delfile(p)
+            listSavedMacros()
+            pcall(refreshAllControls)
+            updateStatusUI()
+            updateInfoUI()
+            fn23("ลบมาโครเรียบร้อยแล้ว: " .. target, tbl.Danger)
+          end
+        end
+      end)
+
+      updateStatusUI()
+      updateInfoUI()
     end
-    local flag = false
+    local flag = falselocal flag = false
     local v21 = ScreenGui
     local function fn56()
       if Frame and Frame.Parent then
@@ -15997,20 +17161,21 @@ end do
     task.spawn(function()
       local function cleanGUIFX(guifx)
         if not guifx then return end
-        local effects = guifx:WaitForChild("Effects", 5)
+        pcall(function() guifx.Enabled = false end)
+        guifx:GetPropertyChangedSignal("Enabled"):Connect(function()
+          pcall(function() guifx.Enabled = false end)
+        end)
+        local effects = guifx:FindFirstChild("Effects") or guifx:WaitForChild("Effects", 5)
         if not effects then return end
+        pcall(function() effects.Visible = false end)
         for _, c in ipairs(effects:GetChildren()) do
-          if c.Name == "out" then
+          if c.Name ~= "Configuration" then
             pcall(function() c:Destroy() end)
           end
         end
         effects.ChildAdded:Connect(function(child)
-          if child.Name == "out" then
-            task.delay(0.2, function()
-              if child and child.Parent then
-                pcall(function() child:Destroy() end)
-              end
-            end)
+          if child.Name ~= "Configuration" then
+            pcall(function() child:Destroy() end)
           end
         end)
       end
@@ -16018,14 +17183,29 @@ end do
         if not msgGui then return end
         local function checkMessage(child)
           if not child:IsA("GuiObject") then return end
-          local txt = child:FindFirstChild("MessageText", true)
-          if txt and (txt.Text:find("Cannot place") or txt.Text:find("more than") or txt.Text:lower():find("cannot place more than")) then
-            pcall(function() child:Destroy() end)
-          else
-            child.DescendantAdded:Connect(function(d)
-              if d:IsA("TextLabel") and (d.Text:find("Cannot place") or d.Text:find("more than")) then
-                pcall(function() child:Destroy() end)
+          local function inspectAndKill(target)
+            if not target then return false end
+            for _, d in ipairs(target:GetDescendants()) do
+              if d:IsA("TextLabel") then
+                local txt = string.lower(d.Text)
+                if txt:find("cannot place") or txt:find("more than") or txt:find("limit reached") then
+                  pcall(function() child:Destroy() end)
+                  return true
+                end
               end
+            end
+            if target:IsA("TextLabel") then
+              local txt = string.lower(target.Text)
+              if txt:find("cannot place") or txt:find("more than") or txt:find("limit reached") then
+                pcall(function() child:Destroy() end)
+                return true
+              end
+            end
+            return false
+          end
+          if not inspectAndKill(child) then
+            child.DescendantAdded:Connect(function(d)
+              inspectAndKill(d)
             end)
           end
         end
@@ -16036,6 +17216,12 @@ end do
             f.ChildAdded:Connect(checkMessage)
           end
         end
+        msgGui.ChildAdded:Connect(function(f)
+          if f:IsA("Frame") or f:IsA("GuiObject") then
+            f.ChildAdded:Connect(checkMessage)
+            for _, c in ipairs(f:GetChildren()) do checkMessage(c) end
+          end
+        end)
       end
       local pgui = localPlayer:WaitForChild("PlayerGui", 10)
       if pgui then
@@ -16049,6 +17235,30 @@ end do
           end
         end)
       end
+      pcall(function()
+        local rep = game:GetService("ReplicatedStorage")
+        local s2c = rep:FindFirstChild("endpoints") and rep.endpoints:FindFirstChild("server_to_client")
+        if s2c then
+          local function onMsg(data)
+            local msg = (type(data) == "table" and (data[1] or data.message or data.text or data.msg)) or tostring(data or "")
+            local str = string.lower(tostring(msg))
+            if str:find("cannot place") or str:find("more than") or str:find("limit") then
+              local cap = tonumber(str:match("more than (%d+)")) or 4
+              if tbl36 and tbl36._lastPlaceAttempt and tbl36._lastPlaceAttempt.Uuid then
+                tbl36.uniqueLock = tbl36.uniqueLock or {}
+                tbl36.uniqueLock[tbl36._lastPlaceAttempt.Uuid] = cap
+                if tbl39 then tbl39[tbl36._lastPlaceAttempt.Uuid] = os.clock() + 999999 end
+              end
+            end
+          end
+          if s2c:FindFirstChild("show_message") then
+            s2c.show_message.OnClientEvent:Connect(onMsg)
+          end
+          if s2c:FindFirstChild("show_quick_message") then
+            s2c.show_quick_message.OnClientEvent:Connect(onMsg)
+          end
+        end
+      end)
     end)
   end fn49()
 end
