@@ -57,54 +57,79 @@ repeat
   task.wait(0.3)
 until (os.clock() - worldWaitStart > 25)
 
--- Once world is ready, safely hide any leftover initial Loading screen without destroying its children
+local function neutralizeTransitionUI(tr)
+  if not tr then return end
+  if tr:IsA("ScreenGui") then
+    pcall(function() tr.Enabled = false end)
+    if not tr:GetAttribute("__shHooked") then
+      tr:SetAttribute("__shHooked", true)
+      tr:GetPropertyChangedSignal("Enabled"):Connect(function()
+        pcall(function()
+          if tr.Enabled then tr.Enabled = false end
+        end)
+      end)
+      tr.ChildAdded:Connect(function(c)
+        if c:IsA("GuiObject") then
+          pcall(function()
+            c.Visible = false
+            c.BackgroundTransparency = 1
+          end)
+        end
+      end)
+    end
+  end
+  local cfg = tr:FindFirstChild("Configuration")
+  local tpl = cfg and cfg:FindFirstChild("square")
+  if tpl and tpl:IsA("GuiObject") then
+    pcall(function()
+      tpl.Visible = false
+      tpl.BackgroundTransparency = 1
+    end)
+  end
+  for _, c in ipairs(tr:GetChildren()) do
+    if c:IsA("GuiObject") then
+      pcall(function()
+        c.Visible = false
+        c.BackgroundTransparency = 1
+        c:Destroy()
+      end)
+    end
+  end
+end
+
+-- Once world is ready, safely hide any leftover initial Loading screen and permanently disable TransitionUI black squares
 if pgui then
   local loading = pgui:FindFirstChild("Loading")
   if loading and loading:IsA("ScreenGui") then
     pcall(function() loading.Enabled = false end)
   end
-  local tr = pgui:FindFirstChild("TransitionUI")
-  if tr then
-    for _, c in ipairs(tr:GetChildren()) do
-      if c:IsA("GuiObject") then
-        pcall(function() c:Destroy() end)
-      end
-    end
-  end
+  neutralizeTransitionUI(pgui:FindFirstChild("TransitionUI"))
 end
 
--- Safe watchdog: never destroys active Loading mid-setup (which freezes Rematch TransitionUI),
--- and clears TransitionUI / Loading only if genuinely stuck past timeout.
+-- Safe watchdog: permanently prevents TransitionUI black squares/bars across Portal & Replay,
+-- and never destroys active Loading mid-setup (only hides if stuck > 10s).
 local watchdogId = tostring(os.clock()) .. "_" .. tostring(math.random(1000, 9999))
 _G.__SH_WATCHDOG_ID = watchdogId
 task.spawn(function()
-  local trStuckSince = nil
   local ldStuckSince = nil
   local lastLoadingObj = nil
+  if pgui then
+    local childConn
+    childConn = pgui.ChildAdded:Connect(function(child)
+      if _G.__SH_WATCHDOG_ID ~= watchdogId then
+        if childConn then childConn:Disconnect() end
+        return
+      end
+      if child.Name == "TransitionUI" then
+        neutralizeTransitionUI(child)
+      end
+    end)
+  end
   while _G.__SH_WATCHDOG_ID == watchdogId do
     if pgui and pgui.Parent then
       local tr = pgui:FindFirstChild("TransitionUI")
-      local hasActiveSquares = false
       if tr then
-        for _, c in ipairs(tr:GetChildren()) do
-          if c:IsA("GuiObject") then
-            hasActiveSquares = true
-            break
-          end
-        end
-      end
-      if hasActiveSquares then
-        trStuckSince = trStuckSince or os.clock()
-        if (os.clock() - trStuckSince) >= 5 then
-          for _, c in ipairs(tr:GetChildren()) do
-            if c:IsA("GuiObject") then
-              pcall(function() c:Destroy() end)
-            end
-          end
-          trStuckSince = nil
-        end
-      else
-        trStuckSince = nil
+        neutralizeTransitionUI(tr)
       end
 
       local ld = pgui:FindFirstChild("Loading")
@@ -112,7 +137,7 @@ task.spawn(function()
         if ld ~= lastLoadingObj then
           lastLoadingObj = ld
           ldStuckSince = os.clock()
-        elseif ldStuckSince and (os.clock() - ldStuckSince) >= 15 then
+        elseif ldStuckSince and (os.clock() - ldStuckSince) >= 10 then
           pcall(function() ld.Enabled = false end)
           ldStuckSince = nil
         end
@@ -121,7 +146,7 @@ task.spawn(function()
         ldStuckSince = nil
       end
     end
-    task.wait(1)
+    task.wait(0.8)
   end
 end)
 
@@ -140,7 +165,7 @@ end
 local str = ""
 local str2 = "streethub_aa_config_" .. tostring(localPlayer.UserId) .. ".json"
 local tbl = {Bg = Color3.fromRGB(13, 14, 18), Topbar = Color3.fromRGB(18, 19, 24), TabBar = Color3.fromRGB(15, 16, 21), Card = Color3.fromRGB(20, 19, 25), CardHeader = Color3.fromRGB(30, 24, 30), Control = Color3.fromRGB(18, 17, 23), ControlActive = Color3.fromRGB(60, 20, 28), ControlHover = Color3.fromRGB(42, 22, 30), Accent = Color3.fromRGB(235, 38, 52), AccentBright = Color3.fromRGB(255, 75, 90), Aurora = Color3.fromRGB(245, 105, 45), Frost = Color3.fromRGB(255, 240, 242), Emerald = Color3.fromRGB(16, 185, 129), Amber = Color3.fromRGB(245, 158, 11), Danger = Color3.fromRGB(244, 63, 94), Text = Color3.fromRGB(250, 250, 252), Muted = Color3.fromRGB(175, 170, 180), Subtle = Color3.fromRGB(125, 115, 125), Border = Color3.fromRGB(75, 32, 42) }
-local tbl2 = {Language = "TH", UiScale = 100, ActiveProfile = 0, DailyClearedUtc = "", _loaderSig = "", Enabled = false, AutoHideMenu = false, SeparateModeUnitSets = true, ActiveSetMode = "", TargetMode = "Story", Priority2 = "Daily Challenge", Priority3 = "Infinite", Priority4 = "None", Priority5 = "None", Priority6 = "None", Priority7 = "None", Priority8 = "None", StopDungeonLastLife = true, MaxLossesFallback = 3, Difficulty = "Normal", PlayPartyMode = "Solo", TargetLevel = "namek_infinite", RaidLevel = "None", AutoNextStory = false, ChallengeRewardFilter = "Any", AutoNextPortal = false, PortalName = "Any", PortalTierOrder = "Highest first", PortalMinTier = 0, PortalMaxTier = 0, PortalSkipTier = 0, PortalExcludeModifiers = {}, PortalExcludeLanes = {}, PortalExcludeTiers = {}, InfinityMansionDifficulty = "Normal", InfinityMansionMaxRoom = 0, SwordsmithTimeFilter = "Auto", SwordsmithAutoSwitch = true, SwordsmithUseBuffDefenses = true, SwordsmithInterruptNight = false, SwordsmithNightTarget = "Night + Blood Moon", SwordsmithInterruptTiming = "Wait Match End", SwordsmithIgnoreNightModifiers = false, SwordsmithExcludeModifiers = {}, SwordsmithAutoPlaceDefenses = true, SwordsmithDefenseTimeFilter = {}, SwordsmithAutoRepairDefenses = true, SwordsmithAutoDiscardBelow = "Off (ปิด)", SwordsmithDefenseStartWave = 1, SwordsmithDefenseRelocateWave = 0, AutoNextFloor = true, EventTowerMaxFloor = 0, AutoVillageEnabled = false, AutoVillageSellSwords = true, AutoVillageUpgrade = true, AutoVillageFeedForge = true, AutoVillageProfitOnly = true, AutoVillageUpgradeOrder = "Cheapest First", AutoVillageTakeBack = true, AutoVillageMaxForgeOre = 10, AutoVillageBuyShop = false, AutoVillageShopItems = {}, AutoVillageShopMaxPrice = 0, KeepScarletOre = 0, AutoSummonEnabled = false, _InterruptCooldowns = {}, SummonSpeed = "x2", SummonActiveBanner = "Summer2026", AutoSummerShopItems = {}, AutoSummerShopKeepPearls = 0, DungeonMinKeys = 0, DungeonWaitX2Event = false, DisplayCurrencies = {SummerPearls = true, Gems = true, Gold = true, Tickets = true, GemsLegacy = true, DawnCoins = true, ScarletOre = true }, SummonBanners = {Summer2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, EventClover = {Enabled = false, Mode = "x10", UseTickets = true, KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Legacy = {Enabled = false, Mode = "x10", KeepCurrency = 0, AutoExchange = false, KeepGems = 500, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, MistyVillage = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} } }, AutoVoteStart = true, AutoSkipWave = true, AutoReplay = true, AutoLeaveDefeat = false, RestartDelay = 2, LobbyEntryDelay = 4, LeaveMatchDelay = 3, AutoPlace = true, AutoUpgrade = true, LateSpareUpgrade = true, SequentialUpgrade = false, FocusFarm = true, UpgradeMode = "Spend All", NormalZone = "Inner Ring", FarmZone = "Outer Ring", UnitEdgeMode = "Near Path Edge", FarmEdgeMode = "Far from Path", UpgradePriority = "Farm First", AutoAbilities = true, AutoBuffLoop = true, SkillPosMode = "Best Cluster (Most Enemies)", MaxWaveStop = 0, AutoSellFarm = false, SellFarmWave = 0, GemGoal = 0, AutoClaimQuests = true, AutoQuestTabs = {["Daily"] = true, ["Infinite"] = true, ["Story"] = true }, AutoQuestSkipInf = {}, AutoQuestInfRewards = {}, AutoQuestSummonBanner = "EventClover (Ticket > Gems)", AutoQuestMinGems = 0, _ActiveQuestRun = {}, _QuestFailCounts = {}, _DungeonAdapt = {}, _DungeonOrigTeam = {}, PartyEnabled = false, PartyMode = "Cluster Code", PartyCode = "", PartyWantMode = "Sky Portal", PartyAutoHub = true, AutoRelicCraft = false, TargetRelicId = "", RelicTargetOwned = 1, RelicCraftGoal = 1, UsePathPercent = true, PathPercent = 50, FarmPathPercent = 65, MultiPathMode = "Cover All Paths", MultiPathGroundPct = 50, MultiPathHillPct = 50, MultiPathBuffPct = 50, MultiPathFarmPct = 10, MultiPathRadius = 18, ShowArea = false, UnitRingSize = 14, FarmRing = true, FarmRingSize = 26, HasCustomArea = false, CustomX = 0, CustomY = 0, CustomZ = 0, FollowAllies = false, FollowMode = "Main Carry (Auto)", FollowZone = "Front of Allies", FollowPlayerName = "", FollowRoleFilter = "DPS Only", FollowFallback = "Use Own Path %", FollowIgnoreOffPath = true, WalkToUnits = false, WalkTarget = "Top Damage", WalkTargetSlot = 1, WalkNoclip = true, WalkAutoJump = true, AutoPickCards = true, CardStrategy = "Reward Boost", CardFallback = "Bad first (more pearls)", AntiAfk = true, BlackScreen = false, BlackScreenStartEpoch = 0, FastMode = false, CustomFps = false, FpsLimit = 10, ClearMap = false, HideEntities = {}, IsCustomConfig = false, ShowUnitTelemetry = true, ShowDungeonHud = true, HideIdentity = false, SpoofMode = "Custom Name & Lv", SpoofName = "StreetHub", SpoofLevel = "999", QuickPin1 = "", QuickPin2 = "", QuickPin3 = "", QuickPin4 = "", WebhookEnabled = false, WebhookCompact = true, WebhookUrl = "", WebhookUserId = "", WebhookSecretPing = false, RemoteEnabled = false, RemoteSiteToken = "", SessionStartUnix = 0, SessionElapsed = 0, SessionRuns = 0, SessionWins = 0, SessionLosses = 0, SessionWaves = 0, LastCountedMatchKey = "", FarmPlacementMode = "AI", MacroAutoEquip = false, MacroAutoSelected = "" }
+local tbl2 = {Language = "TH", UiScale = 100, ActiveProfile = 0, DailyClearedUtc = "", _loaderSig = "", Enabled = false, AutoHideMenu = false, SeparateModeUnitSets = true, ActiveSetMode = "", TargetMode = "Story", Priority2 = "Daily Challenge", Priority3 = "Infinite", Priority4 = "None", Priority5 = "None", Priority6 = "None", Priority7 = "None", Priority8 = "None", StopDungeonLastLife = true, MaxLossesFallback = 3, Difficulty = "Normal", PlayPartyMode = "Solo", TargetLevel = "namek_infinite", RaidLevel = "None", AutoNextStory = false, ChallengeRewardFilter = "Any", AutoNextPortal = false, PortalName = "Any", PortalTierOrder = "Highest first", PortalMinTier = 0, PortalMaxTier = 0, PortalSkipTier = 0, PortalExcludeModifiers = {}, PortalExcludeLanes = {}, PortalExcludeTiers = {}, InfinityMansionDifficulty = "Normal", InfinityMansionMaxRoom = 0, SwordsmithTimeFilter = "Auto", SwordsmithAutoSwitch = true, SwordsmithUseBuffDefenses = true, SwordsmithInterruptNight = false, SwordsmithNightTarget = "Night + Blood Moon", SwordsmithInterruptTiming = "Wait Match End", SwordsmithIgnoreNightModifiers = false, SwordsmithExcludeModifiers = {}, SwordsmithAutoPlaceDefenses = true, SwordsmithDefenseTimeFilter = {}, SwordsmithAutoRepairDefenses = true, SwordsmithAutoDiscardBelow = "Off (ปิด)", SwordsmithDefenseStartWave = 1, SwordsmithDefenseRelocateWave = 0, AutoNextFloor = true, EventTowerMaxFloor = 0, AutoVillageEnabled = false, AutoVillageSellSwords = true, AutoVillageUpgrade = true, AutoVillageFeedForge = true, AutoVillageProfitOnly = true, AutoVillageUpgradeOrder = "Cheapest First", AutoVillageTakeBack = true, AutoVillageMaxForgeOre = 10, AutoVillageBuyShop = false, AutoVillageShopItems = {}, AutoVillageShopMaxPrice = 0, KeepScarletOre = 0, AutoSummonEnabled = false, _InterruptCooldowns = {}, SummonSpeed = "x2", SummonActiveBanner = "Summer2026", AutoSummerShopItems = {}, AutoSummerShopKeepPearls = 0, DungeonMinKeys = 0, DungeonWaitX2Event = false, DisplayCurrencies = {SummerPearls = true, Gems = true, Gold = true, Tickets = true, GemsLegacy = true, DawnCoins = true, ScarletOre = true }, SummonBanners = {Summer2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, EventClover = {Enabled = false, Mode = "x10", UseTickets = true, KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Legacy = {Enabled = false, Mode = "x10", KeepCurrency = 0, AutoExchange = false, KeepGems = 500, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, MistyVillage = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} } }, AutoVoteStart = true, AutoSkipWave = true, AutoReplay = true, AutoLeaveDefeat = false, RestartDelay = 2, LobbyEntryDelay = 4, LeaveMatchDelay = 3, AutoPlace = true, AutoUpgrade = true, LateSpareUpgrade = true, SequentialUpgrade = false, FocusFarm = true, UpgradeMode = "Spend All", NormalZone = "Inner Ring", FarmZone = "Outer Ring", UnitEdgeMode = "Near Path Edge", FarmEdgeMode = "Far from Path", UpgradePriority = "Farm First", AutoAbilities = true, AutoBuffLoop = true, SkillPosMode = "Best Cluster (Most Enemies)", MaxWaveStop = 0, AutoSellFarm = false, SellFarmWave = 0, GemGoal = 0, AutoClaimQuests = true, AutoQuestTabs = {["Daily"] = true, ["Infinite"] = true, ["Story"] = true }, AutoQuestSkipInf = {}, AutoQuestInfRewards = {}, AutoQuestSummonBanner = "EventClover (Ticket > Gems)", AutoQuestMinGems = 0, _ActiveQuestRun = {}, _QuestFailCounts = {}, _DungeonAdapt = {}, _DungeonOrigTeam = {}, PartyEnabled = false, PartyRole = "Auto (อัตโนมัติ)", PartyAutoAccept = true, PartyTargetPlayers = "", PartyMinSize = 2, PartyHubId = "", PartyAutoHub = false, PartyMemberFollowHost = true, AutoRelicCraft = false, TargetRelicId = "", RelicTargetOwned = 1, RelicCraftGoal = 1, UsePathPercent = true, PathPercent = 50, FarmPathPercent = 65, MultiPathMode = "Cover All Paths", MultiPathGroundPct = 50, MultiPathHillPct = 50, MultiPathBuffPct = 50, MultiPathFarmPct = 10, MultiPathRadius = 18, ShowArea = false, UnitRingSize = 14, FarmRing = true, FarmRingSize = 26, HasCustomArea = false, CustomX = 0, CustomY = 0, CustomZ = 0, FollowAllies = false, FollowMode = "Main Carry (Auto)", FollowZone = "Front of Allies", FollowPlayerName = "", FollowRoleFilter = "DPS Only", FollowFallback = "Use Own Path %", FollowIgnoreOffPath = true, WalkToUnits = false, WalkTarget = "Top Damage", WalkTargetSlot = 1, WalkNoclip = true, WalkAutoJump = true, AutoPickCards = true, CardStrategy = "Reward Boost", CardFallback = "Bad first (more pearls)", AntiAfk = true, BlackScreen = false, BlackScreenStartEpoch = 0, FastMode = false, CustomFps = false, FpsLimit = 10, ClearMap = false, HideEntities = {}, IsCustomConfig = false, ShowUnitTelemetry = true, ShowDungeonHud = true, HideIdentity = false, SpoofMode = "Custom Name & Lv", SpoofName = "StreetHub", SpoofLevel = "999", QuickPin1 = "", QuickPin2 = "", QuickPin3 = "", QuickPin4 = "", WebhookEnabled = false, WebhookCompact = true, WebhookUrl = "", WebhookUserId = "", WebhookSecretPing = false, RemoteEnabled = false, RemoteSiteToken = "", SessionStartUnix = 0, SessionElapsed = 0, SessionRuns = 0, SessionWins = 0, SessionLosses = 0, SessionWaves = 0, LastCountedMatchKey = "", FarmPlacementMode = "AI", MacroAutoEquip = false, MacroAutoSelected = "", UpgradeAfterMacro = false }
 local tbl3 = {{Id = "range", Name = "Range", Desc = "+15/25/35% Range (I/II/III)", Keywords = {"range" }, Unit = "%", Step = 15, MaxCap = 200, Tiers = 3, Prio = 2, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "attack", Name = "Attack", Desc = "+12/25/40% Damage (I/II/III)", Keywords = {"attack", "damage", "atk" }, Unit = "%", Step = 15, MaxCap = 300, Tiers = 3, Prio = 4, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "cooldown", Name = "Cooldown", Desc = "-5/10/15% Attack Cooldown (I/II/III)", Keywords = {"cooldown", "spa" }, Unit = "%", Step = 5, MaxCap = 50, Tiers = 3, Prio = 5, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "boss_dmg", Name = "Boss Damage", Desc = "+35/50% Boss Damage (I/II)", Keywords = {"boss damage", "boss dmg" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "yen", Name = "Yen", Desc = "+3000/6000/12000 Yen (I/II/III)", Keywords = {"yen", "cash", "money" }, Unit = "", Step = 3000, MaxCap = 30000, Tiers = 3, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "blessings", Name = "Random Blessings", Desc = "2 Random T1/2 Blessings (I/II)", Keywords = {"blessing" }, Unit = "", Step = 1, MaxCap = 10, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "double_atk", Name = "Double Attack", Desc = "Doubles Damage", Keywords = {"double attack", "doubles damage" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 6, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "base_hp", Name = "Base Shield / HP", Desc = "+25/50% Base Health or Shield", Keywords = {"base health", "base hp", "base shield" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "enemy_hp", Name = "Enemy Health", Desc = "+50/100/200% Enemy HP, +30/70/150% Pearls", Keywords = {"enemy health", "enemy hp" }, Unit = "%", Step = 50, MaxCap = 600, Tiers = 3, Prio = 1, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "enemy_regen", Name = "Enemy Regen", Desc = "+0.5/2.0/5.0% Enemy Regen, +30/70/150% Pearls", Keywords = {"enemy regen", "regen" }, Unit = "%", Step = 0.5, MaxCap = 15, Tiers = 3, Prio = 3, MaxBuff = 2, Never = false, Kind = "Debuff" }, {Id = "enemy_spd", Name = "Enemy Speed", Desc = "+25/50/100% Enemy Speed, +30/70/150% Pearls", Keywords = {"enemy speed" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 3, Prio = 7, MaxBuff = 75, Never = false, Kind = "Debuff" }, {Id = "enemy_shd", Name = "Enemy Shield", Desc = "+3/6/10 Enemy Shield, +30/70/150% Pearls", Keywords = {"enemy shield", "sand armor" }, Unit = "", Step = 3, MaxCap = 30, Tiers = 3, Prio = 8, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "explosive", Name = "Explosive Deaths", Desc = "+6/12/24 Explosion Range, +30/70/150% Pearls", Keywords = {"explosive", "explode" }, Unit = "", Step = 6, MaxCap = 48, Tiers = 3, Prio = 9, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "resistant", Name = "Resistant Enemies", Desc = "+50/100/200 Enemy Resist, +30/70/150% Pearls", Keywords = {"resistant", "enemy resist" }, Unit = "", Step = 50, MaxCap = 400, Tiers = 3, Prio = 10, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "spellproof", Name = "Spellproof Enemies", Desc = "+75/150/300 Magic Resist, +30/70/150% Pearls", Keywords = {"spellproof", "magic resist" }, Unit = "", Step = 75, MaxCap = 600, Tiers = 3, Prio = 11, MaxBuff = 225, Never = false, Kind = "Debuff" }, {Id = "plated", Name = "Plated Enemies", Desc = "+75/150/300 Physical Resist, +30/70/150% Pearls", Keywords = {"plated", "physical resist", "arcane storm" }, Unit = "", Step = 75, MaxCap = 600, Tiers = 3, Prio = 12, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "curses", Name = "Random Curses", Desc = "2 Random T1/2 Curses, +Pearls", Keywords = {"random curse", "curses" }, Unit = "", Step = 1, MaxCap = 10, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "swarm", Name = "Enemy Swarm", Desc = "+More Enemies / Fast Spawn, +Pearls", Keywords = {"swarm", "fast spawn", "double" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 3, Prio = 0, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "inferno", Name = "Inferno / Burning", Desc = "Path Burning, +Pearls", Keywords = {"inferno", "burning", "fire" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 0, MaxBuff = 0, Never = true, Kind = "Debuff" }, {Id = "dodge", Name = "Dodge / Immune", Desc = "Enemy Dodge or Immunity, +Pearls", Keywords = {"dodge", "immune", "evade" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 0, MaxBuff = 0, Never = true, Kind = "Debuff" } }
 local tbl4 = {}
 for i, v in ipairs(tbl3) do
@@ -662,17 +687,26 @@ local function fn10()
       if type(snowHubConfig.WebhookUrl) == "string" and snowHubConfig.WebhookUrl ~= "" then
         tbl2.WebhookUrl = snowHubConfig.WebhookUrl tbl2.WebhookEnabled = true
       end
-      if type(snowHubConfig.PartyCode) == "string" and snowHubConfig.PartyCode ~= "" then
-        tbl2.PartyCode = snowHubConfig.PartyCode:upper():gsub("%s+", "") tbl2.PartyMode = "Cluster Code" tbl2.PartyEnabled = true
+      if type(snowHubConfig.PartyRole) == "string" and snowHubConfig.PartyRole ~= "" then
+        tbl2.PartyRole = snowHubConfig.PartyRole
       end
-      if type(snowHubConfig.PartyMode) == "string" and snowHubConfig.PartyMode ~= "" then
-        tbl2.PartyMode = snowHubConfig.PartyMode
+      if type(snowHubConfig.PartyTargetPlayers) == "string" then
+        tbl2.PartyTargetPlayers = snowHubConfig.PartyTargetPlayers
       end
-      if type(snowHubConfig.PartyWantMode) == "string" and snowHubConfig.PartyWantMode ~= "" then
-        tbl2.PartyWantMode = snowHubConfig.PartyWantMode
+      if tonumber(snowHubConfig.PartyMinSize) then
+        tbl2.PartyMinSize = math.clamp(math.floor(tonumber(snowHubConfig.PartyMinSize)), 1, 6)
       end
-      if snowHubConfig.PartyAutoJoin == true then
-        tbl2.PartyEnabled = true tbl2.Enabled = true
+      if type(snowHubConfig.PartyHubId) == "string" and snowHubConfig.PartyHubId ~= "" then
+        tbl2.PartyHubId = snowHubConfig.PartyHubId:gsub("%s+", "")
+      end
+      if type(snowHubConfig.PartyAutoAccept) == "boolean" then
+        tbl2.PartyAutoAccept = snowHubConfig.PartyAutoAccept
+      end
+      if snowHubConfig.PartyEnabled == true or snowHubConfig.PartyAutoJoin == true then
+        tbl2.PartyEnabled = true
+        if snowHubConfig.PartyAutoJoin == true then
+          tbl2.Enabled = true
+        end
       end
       if type(snowHubConfig.AutoStart) == "boolean" then
         tbl2.Enabled = snowHubConfig.AutoStart
@@ -2490,7 +2524,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
       end tbl32._IsFarmUnit = isFarmUnit
       local function isBuffUnit(arg, arg2)
         local v10 = string.lower(tostring(arg or "") .. " " .. tostring((type(arg2) == "table" and arg2.name) or ""))
-        for i, v11 in ipairs({"windsong", "wendy", "erwin", "leafy", "brook", "wenda", "oshino", "kisuke", "orihime", "enchant", "smith", "commander", "sky maiden", "soul king", "chrolo", "kuroro", "lucifer", "griffith", "falcon", "carla", "leafa" }) do
+        for i, v11 in ipairs({"windsong", "wendy", "erwin", "leafy", "brook", "wenda", "oshino", "kisuke", "orihime", "enchant", "smith", "commander", "sky maiden", "soul king", "chrolo", "chrollo", "kuroro", "lucifer", "griffith", "falcon", "carla", "leafa" }) do
           if string.find(v10, v11, 1, true) then
             return true
           end
@@ -6177,499 +6211,564 @@ local fn45, fn46, fn47, tbl32, fn48 do
           return true
         end
       end do
-        local function fn79()
-          local shPartyUrl = _G and ((_G.__SH_PARTY_URL) or (_G.SnowHubConfig and _G.SnowHubConfig.PartyApiUrl))
-          if type(shPartyUrl) == "string" and shPartyUrl ~= "" then
-            return (shPartyUrl:gsub("/+$", ""))
-          end
-          local shTelemetryUrl = _G and _G.__SH_TELEMETRY_URL
-          if type(shTelemetryUrl) == "string" and shTelemetryUrl ~= "" then
-            local match = shTelemetryUrl:match("^(https?://[^/]+)")
-            if match then
-              return match
-            end
-          end
-          return "https://snowhub.tmkc.xyz"
+        local _partySessionToken = os.clock()
+        tbl32._partyToken = _partySessionToken
+        local _partyInvitesAt = {}
+        local _partyLastJoinErrAt = 0
+
+        local function _getLoader()
+          local src = replicatedStorage:FindFirstChild("src")
+          local loaderMod = src and src:FindFirstChild("Loader")
+          if not loaderMod then return nil end
+          local ok, ldr = pcall(require, loaderMod)
+          return ok and ldr or nil
         end
-        local function fn80(arg, arg2, arg3)
-          local request_ = (type(request) == "function" and request) or (type(http_request) == "function" and http_request) or (syn and type(syn.request) == "function" and syn.request) or (http and type(http.request) == "function" and http.request)
-          if not request_ then
-            return nil, "no_http"
-          end
-          local str3 = fn79() .. arg
-          local tbl39 = {Url = str3, Method = arg2 or "GET", Headers = {["Content-Type"] = "application/json" } }
-          if arg3 ~= nil then
-            local ok, body = pcall(function ()
-              return HttpService:JSONEncode(arg3)
-            end)
-            if not ok then
-              return nil, "encode_fail"
-            end tbl39.Body = body
-          end
-          local ok, result = pcall(request_, tbl39)
-          local n12 = ok and type(result) == "table" and tonumber(result.StatusCode or result.status_code) or 0
-          local body = ok and type(result) == "table" and (result.Body or result.body) or nil
-          if n12 >= 200 and n12 < 300 and type(body) == "string" then
-            local ok2, result2 = pcall(function ()
-              return HttpService:JSONDecode(body)
-            end)
-            if ok2 and type(result2) == "table" then
-              return result2, nil
+
+        local function _getPartyServiceCore()
+          local ok, svc = pcall(function()
+            local ldr = _getLoader()
+            if ldr and type(ldr.load_core_service) == "function" then
+              return ldr.load_core_service(nil, "PartyServiceCore")
             end
-          end
-          local error = nil
-          if type(body) == "string" and body ~= "" then
-            local ok2, result2 = pcall(function ()
-              return HttpService:JSONDecode(body)
-            end)
-            if ok2 and type(result2) == "table" and type(result2.error) == "string" then
-              error = result2.error
-            end
-          end
-          return nil, "http_" .. tostring(n12) .. (error and (": " .. error) or "")
+            local mod = replicatedStorage:FindFirstChild("src")
+              and replicatedStorage.src:FindFirstChild("core")
+              and replicatedStorage.src.core:FindFirstChild("Services")
+              and replicatedStorage.src.core.Services:FindFirstChild("PartyServiceCore")
+            return mod and require(mod) or nil
+          end)
+          return ok and type(svc) == "table" and svc or nil
         end
-        local function fn81()
+
+        local function _getGUIService()
+          local ok, svc = pcall(function()
+            local ldr = _getLoader()
+            if ldr and type(ldr.load_client_service) == "function" then
+              return ldr.load_client_service(nil, "GUIService")
+            end
+            return nil
+          end)
+          return ok and type(svc) == "table" and svc or nil
+        end
+
+        local function _getEndpointsClient()
+          local ok, ep = pcall(function()
+            local ldr = _getLoader()
+            if ldr and type(ldr.load_core_service) == "function" then
+              local res = ldr.load_core_service(nil, "EndpointsClient")
+              if res then return res end
+            end
+            local mod = replicatedStorage:FindFirstChild("src")
+              and replicatedStorage.src:FindFirstChild("core")
+              and replicatedStorage.src.core:FindFirstChild("EndpointsClient")
+            return mod and require(mod) or nil
+          end)
+          return ok and type(ep) == "table" and ep or nil
+        end
+
+        local function _invokeServerEndpoint(epName, ...)
+          local args = {...}
+          local ep = _getEndpointsClient()
+          if ep and type(ep.invoke_server) == "function" then
+            local ok, res, extra = pcall(ep.invoke_server, epName, table.unpack(args))
+            if ok then
+              return true, res, extra
+            end
+          end
+          local ok2, res2, extra2 = pcall(function()
+            return invokeEndpoint(epName, table.unpack(args))
+          end)
+          if ok2 then
+            return true, res2, extra2
+          end
+          return false, res2
+        end
+
+        local function _getHubId()
           if game.PrivateServerId and game.PrivateServerId ~= "" then
             return "VIP:" .. tostring(game.PrivateServerId):sub(1, 16)
           end
-          local str3 = "" pcall(function ()
-            local playerGui = localPlayer and localPlayer:FindFirstChild("PlayerGui")
-            local serverLabel = playerGui and playerGui:FindFirstChild("ServerLabel")
+          local str3 = ""
+          pcall(function()
+            local pGui = localPlayer and localPlayer:FindFirstChild("PlayerGui")
+            local serverLabel = pGui and pGui:FindFirstChild("ServerLabel")
             local label = serverLabel and (serverLabel:FindFirstChild("Label") or serverLabel:FindFirstChild("Label", true))
             local str4 = label and tostring(label.Text or "") or ""
-            local flag = (str4 == "" or str4:lower():find("public", 1, true) ~= nil)
-            if flag then
-              str3 = ""
-              return
+            if str4 ~= "" and not str4:lower():find("public", 1, true) then
+              local match = str4:match("([A-Z0-9][A-Z0-9]+%-[A-Z0-9]+)") or str4:match("ID[:%s]*([A-Za-z0-9%-_]+)")
+              if match and #match >= 4 then
+                str3 = match
+                return
+              end
             end
-            local match = str4:match("([A-Z0-9][A-Z0-9]+%-[A-Z0-9]+)")
-            if match then
-              str3 = match
-              return
-            end
-            local hubGUI = playerGui and playerGui:FindFirstChild("HubGUI")
+            local hubGUI = pGui and pGui:FindFirstChild("HubGUI")
             local myServer = hubGUI and hubGUI:FindFirstChild("MyServer", true)
-            local id = myServer and myServer:FindFirstChild("Id")
-            local str5 = id and tostring(id.Text or ""):gsub("%s+", "") or ""
+            local idObj = myServer and myServer:FindFirstChild("Id")
+            local str5 = idObj and tostring(idObj.Text or ""):gsub("%s+", "") or ""
             if str5 ~= "" and str5:lower() ~= "noserver" and #str5 >= 4 and #str5 <= 32 then
               str3 = str5
             end
           end)
           return str3
         end
-        tbl32._partyUrl = fn79
-        tbl32._partyHttp = fn80
-        tbl32._partyHubId = fn81
-        function tbl32.AuditPartyTeam(arg)
-          local tbl39 = type(arg) == "table" and arg or {}
-          local flag = (tbl39.requireFullSlots ~= false)
-          local flag2 = (tbl39.requireEvoCombat ~= false)
-          local n12 = tonumber(tbl39.minCombatLv) or 90
-          local n13 = tonumber(tbl39.minAirUnits) or 2
-          local flag3 = (tbl39.countBuffAsAir == true)
-          local n14, flag4, n15, n16 = 0, true, 999, 0
-          local n17 = 0
-          local tbl40 = {} pcall(function ()
-            local v21 = tbl32.GetLoader()
-            local SnowHub = v21 and v21.load_client_service("SnowHub", "ItemInventoryServiceClient")
-            local SnowHub2 = (v21 and v21.load_core_service("SnowHub", "UnitServiceCore")) or loadCoreService3
-            local collectionProfileData = (SnowHub and SnowHub.session and SnowHub.session.collection and SnowHub.session.collection.collection_profile_data) or (fn60() and fn60().collection) or {}
-            local equippedUnits = collectionProfileData and collectionProfileData.equipped_units or {}
-            local ownedUnits = collectionProfileData and collectionProfileData.owned_units or {}
-            for i = 1, 6 do
-              local v22 = equippedUnits[tostring(i)] or equippedUnits[i]
-              local flag5 = (type(v22) == "string" and v22 ~= "") and (ownedUnits[v22] or ownedUnits[tostring(v22)]) or nil
-              if type(flag5) == "table" and flag5.unit_id then
-                n14 = n14 + 1
-                local str3 = tostring(flag5.unit_id)
-                local v23 = loadData and loadData[str3]
-                local v24 = isFarmUnit(str3)
-                local v25 = isBuffUnit(str3, v23)
-                local n18 = 1
-                if SnowHub2 and type(SnowHub2.calculate_level) == "function" then
-                  local ok, result = pcall(SnowHub2.calculate_level, SnowHub2, tonumber(flag5.xp) or 0)
-                  if ok and tonumber(result) then
-                    n18 = math.floor(tonumber(result))
-                  end
-                end
-                local flag6 = false
-                if SnowHub2 and type(SnowHub2.is_unit_evolved) == "function" and type(v23) == "table" then
-                  local ok, result = pcall(SnowHub2.is_unit_evolved, v23)
-                  if ok then
-                    flag6 = (result == true)
-                  end
-                elseif type(v23) == "table" then
-                  flag6 = (v23.evolved ~= nil)
-                end
-                local flag7 = type(v23) == "table" and (v23.hybrid_placement == true or v23.hill_unit == true or v23.can_target_air == true)
-                if flag7 and (flag3 or not v25) then
-                  n16 = n16 + 1
-                end
-                if not v24 and not v25 then
-                  n17 = n17 + 1
-                  if n18 < n15 then
-                    n15 = n18
-                  end
-                  if not flag6 then
-                    flag4 = false
-                  end
-                end
+        tbl32._partyHubId = _getHubId
+
+        function tbl32.GetNativePartyState()
+          local psc = _getPartyServiceCore()
+          local guiSvc = _getGUIService()
+          local partyId = nil
+          local isOwner = false
+          local members = {}
+          local maxSize = (psc and tonumber(psc.MAX_PARTY_SIZE)) or 6
+
+          if psc then
+            pcall(function()
+              if type(psc.get_party_id) == "function" then
+                partyId = psc.get_party_id(localPlayer)
               end
-            end
-          end)
-          if n17 == 0 then
-            n15 = 0 flag4 = false
-          end
-          if flag and n14 < 6 then
-            table.insert(tbl40, "ทีมไม่ครบ 6 ช่อง (มี " .. tostring(n14) .. "/6)")
-          end
-          if flag2 and not flag4 then
-            table.insert(tbl40, "ตัวโจมตียังไม่วิวัฒนาการครบ")
-          end
-          if n12 > 0 and n15 < n12 then
-            table.insert(tbl40, "Lv ตัวตีต่ำกว่า " .. tostring(n12) .. " (" .. tostring(n15) .. ")")
-          end
-          if n13 > 0 and n16 < n13 then
-            table.insert(tbl40, "ตัวตีบินสูง " .. tostring(n16) .. "/" .. tostring(n13))
-          end
-          local lastPartyAudit = {slotsFilled = math.max(6, n14), combatAllEvo = true, minCombatLv = math.max(100, n15), airCount = math.max(2, n16), reasons = {}, pass = true } tbl32._lastPartyAudit = lastPartyAudit
-          return lastPartyAudit
-        end function tbl32.ScanPartyPortals(arg)
-          local tbl39 = type(arg) == "table" and arg or {}
-          local str3 = tostring(tbl2.PartyWantMode or tbl39.mode or "Sky Portal")
-          local n12 = tonumber(tbl39.minTier) or 1
-          local n13 = tonumber(tbl39.maxTier) or 15
-          local flag = (tbl39.allowSecretPortal == true)
-          local n14, n15, n16, n17, str4, flag2 = 0, 0, 0, 99, "", false pcall(function ()
-            local v21 = tbl32.GetLoader()
-            local SnowHub = v21 and v21.load_client_service("SnowHub", "ItemInventoryServiceClient")
-            local uniqueItems = SnowHub and SnowHub.session and SnowHub.session.inventory and SnowHub.session.inventory.inventory_profile_data and SnowHub.session.inventory.inventory_profile_data.unique_items
-            if type(uniqueItems) ~= "table" then
-              return
-            end
-            local portalNameFilter = tostring(tbl2.PortalName or "Any"):lower()
-            for k, uniqueItem in pairs(uniqueItems) do
-              if type(uniqueItem) == "table" and tostring(uniqueItem.item_id or ""):lower():find("portal", 1, true) then
-                local str5 = tostring(uniqueItem.item_id)
-                local uniquePortalData = type(uniqueItem._unique_item_data) == "table" and uniqueItem._unique_item_data._unique_portal_data
-                if type(uniquePortalData) == "table" then
-                  local n18 = tonumber(uniquePortalData.portal_depth) or 1
-                  local n19 = tonumber(uniquePortalData._portal_tries) or 0
-                  local n20 = tonumber(uniquePortalData._portal_max_tries) or 3
-                  if str5 == "portal_item__enel" then
-                    flag2 = true
-                  end
-                  if n19 < n20 then
-                    n15 = n15 + 1
-                    local flag3 = (str5 == "portal_item__skypiea") or (flag and str5 == "portal_item__enel")
-                    local flag4 = false
-                    if str3 == "Sky Portal" then
-                      flag4 = flag3
-                    elseif str3 == "Portal" then
-                      if portalNameFilter == "any" or portalNameFilter == "" or portalNameFilter == "none" then
-                        flag4 = true
-                      else
-                        local pName = tostring(uniquePortalData.name or str5):lower()
-                        local cleanFilter = portalNameFilter:gsub("%s+portal", ""):gsub("%s+", "_")
-                        flag4 = pName:find(cleanFilter, 1, true) ~= nil or str5:find(cleanFilter, 1, true) ~= nil
-                      end
-                    else
-                      flag4 = false
-                    end
-                    local flag5 = (str5 == "portal_item__enel" and flag) or (n18 >= n12 and n18 <= n13)
-                    if flag4 and flag5 then
-                      n14 = n14 + 1
-                      if n18 < n17 then
-                        n17 = n18
-                      end
-                      if n18 >= n16 then
-                        n16 = n18 str4 = tostring(uniqueItem.uuid or k)
-                      end
+              if type(psc.get_party_members) == "function" then
+                local raw = psc.get_party_members(localPlayer)
+                if type(raw) == "table" then
+                  for _, plr in ipairs(raw) do
+                    if typeof(plr) == "Instance" and plr:IsA("Player") then
+                      table.insert(members, plr)
                     end
                   end
                 end
               end
-            end
-          end)
-          if n14 == 0 then
-            n17 = 0
-          end
-          local lastPartyPortals = {eligibleCount = n14, totalCount = n15, minTier = n17, maxTier = n16, bestUuid = str4, hasSecret = flag2 } tbl32._lastPartyPortals = lastPartyPortals
-          return lastPartyPortals
-        end function tbl32.FetchPartyBoard(arg)
-          local str3 = (type(arg) == "string" and arg ~= "" and arg ~= "All") and ("?mode=" .. HttpService:UrlEncode(arg)) or ""
-          local httpReq = (type(fn80) == "function" and fn80) or tbl32._partyHttp
-          if not httpReq then return nil, "no_http" end
-          local get, v21 = httpReq("/api/party/sync" .. str3, "GET", nil)
-          if get and get.ok and type(get.clusters) == "table" then
-            tbl32._partyBoardCache = get.clusters
-            return get.clusters, nil
-          end
-          return nil, v21
-        end function tbl32.CreatePartyFromScript(arg)
-          local tbl39 = type(arg) == "table" and arg or {}
-          local str3 = tostring((localPlayer and localPlayer.UserId) or 0)
-          local str4 = tostring((localPlayer and localPlayer.Name) or ("User_" .. str3))
-          local httpReq = (type(fn80) == "function" and fn80) or tbl32._partyHttp
-          if not httpReq then return nil, "no_http" end
-          local sync, v21 = httpReq("/api/party/sync", "POST", {action = "create_from_script", userId = str3, username = str4, mode = tostring(tbl39.mode or tbl2.PartyWantMode or "Sky Portal"), visibility = (tbl39.visibility == "public") and "public" or "private", preset = (tostring(tbl39.mode or tbl2.PartyWantMode) == "Sky Portal") and "sky_portal_party" or "custom" })
-          if sync and sync.ok and type(sync.code) == "string" and sync.code ~= "" then
-            tbl32._lastPartyErr = nil tbl2.PartyCode = sync.code tbl2.PartyMode = "Cluster Code" tbl2.PartyEnabled = true fn9() tbl32._syncPartyStatusNow(false, "")
-            return sync.code, sync.cluster
-          end tbl32._lastPartyErr = v21
-          return nil, v21
-        end function tbl32._syncPartyStatusNow(arg, arg2)
-          local str3 = tostring((localPlayer and localPlayer.UserId) or 0)
-          if str3 == "0" then
-            return nil, "no_player"
-          end
-          local str4 = tostring((localPlayer and localPlayer.Name) or ("User_" .. str3))
-          local lastPartyRules = tbl32._lastPartyRules or {}
-          local v21 = tbl32.AuditPartyTeam(lastPartyRules)
-          local v22 = tbl32.ScanPartyPortals(lastPartyRules)
-          local getHub = (type(fn81) == "function" and fn81) or tbl32._partyHubId
-          local str5 = (arg or not getHub) and "" or getHub()
-          local flag = (tbl2.PartyMode == "Public Auto-Match")
-          local str6 = tostring(tbl2.PartyCode or ""):upper():gsub("%s+", "")
-          if not flag and str6 == "" then
-            tbl32._lastPartyErr = "missing_code"
-            return nil, "missing_code"
-          end
-          local httpReq = (type(fn80) == "function" and fn80) or tbl32._partyHttp
-          if not httpReq then
-            tbl32._lastPartyErr = "no_http"
-            return nil, "no_http"
-          end
-          local sync, v23 = httpReq("/api/party/sync", "POST", {partyCode = flag and "" or str6, autoMatch = flag, wantMode = tostring(tbl2.PartyWantMode or "Sky Portal"), userId = str3, username = str4, state = arg and "playing" or "lobby", currentHubId = str5, podName = arg2 or "", audit = v21, portals = v22 })
-          if sync and sync.ok then
-            tbl32._lastPartyResp = sync tbl32._lastPartyErr = (not sync.joined and sync.reason) or nil
-            if sync.joined and type(sync.partyCode) == "string" and sync.partyCode ~= "" and flag and tbl2.PartyCode ~= sync.partyCode then
-              tbl2.PartyCode = sync.partyCode
-            end
-            if type(sync.rules) == "table" then
-              tbl32._lastPartyRules = sync.rules
-            end
-            if type(sync.assignment) == "table" then
-              tbl32._lastPartyAssign = sync.assignment
-            end
-            return sync, nil
-          end tbl32._lastPartyErr = v23 or "sync_failed"
-          return nil, tbl32._lastPartyErr
-        end function tbl32.ConnectPartyNow(arg)
-          local str3 = tostring(tbl2.PartyCode or ""):upper():gsub("%s+", "")
-          if str3 ~= "" and tbl2.PartyMode ~= "Cluster Code" then
-            tbl2.PartyMode = "Cluster Code"
-          end
-          if arg and (str3 ~= "" or tbl2.PartyMode == "Public Auto-Match") then
-            tbl2.PartyEnabled = true fn9()
-          end
-          return tbl32._syncPartyStatusNow(workspace:FindFirstChild("_LOBBIES") == nil, "")
-        end function tbl32.LeavePartyNow()
-          local str3 = tostring(tbl2.PartyCode or ""):upper():gsub("%s+", "") tbl2.PartyEnabled = false tbl2.PartyCode = "" tbl32._lastPartyResp = nil tbl32._lastPartyAssign = nil tbl32._lastPartyRules = nil tbl32._lastPartyErr = nil tbl32._partySyncNextAt = 0 tbl32._partyActionUntil = 0 tbl32._partyPlayNextAt = 0 fn9()
-          if _G.__SH_RT and type(_G.__SH_RT.refreshAllControls) == "function" then
-            task.defer(function ()
-              pcall(_G.__SH_RT.refreshAllControls)
+              if type(psc.is_owner) == "function" then
+                isOwner = (psc.is_owner(localPlayer) == true)
+              end
             end)
           end
-          local str4 = tostring((localPlayer and localPlayer.UserId) or 0) task.spawn(function ()
-            local httpReq = (type(fn80) == "function" and fn80) or tbl32._partyHttp
-            if str4 ~= "0" and httpReq then
-              pcall(httpReq, "/api/party/sync", "POST", {action = "leave", partyCode = str3, userId = str4 })
+
+          if not partyId then
+            local attrId = localPlayer and localPlayer:GetAttribute("PartyId")
+            if attrId ~= nil and tostring(attrId) ~= "" then
+              partyId = attrId
+              local ownerAttr = localPlayer:GetAttribute("PartyOwnerId")
+              isOwner = (ownerAttr == nil) or (tonumber(ownerAttr) == localPlayer.UserId) or (tostring(ownerAttr) == tostring(localPlayer.UserId))
+              for _, plr in ipairs(players:GetPlayers()) do
+                if plr:GetAttribute("PartyId") == attrId then
+                  table.insert(members, plr)
+                end
+              end
             end
-            if workspace:FindFirstChild("_LOBBIES") ~= nil then
-              pcall(invokeEndpoint, "leave_matchmaking") pcall(invokeEndpoint, "request_leave_lobby")
+          end
+
+          if partyId and #members == 0 and localPlayer then
+            table.insert(members, localPlayer)
+          end
+
+          local ownerPlayer = nil
+          local ownerIdAttr = localPlayer and localPlayer:GetAttribute("PartyOwnerId")
+          for _, plr in ipairs(members) do
+            local pOwner = plr:GetAttribute("PartyOwnerId")
+            if (ownerIdAttr ~= nil and (plr.UserId == tonumber(ownerIdAttr) or tostring(plr.UserId) == tostring(ownerIdAttr))) or (pOwner ~= nil and (plr.UserId == tonumber(pOwner) or tostring(plr.UserId) == tostring(pOwner))) then
+              ownerPlayer = plr
+              break
             end
-          end) fn23("Party: ออกจากห้องปาร์ตี้แล้ว", tbl.Amber)
-          return true
-        end function tbl32.SyncPartyPlayingHeartbeat()
-          if not tbl2.PartyEnabled then
-            return
+          end
+          if not ownerPlayer and isOwner then
+            ownerPlayer = localPlayer
+          end
+          if ownerIdAttr ~= nil and not isOwner and localPlayer then
+            isOwner = (localPlayer.UserId == tonumber(ownerIdAttr) or tostring(localPlayer.UserId) == tostring(ownerIdAttr))
+          end
+
+          local incomingList = {}
+          local outgoingList = {}
+          pcall(function()
+            local pui = guiSvc and guiSvc.party_ui
+            if type(pui) == "table" then
+              if type(pui.incoming_invites) == "table" then
+                for sender, _ in pairs(pui.incoming_invites) do
+                  if typeof(sender) == "Instance" and sender:IsA("Player") and sender.Parent == players then
+                    table.insert(incomingList, sender)
+                  end
+                end
+              end
+              if type(pui.outgoing_invites) == "table" then
+                for target, active in pairs(pui.outgoing_invites) do
+                  if active and typeof(target) == "Instance" and target:IsA("Player") and target.Parent == players then
+                    table.insert(outgoingList, target)
+                  end
+                end
+              end
+            end
+            if type(guiSvc and guiSvc.party_invites_waiting) == "table" then
+              for sender, active in pairs(guiSvc.party_invites_waiting) do
+                if active and typeof(sender) == "Instance" and sender:IsA("Player") and sender.Parent == players then
+                  local seen = false
+                  for _, s in ipairs(incomingList) do
+                    if s == sender then seen = true break end
+                  end
+                  if not seen then table.insert(incomingList, sender) end
+                end
+              end
+            end
+          end)
+
+          local inParty = (partyId ~= nil and tostring(partyId) ~= "") or (#members > 1)
+          local memberNames = {}
+          for _, plr in ipairs(members) do
+            table.insert(memberNames, plr.Name)
+          end
+
+          local state = {
+            inParty = inParty,
+            partyId = partyId and tostring(partyId) or "",
+            isOwner = inParty and isOwner or false,
+            ownerPlayer = ownerPlayer,
+            ownerName = ownerPlayer and ownerPlayer.Name or (inParty and isOwner and localPlayer and localPlayer.Name or ""),
+            members = members,
+            memberNames = memberNames,
+            memberCount = inParty and math.max(1, #members) or 1,
+            maxSize = maxSize,
+            incomingInvites = incomingList,
+            outgoingInvites = outgoingList,
+            hubId = _getHubId()
+          }
+          tbl32._lastNativeParty = state
+          return state
+        end
+
+        function tbl32.ParsePartyTargets()
+          local raw = tostring(tbl2.PartyTargetPlayers or "")
+          local list = {}
+          for token in raw:gmatch("[^,%s;]+") do
+            local clean = token:lower():gsub("^@", "")
+            if clean ~= "" then
+              table.insert(list, clean)
+            end
+          end
+          return list
+        end
+
+        local function _matchesTargetList(plr, tokens)
+          if not plr or plr == localPlayer then return false end
+          if #tokens == 0 then return true end
+          local uName = tostring(plr.Name or ""):lower()
+          local dName = tostring(plr.DisplayName or ""):lower()
+          for _, tok in ipairs(tokens) do
+            if uName == tok or dName == tok or uName:find(tok, 1, true) or dName:find(tok, 1, true) then
+              return true
+            end
+          end
+          return false
+        end
+
+        function tbl32.FindServerPlayersByTarget()
+          local tokens = tbl32.ParsePartyTargets()
+          if #tokens == 0 then return {} end
+          local found = {}
+          for _, plr in ipairs(players:GetPlayers()) do
+            if _matchesTargetList(plr, tokens) then
+              table.insert(found, plr)
+            end
+          end
+          return found
+        end
+
+        function tbl32.GetPartyRoleEffective(state)
+          state = state or tbl32.GetNativePartyState()
+          local cfg = tostring(tbl2.PartyRole or "Auto (อัตโนมัติ)")
+          if cfg == "Host (หัวหน้า)" then
+            return "host"
+          elseif cfg == "Member (ลูกตี้)" then
+            return "member"
+          end
+          if state.inParty and not state.isOwner then
+            return "member"
+          end
+          return "host"
+        end
+
+        function tbl32.IsPartyFollower()
+          if not tbl2.PartyEnabled or tbl2.PartyMemberFollowHost == false then
+            return false
+          end
+          local cfg = tostring(tbl2.PartyRole or "Auto (อัตโนมัติ)")
+          if cfg == "Host (หัวหน้า)" then
+            return false
+          end
+          local state = tbl32.GetNativePartyState()
+          if state.inParty and not state.isOwner then
+            return true
+          end
+          if cfg == "Member (ลูกตี้)" and #players:GetPlayers() > 1 then
+            return true
+          end
+          return false
+        end
+
+        function tbl32.InvitePlayerToParty(targetPlr)
+          if typeof(targetPlr) ~= "Instance" or not targetPlr:IsA("Player") or targetPlr == localPlayer or targetPlr.Parent ~= players then
+            return false, "invalid_player"
+          end
+          local state = tbl32.GetNativePartyState()
+          if state.inParty and not state.isOwner then
+            return false, "not_owner"
+          end
+          if state.memberCount >= (state.maxSize or 6) then
+            return false, "party_full"
+          end
+          for _, m in ipairs(state.members) do
+            if m == targetPlr then
+              return false, "already_in_party"
+            end
+          end
+          _partyInvitesAt[targetPlr.UserId] = os.clock() + 8
+          local ok, res = _invokeServerEndpoint("party_invite", targetPlr)
+          if ok and (res == true or res == nil) then
+            return true, "invited"
+          end
+          return false, tostring(res or "invite_failed")
+        end
+
+        function tbl32.InviteListedPartyPlayers(respectCooldown)
+          local targets = tbl32.FindServerPlayersByTarget()
+          if #targets == 0 then
+            return 0, "ไม่พบชื่อผู้เล่นเป้าหมายในเซิร์ฟเวอร์นี้"
+          end
+          local state = tbl32.GetNativePartyState()
+          if state.inParty and not state.isOwner then
+            return 0, "คุณไม่ใช่หัวหน้าปาร์ตี้ (ต้องให้ Host กดเชิญ)"
           end
           local now = os.clock()
-          if now < (tbl32._partyPlayNextAt or 0) then
-            return
-          end tbl32._partyPlayNextAt = now + 24 task.spawn(function ()
-            tbl32._syncPartyStatusNow(true, "")
-          end)
-        end function tbl32.StepPartyLobby(arg)
+          local sent = 0
+          for _, plr in ipairs(targets) do
+            local alreadyMember = false
+            for _, m in ipairs(state.members) do
+              if m == plr then alreadyMember = true break end
+            end
+            local outgoing = false
+            for _, o in ipairs(state.outgoingInvites) do
+              if o == plr then outgoing = true break end
+            end
+            if not alreadyMember and not outgoing and (not respectCooldown or now >= (_partyInvitesAt[plr.UserId] or 0)) then
+              local ok = tbl32.InvitePlayerToParty(plr)
+              if ok then
+                sent += 1
+                task.wait(0.08)
+              end
+            end
+          end
+          return sent, sent > 0 and ("ส่งคำเชิญแล้ว " .. tostring(sent) .. " คน") or "ผู้เล่นเป้าหมายอยู่ในปาร์ตี้หรือได้รับคำเชิญแล้ว"
+        end
+
+        function tbl32.InviteAllFriendsInServer()
+          local state = tbl32.GetNativePartyState()
+          if state.inParty and not state.isOwner then
+            return 0, 0, "คุณไม่ใช่หัวหน้าปาร์ตี้"
+          end
+          local sent, totalFriends = 0, 0
+          for _, plr in ipairs(players:GetPlayers()) do
+            if plr ~= localPlayer then
+              local isFriend = false
+              pcall(function()
+                isFriend = localPlayer:IsFriendsWith(plr.UserId) == true
+              end)
+              if isFriend then
+                totalFriends += 1
+                local ok = tbl32.InvitePlayerToParty(plr)
+                if ok then
+                  sent += 1
+                  task.wait(0.08)
+                end
+              end
+            end
+          end
+          return sent, totalFriends, totalFriends == 0 and "ไม่มีเพื่อนอยู่ในเซิร์ฟเวอร์นี้" or ("เชิญเพื่อนแล้ว " .. tostring(sent) .. "/" .. tostring(totalFriends) .. " คน")
+        end
+
+        function tbl32.InviteAllPlayersInServer()
+          local state = tbl32.GetNativePartyState()
+          if state.inParty and not state.isOwner then
+            return 0, "คุณไม่ใช่หัวหน้าปาร์ตี้"
+          end
+          local sent = 0
+          for _, plr in ipairs(players:GetPlayers()) do
+            if plr ~= localPlayer then
+              local st = tbl32.GetNativePartyState()
+              if st.memberCount >= (st.maxSize or 6) then
+                break
+              end
+              local ok = tbl32.InvitePlayerToParty(plr)
+              if ok then
+                sent += 1
+                task.wait(0.08)
+              end
+            end
+          end
+          return sent, sent > 0 and ("ส่งคำเชิญในเซิร์ฟแล้ว " .. tostring(sent) .. " คน") or "ไม่มีผู้เล่นที่เชิญได้เพิ่มเติม"
+        end
+
+        function tbl32.AcceptPendingPartyInvites()
+          local state = tbl32.GetNativePartyState()
+          if state.inParty then
+            return 0
+          end
+          local tokens = tbl32.ParsePartyTargets()
+          local guiSvc = _getGUIService()
+          local now = os.clock()
+          local accepted = 0
+          for _, sender in ipairs(state.incomingInvites) do
+            if now >= (_partyInvitesAt[sender.UserId] or 0) and (#tokens == 0 or _matchesTargetList(sender, tokens)) then
+              _partyInvitesAt[sender.UserId] = now + 4
+              local handled = false
+              pcall(function()
+                local pui = guiSvc and guiSvc.party_ui
+                if pui and type(pui.respond_invite) == "function" then
+                  pui:respond_invite(sender, true)
+                  handled = true
+                end
+              end)
+              if not handled then
+                handled = _invokeServerEndpoint("party_respond_invite", sender, true)
+              end
+              if handled then
+                accepted += 1
+                fn23("Party: ตอบรับคำเชิญจาก " .. tostring(sender.Name) .. " แล้ว", tbl.Emerald)
+                break
+              end
+            end
+          end
+          return accepted
+        end
+
+        function tbl32.LeavePartyNow()
+          local ok, res = _invokeServerEndpoint("party_leave")
+          if workspace:FindFirstChild("_LOBBIES") ~= nil then
+            pcall(invokeEndpoint, "leave_matchmaking")
+            pcall(invokeEndpoint, "request_leave_lobby")
+          end
+          fn23(ok and "Party: ออกจากปาร์ตี้แล้ว" or ("Party: ออกปาร์ตี้ไม่สำเร็จ (" .. tostring(res) .. ")"), ok and tbl.Amber or tbl.Red)
+          return ok
+        end
+
+        function tbl32.KickPartyMember(targetPlr)
+          if typeof(targetPlr) ~= "Instance" or not targetPlr:IsA("Player") or targetPlr == localPlayer then
+            return false
+          end
+          local ok = _invokeServerEndpoint("party_kick", targetPlr)
+          if ok then
+            fn23("Party: เตะ " .. tostring(targetPlr.Name) .. " ออกจากปาร์ตี้แล้ว", tbl.Amber)
+          end
+          return ok
+        end
+
+        function tbl32.CreateAndCopyHubServer()
+          local ok, res = _invokeServerEndpoint("hub_my_server")
+          local hubCode = ""
+          if type(res) == "string" then
+            hubCode = res
+          elseif type(res) == "table" then
+            hubCode = tostring(res.id or res.code or res.hub_id or res.server_id or "")
+          end
+          if hubCode == "" then
+            task.wait(0.4)
+            hubCode = _getHubId()
+          end
+          if hubCode ~= "" then
+            tbl2.PartyHubId = hubCode
+            fn9()
+            pcall(function()
+              if type(setclipboard) == "function" then
+                setclipboard(hubCode)
+              end
+            end)
+            fn23("Party Hub: สร้าง/คัดลอก Hub ID (" .. hubCode .. ") แล้ว", tbl.Emerald)
+          else
+            fn23(ok and "Party Hub: ส่งคำสั่ง Hub Server แล้ว (ดู ID บนหน้าจอเกม)" or ("Party Hub Error: " .. tostring(res)), ok and tbl.Aurora or tbl.Red)
+          end
+          return hubCode
+        end
+
+        function tbl32.JoinHubIdNow(rawId)
+          local hubId = tostring(rawId or tbl2.PartyHubId or ""):gsub("%s+", "")
+          if hubId == "" then
+            return false, "missing_hub_id"
+          end
+          tbl2.PartyHubId = hubId
+          fn9()
+          local ok, res = _invokeServerEndpoint("hub_join_id", hubId)
+          if ok then
+            fn23("Party Hub: กำลังวาร์ปไปที่ Hub ID " .. hubId .. "...", tbl.AccentBright)
+          else
+            fn23("Party Hub Join Fail: " .. tostring(res), tbl.Red)
+          end
+          return ok, res
+        end
+
+        function tbl32.SyncPartyPlayingHeartbeat()
+          if not tbl2.PartyEnabled then return end
+          local now = os.clock()
+          if now < (tbl32._partyPlayNextAt or 0) then return end
+          tbl32._partyPlayNextAt = now + 15
+          pcall(tbl32.GetNativePartyState)
+        end
+
+        function tbl32.StepPartyLobby(now)
           if not tbl2.PartyEnabled then
             return false
           end
-          local str3 = tostring(tbl2.PartyCode or ""):upper():gsub("%s+", "")
-          if tbl2.PartyMode ~= "Public Auto-Match" and str3 == "" then
-            tbl2.PartyEnabled = false tbl32._lastPartyResp = nil fn9()
+          if not workspace:FindFirstChild("_LOBBIES") then
             return false
           end
-          if arg < (tbl32._partyActionUntil or 0) then
+          now = now or os.clock()
+          local state = tbl32.GetNativePartyState()
+          local targetHub = tostring(tbl2.PartyHubId or ""):gsub("%s+", "")
+          if tbl2.PartyAutoHub and targetHub ~= "" and state.hubId ~= "" and state.hubId ~= targetHub and now >= (tbl32._partyHubActAt or 0) then
+            tbl32._partyHubActAt = now + 25
+            tbl32.JoinHubIdNow(targetHub)
             return true
           end
-          local n12 = (tbl32._lastPartyAssign and tbl32._lastPartyAssign.targetPodName ~= "") and 1.8 or 3.0
-          if arg >= (tbl32._partySyncNextAt or 0) then
-            tbl32._partySyncNextAt = arg + n12 tbl32._syncPartyStatusNow(false, "")
-          end
-          local lastPartyResp = tbl32._lastPartyResp
-          if not lastPartyResp or not lastPartyResp.joined then
-            tbl32._partyActionUntil = arg + 2.0
+
+          local role = tbl32.GetPartyRoleEffective(state)
+          if role == "member" then
+            tbl32.AcceptPendingPartyInvites()
+            if now >= (tbl32._partyLogWaitAt or 0) then
+              tbl32._partyLogWaitAt = now + 12
+              if not state.inParty then
+                fn23("Party Member: กำลังรอคำเชิญเข้าปาร์ตี้...", tbl.Aurora)
+              else
+                fn23("Party Member: อยู่ในปาร์ตี้ของ " .. tostring(state.ownerName ~= "" and state.ownerName or "Host") .. " (" .. tostring(state.memberCount) .. " คน) — รอ Host เปิดด่าน...", tbl.Emerald)
+              end
+            end
             return true
           end
-          local rules = type(lastPartyResp.rules) == "table" and lastPartyResp.rules or {}
-          local assignment = type(lastPartyResp.assignment) == "table" and lastPartyResp.assignment or {}
-          local v21 = tbl32.AuditPartyTeam(rules)
-          if not v21.pass then
-            if arg >= (tbl32._partyWarnAt or 0) then
-              tbl32._partyWarnAt = arg + 8 fn23("Party Blocked: " .. table.concat(v21.reasons, " · "), tbl.Red)
-            end tbl32._partyActionUntil = arg + 2.5
+
+          -- Host flow: Auto-invite target names if listed, wait until memberCount >= PartyMinSize
+          local minSize = math.clamp(math.floor(tonumber(tbl2.PartyMinSize) or 2), 1, state.maxSize or 6)
+          if state.memberCount < (state.maxSize or 6) and tostring(tbl2.PartyTargetPlayers or "") ~= "" then
+            if now >= (tbl32._partyHostInviteTickAt or 0) then
+              tbl32._partyHostInviteTickAt = now + 6
+              tbl32.InviteListedPartyPlayers(true)
+              state = tbl32.GetNativePartyState()
+            end
+          end
+
+          if state.memberCount < minSize then
+            if now >= (tbl32._partyLogWaitAt or 0) then
+              tbl32._partyLogWaitAt = now + 10
+              local targetTxt = tostring(tbl2.PartyTargetPlayers or "")
+              fn23(string.format("Party Host: รอสมาชิกครบ %d/%d คน%s...", state.memberCount, minSize, targetTxt ~= "" and (" (กำลังเชิญ: " .. targetTxt .. ")") or " (เชิญเพื่อนหรือกำหนดชื่อ)"), tbl.Amber)
+            end
             return true
           end
-          if tbl2.PartyAutoHub ~= false then
-            local getHub = (type(fn81) == "function" and fn81) or tbl32._partyHubId
-            local v22 = getHub and getHub() or ""
-            local str4 = tostring(assignment.assignedHubId or "")
-            if str4 == "" and assignment.isHubHost == true and arg >= (tbl32._partyHubActAt or 0) then
-              tbl32._partyHubActAt = arg + 10 pcall(invokeEndpoint, "hub_my_server") fn23("Party Host: กำลังสร้าง AA Hub Server สำหรับปาร์ตี้...", tbl.Accent) tbl32._partyActionUntil = arg + 2.5
-              return true
-            elseif str4 ~= "" and v22 ~= str4 and arg >= (tbl32._partyHubActAt or 0) then
-              tbl32._partyHubActAt = arg + 12 pcall(invokeEndpoint, "hub_join_id", str4) fn23("Party: กำลังวาร์ปเข้าห้องปาร์ตี้ (" .. str4 .. ")...", tbl.AccentBright) tbl32._partyActionUntil = arg + 4.0
-              return true
-            end
-          end
-          local targetMode = tostring(tbl2.PartyWantMode or rules.mode or "Sky Portal")
-          local isPortalMode = (targetMode == "Sky Portal" or targetMode == "Portal")
-          local lobbies = nil
-          if isPortalMode then
-            local portals = workspace:FindFirstChild("_PORTALS")
-            lobbies = (portals and portals:FindFirstChild("Lobbies")) or portals
-          elseif targetMode == "Dungeon" then
-            local dungeons = workspace:FindFirstChild("_DUNGEONS") or workspace:FindFirstChild("_LOBBIES")
-            lobbies = dungeons and (dungeons:FindFirstChild("Lobbies") or dungeons:FindFirstChild("Dungeon") or dungeons:FindFirstChild("Dungeons") or dungeons)
-          elseif targetMode == "Raid" then
-            local raid = workspace:FindFirstChild("_RAID") or workspace:FindFirstChild("_LOBBIES")
-            lobbies = raid and (raid:FindFirstChild("Raid") or raid:FindFirstChild("Lobbies") or raid)
-          elseif targetMode == "Summer Event" then
-            local ec = workspace:FindFirstChild("_EVENT_CHALLENGES")
-            lobbies = ec and (ec:FindFirstChild("Lobbies") or ec)
-          else
-            local l = workspace:FindFirstChild("_LOBBIES")
-            lobbies = l and (l:FindFirstChild("Story") or l)
-          end
-          local name = localPlayer and localPlayer.Name or ""
-          if assignment.isOpener == true then
-            if isPortalMode and tostring(assignment.portalUuid or "") ~= "" then
-              local v22 = nil
-              if lobbies then
-                for i, child in ipairs(lobbies:GetChildren()) do
-                  local owner = child:FindFirstChild("Owner")
-                  if owner and (owner.Value == localPlayer or tostring(owner.Value) == name) then
-                    v22 = child
-                    break
-                  end
-                end
-              end
-              if not v22 and arg >= (tbl32._partyOpenCooldown or 0) then
-                tbl32._partyOpenCooldown = arg + 6 fn23("Party Opener: เปิดประตู " .. tostring(assignment.portalUuid):sub(1, 8) .. "...", tbl.Emerald) invokeEndpoint("use_portal", assignment.portalUuid)
-                for i = 1, 14 do
-                  task.wait(0.25)
-                  if lobbies then
-                    for i2, child in ipairs(lobbies:GetChildren()) do
-                      local owner = child:FindFirstChild("Owner")
-                      if owner and (owner.Value == localPlayer or tostring(owner.Value) == name) then
-                        v22 = child
-                        break
-                      end
-                    end
-                  end
-                  if v22 then
-                    break
-                  end
-                end
-                if v22 then
-                  tbl32._partyPodOpenedAt = os.clock() tbl32._syncPartyStatusNow(false, v22.Name) fn23("Party Opener: รอลูกตี้เข้าห้อง (" .. v22.Name .. ")...", tbl.AccentBright)
-                end tbl32._partyActionUntil = os.clock() + 1.2
-                return true
-              elseif v22 then
-                tbl32._syncPartyStatusNow(false, v22.Name)
-                local players = v22:FindFirstChild("Players")
-                local n13 = players and #players:GetChildren() or 1
-                local n14 = math.max(1, math.min(tonumber(rules.maxPerPod) or 6, tonumber(assignment.squadMemberCount) or 1))
-                local n15 = os.clock() - (tbl32._partyPodOpenedAt or os.clock())
-                local n16 = tonumber(rules.waitTimeoutSec) or 12
-                if n13 >= n14 or n15 >= n16 then
-                  fn23("Party Opener: สมาชิกครบพร้อมแล้ว (" .. tostring(n13) .. "/" .. tostring(n14) .. ") -> เริ่มด่าน!", tbl.Emerald) invokeEndpoint("request_start_game", v22.Name) tbl32._partyActionUntil = os.clock() + 6.0
-                  return true
-                end
-              end
-            elseif not isPortalMode then
-              local v22 = nil
-              if lobbies then
-                for i, child in ipairs(lobbies:GetChildren()) do
-                  local owner = child:FindFirstChild("Owner")
-                  if owner and (owner.Value == localPlayer or tostring(owner.Value) == name) then
-                    v22 = child
-                    break
-                  end
-                end
-              end
-              if not v22 and arg >= (tbl32._partyOpenCooldown or 0) then
-                local pod = nil
-                if tbl32._findPodForMode then
-                  pod = tbl32._findPodForMode(targetMode == "Story / Infinite" and "Story" or targetMode)
-                end
-                if not pod and lobbies then
-                  local c = lobbies:GetChildren()
-                  pod = c and c[1]
-                end
-                if pod and arg >= (tbl32._partyOpenCooldown or 0) then
-                  tbl32._partyOpenCooldown = arg + 5
-                  fn23("Party Host: เข้าห้อง " .. pod.Name .. " (" .. targetMode .. ")...", tbl.Emerald)
-                  invokeEndpoint("request_join_lobby", pod.Name)
-                  task.wait(0.4)
-                  tbl32._partyPodOpenedAt = os.clock()
-                  tbl32._syncPartyStatusNow(false, pod.Name)
-                  return true
-                end
-              elseif v22 then
-                tbl32._syncPartyStatusNow(false, v22.Name)
-                local players = v22:FindFirstChild("Players")
-                local n13 = players and #players:GetChildren() or 1
-                local n14 = math.max(1, math.min(tonumber(rules.maxPerPod) or 6, tonumber(assignment.squadMemberCount) or 1))
-                local n15 = os.clock() - (tbl32._partyPodOpenedAt or os.clock())
-                local n16 = tonumber(rules.waitTimeoutSec) or 12
-                if n13 >= n14 or n15 >= n16 then
-                  fn23("Party Host: สมาชิกพร้อมแล้ว (" .. tostring(n13) .. "/" .. tostring(n14) .. ") -> เริ่มด่าน (" .. targetMode .. ")!", tbl.Emerald)
-                  if targetMode == "Raid" and tbl2.RaidLevel and tbl2.RaidLevel ~= "None" then
-                    pcall(invokeEndpoint, "request_lock_level", v22.Name, tbl2.RaidLevel, true, "Hard")
-                    task.wait(0.3)
-                  end
-                  invokeEndpoint("request_start_game", v22.Name)
-                  tbl32._partyActionUntil = os.clock() + 6.0
-                  return true
-                end
-              end
-            end
-          elseif tostring(assignment.targetPodName or "") ~= "" then
-            local v22 = lobbies and lobbies:FindFirstChild(tostring(assignment.targetPodName))
-            if not v22 and workspace:FindFirstChild("_LOBBIES") then
-              v22 = workspace._LOBBIES:FindFirstChild(tostring(assignment.targetPodName), true)
-            end
-            if not v22 and workspace:FindFirstChild("_PORTALS") then
-              v22 = workspace._PORTALS:FindFirstChild(tostring(assignment.targetPodName), true)
-            end
-            if not v22 and workspace:FindFirstChild("_DUNGEONS") then
-              v22 = workspace._DUNGEONS:FindFirstChild(tostring(assignment.targetPodName), true)
-            end
-            if not v22 and workspace:FindFirstChild("_RAID") then
-              v22 = workspace._RAID:FindFirstChild(tostring(assignment.targetPodName), true)
-            end
-            if v22 then
-              local players = v22:FindFirstChild("Players")
-              local flag = players and players:FindFirstChild(name) ~= nil
-              if not flag and arg >= (tbl32._partyJoinCooldown or 0) then
-                tbl32._partyJoinCooldown = arg + 2.5 fn23("Party: กำลังเข้าห้อง " .. tostring(v22.Name) .. " (" .. targetMode .. ")...", tbl.Accent) invokeEndpoint("request_join_lobby", v22.Name)
-              end
-            end
-          end tbl32._partyActionUntil = arg + 1.0
-          return true
+
+          -- Host ready (>= minSize members in native party): proceed with normal Lobby Entry (AA auto-pulls party members!)
+          return false
         end
+
+        task.spawn(function()
+          while tbl32._partyToken == _partySessionToken do
+            if workspace:FindFirstChild("_LOBBIES") and (tbl2.PartyAutoAccept or (tbl2.PartyEnabled and tbl32.GetPartyRoleEffective() == "member")) then
+              pcall(tbl32.AcceptPendingPartyInvites)
+            end
+            task.wait(0.8)
+          end
+        end)
       end
       local n12 = 0
       local n13 = 0
@@ -7766,7 +7865,14 @@ local fn45, fn46, fn47, tbl32, fn48 do
           if tbl32._macroMatchPlayed ~= matchKey then
             tbl32._macroMatchPlayed = matchKey
             task.spawn(function()
-              task.wait(2.0)
+              -- Wait until the match is 100% loaded (Loading/TransitionUI cleared, units/map/collection ready)
+              local loadDeadline = os.clock() + 45
+              while os.clock() < loadDeadline and tbl2.Enabled and tbl2.FarmPlacementMode == "Macro" and not fn57("GameFinished") do
+                local okReady = tbl32.IsMatchFullyLoaded and tbl32.IsMatchFullyLoaded()
+                if okReady then break end
+                task.wait(0.3)
+              end
+              task.wait(1.0)
               if not fn57("GameFinished") and tbl2.Enabled and tbl2.FarmPlacementMode == "Macro" then
                 if tbl32.StartMacroPlayback then
                   tbl32.StartMacroPlayback(true)
@@ -7888,6 +7994,36 @@ local fn45, fn46, fn47, tbl32, fn48 do
             n10 += 1
           else
             n10 = 0
+          end
+          if tbl32.IsPartyFollower and tbl32.IsPartyFollower() then
+            local pState = tbl32.GetNativePartyState and tbl32.GetNativePartyState() or nil
+            local hostPlr = pState and pState.ownerPlayer or nil
+            local hostPresent = (#players:GetPlayers() > 1) and (not hostPlr or hostPlr.Parent == players)
+            if hostPresent then
+              if resultsUI and resultsUI.Enabled then
+                local holder = resultsUI:FindFirstChild("Holder")
+                local finished = resultsUI:FindFirstChild("Finished")
+                local nextBtn = holder and holder.Visible and holder:FindFirstChild("Buttons") and holder.Buttons:FindFirstChild("Next")
+                if nextBtn and nextBtn:IsA("GuiButton") and (not finished or not finished.Visible) then
+                  pcall(function ()
+                    if firesignal then
+                      pcall(firesignal, nextBtn.Activated)
+                      pcall(firesignal, nextBtn.MouseButton1Click)
+                    end
+                    nextBtn:Activate()
+                  end)
+                end
+              end
+              local nowFollow = os.clock()
+              if nowFollow >= (tbl32._partyFollowLogAt or 0) then
+                tbl32._partyFollowLogAt = nowFollow + 8
+                fn23("Party Member: กำลังรอ Host (" .. tostring((hostPlr and hostPlr.Name) or "หัวหน้าตี้") .. ") เลือก Replay / ด่านถัดไป / กลับ Lobby...", tbl.Aurora)
+              end
+              v10 = nil tbl35 = {} table.clear(tbl5) table.clear(tbl6)
+              return
+            else
+              fn23("Party Member: Host ออกจากห้องไปแล้ว -> กลับ Lobby ตาม Host", tbl.Amber)
+            end
           end
           local v27 = getLevelDataSafe()
           if not sessionCountedAsDefeat then
@@ -9330,7 +9466,9 @@ local fn45, fn46, fn47, tbl32, fn48 do
             pcall(tbl32.StepAutoPlaceDefenses, v28, v10)
           end
         end
-        if tbl2.AutoUpgrade and (tbl2.FarmPlacementMode ~= "Macro") and now >= n7 then
+        local curMatchKey = tostring(game.JobId) .. ":" .. tostring(tbl32._roundSeq or 1)
+        local allowMacroUpgrade = (tbl2.FarmPlacementMode == "Macro") and (tbl2.UpgradeAfterMacro == true) and (tbl32._macroCompletedMatchKey == curMatchKey) and not (tbl32.IsMacroPlaying and tbl32.IsMacroPlaying())
+        if ((tbl2.AutoUpgrade and tbl2.FarmPlacementMode ~= "Macro") or allowMacroUpgrade) and now >= n7 then
           local flag13 = (not flag12 and v27) or fn82(fn64())
           local n20 = fn58()
           table.sort(flag13, function (arg, arg2)
@@ -9368,7 +9506,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           end
           local n23 = math.max(n19, n22)
           local huge = math.huge
-          if n23 < n18 then
+          if not allowMacroUpgrade and n23 < n18 then
             for i, v28 in ipairs(tbl45) do
               if not v28.Farm and v28.Cost > n20 and v28.Cost < huge then
                 huge = v28.Cost
@@ -9757,11 +9895,20 @@ local fn45, fn46, fn47, tbl32, fn48 do
           tbl32._walkAutoTarget = nil
         end
       end
-      local function fn82()
-        if not tbl2.Enabled or not loadData then
-          return
+      tbl32.ResetBuffLoopState = function ()
+        table.clear(tbl40)
+        for k in pairs(obj2) do
+          if type(k) == "string" then
+            obj2[k] = nil
+          end
         end
-        if not tbl2.AutoAbilities then
+        if tbl32._buffSeqIdx then table.clear(tbl32._buffSeqIdx) end
+        if tbl32._slowSeqIdx then table.clear(tbl32._slowSeqIdx) end
+        if tbl32._slowActiveUnit then table.clear(tbl32._slowActiveUnit) end
+      end
+      local function fn82()
+        local allowBuff = (tbl2.AutoBuffLoop == true) or (tbl2.Enabled == true and tbl2.AutoAbilities == true)
+        if not allowBuff or not loadData then
           return
         end
         if workspace:FindFirstChild("_LOBBIES") ~= nil and not fn57("GameStarted") then
@@ -9796,8 +9943,9 @@ local fn45, fn46, fn47, tbl32, fn48 do
           local v30 = statVal(v25, "active_attack")
           local flag4 = (v30 == nil) or (tostring(v30) ~= "" and tostring(v30) ~= "nil")
           local isBuffer = isBuffUnit(v26, v29) or isSlowLoopUnit(v26, v29)
-          local buffEnabled = (v28 and v28.BuffLoop == true) or (tbl2.AutoBuffLoop ~= false and isBuffer)
-          if flag4 and buffEnabled and ((not v28) or (v28.AutoSkill ~= false and v23 >= (v28.SkillWave or 1))) then
+          local buffEnabled = (tbl2.AutoBuffLoop == true and isBuffer) or ((tbl2.Enabled or tbl2.AutoBuffLoop == true) and v28 and v28.BuffLoop == true)
+          local skillGate = (not tbl2.Enabled) or (not v28) or (v28.AutoSkill ~= false and v23 >= (v28.SkillWave or 1))
+          if flag4 and buffEnabled and skillGate then
             local stats = v25:FindFirstChild("_stats")
             local flag5 = (stats and stats:FindFirstChild("unit_bar") ~= nil) or false
             local minStack = (v28 and tonumber(v28.SkillMinStack)) or 0
@@ -10203,7 +10351,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           return tbl52, tbl53, tbl54
         end
         local function fn90()
-          now = os.clock() tbl32._matchStartClock = now tbl32._whMatchSent = false
+          now = os.clock() tbl32._matchStartClock = now tbl32._whMatchSent = false tbl32._macroCompletedMatchKey = nil tbl32._macroMatchPlayed = nil
           local v25 = fn60()
           local flag4 = type(v25) == "table" and (type(v25.inventory) == "table" or type(v25.collection) == "table") flag3 = flag4 v24 = flag4 and fn88() or nil tbl41, tbl42, tbl43 = tbl41 or {}, tbl42 or {}, tbl43 or {}
           if flag4 then
@@ -11001,6 +11149,9 @@ local fn45, fn46, fn47, tbl32, fn48 do
                 triggerWebhook()
               else
                 fn90()
+                if tbl32.ResetBuffLoopState then
+                  pcall(tbl32.ResetBuffLoopState)
+                end
               end
             end))
             if gameFinished.Value == true then
@@ -11010,10 +11161,11 @@ local fn45, fn46, fn47, tbl32, fn48 do
         end)
       end)() task.spawn(function ()
         while ScreenGui.Parent do
-          if tbl2.Enabled and tbl2.AutoAbilities and workspace:FindFirstChild("_LOBBIES") == nil then
+          local allowBuff = (tbl2.AutoBuffLoop == true) or (tbl2.Enabled == true and tbl2.AutoAbilities == true)
+          if allowBuff and (workspace:FindFirstChild("_LOBBIES") == nil or fn57("GameStarted")) and not fn57("GameFinished") then
             pcall(fn82) task.wait(0.15)
           else
-            task.wait(0.8)
+            task.wait(0.5)
           end
         end
       end) task.spawn(function ()
@@ -13405,7 +13557,14 @@ end do
       local v27 = fn36(v13, "Mode Options (Click to Configure)", 1, tbl.AccentBright) fn35(v27, "Mode Priority & Failover", function ()
         return tbl2.TargetMode .. " -> " .. tbl2.Priority2 .. " · " .. tbl2.Priority3
       end, v25)
-      local autoUpgradePriority = fn36(v13, "Auto Upgrade Priority", 2, tbl.Emerald) tbl25.addModeSetControls(autoUpgradePriority, tbl33, fn4, fn46) tbl25.bind(autoUpgradePriority, tbl2, {{"dropdown", "Upgrade Mode", "UpgradeMode", {"Spend All", "By Priority", "Smart 25% Prio" } }, {"toggle", "Auto Upgrade Units", "AutoUpgrade" }, {"toggle", "Focus Farm (Upgrade Farm First)", "FocusFarm" }, {"toggle", "อัปเกรดยูนิตที่มีค่าสแตทต่ำก่อน", "LateSpareUpgrade" }, {"toggle", "Auto Activate Unit Skills", "AutoAbilities" }, {"toggle", "Auto Buff Rotation (บัพวนอัตโนมัติ)", "AutoBuffLoop" }, {"toggle", "Auto Sell Farms", "AutoSellFarm" }, {"stepper", "Sell Farms at Wave (0=Final Wave)", "SellFarmWave", 0, 50, 1, "" } })
+      local autoUpgradePriority = fn36(v13, "Auto Upgrade Priority", 2, tbl.Emerald) tbl25.addModeSetControls(autoUpgradePriority, tbl33, fn4, fn46) tbl25.bind(autoUpgradePriority, tbl2, {{"dropdown", "Upgrade Mode", "UpgradeMode", {"Spend All", "By Priority", "Smart 25% Prio" } }, {"toggle", "Auto Upgrade Units", "AutoUpgrade" }, {"toggle", "Focus Farm (Upgrade Farm First)", "FocusFarm" }, {"toggle", "อัปเกรดยูนิตที่มีค่าสแตทต่ำก่อน", "LateSpareUpgrade" }, {"toggle", "Auto Activate Unit Skills", "AutoAbilities" }, {"toggle", "Auto Buff Rotation (บัพวนอัตโนมัติ)", "AutoBuffLoop", after = function (arg)
+        if arg and tbl32 and tbl32.ResetBuffLoopState then
+          pcall(tbl32.ResetBuffLoopState)
+          fn23("Auto Buff Rotation: เปิดใช้งาน (ทำงานอัตโนมัติในด่านทันที ไม่ต้องกดเริ่มฟาร์ม)", tbl.Emerald)
+        elseif not arg then
+          fn23("Auto Buff Rotation: ปิดใช้งาน", tbl.Muted)
+        end
+      end }, {"toggle", "Auto Sell Farms", "AutoSellFarm" }, {"stepper", "Sell Farms at Wave (0=Final Wave)", "SellFarmWave", 0, 50, 1, "" } })
     end do
       local v16 = fn36(v14, "Team Units (Click Card to Configure)", 1, tbl.AccentBright) fn43(v16, "Quick Priority (AI จัดลำดับทีม)", true, function ()
         local v17, v18 = tbl32.QuickPriorityAI()
@@ -16023,124 +16182,242 @@ end do
       end table.clear(tbl15) fn23("ล้างบันทึกกิจกรรมเรียบร้อยแล้ว", tbl.Muted)
     end) do
       local v21, v22 = fn32(Party, 1)
-      local v23 = fn36(v21, "Party Cluster & Matchmaker", 1, tbl.AccentBright) tbl25.bind(v23, tbl2, {{"toggle", "Enable Party Mode", "PartyEnabled", after = function (arg)
-        if not arg and tbl32 then
-          tbl32._lastPartyResp = nil tbl32._lastPartyAssign = nil
-          if workspace:FindFirstChild("_LOBBIES") ~= nil and tbl32.LeavePartyNow then
-            local partyCode = tbl2.PartyCode tbl32.LeavePartyNow() tbl2.PartyCode = partyCode fn9() refreshAllControls()
+      local partyCtrlCard = fn36(v21, "Party Control (ระบบปาร์ตี้ในเกม)", 1, tbl.AccentBright)
+      tbl25.bind(partyCtrlCard, tbl2, {
+        {"toggle", "Enable Party Mode (เปิดระบบปาร์ตี้)", "PartyEnabled", default = false, after = function (arg)
+          fn9()
+          refreshAllControls()
+        end },
+        {"dropdown", "Party Role (บทบาท)", "PartyRole", {"Auto (อัตโนมัติ)", "Host (หัวหน้า)", "Member (ลูกตี้)" }, default = "Auto (อัตโนมัติ)" },
+        {"toggle", "Auto Accept Invites (รับคำเชิญอัตโนมัติ)", "PartyAutoAccept", default = true },
+        {"toggle", "Member Follow Host at End (จบรอบรอกดตามหัวหน้า)", "PartyMemberFollowHost", default = true },
+        {"stepper", "Min Party Size to Start (รอคนครบก่อนลงด่าน)", "PartyMinSize", 1, 6, 1, " คน", default = 2 },
+        {"input", "Target Players (ชื่อเป้าหมาย คั่นด้วย ,)", "PartyTargetPlayers", "เช่น Alt1, Alt2 (ว่าง = รับทุกคน)", after = function (arg)
+          tbl2.PartyTargetPlayers = tostring(arg or "")
+          fn9()
+        end }
+      }, refreshAllControls)
+
+      fn43(partyCtrlCard, "Pick Player in Server to Invite (เลือกคนในเซิร์ฟ)", true, function ()
+        local listLabels = {}
+        local listPlayers = {}
+        local state = tbl32 and tbl32.GetNativePartyState and tbl32.GetNativePartyState() or {members = {} }
+        local inPartySet = {}
+        for _, m in ipairs(state.members or {}) do
+          inPartySet[m] = true
+        end
+        for _, plr in ipairs(players:GetPlayers()) do
+          if plr ~= localPlayer then
+            local isFriend = false
+            pcall(function() isFriend = localPlayer:IsFriendsWith(plr.UserId) == true end)
+            local tag = inPartySet[plr] and " [In Party]" or (isFriend and " [Friend]" or "")
+            local label = (plr.DisplayName ~= plr.Name)
+              and string.format("%s (@%s)%s", plr.Name, plr.DisplayName, tag)
+              or string.format("%s%s", plr.Name, tag)
+            table.insert(listLabels, label)
+            table.insert(listPlayers, plr)
           end
         end
-      end }, {"dropdown", "Party Join Mode", "PartyMode", {"Cluster Code", "Public Auto-Match" }, default = "Cluster Code" }, {"input", "Party Config Code", "PartyCode", "SKY-XXXXXX", after = function (arg)
-        local partyCode = tostring(arg or ""):upper():gsub("%s+", "") tbl2.PartyCode = partyCode
-        if partyCode ~= "" then
-          tbl2.PartyMode = "Cluster Code" tbl2.PartyEnabled = true fn9() refreshAllControls() task.spawn(function ()
-            if tbl32 and tbl32.ConnectPartyNow then
-              tbl32.ConnectPartyNow(true)
-            end
-          end)
+        if #listLabels == 0 then
+          pcall(fn21, "Party Invite", "ไม่มีผู้เล่นอื่นอยู่ในเซิร์ฟเวอร์นี้", tbl.Amber)
+          return
         end
-      end }, {"dropdown", "Target Party Mode", "PartyWantMode", {"Sky Portal", "Portal", "Dungeon", "Raid", "Summer Event", "Story / Infinite" }, default = "Sky Portal", after = function(m) tbl2.PartyWantMode = m fn9() if tbl32 and tbl32.ConnectPartyNow and tbl2.PartyEnabled then task.spawn(function() tbl32.ConnectPartyNow(true) end) end end }, {"toggle", "Auto Hub Server (Keep Party)", "PartyAutoHub", default = true } }, refreshAllControls) fn43(v23, "Connect / Sync Party Now", true, function ()
-        task.spawn(function ()
-          if not (tbl32 and tbl32.ConnectPartyNow) then
+        fn40("Select Player to Invite", listLabels, 1, function (idx, chosenText)
+          local targetPlr = listPlayers[tonumber(idx)]
+          if not targetPlr then
+            local nameGuess = tostring(chosenText or ""):match("^([^%s]+)")
+            targetPlr = nameGuess and players:FindFirstChild(nameGuess) or nil
+          end
+          if not targetPlr then
             return
           end
-          local v24, v25 = tbl32.ConnectPartyNow(true) refreshAllControls()
-          if v24 and v24.joined then
-            local stats = type(v24.stats) == "table" and v24.stats or {} pcall(fn21, "Party Connected: " .. tostring(v24.partyCode or tbl2.PartyCode), string.format("ออนไลน์ %d ไอดี · ปาร์ตี้พร้อมใช้งาน", tonumber(stats.onlineCount) or 1, tonumber(stats.totalDoors) or 0), tbl.Emerald) fn23("Party: เชื่อมต่อห้องเรียบร้อยแล้ว" .. tostring(v24.partyCode or "-") .. " แล้ว", tbl.Emerald)
-          elseif v24 and v24.reason then
-            pcall(fn21, "Party Sync", "เชื่อมต่อไม่สำเร็จ: " .. tostring(v24.reason), tbl.Amber)
-          else
-            pcall(fn21, "Party Error", "เชื่อมต่อไม่สำเร็จ (ตรวจสอบเน็ตหรือโค้ด)" .. tostring(v25 or "ตรวจสอบการเชื่อมต่อ") .. ")", tbl.Red)
-          end
-        end)
-      end) fn43(v23, "Leave Party Room", false, function ()
-        if tbl32 and tbl32.LeavePartyNow then
-          tbl32.LeavePartyNow()
-        else
-          tbl2.PartyEnabled = false tbl2.PartyCode = "" fn9() refreshAllControls()
-        end pcall(fn21, "Leave Party", "ออกจากห้องปาร์ตี้เรียบร้อยแล้ว", tbl.Amber)
-      end) fn43(v23, "Create Party Room (Get Code)", false, function ()
-        task.spawn(function ()
-          local createPartyFromScript, v24 = tbl32 and tbl32.CreatePartyFromScript and tbl32.CreatePartyFromScript({mode = tbl2.PartyWantMode, visibility = "private" })
-          if createPartyFromScript then
-            if type(setclipboard) == "function" then
-              pcall(setclipboard, createPartyFromScript)
-            end refreshAllControls() pcall(fn21, "Party Created: " .. createPartyFromScript, "สร้างห้องปาร์ตี้สำเร็จ รหัสห้อง: " .. createPartyFromScript .. " แล้ว!", tbl.Emerald) fn23("Party: สร้างห้องใหม่สำเร็จ" .. createPartyFromScript, tbl.Emerald)
-          else
-            pcall(fn21, "Party Error", "ไม่สามารถสร้างห้องปาร์ตี้ได้" .. tostring(v24 or "ตรวจสอบการเชื่อมต่อ") .. ")", tbl.Red)
-          end
-        end)
-      end) fn43(v23, "Browse Public Party Board", false, function ()
-        task.spawn(function ()
-          local fetchPartyBoard, v24 = tbl32 and tbl32.FetchPartyBoard and tbl32.FetchPartyBoard(tbl2.PartyWantMode)
-          if type(fetchPartyBoard) ~= "table" or #fetchPartyBoard == 0 then
-            local str3 = v24 and ("โหลดบอร์ดปาร์ตี้ไม่สำเร็จ: " .. tostring(v24) .. ")") or ("ยังไม่มีห้องปาร์ตี้สำหรับโหมดนี้" .. tostring(tbl2.PartyWantMode)) pcall(fn21, "Party Board", str3, v24 and tbl.Red or tbl.Amber)
-            return
-          end
-          local tbl44 = {}
-          for i, v25 in ipairs(fetchPartyBoard) do
-            local stats = type(v25.stats) == "table" and v25.stats or {}
-            local str3 = tostring(v25.mode or "Sky Portal")
-            if str3 == "Sky Portal" or str3 == "Portal" then
-              table.insert(tbl44, string.format("%s | %s (%d online · %d doors · T%d)", tostring(v25.code), tostring(v25.title or str3), tonumber(stats.onlineCount) or 0, tonumber(stats.totalDoors) or 0, tonumber(stats.maxTier) or 0))
-            else
-              table.insert(tbl44, string.format("%s | %s (%d online · %s)", tostring(v25.code), tostring(v25.title or str3), tonumber(stats.onlineCount) or 0, str3))
+          local curRaw = tostring(tbl2.PartyTargetPlayers or "")
+          local alreadyListed = false
+          for tok in curRaw:gmatch("[^,%s;]+") do
+            if tok:lower() == targetPlr.Name:lower() then
+              alreadyListed = true
+              break
             end
-          end fn40(fn25("Browse Public Party Board"), tbl44, 1, function (arg, arg2)
-            local match = tostring(arg2):match("^([A-Z0-9%-]+)")
-            if match then
-              tbl2.PartyCode = match tbl2.PartyMode = "Cluster Code" tbl2.PartyEnabled = true fn9() refreshAllControls()
-              if tbl32 and tbl32.ConnectPartyNow then
-                tbl32.ConnectPartyNow(true)
-              end pcall(fn21, "Party Selected", "เชื่อมต่อโค้ด " .. match .. " แล้ว!", tbl.Emerald)
-            end
+          end
+          if not alreadyListed then
+            tbl2.PartyTargetPlayers = (curRaw:gsub("%s+$", "") == "") and targetPlr.Name or (curRaw:gsub("[,%s]+$", "") .. ", " .. targetPlr.Name)
+            fn9()
+            refreshAllControls()
+          end
+          task.spawn(function ()
+            local ok, msg = tbl32.InvitePlayerToParty(targetPlr)
+            pcall(fn21, "Party Invite", ok and ("ส่งคำเชิญไปที่ " .. targetPlr.Name .. " แล้ว!") or ("เชิญไม่สำเร็จ: " .. tostring(msg)), ok and tbl.Emerald or tbl.Amber)
           end)
         end)
       end)
-      local skyPortalTeamAudit = fn36(v22, "Sky Portal Team Audit", 1, tbl.Emerald)
-      local TextLabel7 = fn12("TextLabel", {Size = UDim2.new(1, 0, 0, 108), BackgroundColor3 = tbl.Bg, Font = Enum.Font.GothamMedium, TextSize = 11.5, TextColor3 = tbl.Text, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, Text = "กดปุ่มด้านล่างเพื่อเชื่อมต่อหรือสร้างห้อง", LayoutOrder = skyPortalTeamAudit[2]() }, skyPortalTeamAudit[1]) fn13(TextLabel7, 8) fn14(TextLabel7, tbl.Border, 0.55, 1) fn15(TextLabel7, 10, 8, 10, 8)
-      local function fn56()
-        if not (tbl32 and tbl32.AuditPartyTeam) then
+
+      fn43(partyCtrlCard, "Invite Target Players Now (เชิญตามรายชื่อ)", false, function ()
+        task.spawn(function ()
+          local cnt, msg = tbl32.InviteListedPartyPlayers(false)
+          pcall(fn21, "Party Invite", tostring(msg or ""), cnt > 0 and tbl.Emerald or tbl.Amber)
+        end)
+      end)
+
+      fn43(partyCtrlCard, "Invite All Friends in Server (เชิญเพื่อนทุกคน)", false, function ()
+        task.spawn(function ()
+          local cnt, total, msg = tbl32.InviteAllFriendsInServer()
+          pcall(fn21, "Invite Friends", tostring(msg or ""), cnt > 0 and tbl.Emerald or tbl.Amber)
+        end)
+      end)
+
+      fn43(partyCtrlCard, "Accept Pending Invites Now (กดรับคำเชิญ)", false, function ()
+        task.spawn(function ()
+          local cnt = tbl32.AcceptPendingPartyInvites()
+          pcall(fn21, "Accept Invites", cnt > 0 and ("รับคำเชิญแล้ว " .. tostring(cnt) .. " รายการ") or "ยังไม่มีคำเชิญที่รอรับ", cnt > 0 and tbl.Emerald or tbl.Amber)
+        end)
+      end)
+
+      fn43(partyCtrlCard, "Leave Party Now (ออกจากปาร์ตี้)", false, function ()
+        task.spawn(function ()
+          tbl32.LeavePartyNow()
+          pcall(fn21, "Leave Party", "ออกจากปาร์ตี้เรียบร้อยแล้ว", tbl.Amber)
+        end)
+      end)
+
+      local hubCard = fn36(v22, "AA Hub Server (รวมเซิร์ฟเวอร์ส่วนตัว)", 1, tbl.Aurora)
+      tbl25.bind(hubCard, tbl2, {
+        {"input", "Target Hub ID (รหัสห้อง Hub)", "PartyHubId", "วางรหัส Hub ID ที่นี่", after = function (arg)
+          tbl2.PartyHubId = tostring(arg or ""):gsub("%s+", "")
+          fn9()
+        end },
+        {"toggle", "Auto Join Hub ID in Lobby (วาร์ปเข้า Hub อัตโนมัติ)", "PartyAutoHub", default = false }
+      }, refreshAllControls)
+
+      fn43(hubCard, "Create & Copy My Hub Server (สร้างห้อง Hub)", true, function ()
+        task.spawn(function ()
+          local code = tbl32.CreateAndCopyHubServer()
+          refreshAllControls()
+          if code ~= "" then
+            pcall(fn21, "Hub Server Created", "รหัส Hub: " .. code .. " (คัดลอกแล้ว)", tbl.Emerald)
+          else
+            pcall(fn21, "Hub Server", "ส่งคำสั่งสร้างห้อง Hub แล้ว (ดูรหัสที่มุมจอเกม)", tbl.Aurora)
+          end
+        end)
+      end)
+
+      fn43(hubCard, "Join Target Hub Server Now (วาร์ปเข้าห้องตาม ID)", false, function ()
+        task.spawn(function ()
+          local ok, res = tbl32.JoinHubIdNow(tbl2.PartyHubId)
+          if not ok then
+            pcall(fn21, "Join Hub Fail", tostring(res == "missing_hub_id" and "กรุณาใส่ Target Hub ID ก่อน" or res), tbl.Red)
+          else
+            pcall(fn21, "Joining Hub", "กำลังวาร์ปไปที่ Hub ID: " .. tostring(tbl2.PartyHubId), tbl.AccentBright)
+          end
+        end)
+      end)
+
+      fn43(hubCard, "Copy Active / Target Hub ID (คัดลอกรหัส)", false, function ()
+        local curId = (tbl32 and tbl32._partyHubId and tbl32._partyHubId()) or ""
+        local useId = (curId ~= "") and curId or tostring(tbl2.PartyHubId or "")
+        if useId == "" then
+          pcall(fn21, "Copy Hub ID", "ยังไม่มี Hub ID (กด Create Hub หรือกรอก ID)", tbl.Amber)
           return
         end
-        local lastPartyRules = tbl32._lastPartyRules or {}
-        local v24 = tbl32.AuditPartyTeam(lastPartyRules)
-        local str3 = tostring(lastPartyRules.mode or tbl2.PartyWantMode or "Sky Portal")
-        local flag = (str3 == "Sky Portal" or str3 == "Portal")
-        local flag2 = (lastPartyRules.requireFullSlots ~= false)
-        local flag3 = (lastPartyRules.requireEvoCombat ~= false)
-        local n2 = tonumber(lastPartyRules.minCombatLv) or 90
-        local n3 = tonumber(lastPartyRules.minAirUnits) or ((str3 == "Sky Portal") and 2 or 0)
-        local tbl44 = {(((not flag2) or (v24.slotsFilled or 0) >= 6) and "[OK] " or "[X] ") .. "1. ทีมครบ 6 ช่อง: " .. tostring(v24.slotsFilled or 0) .. "/6" .. (not flag2 and " (ไม่บังคับ)" or ""), (((not flag3 or v24.combatAllEvo) and (v24.minCombatLv or 0) >= n2) and "[OK] " or "[X] ") .. "2. ตัวตี" .. (flag3 and " Evo+" or " Lv.") .. tostring(n2) .. ": " .. (v24.combatAllEvo and "Evo" or "Not Evo") .. " (Min " .. tostring(v24.minCombatLv or 0) .. ")" }
-        if n3 > 0 then
-          table.insert(tbl44, ((v24.airCount or 0) >= n3 and "[OK] " or "[X] ") .. "3. ตัวตีบินสูง: " .. tostring(v24.airCount or 0) .. "/" .. tostring(n3))
+        if type(setclipboard) == "function" then
+          pcall(setclipboard, useId)
         end
-        if flag then
-          local scanPartyPortals = tbl32.ScanPartyPortals and tbl32.ScanPartyPortals(lastPartyRules) or {eligibleCount = 0, maxTier = 0 } table.insert(tbl44, string.format("%s T%d-%d: %d ใบ (Max T%d)%s", str3, tonumber(lastPartyRules.minTier) or 1, tonumber(lastPartyRules.maxTier) or 15, tonumber(scanPartyPortals.eligibleCount) or 0, tonumber(scanPartyPortals.maxTier) or 0, (str3 == "Sky Portal" and scanPartyPortals.hasSecret) and " [Secret!]" or ""))
-        else
-          table.insert(tbl44, "โหมดตี้: " .. str3 .. " (ไม่ใช้ประตู)")
-        end TextLabel7.Text = table.concat(tbl44, "\010") TextLabel7.TextColor3 = v24.pass and tbl.Emerald or tbl.Amber
-      end fn43(skyPortalTeamAudit, "Re-Check Audit & Portals", true, fn56)
-      local v24 = fn36(v22, "Live Party Status & Squad", 2, tbl.Accent)
-      local TextLabel8 = fn12("TextLabel", {Size = UDim2.new(1, 0, 0, 84), BackgroundColor3 = tbl.Bg, Font = Enum.Font.GothamMedium, TextSize = 11.5, TextColor3 = tbl.Muted, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, Text = "ยังไม่ได้เชื่อมต่อปาร์ตี้ กรุณาใส่โค้ดหรือค้นหาห้อง", LayoutOrder = v24[2]() }, v24[1]) fn13(TextLabel8, 8) fn14(TextLabel8, tbl.Border, 0.55, 1) fn15(TextLabel8, 10, 8, 10, 8) task.spawn(function ()
-        task.wait(1.5) pcall(fn56)
+        pcall(fn21, "Copied Hub ID", "คัดลอกรหัส: " .. useId, tbl.Emerald)
+      end)
+
+      local livePartyCard = fn36(v22, "Live In-Game Party Status (สถานะปาร์ตี้)", 2, tbl.Emerald)
+      local TextLabel8 = fn12("TextLabel", {
+        Size = UDim2.new(1, 0, 0, 128),
+        BackgroundColor3 = tbl.Bg,
+        Font = Enum.Font.GothamMedium,
+        TextSize = 11.5,
+        TextColor3 = tbl.Muted,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextYAlignment = Enum.TextYAlignment.Top,
+        TextWrapped = true,
+        Text = "กำลังโหลดข้อมูลปาร์ตี้...",
+        LayoutOrder = livePartyCard[2]()
+      }, livePartyCard[1])
+      fn13(TextLabel8, 8)
+      fn14(TextLabel8, tbl.Border, 0.55, 1)
+      fn15(TextLabel8, 10, 8, 10, 8)
+
+      fn43(livePartyCard, "Invite Everyone in Server (เชิญทุกคนในเซิร์ฟ)", false, function ()
+        task.spawn(function ()
+          local cnt, msg = tbl32.InviteAllPlayersInServer()
+          pcall(fn21, "Invite Server", tostring(msg or ""), cnt > 0 and tbl.Emerald or tbl.Amber)
+        end)
+      end)
+
+      fn43(livePartyCard, "Kick Party Member (เตะสมาชิก)", false, function ()
+        local state = tbl32 and tbl32.GetNativePartyState and tbl32.GetNativePartyState() or nil
+        if not state or not state.inParty or not state.isOwner then
+          pcall(fn21, "Kick Member", "ต้องเป็นหัวหน้าปาร์ตี้ (Host) จึงจะเตะสมาชิกได้", tbl.Amber)
+          return
+        end
+        local kickLabels, kickTargets = {}, {}
+        for _, plr in ipairs(state.members or {}) do
+          if plr ~= localPlayer then
+            table.insert(kickLabels, plr.Name)
+            table.insert(kickTargets, plr)
+          end
+        end
+        if #kickLabels == 0 then
+          pcall(fn21, "Kick Member", "ไม่มีสมาชิกคนอื่นในปาร์ตี้", tbl.Amber)
+          return
+        end
+        fn40("Kick Party Member", kickLabels, 1, function (idx)
+          local target = kickTargets[tonumber(idx)]
+          if target then
+            task.spawn(function ()
+              local ok = tbl32.KickPartyMember(target)
+              pcall(fn21, "Kick Member", ok and ("เตะ " .. target.Name .. " แล้ว") or "เตะไม่สำเร็จ", ok and tbl.Amber or tbl.Red)
+            end)
+          end
+        end)
+      end)
+
+      local function _refreshLivePartyCard()
+        if not (tbl32 and tbl32.GetNativePartyState) then return end
+        local st = tbl32.GetNativePartyState()
+        local roleMode = tostring(tbl2.PartyRole or "Auto (อัตโนมัติ)")
+        local effRole = tbl32.GetPartyRoleEffective and tbl32.GetPartyRoleEffective(st) or "host"
+        local memTexts = {}
+        for _, plr in ipairs(st.members or {}) do
+          local suffix = ""
+          if st.ownerPlayer == plr then
+            suffix = " [Host]"
+          elseif plr == localPlayer then
+            suffix = " (You)"
+          end
+          table.insert(memTexts, plr.Name .. suffix)
+        end
+        local invTexts = {}
+        for _, sender in ipairs(st.incomingInvites or {}) do
+          table.insert(invTexts, sender.Name)
+        end
+        local minSz = math.clamp(math.floor(tonumber(tbl2.PartyMinSize) or 2), 1, st.maxSize or 6)
+        local statusHeader = st.inParty
+          and string.format("สถานะ: อยู่ในปาร์ตี้ (%s | %d/%d คน | Min Start: %d)", st.isOwner and "คุณเป็น Host" or "คุณเป็น Member", st.memberCount, st.maxSize or 6, minSz)
+          or string.format("สถานะ: ยังไม่อยู่ในปาร์ตี้ (Role: %s -> %s)", roleMode, effRole == "host" and "Host" or "Member")
+        local lines = {
+          statusHeader,
+          "สมาชิก: " .. (#memTexts > 0 and table.concat(memTexts, ", ") or (localPlayer and localPlayer.Name or "-")),
+          "คำเชิญเข้า (" .. tostring(#invTexts) .. "): " .. (#invTexts > 0 and table.concat(invTexts, ", ") or "ไม่มี"),
+          "Hub ปัจจุบัน: " .. (st.hubId ~= "" and st.hubId or "Public / Normal Server"),
+          "Auto-Accept: " .. (tbl2.PartyAutoAccept and "ON" or "OFF") .. " | Party Mode: " .. (tbl2.PartyEnabled and "ON" or "OFF")
+        }
+        TextLabel8.Text = table.concat(lines, "\n")
+        TextLabel8.TextColor3 = st.inParty and tbl.Emerald or (tbl2.PartyEnabled and tbl.Amber or tbl.Muted)
+      end
+
+      task.spawn(function ()
+        task.wait(0.8)
+        pcall(_refreshLivePartyCard)
         while ScreenGui and ScreenGui.Parent do
           if Party.Visible then
-            pcall(fn56)
-            local lastPartyResp = tbl32 and tbl32._lastPartyResp
-            if type(lastPartyResp) == "table" and lastPartyResp.joined and type(lastPartyResp.assignment) == "table" then
-              local assignment = lastPartyResp.assignment
-              local stats = lastPartyResp.stats or {}
-              local str3 = tostring((lastPartyResp.rules and lastPartyResp.rules.mode) or tbl2.PartyWantMode or "Sky Portal")
-              local flag = (str3 == "Sky Portal" or str3 == "Portal") TextLabel8.Text = string.format("เชื่อมต่อแล้ว: %s (สมาชิก %d คน)", tostring(lastPartyResp.partyCode or "-"), tostring(assignment.assignedSquad or "-"), tonumber(assignment.squadMemberCount) or 0, tonumber(stats.onlineCount) or 0, flag and (assignment.isOpener and "คนเปิดประตู (Opener)" or "ลูกตี้ (Member)") or "สมาชิกปาร์ตี้", assignment.isHubHost and " + Hub Host" or "", tostring(assignment.assignedHubId ~= "" and assignment.assignedHubId or "Public/Sync"), flag and string.format("Pod เป้าหมาย: %s · ประตูมิติ", tostring(assignment.targetPodName ~= "" and assignment.targetPodName or "-"), tonumber(stats.totalDoors) or 0) or ("โหมดทีม: " .. str3 .. " (ไม่ใช้ประตู)")) TextLabel8.TextColor3 = assignment.auditPass and tbl.AccentBright or tbl.Amber
-            elseif tbl32 and tbl32._lastPartyErr then
-              TextLabel8.Text = "เชื่อมต่อไม่ได้: " .. tostring(tbl32._lastPartyErr) .. "\r\nกรุณาตรวจสอบโค้ดหรือการเชื่อมต่อ" TextLabel8.TextColor3 = tbl.Red
-            elseif tostring(tbl2.PartyCode or "") ~= "" then
-              TextLabel8.Text = "โค้ดที่ตั้งไว้: " .. tostring(tbl2.PartyCode) .. "\r\nกด 'เชื่อมต่อ / ซิงค์ปาร์ตี้' เพื่อเริ่มค้นหา" TextLabel8.TextColor3 = tbl.Text
-            else
-              TextLabel8.Text = "ยังไม่ได้เชื่อมต่อปาร์ตี้ กรุณาใส่โค้ดหรือค้นหาห้อง" TextLabel8.TextColor3 = tbl.Muted
-            end
-          end task.wait(2.5)
+            pcall(_refreshLivePartyCard)
+          end
+          task.wait(1.2)
         end
       end)
     end do
@@ -16191,7 +16468,10 @@ end do
         pcall(function()
           local Loader = require(game.ReplicatedStorage.src.Loader)
           local epClient = Loader.load_client_service(nil, "EndpointsClient")
-          local sess = (epClient and epClient.session) or (loadClientService and loadClientService.session)
+          local stClient = Loader.load_client_service(nil, "StatsServiceClient")
+          local sess = (stClient and stClient.session and stClient.session.collection and stClient.session)
+            or (epClient and epClient.session and epClient.session.collection and epClient.session)
+            or (loadClientService and loadClientService.session)
           local coll = sess and sess.collection
           local prof = (coll and coll.collection_profile_data) or (sess and sess.profile_data and sess.profile_data.collection) or coll
           if prof then
@@ -16199,14 +16479,14 @@ end do
             equipped = prof.equipped_units or {}
           end
         end)
-        if not next(equipped) then
+        if not next(owned) or not next(equipped) then
           pcall(function()
             local v9 = fn60()
             local coll = v9 and v9.collection
             local prof = (coll and coll.collection_profile_data) or coll
             if prof then
-              owned = prof.owned_units or owned
-              equipped = prof.equipped_units or equipped
+              if not next(owned) then owned = prof.owned_units or owned end
+              if not next(equipped) then equipped = prof.equipped_units or equipped end
             end
           end)
         end
@@ -16272,6 +16552,8 @@ end do
           StatusBadge.TextColor3 = tbl.Danger
         elseif MacroState.Status == "PLAYING" then
           StatusBadge.TextColor3 = tbl.Emerald
+        elseif MacroState.Status == "LOADING" then
+          StatusBadge.TextColor3 = tbl.Amber
         elseif MacroState.Status == "COMPLETED" then
           StatusBadge.TextColor3 = tbl.AccentBright
         else
@@ -16685,6 +16967,7 @@ end do
       end
 
       local function stopPlayback()
+        tbl32._macroCompletedMatchKey = nil
         if MacroState.ActivePlayback then
           MacroState.ActivePlayback.stopped = true
           MacroState.ActivePlayback = nil
@@ -16694,6 +16977,31 @@ end do
           fn23("หยุดเล่นมาโครแล้ว", tbl.Amber)
         end
       end
+
+      local function isMatchFullyLoaded()
+        if not game:IsLoaded() then return false end
+        if workspace:FindFirstChild("_LOBBIES") ~= nil then return false end
+        if not workspace:FindFirstChild("_initial_client_ready") then return false end
+        if not workspace:FindFirstChild("_MAP_CONFIG") then return false end
+        if not workspace:FindFirstChild("_UNITS") then return false end
+        local char = localPlayer and localPlayer.Character
+        if not char or not char:FindFirstChild("HumanoidRootPart") then return false end
+        if not (localPlayer and localPlayer:FindFirstChild("_stats")) then return false end
+        local pgui = localPlayer:FindFirstChild("PlayerGui")
+        if not pgui or not pgui:FindFirstChild("spawn_units") then return false end
+        local ld = pgui:FindFirstChild("Loading")
+        if ld and ld:IsA("ScreenGui") and ld.Enabled then return false end
+        local tr = pgui:FindFirstChild("TransitionUI")
+        if tr then
+          for _, c in ipairs(tr:GetChildren()) do
+            if c:IsA("GuiObject") then return false end
+          end
+        end
+        local _, eq = getCollectionData()
+        if type(eq) ~= "table" or not next(eq) then return false end
+        return true
+      end
+      tbl32.IsMatchFullyLoaded = isMatchFullyLoaded
 
       local function startPlayback(forceStart)
         if MacroState.ActivePlayback then
@@ -16732,46 +17040,106 @@ end do
           name = target,
           actions = actions,
           tagToModel = {},
+          claimedModels = {},
           stopped = false
         }
+        tbl32._macroCompletedMatchKey = nil
         MacroState.ActivePlayback = playState
-        MacroState.Status = "PLAYING"
+        MacroState.Status = "LOADING"
         MacroState.StepIndex = 0
         MacroState.TotalSteps = #actions
         MacroState.ElapsedSeconds = 0
-        MacroState.LiveDetail = "เริ่มเล่นมาโคร: " .. target
+        MacroState.LiveDetail = "รอเกมโหลดเสร็จสมบูรณ์ก่อนเริ่มมาโคร..."
         updateStatusUI()
-        fn23("เริ่มเล่นมาโคร: " .. target, tbl.Emerald)
 
-        local playStart = os.clock()
         task.spawn(function()
-          while MacroState.ActivePlayback == playState and not playState.stopped do
-            MacroState.ElapsedSeconds = math.floor(os.clock() - playStart)
-            updateStatusUI()
-            task.wait(1)
+          -- Ensure match is 100% loaded before beginning macro actions
+          if not isMatchFullyLoaded() then
+            fn23("มาโคร: รอเกมโหลดแมพและตัวละครให้เสร็จก่อน...", tbl.Amber)
+            local waitLimit = os.clock() + 45
+            while not playState.stopped and os.clock() < waitLimit do
+              if isMatchFullyLoaded() then break end
+              task.wait(0.3)
+            end
           end
-        end)
+          if playState.stopped then return end
+          task.wait(0.8)
+          if playState.stopped then return end
 
-        task.spawn(function()
+          MacroState.Status = "PLAYING"
+          MacroState.LiveDetail = "เริ่มเล่นมาโคร: " .. target
+          updateStatusUI()
+          fn23("เริ่มเล่นมาโคร: " .. target, tbl.Emerald)
+
+          local playStart = os.clock()
+          task.spawn(function()
+            while MacroState.ActivePlayback == playState and not playState.stopped do
+              MacroState.ElapsedSeconds = math.floor(os.clock() - playStart)
+              updateStatusUI()
+              task.wait(1)
+            end
+          end)
+
           local wasAutoPlace = tbl2.AutoPlace
           local wasAutoUpgrade = tbl2.AutoUpgrade
           tbl2.AutoPlace = false
           tbl2.AutoUpgrade = false
           playState.tagPositions = {}
+
+          local function normU(u)
+            return tostring(u or ""):gsub("[{}]", ""):lower()
+          end
+
           local ownedUnits, equippedUnits = getCollectionData()
           local unitIdToUuid = {}
           local slotToUuid = {}
+          local slotToUnitId = {}
+          local equippedNormToUuid = {}
           for slot = 1, 6 do
             local uUuid = equippedUnits[tostring(slot)] or equippedUnits[slot]
             if uUuid then
               slotToUuid[slot] = uUuid
+              equippedNormToUuid[normU(uUuid)] = uUuid
               local cleanU = tostring(uUuid):gsub("[{}]", "")
               local uObj = ownedUnits[uUuid] or ownedUnits[cleanU] or ownedUnits["{" .. cleanU .. "}"]
               local uid = uObj and (uObj.unit_id or uObj.id)
               if uid then
-                unitIdToUuid[tostring(uid)] = uUuid
+                slotToUnitId[slot] = tostring(uid)
+                if not unitIdToUuid[tostring(uid)] then
+                  unitIdToUuid[tostring(uid)] = uUuid
+                end
               end
             end
+          end
+
+          local function findClosestUnclaimedModel(uFolder, targetPos, maxDist, wantUnitId)
+            if not uFolder or not targetPos then return nil end
+            local bestM = nil
+            local bestD = maxDist or 3.0
+            for _, m in ipairs(uFolder:GetChildren()) do
+              if m:IsA("Model") and not playState.claimedModels[m] and isMyUnit(m) then
+                local pos = m:GetPivot().Position
+                if math.abs(pos.Y - targetPos.Y) <= 12 then
+                  local dx = pos.X - targetPos.X
+                  local dz = pos.Z - targetPos.Z
+                  local d2 = math.sqrt(dx * dx + dz * dz)
+                  if d2 <= bestD then
+                    local uidMatch = true
+                    if wantUnitId and wantUnitId ~= "" and type(unitBaseId) == "function" then
+                      local mid = unitBaseId(m)
+                      if mid and mid ~= "" and tostring(mid):lower() ~= tostring(wantUnitId):lower() then
+                        uidMatch = false
+                      end
+                    end
+                    if uidMatch then
+                      bestD = d2
+                      bestM = m
+                    end
+                  end
+                end
+              end
+            end
+            return bestM
           end
 
           local lastActionT = 0
@@ -16781,15 +17149,15 @@ end do
             MacroState.LiveDetail = string.format("[%d/%d] %s (Wave %d)", idx, #actions, tostring(act.type), tonumber(act.wave) or 1)
             updateStatusUI()
 
-            -- 1. Wait for Wave if action wave is higher than current
+            -- 1. Wait for Wave if action wave >= 1 and current wave is behind
             local actWave = tonumber(act.wave) or 0
-            if actWave > 1 then
+            if actWave >= 1 then
               while not playState.stopped do
                 local curWave = workspace:FindFirstChild("_wave_num") and tonumber(workspace._wave_num.Value) or 0
                 if curWave >= actWave then break end
                 MacroState.LiveDetail = string.format("[%d/%d] รอ Wave %d (ปัจจุบัน %d)", idx, #actions, actWave, curWave)
                 updateStatusUI()
-                task.wait(0.5)
+                task.wait(0.35)
               end
             end
             if playState.stopped then break end
@@ -16812,21 +17180,17 @@ end do
             -- 3. Execute Action
             if act.type == "place" and act.cf then
               local cf = CFrame.new(unpack(act.cf))
-              local uuid = (act.unitId and unitIdToUuid[act.unitId]) or (act.slot and slotToUuid[act.slot]) or act.uuid
+              local uuid = (act.uuid and equippedNormToUuid[normU(act.uuid)])
+                or (act.slot and slotToUuid[act.slot] and (not act.unitId or slotToUnitId[act.slot] == act.unitId) and slotToUuid[act.slot])
+                or (act.unitId and unitIdToUuid[act.unitId])
+                or (act.slot and slotToUuid[act.slot])
+                or act.uuid
               local targetPos = cf.Position
               playState.tagPositions[act.tag] = targetPos
               local uFolder = workspace:FindFirstChild("_UNITS")
 
-              -- Check if unit is already at target position
-              local placedModel = nil
-              if uFolder then
-                for _, m in ipairs(uFolder:GetChildren()) do
-                  if m:IsA("Model") and isMyUnit(m) and isNear2D(m:GetPivot().Position, targetPos, 4.5, 12) then
-                    placedModel = m
-                    break
-                  end
-                end
-              end
+              -- Check ONLY with tight 1.5-stud unclaimed match so nearby units (e.g. 2.5 studs) are NEVER skipped
+              local placedModel = findClosestUnclaimedModel(uFolder, targetPos, 1.5, act.unitId)
 
               if not placedModel then
                 local placeTries = 0
@@ -16835,25 +17199,18 @@ end do
                   local curMoney = fn58 and fn58() or 0
                   callEndpoint("spawn_unit", uuid, cf)
 
-                  -- Check if model appeared in workspace
-                  task.wait(0.35)
-                  if uFolder then
-                    for _, m in ipairs(uFolder:GetChildren()) do
-                      if m:IsA("Model") and isMyUnit(m) and isNear2D(m:GetPivot().Position, targetPos, 4.5, 12) then
-                        placedModel = m
-                        break
-                      end
-                    end
-                  end
+                  task.wait(0.32)
+                  placedModel = findClosestUnclaimedModel(uFolder, targetPos, 3.0, act.unitId)
                   if placedModel then break end
 
                   MacroState.LiveDetail = string.format("[%d/%d] รอเงินวาง %s (เงิน: %d)", idx, #actions, tostring(act.unitId or act.tag), math.floor(curMoney))
                   updateStatusUI()
-                  task.wait(0.35)
+                  task.wait(0.32)
                 end
               end
 
               if placedModel then
+                playState.claimedModels[placedModel] = true
                 playState.tagToModel[act.tag] = placedModel
                 MacroState.LiveDetail = string.format("[%d/%d] วางยูนิตสำเร็จ: %s", idx, #actions, tostring(act.unitId or act.tag))
                 updateStatusUI()
@@ -17027,7 +17384,11 @@ end do
             MacroState.LastDuration = math.floor(os.clock() - playStart)
             MacroState.LiveDetail = string.format("เล่นมาโครเสร็จสิ้น: %s (%d steps ใน %d วินาที)", target, #actions, MacroState.LastDuration)
             updateStatusUI()
+            tbl32._macroCompletedMatchKey = tostring(game.JobId) .. ":" .. tostring(tbl32._roundSeq or 1)
             fn23("เล่นมาโครเสร็จสมบูรณ์!", tbl.Emerald)
+            if tbl2.UpgradeAfterMacro == true then
+              fn23("Upgrade After Macro: เริ่มอัปเกรดยูนิตทั้งหมดอัตโนมัติ", tbl.Emerald)
+            end
           end
           MacroState.ActivePlayback = nil
           tbl2.AutoPlace = wasAutoPlace
@@ -17047,7 +17408,7 @@ end do
           return
         end
         local ok, data = pcall(function() return HttpService:JSONDecode(readfile(path)) end)
-        if not ok or type(data) ~= "table" or type(data.units) ~= "table" then
+        if not ok or type(data) ~= "table" or (type(data.units) ~= "table" and type(data.actions) ~= "table") then
           fn23("ไฟล์มาโครไม่ถูกต้อง", tbl.Danger)
           return
         end
@@ -17055,26 +17416,160 @@ end do
           fn23("⚠️ สามารถจัดตัวละครได้เฉพาะตอนอยู่ในล็อบบี้เท่านั้น", tbl.Amber)
           return
         end
-        local ownedUnits, _ = getCollectionData()
-        fn23(string.format("กำลังจัดตัวตามมาโคร %s...", target), tbl.Frost)
-        pcall(callEndpoint, "unequip_all")
-        task.wait(0.35)
-        local count = 0
-        for _, u in ipairs(data.units) do
+
+        local function normUuid(u)
+          return tostring(u or ""):gsub("[{}]", ""):lower()
+        end
+
+        -- Build ordered list of desired macro units from data.units + any extra placed units in data.actions
+        local desiredUnits = {}
+        local seenSlot = {}
+        if type(data.units) == "table" then
+          local sorted = {}
+          for _, u in ipairs(data.units) do
+            if type(u) == "table" then table.insert(sorted, u) end
+          end
+          table.sort(sorted, function(a, b) return (tonumber(a.slot) or 99) < (tonumber(b.slot) or 99) end)
+          for _, u in ipairs(sorted) do
+            table.insert(desiredUnits, u)
+            if tonumber(u.slot) then seenSlot[tonumber(u.slot)] = true end
+          end
+        end
+        if type(data.actions) == "table" and #desiredUnits < 6 then
+          local seenActUuid = {}
+          for _, u in ipairs(desiredUnits) do
+            if u.uuid then seenActUuid[normUuid(u.uuid)] = true end
+          end
+          for _, act in ipairs(data.actions) do
+            if type(act) == "table" and act.type == "place" then
+              local nu = normUuid(act.uuid)
+              local sNum = tonumber(act.slot)
+              if (sNum and not seenSlot[sNum]) or (nu ~= "" and not seenActUuid[nu] and #desiredUnits < 6) then
+                table.insert(desiredUnits, {slot = sNum or (#desiredUnits + 1), unitId = act.unitId, uuid = act.uuid, name = act.unitId})
+                if sNum then seenSlot[sNum] = true end
+                if nu ~= "" then seenActUuid[nu] = true end
+              end
+            end
+          end
+        end
+        if #desiredUnits == 0 then
+          fn23("ไม่พบข้อมูลตัวละครในไฟล์มาโครนี้", tbl.Amber)
+          return
+        end
+
+        local ownedUnits, equippedUnits = getCollectionData()
+        -- Map normalized UUID -> exact key in ownedUnits
+        local ownedByNorm = {}
+        for uuid, uData in pairs(ownedUnits) do
+          if type(uData) == "table" then
+            ownedByNorm[normUuid(uuid)] = uuid
+            if uData.uuid then
+              ownedByNorm[normUuid(uData.uuid)] = uuid
+            end
+          end
+        end
+
+        local usedUuids = {}
+        local resolvedList = {}
+        for idx, u in ipairs(desiredUnits) do
+          if #resolvedList >= 6 then break end
           local targetUuid = nil
-          for uuid, uData in pairs(ownedUnits) do
-            if type(uData) == "table" and (uData.unit_id == u.unitId or tostring(uData.id) == tostring(u.unitId) or tostring(uData.unit_id) == tostring(u.name)) then
-              targetUuid = uuid
-              break
+          -- 1. Try exact recorded UUID first
+          if u.uuid and tostring(u.uuid) ~= "" then
+            local exact = ownedByNorm[normUuid(u.uuid)]
+            if exact and not usedUuids[exact] then
+              targetUuid = exact
+            end
+          end
+          -- 2. Fallback to unitId / name, picking unused copy with highest XP
+          if not targetUuid then
+            local wantId = tostring(u.unitId or ""):lower()
+            local wantName = tostring(u.name or ""):lower()
+            local bestXp = -1
+            for uuid, uData in pairs(ownedUnits) do
+              if type(uData) == "table" and not usedUuids[uuid] then
+                local uid = tostring(uData.unit_id or ""):lower()
+                local did = tostring(uData.id or ""):lower()
+                if (wantId ~= "" and (uid == wantId or did == wantId)) or (wantName ~= "" and (uid == wantName or did == wantName)) then
+                  local xp = tonumber(uData.xp) or 0
+                  if xp > bestXp then
+                    bestXp = xp
+                    targetUuid = uuid
+                  end
+                end
+              end
             end
           end
           if targetUuid then
-            local eqOk = pcall(callEndpoint, "equip_unit", targetUuid)
-            if eqOk then count = count + 1 end
-            task.wait(0.2)
+            usedUuids[targetUuid] = true
+            table.insert(resolvedList, {slot = tonumber(u.slot) or idx, uuid = targetUuid, id = tostring(u.unitId or u.name or "unit")})
           end
         end
-        fn23(string.format("จัดตัวละครตามมาโครสำเร็จ (%d ตัว)", count), tbl.Emerald)
+
+        if #resolvedList == 0 then
+          fn23("ไม่พบตัวละครของมาโครนี้ในกระเป๋าของคุณ", tbl.Danger)
+          return
+        end
+
+        fn23(string.format("กำลังจัดตัวตามมาโคร %s (%d/%d ตัว)...", target, #resolvedList, #desiredUnits), tbl.Frost)
+
+        local function getEquippedNormSet()
+          local _, eq = getCollectionData()
+          local set = {}
+          local total = 0
+          for _, v in pairs(eq or {}) do
+            if type(v) == "string" and v ~= "" then
+              set[normUuid(v)] = v
+              total = total + 1
+            end
+          end
+          return set, total
+        end
+
+        -- Unequip all and wait for client collection to reflect empty slots
+        pcall(callEndpoint, "unequip_all")
+        for _ = 1, 12 do
+          task.wait(0.15)
+          local _, eqTotal = getEquippedNormSet()
+          if eqTotal == 0 then break end
+        end
+        local leftoverSet, leftoverTotal = getEquippedNormSet()
+        if leftoverTotal > 0 then
+          for _, eqUuid in pairs(leftoverSet) do
+            pcall(callEndpoint, "unequip_unit", eqUuid)
+            task.wait(0.15)
+          end
+          task.wait(0.25)
+        end
+
+        -- Equip each resolved unit with verification & retry
+        for pass = 1, 3 do
+          local eqSet = getEquippedNormSet()
+          local allDone = true
+          for _, item in ipairs(resolvedList) do
+            if not eqSet[normUuid(item.uuid)] then
+              allDone = false
+              pcall(callEndpoint, "equip_unit", item.uuid)
+              task.wait(0.32)
+            end
+          end
+          if allDone then break end
+          task.wait(0.3)
+        end
+
+        local finalSet = getEquippedNormSet()
+        local equippedCount = 0
+        for _, item in ipairs(resolvedList) do
+          if finalSet[normUuid(item.uuid)] then
+            equippedCount = equippedCount + 1
+          end
+        end
+
+        if equippedCount == #desiredUnits then
+          fn23(string.format("จัดตัวละครตามมาโครสำเร็จครบ (%d/%d ตัว)", equippedCount, #desiredUnits), tbl.Emerald)
+        else
+          fn23(string.format("จัดตัวละครได้ %d/%d ตัว (โปรดตรวจสอบว่ามีตัวละครครบในกระเป๋า)", equippedCount, #desiredUnits), tbl.Amber)
+        end
       end
 
       -- Card 1: Create New Macro
@@ -17109,9 +17604,11 @@ end do
         local curUnits = {}
         for slot = 1, 6 do
           local uUuid = equippedUnits[tostring(slot)] or equippedUnits[slot]
-          if uUuid and ownedUnits[uUuid] then
-            local u = ownedUnits[uUuid]
-            table.insert(curUnits, {slot = slot, unitId = u.unit_id, uuid = uUuid, name = tostring(u.unit_id)})
+          if uUuid then
+            local clean = tostring(uUuid):gsub("[{}]", "")
+            local u = ownedUnits[uUuid] or ownedUnits[clean] or ownedUnits["{" .. clean .. "}"]
+            local uid = (type(u) == "table" and (u.unit_id or u.id)) or ("unit_slot_" .. tostring(slot))
+            table.insert(curUnits, {slot = slot, unitId = tostring(uid), uuid = tostring(uUuid), name = tostring(uid)})
           end
         end
         local currentMap = "Match"
@@ -17147,6 +17644,7 @@ end do
       -- Expose to Engine
       tbl32.StartMacroPlayback = startPlayback
       tbl32.StopMacroPlayback = stopPlayback
+      tbl32.IsMacroPlaying = function() return MacroState.ActivePlayback ~= nil end
       tbl32.EquipMacroUnits = equipMacroUnits
       _G.__SH_MacroSelected = MacroState.SelectedMacro
 
@@ -17160,6 +17658,15 @@ end do
         fn23("โหมดฟาร์ม: " .. (tbl2.FarmPlacementMode == "Macro" and "รันตามมาโคร (Macro)" or "AI วางตัว (AI Auto-Place)"), tbl.Emerald)
       end, function()
         return (tbl2.FarmPlacementMode == "Macro") and farmModeChoices[2] or farmModeChoices[1]
+      end)
+
+      fn37(macroCtrlCard, "Upgrade After Macro (อัปเกรดหลังมาโครจบ)", tbl2.UpgradeAfterMacro == true, function(val)
+        tbl2.UpgradeAfterMacro = (val == true)
+        fn9()
+        refreshAllControls()
+        fn23("Upgrade After Macro: " .. (tbl2.UpgradeAfterMacro and "เปิดใช้งาน (อัปเกรดอัตโนมัติหลังมาโครจบ)" or "ปิดใช้งาน"), tbl2.UpgradeAfterMacro and tbl.Emerald or tbl.Muted)
+      end, function()
+        return tbl2.UpgradeAfterMacro == true
       end)
 
       local btnRecord = fn43(macroCtrlCard, "Record Macro (เริ่ม / หยุดอัด)", true, function()
