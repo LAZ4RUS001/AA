@@ -57,52 +57,69 @@ repeat
   task.wait(0.3)
 until (os.clock() - worldWaitStart > 25)
 
--- Once world is ready, instantly remove any leftover Loading screen
+-- Once world is ready, safely hide any leftover initial Loading screen without destroying its children
 if pgui then
   local loading = pgui:FindFirstChild("Loading")
-  if loading then
-    pcall(function() loading:Destroy() end)
+  if loading and loading:IsA("ScreenGui") then
+    pcall(function() loading.Enabled = false end)
   end
   local tr = pgui:FindFirstChild("TransitionUI")
-  if tr and tr:FindFirstChild("square") then
-    local sq = tr.square
-    if sq and sq:IsA("GuiObject") then
-      sq.BackgroundTransparency = 1
+  if tr then
+    for _, c in ipairs(tr:GetChildren()) do
+      if c:IsA("GuiObject") then
+        pcall(function() c:Destroy() end)
+      end
     end
   end
 end
 
--- Clean watchdog for any residual loading/transition screens & auto vote start in match
+-- Safe watchdog: never destroys active Loading mid-setup (which freezes Rematch TransitionUI),
+-- and clears TransitionUI / Loading only if genuinely stuck past timeout.
+local watchdogId = tostring(os.clock()) .. "_" .. tostring(math.random(1000, 9999))
+_G.__SH_WATCHDOG_ID = watchdogId
 task.spawn(function()
-  local function purgeScreen(child)
-    if not child then return end
-    if child.Name == "Loading" then
-      pcall(function() child:Destroy() end)
-    elseif child.Name == "TransitionUI" then
-      local sq = child:FindFirstChild("square")
-      if sq and sq:IsA("GuiObject") then
-        sq.BackgroundTransparency = 1
-      end
-    elseif child.Name == "VoteStart" then
-      pcall(function()
-        local ep = ReplicatedStorage:FindFirstChild("endpoints") and ReplicatedStorage.endpoints:FindFirstChild("client_to_server")
-        if ep and ep:FindFirstChild("vote_start") then
-          ep.vote_start:InvokeServer()
+  local trStuckSince = nil
+  local ldStuckSince = nil
+  local lastLoadingObj = nil
+  while _G.__SH_WATCHDOG_ID == watchdogId do
+    if pgui and pgui.Parent then
+      local tr = pgui:FindFirstChild("TransitionUI")
+      local hasActiveSquares = false
+      if tr then
+        for _, c in ipairs(tr:GetChildren()) do
+          if c:IsA("GuiObject") then
+            hasActiveSquares = true
+            break
+          end
         end
-      end)
-    end
-  end
-  if pgui then
-    purgeScreen(pgui:FindFirstChild("Loading"))
-    purgeScreen(pgui:FindFirstChild("TransitionUI"))
-    purgeScreen(pgui:FindFirstChild("VoteStart"))
-    pgui.ChildAdded:Connect(purgeScreen)
-  end
-  for i = 1, 60 do
-    if pgui then
-      purgeScreen(pgui:FindFirstChild("Loading"))
-      purgeScreen(pgui:FindFirstChild("TransitionUI"))
-      purgeScreen(pgui:FindFirstChild("VoteStart"))
+      end
+      if hasActiveSquares then
+        trStuckSince = trStuckSince or os.clock()
+        if (os.clock() - trStuckSince) >= 5 then
+          for _, c in ipairs(tr:GetChildren()) do
+            if c:IsA("GuiObject") then
+              pcall(function() c:Destroy() end)
+            end
+          end
+          trStuckSince = nil
+        end
+      else
+        trStuckSince = nil
+      end
+
+      local ld = pgui:FindFirstChild("Loading")
+      if ld and ld:IsA("ScreenGui") and ld.Enabled then
+        if ld ~= lastLoadingObj then
+          lastLoadingObj = ld
+          ldStuckSince = os.clock()
+        elseif ldStuckSince and (os.clock() - ldStuckSince) >= 15 then
+          pcall(function() ld.Enabled = false end)
+          ldStuckSince = nil
+        end
+      else
+        lastLoadingObj = nil
+        ldStuckSince = nil
+      end
     end
     task.wait(1)
   end
