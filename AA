@@ -1163,8 +1163,22 @@ local UIScale = fn12("UIScale", {Scale = math.clamp((tbl2.UiScale or 100) / 100,
 local TextButton2 = fn12("TextButton", {Position = UDim2.new(1, - 270, 0.5, - 14), Size = UDim2.fromOffset(28, 28), BackgroundColor3 = tbl.Control, BackgroundTransparency = 0.15, Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = tbl.Frost, Text = "-", AutoButtonColor = false, ZIndex = 7 }, Frame7) fn13(TextButton2, 7)
 local TextLabel5 = fn12("TextLabel", {Position = UDim2.new(1, - 240, 0.5, - 14), Size = UDim2.fromOffset(44, 28), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 11.5, TextColor3 = tbl.AccentBright, Text = tostring(math.clamp(math.floor((tbl2.UiScale or 100) + 0.5), 45, 135)) .. "%", ZIndex = 7 }, Frame7)
 local TextButton3 = fn12("TextButton", {Position = UDim2.new(1, - 194, 0.5, - 14), Size = UDim2.fromOffset(28, 28), BackgroundColor3 = tbl.Control, BackgroundTransparency = 0.15, Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = tbl.Frost, Text = "+", AutoButtonColor = false, ZIndex = 7 }, Frame7) fn13(TextButton3, 7)
+local function computeBalancedScale(vp)
+  local w = (vp and vp.X > 0) and vp.X or 1280
+  local h = (vp and vp.Y > 0) and vp.Y or 720
+  local fit = math.min((w * 0.86) / 1060, (h * 0.82) / 580)
+  return math.clamp(math.floor(fit * 100 + 0.5), 45, 135)
+end
+local userScaleOffset = 0
 local function fn28(arg, arg2)
-  local uiScale = math.clamp(math.floor(arg + 0.5), 45, 135) tbl2.UiScale = uiScale scale = uiScale / 100 UIScale.Scale = scale TextLabel5.Text = tostring(uiScale) .. "%"
+  local currentCamera = workspace.CurrentCamera
+  local viewportSize = currentCamera and currentCamera.ViewportSize or Vector2.new(1280, 720)
+  local maxFit = math.clamp(math.floor(math.min((viewportSize.X * 0.94) / 1060, (viewportSize.Y * 0.90) / 580) * 100), 45, 135)
+  local uiScale = math.clamp(math.floor(arg + 0.5), 45, math.max(45, math.min(135, maxFit)))
+  tbl2.UiScale = uiScale
+  scale = uiScale / 100
+  UIScale.Scale = scale
+  TextLabel5.Text = tostring(uiScale) .. "%"
   local n2 = 0
   for i = 1, #tbl13 do
     local v8 = tbl13[i]
@@ -1175,8 +1189,6 @@ local function fn28(arg, arg2)
   for i = n2 + 1, #tbl13 do
     tbl13[i] = nil
   end
-  local currentCamera = workspace.CurrentCamera
-  local viewportSize = currentCamera and currentCamera.ViewportSize or Vector2.new(1280, 720)
   local v8 = scale
   local n3, n4 = 1060 * v8, 580 * v8
   local n5 = (viewportSize.Y < 560) and 40 or 12
@@ -1186,19 +1198,36 @@ local function fn28(arg, arg2)
     fn9()
   end
 end do
-  local currentCamera = workspace.CurrentCamera
-  local viewportSize = currentCamera and currentCamera.ViewportSize or Vector2.new(1280, 720)
-  local uiScale = tbl2.UiScale or 100
-  if UserInputService.TouchEnabled or viewportSize.X < 1080 or viewportSize.Y < 600 then
-    local n2 = math.clamp(math.floor(math.min((viewportSize.X * 0.92) / 1060, (viewportSize.Y * 0.84) / 580) * 100), 45, 100)
-    if uiScale == 100 or uiScale > n2 then
-      uiScale = n2
+  local camConn = nil
+  local function applyResponsiveScale()
+    local currentCamera = workspace.CurrentCamera
+    local viewportSize = currentCamera and currentCamera.ViewportSize or Vector2.new(1280, 720)
+    local balanced = computeBalancedScale(viewportSize)
+    fn28(balanced + userScaleOffset, false)
+  end
+  local function bindCameraResize(cam)
+    if camConn then
+      pcall(function () camConn:Disconnect() end)
+      camConn = nil
     end
-  end fn28(uiScale, false)
+    if cam then
+      camConn = fn20(cam:GetPropertyChangedSignal("ViewportSize"):Connect(applyResponsiveScale))
+    end
+  end
+  bindCameraResize(workspace.CurrentCamera)
+  fn20(workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function ()
+    bindCameraResize(workspace.CurrentCamera)
+    applyResponsiveScale()
+  end))
+  applyResponsiveScale()
 end TextButton2.MouseButton1Click:Connect(function ()
-  fn28((tbl2.UiScale or 100) - 5, true)
+  local vp = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
+  userScaleOffset = math.clamp(userScaleOffset - 5, -50, 40)
+  fn28(computeBalancedScale(vp) + userScaleOffset, true)
 end) TextButton3.MouseButton1Click:Connect(function ()
-  fn28((tbl2.UiScale or 100) + 5, true)
+  local vp = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
+  userScaleOffset = math.clamp(userScaleOffset + 5, -50, 40)
+  fn28(computeBalancedScale(vp) + userScaleOffset, true)
 end)
 local TextButton4 = fn12("TextButton", {Position = UDim2.new(1, - 156, 0.5, - 14), Size = UDim2.fromOffset(46, 28), BackgroundColor3 = tbl.Control, BackgroundTransparency = 0.15, Font = Enum.Font.GothamBold, TextSize = 11.5, TextColor3 = tbl.AccentBright, Text = tbl2.Language == "TH" and "TH" or "EN", AutoButtonColor = false, ZIndex = 7 }, Frame7) fn13(TextButton4, 7) TextButton4.MouseButton1Click:Connect(function ()
   tbl2.Language = (tbl2.Language == "TH") and "EN" or "TH" TextButton4.Text = tbl2.Language fn27() refreshAllControls() fn9()
@@ -1212,7 +1241,10 @@ local TextButton7 = fn12("TextButton", {Position = UDim2.new(1, - 22, 1, - 22), 
     end
   end) fn20(UserInputService.InputChanged:Connect(function (input)
     if flag and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
-      fn28(n3 + (input.Position.X - n2) / 6, false)
+      local vp = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
+      local newScale = math.clamp(math.floor(n3 + (input.Position.X - n2) / 6 + 0.5), 45, 135)
+      userScaleOffset = math.clamp(newScale - computeBalancedScale(vp), -50, 40)
+      fn28(newScale, false)
     end
   end)) fn20(UserInputService.InputEnded:Connect(function (input)
     if flag and (input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch) then
