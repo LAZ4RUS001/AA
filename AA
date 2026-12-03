@@ -165,7 +165,7 @@ end
 local str = ""
 local str2 = "streethub_aa_config_" .. tostring(localPlayer.UserId) .. ".json"
 local tbl = {Bg = Color3.fromRGB(13, 14, 18), Topbar = Color3.fromRGB(18, 19, 24), TabBar = Color3.fromRGB(15, 16, 21), Card = Color3.fromRGB(20, 19, 25), CardHeader = Color3.fromRGB(30, 24, 30), Control = Color3.fromRGB(18, 17, 23), ControlActive = Color3.fromRGB(60, 20, 28), ControlHover = Color3.fromRGB(42, 22, 30), Accent = Color3.fromRGB(235, 38, 52), AccentBright = Color3.fromRGB(255, 75, 90), Aurora = Color3.fromRGB(245, 105, 45), Frost = Color3.fromRGB(255, 240, 242), Emerald = Color3.fromRGB(16, 185, 129), Amber = Color3.fromRGB(245, 158, 11), Danger = Color3.fromRGB(244, 63, 94), Text = Color3.fromRGB(250, 250, 252), Muted = Color3.fromRGB(175, 170, 180), Subtle = Color3.fromRGB(125, 115, 125), Border = Color3.fromRGB(75, 32, 42) }
-local tbl2 = {Language = "TH", UiScale = 100, ActiveProfile = 0, DailyClearedUtc = "", _loaderSig = "", Enabled = false, AutoHideMenu = false, SeparateModeUnitSets = true, ActiveSetMode = "", TargetMode = "Story", Priority2 = "Daily Challenge", Priority3 = "Infinite", Priority4 = "None", Priority5 = "None", Priority6 = "None", Priority7 = "None", Priority8 = "None", StopDungeonLastLife = true, MaxLossesFallback = 3, Difficulty = "Normal", PlayPartyMode = "Solo", TargetLevel = "namek_infinite", RaidLevel = "None", AutoNextStory = false, ChallengeRewardFilter = "Any", AutoNextPortal = false, PortalName = "Any", PortalTierOrder = "Highest first", PortalMinTier = 0, PortalMaxTier = 0, PortalSkipTier = 0, PortalExcludeModifiers = {}, PortalExcludeLanes = {}, PortalExcludeTiers = {}, InfinityMansionDifficulty = "Normal", InfinityMansionMaxRoom = 0, SwordsmithTimeFilter = "Auto", SwordsmithAutoSwitch = true, SwordsmithUseBuffDefenses = true, SwordsmithInterruptNight = false, SwordsmithNightTarget = "Night + Blood Moon", SwordsmithInterruptTiming = "Wait Match End", SwordsmithIgnoreNightModifiers = false, SwordsmithExcludeModifiers = {}, SwordsmithAutoPlaceDefenses = true, SwordsmithDefenseTimeFilter = {}, SwordsmithAutoRepairDefenses = true, SwordsmithAutoDiscardBelow = "Off (ปิด)", SwordsmithDefenseStartWave = 1, SwordsmithDefenseRelocateWave = 0, AutoNextFloor = true, EventTowerMaxFloor = 0, AutoVillageEnabled = false, AutoVillageSellSwords = true, AutoVillageUpgrade = true, AutoVillageFeedForge = true, AutoVillageProfitOnly = true, AutoVillageUpgradeOrder = "Cheapest First", AutoVillageTakeBack = true, AutoVillageMaxForgeOre = 10, AutoVillageBuyShop = false, AutoVillageShopItems = {}, AutoVillageShopMaxPrice = 0, KeepScarletOre = 0, AutoSummonEnabled = false, _InterruptCooldowns = {}, SummonSpeed = "x2", SummonActiveBanner = "Summer2026", AutoSummerShopItems = {}, AutoSummerShopKeepPearls = 0, DungeonMinKeys = 0, DungeonWaitX2Event = false, DisplayCurrencies = {SummerPearls = true, Gems = true, Gold = true, Tickets = true, GemsLegacy = true, DawnCoins = true, ScarletOre = true }, SummonBanners = {Summer2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, EventClover = {Enabled = false, Mode = "x10", UseTickets = true, KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Legacy = {Enabled = false, Mode = "x10", KeepCurrency = 0, AutoExchange = false, KeepGems = 500, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, MistyVillage = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} } }, AutoVoteStart = true, AutoSkipWave = true, AutoReplay = true, AutoLeaveDefeat = false, RestartDelay = 2, LobbyEntryDelay = 4, LeaveMatchDelay = 3, AutoPlace = true, AutoUpgrade = true, LateSpareUpgrade = true, SequentialUpgrade = false, FocusFarm = true, UpgradeMode = "Spend All", NormalZone = "Inner Ring", FarmZone = "Outer Ring", UnitEdgeMode = "Near Path Edge", FarmEdgeMode = "Far from Path", UpgradePriority = "Farm First", AutoAbilities = true, AutoBuffLoop = true, SkillPosMode = "Best Cluster (Most Enemies)", MaxWaveStop = 0, AutoSellFarm = false, SellFarmWave = 0, GemGoal = 0, AutoClaimQuests = true, AutoQuestTabs = {["Daily"] = true, ["Infinite"] = true, ["Story"] = true }, AutoQuestSkipInf = {}, AutoQuestInfRewards = {}, AutoQuestSummonBanner = "EventClover (Ticket > Gems)", AutoQuestMinGems = 0, _ActiveQuestRun = {}, _QuestFailCounts = {}, _DungeonAdapt = {}, _DungeonOrigTeam = {}, PartyEnabled = false, PartyRole = "Auto (อัตโนมัติ)", PartyAutoAccept = true, PartyTargetPlayers = "", PartyMinSize = 2, PartyHubId = "", PartyAutoHub = false, PartyMemberFollowHost = true, AutoRelicCraft = false, TargetRelicId = "", RelicTargetOwned = 1, RelicCraftGoal = 1, UsePathPercent = true, PathPercent = 50, FarmPathPercent = 65, MultiPathMode = "Cover All Paths", MultiPathGroundPct = 50, MultiPathHillPct = 50, MultiPathBuffPct = 50, MultiPathFarmPct = 10, MultiPathRadius = 18, ShowArea = false, UnitRingSize = 14, FarmRing = true, FarmRingSize = 26, HasCustomArea = false, CustomX = 0, CustomY = 0, CustomZ = 0, FollowAllies = false, FollowMode = "Main Carry (Auto)", FollowZone = "Front of Allies", FollowPlayerName = "", FollowRoleFilter = "DPS Only", FollowFallback = "Use Own Path %", FollowIgnoreOffPath = true, WalkToUnits = false, WalkTarget = "Top Damage", WalkTargetSlot = 1, WalkNoclip = true, WalkAutoJump = true, AutoPickCards = true, CardStrategy = "Reward Boost", CardFallback = "Bad first (more pearls)", AntiAfk = true, BlackScreen = false, BlackScreenStartEpoch = 0, FastMode = false, CustomFps = false, FpsLimit = 10, ClearMap = false, HideEntities = {}, IsCustomConfig = false, ShowUnitTelemetry = true, ShowDungeonHud = true, HideIdentity = false, SpoofMode = "Custom Name & Lv", SpoofName = "StreetHub", SpoofLevel = "999", QuickPin1 = "", QuickPin2 = "", QuickPin3 = "", QuickPin4 = "", WebhookEnabled = false, WebhookCompact = true, WebhookUrl = "", WebhookUserId = "", WebhookSecretPing = false, RemoteEnabled = false, RemoteSiteToken = "", SessionStartUnix = 0, SessionElapsed = 0, SessionRuns = 0, SessionWins = 0, SessionLosses = 0, SessionWaves = 0, LastCountedMatchKey = "", FarmPlacementMode = "AI", MacroAutoEquip = false, MacroAutoSelected = "", UpgradeAfterMacro = false }
+local tbl2 = {Language = "TH", UiScale = 100, ActiveProfile = 0, DailyClearedUtc = "", _loaderSig = "", Enabled = false, AutoHideMenu = false, SeparateModeUnitSets = true, ActiveSetMode = "", TargetMode = "Story", Priority2 = "Daily Challenge", Priority3 = "Infinite", Priority4 = "None", Priority5 = "None", Priority6 = "None", Priority7 = "None", Priority8 = "None", StopDungeonLastLife = true, MaxLossesFallback = 3, Difficulty = "Normal", PlayPartyMode = "Solo", TargetLevel = "namek_infinite", RaidLevel = "None", AutoNextStory = false, ChallengeRewardFilter = "Any", AutoNextPortal = false, PortalName = "Any", PortalTierOrder = "Highest first", PortalMinTier = 0, PortalMaxTier = 0, PortalSkipTier = 0, PortalExcludeModifiers = {}, PortalExcludeLanes = {}, PortalExcludeTiers = {}, InfinityMansionDifficulty = "Normal", InfinityMansionMaxRoom = 0, SwordsmithTimeFilter = "Auto", SwordsmithAutoSwitch = true, SwordsmithUseBuffDefenses = true, SwordsmithInterruptNight = false, SwordsmithNightTarget = "Night + Blood Moon", SwordsmithInterruptTiming = "Wait Match End", SwordsmithIgnoreNightModifiers = false, SwordsmithExcludeModifiers = {}, SwordsmithAutoPlaceDefenses = true, SwordsmithDefenseTimeFilter = {}, SwordsmithAutoRepairDefenses = true, SwordsmithAutoDiscardBelow = "Off (ปิด)", SwordsmithDefenseStartWave = 1, SwordsmithDefenseRelocateWave = 0, AutoNextFloor = true, EventTowerMaxFloor = 0, AutoVillageEnabled = false, AutoVillageSellSwords = true, AutoVillageUpgrade = true, AutoVillageFeedForge = true, AutoVillageProfitOnly = true, AutoVillageUpgradeOrder = "Cheapest First", AutoVillageTakeBack = true, AutoVillageMaxForgeOre = 10, AutoVillageBuyShop = false, AutoVillageShopItems = {}, AutoVillageShopMaxPrice = 0, KeepScarletOre = 0, AutoSummonEnabled = false, _InterruptCooldowns = {}, SummonSpeed = "x2", SummonActiveBanner = "Summer2026", AutoSummerShopItems = {}, AutoSummerShopKeepPearls = 0, DungeonMinKeys = 0, DungeonWaitX2Event = false, DisplayCurrencies = {SummerPearls = true, Gems = true, Gold = true, Tickets = true, GemsLegacy = true, DawnCoins = true, ScarletOre = true }, SummonBanners = {Summer2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, EventClover = {Enabled = false, Mode = "x10", UseTickets = true, KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Legacy = {Enabled = false, Mode = "x10", KeepCurrency = 0, AutoExchange = false, KeepGems = 500, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, MistyVillage = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} } }, AutoVoteStart = true, AutoSkipWave = true, AutoReplay = true, AutoLeaveDefeat = false, RestartDelay = 2, LobbyEntryDelay = 4, LeaveMatchDelay = 3, AutoPlace = true, AutoUpgrade = true, LateSpareUpgrade = true, SequentialUpgrade = false, FocusFarm = true, UpgradeMode = "Spend All", NormalZone = "Inner Ring", FarmZone = "Outer Ring", UnitEdgeMode = "Near Path Edge", FarmEdgeMode = "Far from Path", UpgradePriority = "Farm First", AutoAbilities = true, AutoBuffLoop = true, SkillPosMode = "Best Cluster (Most Enemies)", MaxWaveStop = 0, AutoSellFarm = false, SellFarmWave = 0, GemGoal = 0, AutoClaimQuests = true, AutoQuestTabs = {["Daily"] = true, ["Infinite"] = true, ["Story"] = true }, AutoQuestSkipInf = {}, AutoQuestInfRewards = {}, AutoQuestSummonBanner = "EventClover (Ticket > Gems)", AutoQuestMinGems = 0, _ActiveQuestRun = {}, _QuestFailCounts = {}, _DungeonAdapt = {}, _DungeonOrigTeam = {}, PartyEnabled = false, PartyRole = "Auto (อัตโนมัติ)", PartyAutoAccept = true, PartyAutoInviteRoom = true, PartyWaitFullParty = true, PartyReturnMissingMembers = true, PartyDebugLog = false, PartyTargetPlayers = "", PartyMinSize = 2, PartyHubId = "", PartyAutoHub = true, PartyMemberFollowHost = true, AutoRelicCraft = false, TargetRelicId = "", RelicTargetOwned = 1, RelicCraftGoal = 1, UsePathPercent = true, PathPercent = 50, FarmPathPercent = 65, MultiPathMode = "Cover All Paths", MultiPathGroundPct = 50, MultiPathHillPct = 50, MultiPathBuffPct = 50, MultiPathFarmPct = 10, MultiPathRadius = 18, ShowArea = false, UnitRingSize = 14, FarmRing = true, FarmRingSize = 26, HasCustomArea = false, CustomX = 0, CustomY = 0, CustomZ = 0, FollowAllies = false, FollowMode = "Main Carry (Auto)", FollowZone = "Front of Allies", FollowPlayerName = "", FollowRoleFilter = "DPS Only", FollowFallback = "Use Own Path %", FollowIgnoreOffPath = true, WalkToUnits = false, WalkTarget = "Top Damage", WalkTargetSlot = 1, WalkNoclip = true, WalkAutoJump = true, AutoPickCards = true, CardStrategy = "Reward Boost", CardFallback = "Bad first (more pearls)", AntiAfk = true, BlackScreen = false, BlackScreenStartEpoch = 0, FastMode = false, CustomFps = false, FpsLimit = 10, ClearMap = false, HideEntities = {}, IsCustomConfig = false, ShowUnitTelemetry = true, ShowDungeonHud = true, HideIdentity = false, SpoofMode = "Custom Name & Lv", SpoofName = "StreetHub", SpoofLevel = "999", QuickPin1 = "", QuickPin2 = "", QuickPin3 = "", QuickPin4 = "", WebhookEnabled = false, WebhookCompact = true, WebhookUrl = "", WebhookUserId = "", WebhookSecretPing = false, RemoteEnabled = false, RemoteSiteToken = "", SessionStartUnix = 0, SessionElapsed = 0, SessionRuns = 0, SessionWins = 0, SessionLosses = 0, SessionWaves = 0, LastCountedMatchKey = "", FarmPlacementMode = "AI", MacroAutoPlay = false, MacroAutoEquip = false, MacroAutoSelected = "", UpgradeAfterMacro = false }
 local tbl3 = {{Id = "range", Name = "Range", Desc = "+15/25/35% Range (I/II/III)", Keywords = {"range" }, Unit = "%", Step = 15, MaxCap = 200, Tiers = 3, Prio = 2, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "attack", Name = "Attack", Desc = "+12/25/40% Damage (I/II/III)", Keywords = {"attack", "damage", "atk" }, Unit = "%", Step = 15, MaxCap = 300, Tiers = 3, Prio = 4, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "cooldown", Name = "Cooldown", Desc = "-5/10/15% Attack Cooldown (I/II/III)", Keywords = {"cooldown", "spa" }, Unit = "%", Step = 5, MaxCap = 50, Tiers = 3, Prio = 5, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "boss_dmg", Name = "Boss Damage", Desc = "+35/50% Boss Damage (I/II)", Keywords = {"boss damage", "boss dmg" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "yen", Name = "Yen", Desc = "+3000/6000/12000 Yen (I/II/III)", Keywords = {"yen", "cash", "money" }, Unit = "", Step = 3000, MaxCap = 30000, Tiers = 3, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "blessings", Name = "Random Blessings", Desc = "2 Random T1/2 Blessings (I/II)", Keywords = {"blessing" }, Unit = "", Step = 1, MaxCap = 10, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "double_atk", Name = "Double Attack", Desc = "Doubles Damage", Keywords = {"double attack", "doubles damage" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 6, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "base_hp", Name = "Base Shield / HP", Desc = "+25/50% Base Health or Shield", Keywords = {"base health", "base hp", "base shield" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "enemy_hp", Name = "Enemy Health", Desc = "+50/100/200% Enemy HP, +30/70/150% Pearls", Keywords = {"enemy health", "enemy hp" }, Unit = "%", Step = 50, MaxCap = 600, Tiers = 3, Prio = 1, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "enemy_regen", Name = "Enemy Regen", Desc = "+0.5/2.0/5.0% Enemy Regen, +30/70/150% Pearls", Keywords = {"enemy regen", "regen" }, Unit = "%", Step = 0.5, MaxCap = 15, Tiers = 3, Prio = 3, MaxBuff = 2, Never = false, Kind = "Debuff" }, {Id = "enemy_spd", Name = "Enemy Speed", Desc = "+25/50/100% Enemy Speed, +30/70/150% Pearls", Keywords = {"enemy speed" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 3, Prio = 7, MaxBuff = 75, Never = false, Kind = "Debuff" }, {Id = "enemy_shd", Name = "Enemy Shield", Desc = "+3/6/10 Enemy Shield, +30/70/150% Pearls", Keywords = {"enemy shield", "sand armor" }, Unit = "", Step = 3, MaxCap = 30, Tiers = 3, Prio = 8, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "explosive", Name = "Explosive Deaths", Desc = "+6/12/24 Explosion Range, +30/70/150% Pearls", Keywords = {"explosive", "explode" }, Unit = "", Step = 6, MaxCap = 48, Tiers = 3, Prio = 9, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "resistant", Name = "Resistant Enemies", Desc = "+50/100/200 Enemy Resist, +30/70/150% Pearls", Keywords = {"resistant", "enemy resist" }, Unit = "", Step = 50, MaxCap = 400, Tiers = 3, Prio = 10, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "spellproof", Name = "Spellproof Enemies", Desc = "+75/150/300 Magic Resist, +30/70/150% Pearls", Keywords = {"spellproof", "magic resist" }, Unit = "", Step = 75, MaxCap = 600, Tiers = 3, Prio = 11, MaxBuff = 225, Never = false, Kind = "Debuff" }, {Id = "plated", Name = "Plated Enemies", Desc = "+75/150/300 Physical Resist, +30/70/150% Pearls", Keywords = {"plated", "physical resist", "arcane storm" }, Unit = "", Step = 75, MaxCap = 600, Tiers = 3, Prio = 12, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "curses", Name = "Random Curses", Desc = "2 Random T1/2 Curses, +Pearls", Keywords = {"random curse", "curses" }, Unit = "", Step = 1, MaxCap = 10, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "swarm", Name = "Enemy Swarm", Desc = "+More Enemies / Fast Spawn, +Pearls", Keywords = {"swarm", "fast spawn", "double" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 3, Prio = 0, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "inferno", Name = "Inferno / Burning", Desc = "Path Burning, +Pearls", Keywords = {"inferno", "burning", "fire" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 0, MaxBuff = 0, Never = true, Kind = "Debuff" }, {Id = "dodge", Name = "Dodge / Immune", Desc = "Enemy Dodge or Immunity, +Pearls", Keywords = {"dodge", "immune", "evade" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 0, MaxBuff = 0, Never = true, Kind = "Debuff" } }
 local tbl4 = {}
 for i, v in ipairs(tbl3) do
@@ -980,7 +980,7 @@ local TextButton = fn12("TextButton", {Name = "MiniLogo", Size = UDim2.fromOffse
   end)
 end
 local v5 = fn19(TextButton, 40) v5.Position = UDim2.new(0.5, - 20, 0.5, - 20) v5.ZIndex = 42
-local tbl18 = {["Auto Buff Rotation (บัพวนอัตโนมัติ)"] = "เปิดระบบบัพวนอัตโนมัติ (100% Buff Uptime)", ["Home & 1-Click"] = "หน้าหลัก & One-Click", ["Farm & Team"] = "ตั้งค่าฟาร์ม & ทีม", ["Placement"] = "ตำแหน่งวางตัว", ["Party"] = "ปาร์ตี้ & หาตี้", ["Party Cluster & Matchmaker"] = "เชื่อมต่อปาร์ตี้ & คลัสเตอร์", ["Enable Party Mode"] = "เปิดระบบปาร์ตี้", ["Party Join Mode"] = "รูปแบบการเข้าร่วม", ["Cluster Code"] = "ใส่โค้ดเดียวกัน (Cluster Code)", ["Public Auto-Match"] = "สุ่มตี้จากบอร์ดสาธารณะ", ["Party Config Code"] = "โค้ดปาร์ตี้ (วางโค้ดที่นี่)", ["Connect / Sync Party Now"] = "เชื่อมต่อ / ซิงค์ปาร์ตี้เดี๋ยวนี้", ["Target Party Mode"] = "โหมดปาร์ตี้เป้าหมาย", ["Auto Hub Server (Keep Party)"] = "ย้ายเข้า AA Hub Server อัตโนมัติ (คงปาร์ตี้ไว้)", ["Create Party Room (Get Code)"] = "สร้างห้องปาร์ตี้ (รับโค้ด)", ["Browse Public Party Board"] = "เปิดดูบอร์ดปาร์ตี้สาธารณะ", ["Sky Portal Team Audit"] = "ตรวจความพร้อมทีม Sky Portal", ["Re-Check Audit & Portals"] = "ตรวจสอบความพร้อมใหม่ & ประตู", ["Live Party Status & Squad"] = "สถานะห้องตี้ & สมาชิกสด", ["Cards & Buffs"] = "การ์ดบัพ (Buff Vote)", ["Status & System"] = "ภาพรวม & ระบบ", ["Dashboard"] = "ภาพรวม & ระบบ", ["Auto Farm"] = "ออโต้ฟาร์ม", ["Team & Units"] = "ทีมตัวละคร", ["Auto Placement"] = "ตั้งค่าวางตัว", ["Portals & Cards"] = "การ์ด & สกิล", ["Unit Inspector"] = "ตั้งค่าและตรวจสอบตัวละคร", ["START FARM"] = "เริ่มฟาร์ม", ["STOP FARM"] = "หยุดฟาร์ม", ["Session Time"] = "เวลาที่ฟาร์ม", ["Current Stage"] = "ด่าน / เวฟ", ["Client FPS"] = "เฟรมเรต (FPS)", ["Ping (ms)"] = "ปิง (ms)", ["Diagnostics & System"] = "ระบบ & ตั้งค่าการตรวจเช็ค", ["Run Self-Test (Remotes & Nodes)"] = "ทดสอบระบบ & สแกนโหนด Remotes", ["Placement Spy (Log Unit Spawns)"] = "บันทึกพิกัดการวางตัวละคร (Spy)", ["Anti-AFK Protection"] = "กันหลุด (Anti-AFK)", ["Auto Claim Quests (Lobby)"] = "เคลมเควสอัตโนมัติ (ในล็อบบี้)", ["Gem Goal Stop (0=Off)"] = "เป้าหมาย Gem (0=ไม่จำกัด)", ["One-Click Farm (Instant Presets)"] = "โปรไฟล์ฟาร์มด่วน (Instant Presets)", ["1-Click: Summer Event (Pearls)"] = "ฟาร์มกิจกรรม (Summer Pearls)", ["1-Click: Farm Gems (Inf · W35)"] = "ฟาร์มเพชร (Infinite · W35)", ["1-Click: Challenge (Fruit/Ticket)"] = "ฟาร์ม Challenge (ผลไม้/ตั๋ว)", ["1-Click: Story Mode (XP/Clear)"] = "ฟาร์มเนื้อเรื่อง (XP/ผ่านด่าน)", ["FPS Limit"] = "จำกัด FPS", ["Live Activity Feed"] = "บันทึกการทำงานสด (Live Feed)", ["Stage & Match Loop"] = "โหมดด่าน & การวนลูปเล่น", ["Target Mode"] = "โหมดหลัก (Priority 1)", ["Priority 2 (Next)"] = "โหมดสำรอง 2 (เมื่อจบโหมดหลัก)", ["Priority 3 (Fallback)"] = "โหมดสำรอง 3 (สำรองเพิ่มเติม)", ["Priority 4 (Last)"] = "โหมดสำรอง 4 (ลำดับสุดท้าย)", ["None"] = "ไม่ใช้ (ปิด)", ["Any"] = "ทั้งหมด (ไม่กรอง)", ["Difficulty"] = "ความยาก", ["Play Party Mode"] = "รูปแบบเข้าห้อง (Party / Solo)", ["Solo"] = "ลงคนเดียว (Solo)", ["Find Match"] = "หาตี้ (Find Match)", ["Level & Raid / Challenge"] = "ตั้งค่าด่าน, Raid & Challenge", ["Story / Inf Level"] = "ด่าน Story / Infinite", ["Raid Level"] = "ด่าน Raid", ["Challenge Reward Filter"] = "กรองรางวัล Challenge", ["Auto Next Story"] = "ไปด่านถัดไปอัตโนมัติ (Auto Next)", ["Auto Next"] = "ไปด่านถัดไปอัตโนมัติ", ["Auto Hide Menu in Match"] = "ซ่อนเมนูอัตโนมัติเมื่อเริ่มเกม", ["Leave on Low-Level Players"] = "ออกห้องเมื่อเจอผู้เล่นเลเวลต่ำ", ["Low-Level Threshold (< Lv)"] = "ถือว่าเลเวลต่ำถ้าต่ำกว่า (< Lv)", ["Min Low-Level Players (>=)"] = "จำนวนผู้เล่นเลเวลต่ำที่พบ (>=)", ["Per-Mode Placement & Upgrade Sets"] = "เซ็ตวางตัว & อัปเกรดแยกตามโหมด", ["Separate Sets by Mode / Event"] = "แยกตั้งค่าวางตัวตามโหมด/อีเวนต์", ["Editing Mode Set"] = "กำลังแก้ไขเซ็ตของโหมด", ["Auto Portal Settings"] = "ตั้งค่าลงประตูมิติอัตโนมัติ", ["Auto Next Portal"] = "เปิด/ลงประตูมิติถัดไปอัตโนมัติ", ["Portal Type"] = "เลือกประเภทประตูมิติ", ["Tier Priority"] = "ลำดับเลือกเทียร์", ["Highest first"] = "เทียร์สูงสุดก่อน", ["Lowest first"] = "เทียร์ต่ำสุดก่อน", ["Portal Min Tier (0=Off)"] = "เทียร์ขั้นต่ำ (0=ไม่จำกัด)", ["Portal Max Tier (0=Off)"] = "เทียร์สูงสุด (0=ไม่จำกัด)", ["Skip Tier (0=Off)"] = "ข้ามเทียร์นี้ (0=ไม่ข้าม)", ["Exclude Buffs / Modifiers"] = "ไม่ลงบัพ (Modifiers)", ["Exclude Lanes"] = "ไม่ลงกี่เลน", ["Exclude Tiers"] = "ไม่ลงเทียร์", ["Infinity Mansion Difficulty"] = "ความยาก Infinity Mansion", ["Stop at Room (0=Off)"] = "หยุดเมื่อถึงห้องที่กำหนด (0=ปิด)", ["Mode Options (Click to Configure)"] = "ตั้งค่าโหมด & เงื่อนไขพิเศษ", ["Mode Priority & Failover"] = "ลำดับความสำคัญของแต่ละโหมด", ["All Modes"] = "ทุกโหมด (All Modes)", ["Current Mode"] = "เฉพาะโหมดปัจจุบัน", ["Unit Config Scope"] = "ขอบเขตการตั้งค่าตัวละคร", ["Edit Mode Rule"] = "แก้ไขกฎของโหมดนี้", ["Mode Reward Filter"] = "กรองของรางวัลของโหมด", ["Mode Party Rule"] = "กฎปาร์ตี้ของโหมดนี้", ["Mode Script Preset"] = "พรีเซ็ตสคริปต์สำหรับโหมดนี้", ["Current"] = "ใช้ค่าปัจจุบัน (ไม่เปลี่ยน)", ["Auto Quests"] = "ทำเควสอัตโนมัติ", ["Min Stack / Bar (0=Auto)"] = "สแต็ก/หลอดขั้นต่ำ (0=ออโต้)", ["Quest Tabs to Run"] = "แท็บเควสที่ต้องการทำ", ["Skip Infinite Quests (Wave/Map)"] = "ข้ามเควส Infinite ที่ไม่ต้องการ", ["Infinite Quest Rewards (Only)"] = "เฉพาะของรางวัลเควส Infinite ที่เลือก", ["Quest Summon Method"] = "วิธีสุ่มตัวสำหรับเควส", ["Keep Min Gems (Quest Summon)"] = "เก็บ Gems ขั้นต่ำไว้ (ไม่ใช้สุ่มเควส)", ["Mode Game Team"] = "ทีมในเกม (Slot AA)", ["Dungeon: Retry Lost Room"] = "ดันเจี้ยน: เล่นซ้ำเมื่อแพ้ห้อง", ["Dungeon: On Room Defeat"] = "ดันเจี้ยน: เมื่อแพ้ในห้อง", ["Off (No Retry)"] = "ปิด (ไม่ Retry)", ["Retry (Same Plan)"] = "Retry แผนเดิม", ["AI Adaptive Retry"] = "AI ปรับแผนสู้ & Retry", ["AI Adaptive Retry (After 2 Losses)"] = "AI ปรับแผนสู้ & Retry (หลังแพ้ 2 ครั้ง)", ["Dungeon: Losses Before AI Adapt"] = "แพ้กี่ครั้งก่อน AI ปรับแผนสู้", ["Dungeon: AI Adapt Actions"] = "การกระทำที่ให้ AI ปรับแก้เกม", ["Turn Off AutoSkip"] = "ปิด AutoSkip เวฟ", ["Combat First (FocusFarm Off)"] = "วางตัวดาเมจก่อน (ปิดโฟกัสฟาร์ม)", ["Adjust Path % / Zone"] = "ขยับตำแหน่งวาง % ทางเดิน/โซน", ["Damage Priority & Spend All"] = "เน้นอัปเกรดดาเมจก่อน & ใช้เงินหมด", ["Leave to Lobby for Team Counter"] = "ออกล็อบบี้เพื่อจัดทีมแก้ทาง", ["Dungeon: Team & Unit Counter"] = "ระบบจัดทีมแก้ทางดันเจี้ยน", ["Off (Use Current Team)"] = "ปิด (ใช้ทีมปัจจุบัน)", ["Match Game Loadout (Loadouts 1-6)"] = "สลับทีมตาม Loadout ในเกม (1-6)", ["Smart Swap DPS (Owned Units)"] = "สลับตัวทำดาเมจแก้ทางอัตโนมัติ", ["Dungeon: When to Counter Team"] = "จังหวะที่ให้สลับทีมแก้ทาง", ["Before Room & On Defeat"] = "ก่อนเข้าห้อง & เมื่อแพ้", ["Every Room (In Lobby)"] = "ทุกห้อง (ในล็อบบี้)", ["On Defeat Only"] = "เฉพาะเมื่อแพ้ห้องเท่านั้น", ["Dungeon: Min Unit Level to Swap"] = "เลเวลขั้นต่ำของตัวละครที่จะสลับเข้า", ["Dungeon Settings (Rooms, Bans & Shop)"] = "ตั้งค่าดันเจี้ยน (ห้อง, แบน & ร้านค้า)", ["Apply Preset: Luck + Gold Chest + Low Curse"] = "ใช้พรีเซ็ต: เน้นดวง + กล่องทอง + คำสาปต่ำ", ["Room Priority"] = "ลำดับความสำคัญในการเลือกห้อง", ["Avoid Maps"] = "แบนแมพ (หลีกเลี่ยง)", ["Avoid Curses"] = "แบนคำสาป (หลีกเลี่ยง)", ["Open At Depth"] = "เปิดกล่องที่ความลึกชั้นที่", ["Gold Chests"] = "เก็บกล่องทอง (Gold Chests)", ["Shop Buy Items"] = "ซื้อไอเทมในร้านค้าดันเจี้ยน", ["Accept Shrines"] = "ยอมรับศาลเจ้า / บัพ Shrine", ["Accepted Curses (Shrine)"] = "คำสาป Shrine ที่ยอมรับได้", ["Open Modal"] = "เปิดตั้งค่า >", ["Auto Vote Start"] = "กดเริ่มเกมอัตโนมัติ (Vote Start)", ["Auto Skip Wave"] = "กดข้ามเวฟอัตโนมัติ (Auto Skip)", ["Auto Replay on Match End"] = "เล่นซ้ำทันทีเมื่อจบเกม (Auto Replay)", ["Restart Delay"] = "หน่วงเวลาก่อนเริ่มใหม่ (วินาที)", ["Stop Dungeon at Last Life (1 Star)"] = "หยุดดันเจี้ยนเมื่อเหลือ 1 ดาว (ชีวิตสุดท้าย)", ["Max Losses Before Switch (0=Off)"] = "แพ้ติดต่อกันกี่ครั้งแล้วสลับโหมด (0=ปิด)", ["Wave Limits & Farm Sell"] = "ลิมิตเวฟ & ขายตัวฟาร์มเงิน", ["Auto Sell Farms"] = "ขายยูนิตฟาร์มเงินอัตโนมัติ", ["Sell Farms at Wave (0=Final Wave)"] = "ขายตัวฟาร์มที่เวฟ (0 = ขายเวฟสุดท้าย)", ["Max Wave Stop (0=Off)"] = "หยุดหรือรีเซ็ตเมื่อถึงเวฟที่กำหนด (0 = ปิด)", ["Team Units (Click Card to Configure)"] = "ทีมตัวละคร 6 ช่อง (คลิกการ์ดเพื่อตั้งค่า)", ["Auto Upgrade Priority"] = "ระบบจัดลำดับการอัปเกรด & สกิล", ["Auto Upgrade Units"] = "อัปเกรดตัวละครอัตโนมัติ", ["Focus Farm (Upgrade Farm First)"] = "อัปตัวฟาร์มก่อน (เน้นเงิน)", ["Upgrade Mode"] = "รูปแบบการใช้เงินอัปเกรด", ["Combat Units (Normal)"] = "ตัวละครโจมตี (Combat Units)", ["Auto Place Units"] = "วางตัวละครอัตโนมัติ", ["Use Enemy Spawn Path %"] = "วางตามระยะ % เส้นทางเกิดมอนสเตอร์", ["Normal Unit Path %"] = "ตำแหน่ง % เส้นทางเดินของตัวตี", ["Normal Path Edge"] = "ระยะขอบทางเดินของตัวตี", ["Normal Ring Zone"] = "โซนในวง (ตัวตี)", ["Unit Ring Size (Cyan)"] = "ขนาดวงตัวตี (สีฟ้า)", ["Quick Spot Override"] = "ตั้งจุดวางด่วนแทนที่", ["Set Area Here (Stand at Spot)"] = "ตั้งจุดวางตรงตำแหน่งที่ยืนอยู่", ["Reset to Enemy Spawn Path"] = "รีเซ็ตตามเส้นทางเดินมอนสเตอร์", ["Maps with 2+ Paths"] = "แมพหลายเส้นทาง (2 ทางขึ้นไป)", ["Multi-Path Placement"] = "การวางตัวละครเมื่อมีหลายเส้นทาง", ["Cover All Paths"] = "กระจายครอบคลุมทุกเส้นทาง", ["Split Across Paths"] = "กระจายวางครบทุกเส้นทาง", ["Default (Single Path)"] = "ตามเดิม (เส้นทางหลักทางเดียว)", ["Ground units %"] = "ตำแหน่ง % จุดตัดของตัวพื้นดิน", ["Hill units %"] = "ตำแหน่ง % จุดตัดของตัวบนเนิน", ["Buff units %"] = "ตำแหน่ง % จุดตัดของตัวบัฟ", ["Farm units %"] = "ตำแหน่ง % ตัวฟาร์ม", ["Intersection Reach"] = "รัศมีคำนวณจุดตัดเส้นทาง", ["Farm Units & Visual Rings"] = "ตัวฟาร์ม (Farm Units) & การแสดงวงรัศมี", ["Farm Unit Path %"] = "ตำแหน่งตัวฟาร์ม (% ทางเดิน)", ["Farm Path Edge"] = "ระยะขอบทางเดินของตัวฟาร์ม", ["Farm Ring Zone"] = "โซนในวง (ฟาร์ม)", ["Separate Outer Farm Ring"] = "แยกวงตัวฟาร์ม", ["Farm Ring Size (Frost)"] = "ขนาดวงตัวฟาร์ม (สีขาวน้ำแข็ง)", ["Show Placement Rings"] = "แสดงวงตำแหน่งและรัศมีวางตัวละคร", ["Character Movement"] = "การเดินและเคลื่อนที่ตัวละคร", ["Walk To Placed Units"] = "เดินตามตัวละครที่วาง", ["Walk Through Walls (Noclip)"] = "เดินทะลุกำแพง (Noclip)", ["Auto Jump Obstacles"] = "กระโดดข้ามสิ่งกีดขวางอัตโนมัติ", ["Modifier Cards (Summer / Roguelike)"] = "เลือกการ์ดบัฟ (Summer / Roguelike)", ["Auto Pick Modifier Cards"] = "เลือกการ์ดอัตโนมัติ", ["Card Strategy"] = "แนวทางเลือกการ์ดบัฟ", ["Skills & Match Exit"] = "กดสกิลอัตโนมัติ & ออกจากด่าน", ["Auto Activate Unit Skills"] = "กดสกิลตัวละครอัตโนมัติ", ["Auto Leave on Defeat"] = "ออกจากด่านอัตโนมัติเมื่อแพ้", ["Modifier Cards (Priority & Max Buff)"] = "เลือกการ์ดอัตโนมัติ (ลำดับความสำคัญ & บัฟสูงสุด)", ["Card Presets & Match Counters"] = "พรีเซ็ตการ์ด & ตัวนับรอบ", ["Preset: Safe Clear (Buffs First)"] = "พรีเซ็ต: เน้นบัฟปลอดภัย (ผ่านชัวร์)", ["Preset: Summer Pearls (Reward First)"] = "พรีเซ็ต: เน้นฟาร์มไข่มุก (ของรางวัลก่อน)", ["Scan System Cards & Reset Counts"] = "ดึงการ์ดจากระบบ & รีเซ็ตตัวนับ", ["Open Buff Vote Settings (All Cards)"] = "ตั้งค่าการ์ดทั้งหมด (โหวตบัฟ)", ["Fallback Rule"] = "สำรอง", ["Bad first (more pearls)"] = "ฝั่งแดงก่อน (ได้ไข่มุกเพิ่ม)", ["Good first (safest)"] = "ฝั่งเขียวก่อน (ปลอดภัยสุด)", ["Summer Event"] = "Summer Event", ["Dungeon"] = "Dungeon (ดันเจี้ยน)", ["Raid"] = "Raid (เรด)", ["Portal"] = "Portal (ประตู)", ["Infinity Mansion"] = "Infinity Mansion", ["Daily Challenge"] = "Daily Challenge", ["Normal Challenge"] = "Challenge ปกติ", ["Story"] = "Story (เนื้อเรื่อง)", ["Infinite"] = "Infinite (ไม่สิ้นสุด)", ["Normal"] = "ปกติ", ["Nightmare"] = "Nightmare", ["Hard"] = "ยาก", ["Spend All"] = "ใช้เงินทั้งหมดที่มี", ["By Priority"] = "ตาม Priority", ["Smart 25% Prio"] = "25% P (แนะนำ)", ["Near Path Edge"] = "ชิดขอบทางเดิน", ["Mid Distance"] = "ระยะกลาง", ["Far from Path"] = "ห่างจากทางเดิน", ["Inner Ring"] = "วงแหวนด้านใน (ใกล้จุดเดิน)", ["Ring Center"] = "กลางวง", ["Ring Front"] = "ขอบวงหน้า", ["Ring Back"] = "ขอบวงหลัง", ["Ring Left"] = "ขอบวงซ้าย", ["Ring Right"] = "ขอบวงขวา", ["Outer Ring"] = "วงแหวนด้านนอก (กว้าง)", ["Anywhere"] = "ทั้งหมด", ["Place This Unit"] = "เปิดวางตัวนี้", ["Priority"] = "ลำดับ P", ["Max Placed"] = "จำนวนวาง", ["Upgrade To"] = "อัปถึง Lv", ["Place From Wave"] = "เริ่มวาง W", ["Upgrade From Wave"] = "เริ่มอัป W", ["Sell At Wave (0=Off)"] = "ขายที่ W", ["Auto Skill"] = "กดสกิลออโต้", ["Buff Loop (Staggered Casts)"] = "บัพวน (Buff Loop)", ["Skill From Wave"] = "เริ่มสกิล W", ["Follow Allies (Placement)"] = "วางตามตำแหน่งเพื่อนร่วมทีม", ["Enable Follow Allies (No Farm)"] = "เปิดวางตามคนอื่น (ไม่รวมตัวฟาร์ม)", ["Follow Mode"] = "รูปแบบการตาม (Follow Mode)", ["Ally Spot Position"] = "จุดวางเทียบกลุ่มเพื่อน", ["Front of Allies"] = "ด้านหน้าเพื่อนร่วมทีม", ["Center of Allies"] = "กลางกลุ่มเพื่อน", ["Back of Allies"] = "หลังเพื่อน", ["Around Allies"] = "รอบกลุ่มเพื่อน", ["Target Player"] = "เลือกชื่อผู้เล่นเป้าหมาย", ["Ally Role Filter"] = "กรองสายตัวละครที่ต้องการตาม", ["If Ally Has Not Placed"] = "ถ้าเพื่อนยังไม่วางตัวละคร", ["Ignore Off-Path Allies"] = "ไม่ตามเพื่อนที่อยู่นอกทางเดิน", ["Auto (All)"] = "Auto (ทุกคน)", ["Walk To Placed Units (Target)"] = "เดินตามตัวละครเป้าหมาย", ["Enable Walk To Units"] = "เปิดเดินตามตัวละคร", ["Walk Target Mode"] = "เป้าหมายการเดินไปหา", ["Select Team Unit (Selected Unit)"] = "เลือกตัวละครในทีมเป้าหมาย", ["Configure Cards & Buffs"] = "ตั้งค่าการ์ด & บัพในด่าน", ["Hide Characters / Units"] = "ซ่อนโมเดลตัวละคร / ยูนิต", ["Enemies"] = "ศัตรู (Enemies)", ["Our Units"] = "ตัวเรา (Our Units)", ["Allies"] = "ตัวเพื่อน (Allies)", ["Summons"] = "ยูนิตที่ถูกเสกออกมา", ["< Back (Summer Rules)"] = "← กลับ (กฎ Summer)", ["Enable Discord Webhook"] = "เปิดส่งผลลง Discord Webhook", ["Discord User ID (Unit/Secret Ping)"] = "Discord User ID (แท็กเมื่อได้ตัวลับ)", ["Optional (17-20 digit ID)"] = "ไม่บังคับใส่ (เลขไอดี 17-20 หลัก)", ["Ping on Unit / Secret Drop"] = "แท็กเตือนเมื่อได้ตัวละครระดับ Secret", ["Test Webhook"] = "ทดสอบส่ง Webhook", ["Realtime Unit Takedown & Worth"] = "แสดง Takedown & Worth แบบ Realtime", ["Rule"] = "ตั้งกฎ", ["< Back"] = "< ย้อนกลับ", ["+ Create"] = "+ สร้าง", ["Save"] = "บันทึก", ["Reset"] = "รีเซ็ต", ["Create New Profile"] = "สร้างโปรไฟล์การตั้งค่าใหม่", ["Save as New Profile"] = "บันทึกเป็นโปรไฟล์ใหม่", ["● Farming"] = "● กำลังฟาร์ม", ["● Ready"] = "● พร้อมเล่น", ["● Standby"] = "● สแตนด์บาย", ["Summer Map Filter"] = "กรองแมพ (Summer Bingo)", ["All Maps"] = "ทุกแมพ", ["Uncompleted Bingo Only"] = "เฉพาะแมพที่บิงโกยังไม่เสร็จ", ["Summer Weather Filter"] = "กรองสภาพอากาศอีเวนต์ Summer", ["All Weathers"] = "ทุกสภาพอากาศ", ["Unseen Weathers Only"] = "เฉพาะสภาพอากาศที่ยังไม่เคยเจอ", ["Specific Weather"] = "ระบุสภาพอากาศเฉพาะเจาะจง", ["Selected Weathers"] = "เลือกสภาพอากาศที่ต้องการ", ["Privacy / Identity Spoof"] = "ซ่อนและปลอมชื่อ/เลเวล", ["Hide / Spoof Name & Level"] = "เปิดระบบซ่อน/ปลอมแปลงชื่อ", ["Identity Mode"] = "รูปแบบการปลอมตัวตน", ["Custom Name & Lv"] = "กำหนดชื่อ & เลเวลเอง", ["Hide Completely"] = "ซ่อนทั้งหมด", ["Custom Display Name"] = "ชื่อที่ต้องการแสดง", ["Custom Level"] = "เลเวลที่ต้องการแสดง", ["Surrender / Stop at Wave (0=Off)"] = "ยอมแพ้ / หยุดเมื่อถึงเวฟ (0=ปิด)", ["Action at Stop Wave"] = "การกระทำเมื่อถึงเวฟเป้าหมาย", ["Sell All & Lose (Get Rewards)"] = "ขายตัวทั้งหมดแล้วยอมแพ้ (รับรางวัล)", ["Return to Lobby (No Wait)"] = "กลับ Lobby ทันที", ["Stop Auto Place Only"] = "หยุดวางตัวละครเพิ่มเท่านั้น", ["Manage Profiles"] = "จัดการโปรไฟล์", ["Profile Manager"] = "จัดการโปรไฟล์การตั้งค่า", ["Profile Name..."] = "พิมพ์ชื่อโปรไฟล์ที่นี่...", ["Rename"] = "เปลี่ยนชื่อ", ["Load"] = "ใช้", ["Active"] = "ใช้อยู่", ["Del"] = "ลบ", ["Swap"] = "เปลี่ยน", ["Quick Slots (Click to Load · Swap to Pin Custom Profile)"] = "กดการ์ดเพื่อสลับ / ปักหมุดโปรไฟล์ด่วน", ["Restore System Preset"] = "คืนค่าพรีเซ็ตเริ่มต้นของระบบ", ["Lobby Time Filter (Swordsmith)"] = "ช่วงเวลาเข้าด่าน Swordsmith", ["Auto Switch Stage (In Swordsmith)"] = "ย้ายด่าน Swordsmith อัตโนมัติ", ["Interrupt Other Modes -> Night"] = "แทรกคิวฟาร์มเมื่อเข้าสู่ช่วงกลางคืน", ["Interrupt Mode"] = "รูปแบบการแทรกคิว", ["Auto"] = "อัตโนมัติ (Blood Moon > กลางคืน)", ["Day Only"] = "เฉพาะช่วงกลางวันเท่านั้น", ["Night Only"] = "เฉพาะช่วงกลางคืนเท่านั้น", ["Blood Moon Only"] = "Blood Moon เท่านั้น", ["Night + Blood Moon"] = "กลางคืน + Blood Moon", ["Day + Blood Moon"] = "กลางวัน + Blood Moon", ["Day + Night + Blood Moon"] = "ทั้งหมด (Day + Night + Blood Moon)", ["Wait Match End"] = "รอจบด่านก่อนค่อยสลับ", ["Leave Immediately"] = "ออกจากด่านทันทีเมื่อถึงเวลา", ["Allow All Shrines"] = "รับทุก Shrine ในด่าน", ["Free Shrines Only"] = "รับเฉพาะ Shrine ที่ฟรีและปลอดภัย", ["Misty Tower Difficulty"] = "ความยาก Misty Tower", ["Max Floor Stop (0=Unlimited)"] = "หยุดเมื่อถึงชั้นที่กำหนด (0=ไม่จำกัด)", ["Auto Summon (Lobby)"] = "สุ่มตัวละครอัตโนมัติ (ในล็อบบี้)", ["Auto Village (Lobby)"] = "จัดการหมู่บ้านช่างตีดาบอัตโนมัติ", ["Webhook URL"] = "ลิงก์ Discord Webhook URL", ["Black Screen (AFK 0% GPU)"] = "หน้าจอดำเพื่อประหยัดทรัพยากรการ์ดจอ", ["Fast Mode (Low FX)"] = "โหมดประหยัดสเปก (ปิดเอฟเฟกต์)", ["Custom FPS"] = "จำกัดอัตราเฟรมเรต (FPS)", ["Clear Map Props"] = "ลบของตกแต่งและพรอพในแผนที่", ["Remote Web Control (SiteToken)"] = "ควบคุมสคริปต์ผ่านเว็บ (SiteToken)", ["Enable Remote Web Control"] = "เปิดระบบควบคุมผ่านเว็บ", ["Site Token (dl_...)"] = "รหัสเชื่อมต่อ Site Token", ["Connect / Sync Web Control"] = "เชื่อมต่อ / ซิงค์ข้อมูลกับเว็บ", ["Remote Control Status"] = "สถานะการเชื่อมต่อรีโมต", ["Leave Party Room"] = "ออกจากห้องปาร์ตี้", ["Defense Place Timing (Empty = All)"] = "ช่วงเวลาการวางแนวป้องกัน (ว่าง=ทั้งหมด)", ["Swordsmith Day"] = "กลางวัน (Swordsmith Day)", ["Swordsmith Night"] = "กลางคืน (Swordsmith Night)", ["Blood Moon"] = "คืนพระจันทร์สีเลือด (Blood Moon)", ["Other Modes"] = "ด่านอื่น (นอก Swordsmith)" } do
+local tbl18 = {["Auto Buff Rotation (บัพวนอัตโนมัติ)"] = "เปิดระบบบัพวนอัตโนมัติ (100% Buff Uptime)", ["Home & 1-Click"] = "หน้าหลัก & One-Click", ["Farm & Team"] = "ตั้งค่าฟาร์ม & ทีม", ["Placement"] = "ตำแหน่งวางตัว", ["Party"] = "ปาร์ตี้ & หาตี้", ["Party Cluster & Matchmaker"] = "เชื่อมต่อปาร์ตี้ & คลัสเตอร์", ["Enable Party Mode"] = "เปิดระบบปาร์ตี้", ["Party Join Mode"] = "รูปแบบการเข้าร่วม", ["Cluster Code"] = "ใส่โค้ดเดียวกัน (Cluster Code)", ["Public Auto-Match"] = "สุ่มตี้จากบอร์ดสาธารณะ", ["Party Config Code"] = "โค้ดปาร์ตี้ (วางโค้ดที่นี่)", ["Connect / Sync Party Now"] = "เชื่อมต่อ / ซิงค์ปาร์ตี้เดี๋ยวนี้", ["Target Party Mode"] = "โหมดปาร์ตี้เป้าหมาย", ["Auto Hub Server (Keep Party)"] = "ย้ายเข้า AA Hub Server อัตโนมัติ (คงปาร์ตี้ไว้)", ["Create Party Room (Get Code)"] = "สร้างห้องปาร์ตี้ (รับโค้ด)", ["Browse Public Party Board"] = "เปิดดูบอร์ดปาร์ตี้สาธารณะ", ["Sky Portal Team Audit"] = "ตรวจความพร้อมทีม Sky Portal", ["Re-Check Audit & Portals"] = "ตรวจสอบความพร้อมใหม่ & ประตู", ["Live Party Status & Squad"] = "สถานะห้องตี้ & สมาชิกสด", ["Cards & Buffs"] = "การ์ดบัพ (Buff Vote)", ["Status & System"] = "ภาพรวม & ระบบ", ["Dashboard"] = "ภาพรวม & ระบบ", ["Auto Farm"] = "ออโต้ฟาร์ม", ["Team & Units"] = "ทีมตัวละคร", ["Auto Placement"] = "ตั้งค่าวางตัว", ["Portals & Cards"] = "การ์ด & สกิล", ["Unit Inspector"] = "ตั้งค่าและตรวจสอบตัวละคร", ["START FARM"] = "เริ่มฟาร์ม", ["STOP FARM"] = "หยุดฟาร์ม", ["Session Time"] = "เวลาที่ฟาร์ม", ["Current Stage"] = "ด่าน / เวฟ", ["Client FPS"] = "เฟรมเรต (FPS)", ["Ping (ms)"] = "ปิง (ms)", ["Diagnostics & System"] = "ระบบ & ตั้งค่าการตรวจเช็ค", ["Run Self-Test (Remotes & Nodes)"] = "ทดสอบระบบ & สแกนโหนด Remotes", ["Placement Spy (Log Unit Spawns)"] = "บันทึกพิกัดการวางตัวละคร (Spy)", ["Anti-AFK Protection"] = "กันหลุด (Anti-AFK)", ["Auto Claim Quests (Lobby)"] = "เคลมเควสอัตโนมัติ (ในล็อบบี้)", ["Gem Goal Stop (0=Off)"] = "เป้าหมาย Gem (0=ไม่จำกัด)", ["One-Click Farm (Instant Presets)"] = "โปรไฟล์ฟาร์มด่วน (Instant Presets)", ["1-Click: Summer Event (Pearls)"] = "ฟาร์มกิจกรรม (Summer Pearls)", ["1-Click: Farm Gems (Inf · W35)"] = "ฟาร์มเพชร (Infinite · W35)", ["1-Click: Challenge (Fruit/Ticket)"] = "ฟาร์ม Challenge (ผลไม้/ตั๋ว)", ["1-Click: Story Mode (XP/Clear)"] = "ฟาร์มเนื้อเรื่อง (XP/ผ่านด่าน)", ["FPS Limit"] = "จำกัด FPS", ["Live Activity Feed"] = "บันทึกการทำงานสด (Live Feed)", ["Stage & Match Loop"] = "โหมดด่าน & การวนลูปเล่น", ["Target Mode"] = "โหมดหลัก (Priority 1)", ["Priority 2 (Next)"] = "โหมดสำรอง 2 (เมื่อจบโหมดหลัก)", ["Priority 3 (Fallback)"] = "โหมดสำรอง 3 (สำรองเพิ่มเติม)", ["Priority 4 (Last)"] = "โหมดสำรอง 4 (ลำดับสุดท้าย)", ["None"] = "ไม่ใช้ (ปิด)", ["Any"] = "ทั้งหมด (ไม่กรอง)", ["Difficulty"] = "ความยาก", ["Play Party Mode"] = "รูปแบบเข้าห้อง (Party / Solo)", ["Solo"] = "ลงคนเดียว (Solo)", ["Find Match"] = "หาตี้ (Find Match)", ["Level & Raid / Challenge"] = "ตั้งค่าด่าน, Raid & Challenge", ["Story / Inf Level"] = "ด่าน Story / Infinite", ["Raid Level"] = "ด่าน Raid", ["Challenge Reward Filter"] = "กรองรางวัล Challenge", ["Auto Next Story"] = "ไปด่านถัดไปอัตโนมัติ (Auto Next)", ["Auto Next"] = "ไปด่านถัดไปอัตโนมัติ", ["Auto Hide Menu in Match"] = "ซ่อนเมนูอัตโนมัติเมื่อเริ่มเกม", ["Leave on Low-Level Players"] = "ออกห้องเมื่อเจอผู้เล่นเลเวลต่ำ", ["Low-Level Threshold (< Lv)"] = "ถือว่าเลเวลต่ำถ้าต่ำกว่า (< Lv)", ["Min Low-Level Players (>=)"] = "จำนวนผู้เล่นเลเวลต่ำที่พบ (>=)", ["Per-Mode Placement & Upgrade Sets"] = "เซ็ตวางตัว & อัปเกรดแยกตามโหมด", ["Separate Sets by Mode / Event"] = "แยกตั้งค่าวางตัวตามโหมด/อีเวนต์", ["Editing Mode Set"] = "กำลังแก้ไขเซ็ตของโหมด", ["Auto Portal Settings"] = "ตั้งค่าลงประตูมิติอัตโนมัติ", ["Auto Next Portal"] = "เปิด/ลงประตูมิติถัดไปอัตโนมัติ", ["Portal Type"] = "เลือกประเภทประตูมิติ", ["Tier Priority"] = "ลำดับเลือกเทียร์", ["Highest first"] = "เทียร์สูงสุดก่อน", ["Lowest first"] = "เทียร์ต่ำสุดก่อน", ["Portal Min Tier (0=Off)"] = "เทียร์ขั้นต่ำ (0=ไม่จำกัด)", ["Portal Max Tier (0=Off)"] = "เทียร์สูงสุด (0=ไม่จำกัด)", ["Skip Tier (0=Off)"] = "ข้ามเทียร์นี้ (0=ไม่ข้าม)", ["Exclude Buffs / Modifiers"] = "ไม่ลงบัพ (Modifiers)", ["Exclude Lanes"] = "ไม่ลงกี่เลน", ["Exclude Tiers"] = "ไม่ลงเทียร์", ["Infinity Mansion Difficulty"] = "ความยาก Infinity Mansion", ["Stop at Room (0=Off)"] = "หยุดเมื่อถึงห้องที่กำหนด (0=ปิด)", ["Mode Options (Click to Configure)"] = "ตั้งค่าโหมด & เงื่อนไขพิเศษ", ["Mode Priority & Failover"] = "ลำดับความสำคัญของแต่ละโหมด", ["All Modes"] = "ทุกโหมด (All Modes)", ["Current Mode"] = "เฉพาะโหมดปัจจุบัน", ["Unit Config Scope"] = "ขอบเขตการตั้งค่าตัวละคร", ["Edit Mode Rule"] = "แก้ไขกฎของโหมดนี้", ["Mode Reward Filter"] = "กรองของรางวัลของโหมด", ["Mode Party Rule"] = "กฎปาร์ตี้ของโหมดนี้", ["Mode Script Preset"] = "พรีเซ็ตสคริปต์สำหรับโหมดนี้", ["Current"] = "ใช้ค่าปัจจุบัน (ไม่เปลี่ยน)", ["Auto Quests"] = "ทำเควสอัตโนมัติ", ["Min Stack / Bar (0=Auto)"] = "สแต็ก/หลอดขั้นต่ำ (0=ออโต้)", ["Quest Tabs to Run"] = "แท็บเควสที่ต้องการทำ", ["Skip Infinite Quests (Wave/Map)"] = "ข้ามเควส Infinite ที่ไม่ต้องการ", ["Infinite Quest Rewards (Only)"] = "เฉพาะของรางวัลเควส Infinite ที่เลือก", ["Quest Summon Method"] = "วิธีสุ่มตัวสำหรับเควส", ["Keep Min Gems (Quest Summon)"] = "เก็บ Gems ขั้นต่ำไว้ (ไม่ใช้สุ่มเควส)", ["Mode Game Team"] = "ทีมในเกม (Slot AA)", ["Dungeon: Retry Lost Room"] = "ดันเจี้ยน: เล่นซ้ำเมื่อแพ้ห้อง", ["Dungeon: On Room Defeat"] = "ดันเจี้ยน: เมื่อแพ้ในห้อง", ["Off (No Retry)"] = "ปิด (ไม่ Retry)", ["Retry (Same Plan)"] = "Retry แผนเดิม", ["AI Adaptive Retry"] = "AI ปรับแผนสู้ & Retry", ["AI Adaptive Retry (After 2 Losses)"] = "AI ปรับแผนสู้ & Retry (หลังแพ้ 2 ครั้ง)", ["Dungeon: Losses Before AI Adapt"] = "แพ้กี่ครั้งก่อน AI ปรับแผนสู้", ["Dungeon: AI Adapt Actions"] = "การกระทำที่ให้ AI ปรับแก้เกม", ["Turn Off AutoSkip"] = "ปิด AutoSkip เวฟ", ["Combat First (FocusFarm Off)"] = "วางตัวดาเมจก่อน (ปิดโฟกัสฟาร์ม)", ["Adjust Path % / Zone"] = "ขยับตำแหน่งวาง % ทางเดิน/โซน", ["Damage Priority & Spend All"] = "เน้นอัปเกรดดาเมจก่อน & ใช้เงินหมด", ["Leave to Lobby for Team Counter"] = "ออกล็อบบี้เพื่อจัดทีมแก้ทาง", ["Dungeon: Team & Unit Counter"] = "ระบบจัดทีมแก้ทางดันเจี้ยน", ["Off (Use Current Team)"] = "ปิด (ใช้ทีมปัจจุบัน)", ["Match Game Loadout (Loadouts 1-6)"] = "สลับทีมตาม Loadout ในเกม (1-6)", ["Smart Swap DPS (Owned Units)"] = "สลับตัวทำดาเมจแก้ทางอัตโนมัติ", ["Dungeon: When to Counter Team"] = "จังหวะที่ให้สลับทีมแก้ทาง", ["Before Room & On Defeat"] = "ก่อนเข้าห้อง & เมื่อแพ้", ["Every Room (In Lobby)"] = "ทุกห้อง (ในล็อบบี้)", ["On Defeat Only"] = "เฉพาะเมื่อแพ้ห้องเท่านั้น", ["Dungeon: Min Unit Level to Swap"] = "เลเวลขั้นต่ำของตัวละครที่จะสลับเข้า", ["Dungeon Settings (Rooms, Bans & Shop)"] = "ตั้งค่าดันเจี้ยน (ห้อง, แบน & ร้านค้า)", ["Apply Preset: Luck + Gold Chest + Low Curse"] = "ใช้พรีเซ็ต: เน้นดวง + กล่องทอง + คำสาปต่ำ", ["Room Priority"] = "ลำดับความสำคัญในการเลือกห้อง", ["Avoid Maps"] = "แบนแมพ (หลีกเลี่ยง)", ["Avoid Curses"] = "แบนคำสาป (หลีกเลี่ยง)", ["Open At Depth"] = "เปิดกล่องที่ความลึกชั้นที่", ["Gold Chests"] = "เก็บกล่องทอง (Gold Chests)", ["Shop Buy Items"] = "ซื้อไอเทมในร้านค้าดันเจี้ยน", ["Accept Shrines"] = "ยอมรับศาลเจ้า / บัพ Shrine", ["Accepted Curses (Shrine)"] = "คำสาป Shrine ที่ยอมรับได้", ["Open Modal"] = "เปิดตั้งค่า >", ["Auto Vote Start"] = "กดเริ่มเกมอัตโนมัติ (Vote Start)", ["Auto Skip Wave"] = "กดข้ามเวฟอัตโนมัติ (Auto Skip)", ["Auto Replay on Match End"] = "เล่นซ้ำทันทีเมื่อจบเกม (Auto Replay)", ["Restart Delay"] = "หน่วงเวลาก่อนเริ่มใหม่ (วินาที)", ["Stop Dungeon at Last Life (1 Star)"] = "หยุดดันเจี้ยนเมื่อเหลือ 1 ดาว (ชีวิตสุดท้าย)", ["Max Losses Before Switch (0=Off)"] = "แพ้ติดต่อกันกี่ครั้งแล้วสลับโหมด (0=ปิด)", ["Wave Limits & Farm Sell"] = "ลิมิตเวฟ & ขายตัวฟาร์มเงิน", ["Auto Sell Farms"] = "ขายยูนิตฟาร์มเงินอัตโนมัติ", ["Sell Farms at Wave (0=Final Wave)"] = "ขายตัวฟาร์มที่เวฟ (0 = ขายเวฟสุดท้าย)", ["Max Wave Stop (0=Off)"] = "หยุดหรือรีเซ็ตเมื่อถึงเวฟที่กำหนด (0 = ปิด)", ["Team Units (Click Card to Configure)"] = "ทีมตัวละคร 6 ช่อง (คลิกการ์ดเพื่อตั้งค่า)", ["Auto Upgrade Priority"] = "ระบบจัดลำดับการอัปเกรด & สกิล", ["Auto Upgrade Units"] = "อัปเกรดตัวละครอัตโนมัติ", ["Focus Farm (Upgrade Farm First)"] = "อัปตัวฟาร์มก่อน (เน้นเงิน)", ["Upgrade Mode"] = "รูปแบบการใช้เงินอัปเกรด", ["Combat Units (Normal)"] = "ตัวละครโจมตี (Combat Units)", ["Auto Place Units"] = "วางตัวละครอัตโนมัติ", ["Use Enemy Spawn Path %"] = "วางตามระยะ % เส้นทางเกิดมอนสเตอร์", ["Normal Unit Path %"] = "ตำแหน่ง % เส้นทางเดินของตัวตี", ["Normal Path Edge"] = "ระยะขอบทางเดินของตัวตี", ["Normal Ring Zone"] = "โซนในวง (ตัวตี)", ["Unit Ring Size (Cyan)"] = "ขนาดวงตัวตี (สีฟ้า)", ["Quick Spot Override"] = "ตั้งจุดวางด่วนแทนที่", ["Set Area Here (Stand at Spot)"] = "ตั้งจุดวางตรงตำแหน่งที่ยืนอยู่", ["Reset to Enemy Spawn Path"] = "รีเซ็ตตามเส้นทางเดินมอนสเตอร์", ["Maps with 2+ Paths"] = "แมพหลายเส้นทาง (2 ทางขึ้นไป)", ["Multi-Path Placement"] = "การวางตัวละครเมื่อมีหลายเส้นทาง", ["Cover All Paths"] = "กระจายครอบคลุมทุกเส้นทาง", ["Split Across Paths"] = "กระจายวางครบทุกเส้นทาง", ["Default (Single Path)"] = "ตามเดิม (เส้นทางหลักทางเดียว)", ["Ground units %"] = "ตำแหน่ง % จุดตัดของตัวพื้นดิน", ["Hill units %"] = "ตำแหน่ง % จุดตัดของตัวบนเนิน", ["Buff units %"] = "ตำแหน่ง % จุดตัดของตัวบัฟ", ["Farm units %"] = "ตำแหน่ง % ตัวฟาร์ม", ["Intersection Reach"] = "รัศมีคำนวณจุดตัดเส้นทาง", ["Farm Units & Visual Rings"] = "ตัวฟาร์ม (Farm Units) & การแสดงวงรัศมี", ["Farm Unit Path %"] = "ตำแหน่งตัวฟาร์ม (% ทางเดิน)", ["Farm Path Edge"] = "ระยะขอบทางเดินของตัวฟาร์ม", ["Farm Ring Zone"] = "โซนในวง (ฟาร์ม)", ["Separate Outer Farm Ring"] = "แยกวงตัวฟาร์ม", ["Farm Ring Size (Frost)"] = "ขนาดวงตัวฟาร์ม (สีขาวน้ำแข็ง)", ["Show Placement Rings"] = "แสดงวงตำแหน่งและรัศมีวางตัวละคร", ["Character Movement"] = "การเดินและเคลื่อนที่ตัวละคร", ["Walk To Placed Units"] = "เดินตามตัวละครที่วาง", ["Walk Through Walls (Noclip)"] = "เดินทะลุกำแพง (Noclip)", ["Auto Jump Obstacles"] = "กระโดดข้ามสิ่งกีดขวางอัตโนมัติ", ["Modifier Cards (Summer / Roguelike)"] = "เลือกการ์ดบัฟ (Summer / Roguelike)", ["Auto Pick Modifier Cards"] = "เลือกการ์ดอัตโนมัติ", ["Card Strategy"] = "แนวทางเลือกการ์ดบัฟ", ["Skills & Match Exit"] = "กดสกิลอัตโนมัติ & ออกจากด่าน", ["Auto Activate Unit Skills"] = "กดสกิลตัวละครอัตโนมัติ", ["Auto Leave on Defeat"] = "ออกจากด่านอัตโนมัติเมื่อแพ้", ["Modifier Cards (Priority & Max Buff)"] = "เลือกการ์ดอัตโนมัติ (ลำดับความสำคัญ & บัฟสูงสุด)", ["Card Presets & Match Counters"] = "พรีเซ็ตการ์ด & ตัวนับรอบ", ["Preset: Safe Clear (Buffs First)"] = "พรีเซ็ต: เน้นบัฟปลอดภัย (ผ่านชัวร์)", ["Preset: Summer Pearls (Reward First)"] = "พรีเซ็ต: เน้นฟาร์มไข่มุก (ของรางวัลก่อน)", ["Scan System Cards & Reset Counts"] = "ดึงการ์ดจากระบบ & รีเซ็ตตัวนับ", ["Open Buff Vote Settings (All Cards)"] = "ตั้งค่าการ์ดทั้งหมด (โหวตบัฟ)", ["Fallback Rule"] = "สำรอง", ["Bad first (more pearls)"] = "ฝั่งแดงก่อน (ได้ไข่มุกเพิ่ม)", ["Good first (safest)"] = "ฝั่งเขียวก่อน (ปลอดภัยสุด)", ["Summer Event"] = "Summer Event", ["Dungeon"] = "Dungeon (ดันเจี้ยน)", ["Raid"] = "Raid (เรด)", ["Portal"] = "Portal (ประตู)", ["Infinity Mansion"] = "Infinity Mansion", ["Daily Challenge"] = "Daily Challenge", ["Normal Challenge"] = "Challenge ปกติ", ["Story"] = "Story (เนื้อเรื่อง)", ["Infinite"] = "Infinite (ไม่สิ้นสุด)", ["Normal"] = "ปกติ", ["Nightmare"] = "Nightmare", ["Hard"] = "ยาก", ["Spend All"] = "ใช้เงินทั้งหมดที่มี", ["By Priority"] = "ตาม Priority", ["Smart 25% Prio"] = "25% P (แนะนำ)", ["Near Path Edge"] = "ชิดขอบทางเดิน", ["Mid Distance"] = "ระยะกลาง", ["Far from Path"] = "ห่างจากทางเดิน", ["Inner Ring"] = "วงแหวนด้านใน (ใกล้จุดเดิน)", ["Ring Center"] = "กลางวง", ["Ring Front"] = "ขอบวงหน้า", ["Ring Back"] = "ขอบวงหลัง", ["Ring Left"] = "ขอบวงซ้าย", ["Ring Right"] = "ขอบวงขวา", ["Outer Ring"] = "วงแหวนด้านนอก (กว้าง)", ["Anywhere"] = "ทั้งหมด", ["Place This Unit"] = "เปิดวางตัวนี้", ["Priority"] = "ลำดับ P", ["Max Placed"] = "จำนวนวาง", ["Upgrade To"] = "อัปถึง Lv", ["Place From Wave"] = "เริ่มวาง W", ["Upgrade From Wave"] = "เริ่มอัป W", ["Sell At Wave (0=Off)"] = "ขายที่ W", ["Auto Skill"] = "กดสกิลออโต้", ["Buff Loop (Staggered Casts)"] = "บัพวน (Buff Loop)", ["Skill From Wave"] = "เริ่มสกิล W", ["Follow Allies (Placement)"] = "วางตามตำแหน่งเพื่อนร่วมทีม", ["Enable Follow Allies (No Farm)"] = "เปิดวางตามคนอื่น (ไม่รวมตัวฟาร์ม)", ["Follow Mode"] = "รูปแบบการตาม (Follow Mode)", ["Ally Spot Position"] = "จุดวางเทียบกลุ่มเพื่อน", ["Front of Allies"] = "ด้านหน้าเพื่อนร่วมทีม", ["Center of Allies"] = "กลางกลุ่มเพื่อน", ["Back of Allies"] = "หลังเพื่อน", ["Around Allies"] = "รอบกลุ่มเพื่อน", ["Target Player"] = "เลือกชื่อผู้เล่นเป้าหมาย", ["Ally Role Filter"] = "กรองสายตัวละครที่ต้องการตาม", ["If Ally Has Not Placed"] = "ถ้าเพื่อนยังไม่วางตัวละคร", ["Ignore Off-Path Allies"] = "ไม่ตามเพื่อนที่อยู่นอกทางเดิน", ["Auto (All)"] = "Auto (ทุกคน)", ["Walk To Placed Units (Target)"] = "เดินตามตัวละครเป้าหมาย", ["Enable Walk To Units"] = "เปิดเดินตามตัวละคร", ["Walk Target Mode"] = "เป้าหมายการเดินไปหา", ["Select Team Unit (Selected Unit)"] = "เลือกตัวละครในทีมเป้าหมาย", ["Configure Cards & Buffs"] = "ตั้งค่าการ์ด & บัพในด่าน", ["Hide Characters / Units"] = "ซ่อนโมเดลตัวละคร / ยูนิต", ["Enemies"] = "ศัตรู (Enemies)", ["Our Units"] = "ตัวเรา (Our Units)", ["Allies"] = "ตัวเพื่อน (Allies)", ["Summons"] = "ยูนิตที่ถูกเสกออกมา", ["< Back (Summer Rules)"] = "← กลับ (กฎ Summer)", ["Enable Discord Webhook"] = "เปิดส่งผลลง Discord Webhook", ["Discord User ID (Unit/Secret Ping)"] = "Discord User ID (แท็กเมื่อได้ตัวลับ)", ["Optional (17-20 digit ID)"] = "ไม่บังคับใส่ (เลขไอดี 17-20 หลัก)", ["Ping on Unit / Secret Drop"] = "แท็กเตือนเมื่อได้ตัวละครระดับ Secret", ["Test Webhook"] = "ทดสอบส่ง Webhook", ["Realtime Unit Takedown & Worth"] = "แสดง Takedown & Worth แบบ Realtime", ["Rule"] = "ตั้งกฎ", ["< Back"] = "< ย้อนกลับ", ["+ Create"] = "+ สร้าง", ["Save"] = "บันทึก", ["Reset"] = "รีเซ็ต", ["Create New Profile"] = "สร้างโปรไฟล์การตั้งค่าใหม่", ["Save as New Profile"] = "บันทึกเป็นโปรไฟล์ใหม่", ["● Farming"] = "● กำลังฟาร์ม", ["● Ready"] = "● พร้อมเล่น", ["● Standby"] = "● สแตนด์บาย", ["Summer Map Filter"] = "กรองแมพ (Summer Bingo)", ["All Maps"] = "ทุกแมพ", ["Uncompleted Bingo Only"] = "เฉพาะแมพที่บิงโกยังไม่เสร็จ", ["Summer Weather Filter"] = "กรองสภาพอากาศอีเวนต์ Summer", ["All Weathers"] = "ทุกสภาพอากาศ", ["Unseen Weathers Only"] = "เฉพาะสภาพอากาศที่ยังไม่เคยเจอ", ["Specific Weather"] = "ระบุสภาพอากาศเฉพาะเจาะจง", ["Selected Weathers"] = "เลือกสภาพอากาศที่ต้องการ", ["Privacy / Identity Spoof"] = "ซ่อนและปลอมชื่อ/เลเวล", ["Hide / Spoof Name & Level"] = "เปิดระบบซ่อน/ปลอมแปลงชื่อ", ["Identity Mode"] = "รูปแบบการปลอมตัวตน", ["Custom Name & Lv"] = "กำหนดชื่อ & เลเวลเอง", ["Hide Completely"] = "ซ่อนทั้งหมด", ["Custom Display Name"] = "ชื่อที่ต้องการแสดง", ["Custom Level"] = "เลเวลที่ต้องการแสดง", ["Surrender / Stop at Wave (0=Off)"] = "ยอมแพ้ / หยุดเมื่อถึงเวฟ (0=ปิด)", ["Action at Stop Wave"] = "การกระทำเมื่อถึงเวฟเป้าหมาย", ["Sell All & Lose (Get Rewards)"] = "ขายตัวทั้งหมดแล้วยอมแพ้ (รับรางวัล)", ["Return to Lobby (No Wait)"] = "กลับ Lobby ทันที", ["Stop Auto Place Only"] = "หยุดวางตัวละครเพิ่มเท่านั้น", ["Manage Profiles"] = "จัดการโปรไฟล์", ["Profile Manager"] = "จัดการโปรไฟล์การตั้งค่า", ["Profile Name..."] = "พิมพ์ชื่อโปรไฟล์ที่นี่...", ["Rename"] = "เปลี่ยนชื่อ", ["Load"] = "ใช้", ["Active"] = "ใช้อยู่", ["Del"] = "ลบ", ["Swap"] = "เปลี่ยน", ["Quick Slots (Click to Load · Swap to Pin Custom Profile)"] = "กดการ์ดเพื่อสลับ / ปักหมุดโปรไฟล์ด่วน", ["Restore System Preset"] = "คืนค่าพรีเซ็ตเริ่มต้นของระบบ", ["Lobby Time Filter (Swordsmith)"] = "ช่วงเวลาเข้าด่าน Swordsmith", ["Auto Switch Stage (In Swordsmith)"] = "ย้ายด่าน Swordsmith อัตโนมัติ", ["Interrupt Other Modes -> Night"] = "แทรกคิวฟาร์มเมื่อเข้าสู่ช่วงกลางคืน", ["Interrupt Mode"] = "รูปแบบการแทรกคิว", ["Auto"] = "อัตโนมัติ (Blood Moon > กลางคืน)", ["Day Only"] = "เฉพาะช่วงกลางวันเท่านั้น", ["Night Only"] = "เฉพาะช่วงกลางคืนเท่านั้น", ["Blood Moon Only"] = "Blood Moon เท่านั้น", ["Night + Blood Moon"] = "กลางคืน + Blood Moon", ["Day + Blood Moon"] = "กลางวัน + Blood Moon", ["Day + Night + Blood Moon"] = "ทั้งหมด (Day + Night + Blood Moon)", ["Wait Match End"] = "รอจบด่านก่อนค่อยสลับ", ["Leave Immediately"] = "ออกจากด่านทันทีเมื่อถึงเวลา", ["Allow All Shrines"] = "รับทุก Shrine ในด่าน", ["Free Shrines Only"] = "รับเฉพาะ Shrine ที่ฟรีและปลอดภัย", ["Misty Tower Difficulty"] = "ความยาก Misty Tower", ["Max Floor Stop (0=Unlimited)"] = "หยุดเมื่อถึงชั้นที่กำหนด (0=ไม่จำกัด)", ["Auto Summon (Lobby)"] = "สุ่มตัวละครอัตโนมัติ (ในล็อบบี้)", ["Auto Village (Lobby)"] = "จัดการหมู่บ้านช่างตีดาบอัตโนมัติ", ["Webhook URL"] = "ลิงก์ Discord Webhook URL", ["Black Screen (AFK 0% GPU)"] = "หน้าจอดำเพื่อประหยัดทรัพยากรการ์ดจอ", ["Fast Mode (Low FX)"] = "โหมดประหยัดสเปก (ปิดเอฟเฟกต์)", ["Custom FPS"] = "จำกัดอัตราเฟรมเรต (FPS)", ["Clear Map Props"] = "ลบของตกแต่งและพรอพในแผนที่", ["Remote Web Control (SiteToken)"] = "ควบคุมสคริปต์ผ่านเว็บ (SiteToken)", ["Enable Remote Web Control"] = "เปิดระบบควบคุมผ่านเว็บ", ["Site Token (dl_...)"] = "รหัสเชื่อมต่อ Site Token", ["Connect / Sync Web Control"] = "เชื่อมต่อ / ซิงค์ข้อมูลกับเว็บ", ["Remote Control Status"] = "สถานะการเชื่อมต่อรีโมต", ["Leave Party Room"] = "ออกจากห้องปาร์ตี้", ["Defense Place Timing (Empty = All)"] = "ช่วงเวลาการวางแนวป้องกัน (ว่าง=ทั้งหมด)", ["Swordsmith Day"] = "กลางวัน (Swordsmith Day)", ["Swordsmith Night"] = "กลางคืน (Swordsmith Night)", ["Blood Moon"] = "คืนพระจันทร์สีเลือด (Blood Moon)", ["Other Modes"] = "ด่านอื่น (นอก Swordsmith)", ["Party Manager"] = "จัดการปาร์ตี้ (Party Manager)", ["Role"] = "บทบาท", ["Members"] = "สมาชิกปาร์ตี้", ["Same Server"] = "เซิร์ฟเดียวกัน", ["In Game Party"] = "ปาร์ตี้ในเกม", ["Status"] = "สถานะ", ["Party Options"] = "ตั้งค่าปาร์ตี้ (Options)", ["Party ID"] = "รหัสปาร์ตี้ (Party ID)", ["Copy"] = "คัดลอก", ["Not in a party"] = "ยังไม่ได้อยู่ในปาร์ตี้", ["Create Party"] = "สร้างปาร์ตี้ (Create Party)", ["You become the owner. Up to 6 players."] = "คุณจะเป็นหัวหน้าห้อง (รองรับสูงสุด 6 คน)", ["Join Party ID"] = "รหัสเข้าร่วมปาร์ตี้", ["Join Party"] = "เข้าร่วมปาร์ตี้ (Join Party)", ["Joins the party with the ID above."] = "กดเพื่อวาร์ปเข้าร่วมห้องตามรหัสปาร์ตี้ด้านบน", ["Min Members To Start"] = "จำนวนสมาชิกขั้นต่ำก่อนเริ่ม", ["Leave Party"] = "ออกจากปาร์ตี้ (Leave Party)", ["Auto Follow Owner"] = "ตามหัวหน้าปาร์ตี้อัตโนมัติ", ["Auto Invite Members"] = "เชิญสมาชิกเข้าปาร์ตี้อัตโนมัติ", ["Auto Accept Owner Invite"] = "รับคำเชิญจากหัวหน้าอัตโนมัติ", ["Wait For Full Party"] = "รอสมาชิกเข้าปาร์ตี้ครบก่อนเริ่ม", ["Return To Lobby For Missing Members"] = "กลับล็อบบี้เมื่อสมาชิกในรอบไม่ครบ", ["Party Debug Log"] = "บันทึก Log ระบบปาร์ตี้ (Debug)", ["Test Connection"] = "ทดสอบการเชื่อมต่อปาร์ตี้", ["Empty slot"] = "ช่องว่าง (ยังไม่มีสมาชิก)", ["Owner"] = "หัวหน้าห้อง", ["Member"] = "ลูกตี้ (สมาชิก)", ["Synced"] = "เชื่อมต่อแล้ว", ["Waiting"] = "กำลังรอ...", ["Not Joined"] = "ยังไม่เข้าตี้", ["Invite!"] = "มีคำเชิญ!", ["Yes"] = "อยู่ด้วยกัน", ["Diff Hub"] = "คนละห้อง", ["In Match"] = "อยู่ในด่าน", ["Kick"] = "เตะออก", ["(You)"] = "(คุณ)", ["In Room · Inviting..."] = "อยู่ในห้อง Hub · กำลังส่งคำเชิญ...", ["Invite"] = "เชิญ", ["Pending"] = "รอรับเชิญ", ["Create a party or paste a Party ID to join one."] = "กด 'สร้างปาร์ตี้' หรือวาง 'รหัสปาร์ตี้' เพื่อเข้าร่วมห้อง" } do
   _G.__SH_EN = {["Auto Summon (เลือก Banner)"] = "Auto Summon (Banners)", ["Auto Village (Swordsmith Forge)"] = "Auto Village (Swordsmith Forge)", ["Off (ไม่แทรก)"] = "Off (Don't Interrupt)", ["Interrupt Mode"] = "Interrupt Other Modes", ["Interrupt Other Modes -> Night"] = "Interrupt Other Modes -> Swordsmith", ["จังหวะออกจากด่าน"] = "Interrupt Leave Timing", ["ไม่เอา Modifier ที่ไม่ต้องการ"] = "Exclude Modifiers (Empty = Any)", ["วางกับดัก / Defense อัตโนมัติ"] = "Auto Place Traps / Defenses (Best Spot)", ["ซ่อม Defense อัตโนมัติ"] = "Auto Repair Defenses (In Lobby)", ["ย่อย Defense อัตโนมัติต่ำกว่าระดับที่เลือก"] = "Auto Discard Defense (Below Rank)", ["เริ่มวาง Defense ที่ Wave"] = "Place Defenses From Wave", ["ย้าย Defense ไปกลุ่มยูนิตหลัก"] = "Relocate Defense to Densest Group at Wave (0=Off)", ["ซื้อของใน Village Shop อัตโนมัติ"] = "Village Shop Auto-Buy (Check = Buy)", ["งบสูงสุดต่อชิ้น (0=ไม่จำกัด)"] = "Max Price Per Item in Shop (0=No Limit)", ["ตั้งค่าโหมด & เงื่อนไขพิเศษ"] = "Mode Settings & Conditions", ["กรองห้อง & หาตี้ดันเจี้ยน"] = "Lobby Filter & Matchmaking", ["กับดัก & วงบัพ"] = "Traps & Buff Auras", ["ทีม & หยุดเวฟ"] = "Team & Wave Stop", ["อัปเกรดยูนิตที่มีค่าสแตทต่ำก่อน"] = "Late-Wave Cheap Upgrades (Spare Cash)", ["แสดงแถบสถิติดันเจี้ยน (HUD)"] = "Show Dungeon Stats HUD", ["สรุปข้อมูลผู้เล่นแบบกระชับ"] = "Compact Player Summary (Webhook)", ["ลำดับเลือกห้องดันเจี้ยน"] = "Room Priority Order (Drag or Up/Down)", ["ความเร็วในการสุ่ม (x1, x2, x4, Turbo)"] = "Summon Speed", ["เลือกสกุลเงินที่ต้องการแสดงผล"] = "Display Currencies", ["ตั้งกฎ"] = "Rules", ["Banner Rules"] = "Banner Rules", ["ตั้งค่าเงื่อนไขการสุ่มตู้"] = "Configure Banner Rules", ["เปิด Auto Summon Banner นี้"] = "Enable This Banner", ["รูปแบบการสุ่ม"] = "Summon Mode", ["เก็บสกุลเงินขั้นต่ำไว้ (ไม่สุ่มจนหมด)"] = "Keep Currency Min", ["หยุดเมื่อครบการันตี (Pity)"] = "Stop on Pity Guarantee", ["หยุดเมื่อได้ตัวละครที่ต้องการ"] = "Stop on Units", ["สุ่มเฉพาะตอนมียูนิตเป้าหมายในตู้"] = "Wait for Target Unit", ["ตัวละครที่รอให้เปิดได้"] = "Wait Banner Units", ["ใช้ Summon Ticket ก่อน"] = "Use Summon Tickets First", ["แลก Gems เป็นเหรียญสุ่มตู้ Legacy อัตโนมัติ"] = "Auto Exchange Gems -> Legacy", ["เก็บ Gems ปกติขั้นต่ำไว้"] = "Keep Regular Gems", ["⚡ Smart Preset (ตั้งค่าอัจฉริยะอัตโนมัติ)"] = "⚡ Smart Preset (Optimal Settings)", ["ขายดาบอัตโนมัติ"] = "Auto Sell Swords", ["อัปเกรด Swordsmith & Forge"] = "Upgrade Swordsmith & Forge", ["ลำดับการอัปเกรดสิ่งก่อสร้าง"] = "Upgrade Order", ["ถอนแร่จากเตาเผาอัตโนมัติ"] = "Auto Take Back to Upgrade", ["เติมแร่เข้าเตาเผาอัตโนมัติ"] = "Auto Feed Forge", ["จำกัดแร่สูงสุดในเตา"] = "Max Ore in Forge (0=Full)", ["หลอมเฉพาะตอนได้กำไรเท่านั้น"] = "Profitable Only (Lv.3+)", ["เก็บแร่ Scarlet Ore ขั้นต่ำไว้ (ไม่ใช้ต่ำกว่านี้)"] = "Keep Scarlet Ore (Min)", ["วางในวงบัพ Whetstone / War Drum"] = "Place in Buff Aura (Whetstone/Drum)", ["คัดลอกเซ็ตจากโหมดอื่น"] = "Copy Set From Mode", ["รายชื่อ Relic ทั้งหมด"] = "All Relics", ["รายละเอียด & สูตรการคราฟ Relic"] = "Relic Details & Recipe", ["Auto ฟาร์มวัตถุดิบคราฟ Relic"] = "Auto Farm Mats & Craft", ["หยุดเมื่อมีในกระเป๋าครบ (ชิ้น)"] = "Stop Owned Goal (0=Off)", ["จำนวนที่ต้องการคราฟ (ครั้ง)"] = "Craft Count Goal (0=Off)", ["คราฟ Relic นี้ทันที"] = "Craft Relic Now", ["วางรหัส Config (SnowHub_Config:...)"] = "Paste Config Code (SnowHub_Config:...)", ["Export ทั้งหมด (คัดลอกลงคลิปบอร์ด)"] = "Export All (Copy Short Code)", ["Export เฉพาะ Quick Profile นี้"] = "Export Current Quick Profile", ["Import Config จากรหัส"] = "Import Config from Code", ["คัดลอก Loader Config (_G.SnowHubConfig)"] = "Copy Loader Config (_G.SnowHubConfig)", ["คราฟได้ · คลิกเพื่อเริ่มคราฟ"] = "Craftable · Click to view mats", ["ค้นหา Relic..."] = "Search Relics...", ["ปิดโหมดพักหน้าจอ (Black Screen)"] = "Exit Stealth Mode", ["< ย้อนกลับ"] = "< Back", ["แทรกคิวไปลงด่านกลางคืน / พระจันทร์สีเลือด อัตโนมัติ"] = "Auto Interrupt for Night / Blood Moon", ["เป้าหมายตอนแทรกคิวกลางคืน"] = "Night Interrupt Target", ["แทรกคิวไปลงกลางคืน / Blood Moon"] = "Night / BM Interrupt", ["Off (ไม่แทรก)"] = "Off", ["Off (ปิด)"] = "Off", ["จังหวะออกจากด่าน"] = "Interrupt Leave Timing", ["ไม่เอา Modifier ที่ไม่ต้องการ"] = "Exclude Modifiers (Empty = Ignore)", ["วางกับดัก / Defense อัตโนมัติ"] = "Auto Place Defenses (Best Spot)", ["ซ่อม Defense อัตโนมัติ"] = "Auto Repair Defenses (Lobby)", ["ย่อย Defense อัตโนมัติต่ำกว่าระดับที่เลือก"] = "Auto Discard Defense Below Rank", ["เริ่มวาง Defense ที่ Wave"] = "Start Placing Defenses at Wave", ["ย้าย Defense ไปกลุ่มยูนิตหลัก"] = "Relocate Defense to Densest Units at Wave (0=Off)", ["เริ่มวาง Defense ที่เวฟ"] = "Auto Buy Village Shop", ["ของที่จะซื้อใน Village Shop (เว้นว่าง = ทั้งหมด)"] = "Village Shop Target Items (Empty = All)", ["งบสูงสุดต่อชิ้น (0=ไม่จำกัด)"] = "Village Shop Max Price (0=No Limit)", ["ศาลเจ้ากลางคืน: มอนเลือด +30%, ได้ Dawn Coins เพิ่มเมื่อฆ่า (ความทนทาน: มอนสเตอร์ 7,500 ตัว)"] = "Night Shrine: +30% Enemy HP, bonus Dawn Coins on kill (Durability: 7,500 enemies)", ["ศาลเจ้ากลางคืน: มอนเลือด +15% และฟื้นเลือด 1%/วิ, ได้โบนัส Dawn Coins (ความทนทาน: 7,500 ตัว)"] = "Night Shrine: +15% Enemy HP & 1%/s Regen, bonus Dawn Coins (Durability: 7,500 enemies)", ["ศาลเจ้ากลางคืน: มอนวิ่งเร็ว +20% และเลือด +15%, ได้โบนัส Dawn Coins (ความทนทาน: 7,500 ตัว)"] = "Night Shrine: +20% Enemy Speed & +15% HP, bonus Dawn Coins (Durability: 7,500 enemies)", ["บัพวงออร่า: ตัวละครในระยะพลังโจมตี +5% ถึง +15% (ระยะ 28 · ความทนทาน: 4,000 วินาที)"] = "Aura Buff: Units in range get +5% to +15% Damage (Range 28 · Durability: 4,000s)", ["บัพวงออร่า: ลดค่าวาง/อัปเกรด -5% ถึง -15% & ได้เงินฆ่ามอน +10% ถึง +25% (ความทนทาน: 5,400 วินาที)"] = "Aura Buff: -5% to -15% Place/Upgrade Cost & +10% to +25% Kill Money (Durability: 5,400s)", ["บัพวงออร่า: ตัวละครในระยะได้ระยะโจมตี +8% ถึง +20% (ระยะออร่า 44 · ความทนทาน: 5,400 วินาที)"] = "Aura Buff: Units in range get +8% to +20% Range (Aura Range 44 · Durability: 5,400s)", ["บัพวงออร่า: พลังโจมตี +10% ถึง +25% (คุ้มค่าที่สุดสำหรับสายทำดาเมจ · ความทนทาน: 5,400 วินาที)"] = "Aura Buff: +10% to +25% Attack Damage (Best value for DPS · Durability: 5,400s)", ["บัพวงออร่า: ลดคูลดาวน์โจมตี -8% ถึง -20% (ใช้คู่กับหินลับมีดดีที่สุด · ความทนทาน: 5,400 วินาที)"] = "Aura Buff: -8% to -20% Attack Cooldown (Best paired with Whetstone · Durability: 5,400s)", ["กระถางธูปพิษ: วางพิษหมู่ + ซ้อนสถานะ Wisteria (โจมตีตัวบินได้เมื่อวางบนเนิน · ความทนทาน: 4,000 วินาที)"] = "Hybrid AoE Poison + Wisteria stacks (Hits Flying when placed on hill · Durability: 4,000s)", ["กับดักทางเดิน: ดาเมจ + สถานะเลือดไหล 10 วิ, โดนตัวบิน (ทนทานได้ 1,000 ตัวก่อนพัง)"] = "Road Trap: Damage + 10s Bleed, hits Flying (Durability: 1,000 enemies before breaking)", ["กับดักทางเดิน: สตั้นกระเด็นถอยหลัง 2 วิ, โดนบอสและตัวบิน (ทนทานได้ 625 ตัว · บอสลดความทนทาน 10)"] = "Road Trap: 2s Knockback, affects Bosses & Flying (Durability: 625 enemies · Boss costs 10)", ["สรุปข้อมูลผู้เล่นแบบกระชับ"] = "Compact Webhook Player Summary", ["ตั้งค่าโหมด & เงื่อนไขพิเศษ"] = "Mode & Stage Settings", ["กรองห้อง & หาตี้ดันเจี้ยน"] = "Room Filter & Party", ["กับดัก & วงบัพ"] = "Defenses & Buffs", ["ทีม & หยุดเวฟ"] = "Team & Stop Rules", ["ตัวบัพ / Slow Loop (Buff/Slow)"] = "Buff / Slow Loop (Buffer / Rukia)", ["ขั้นต่ำกุญแจก่อนลงดันเจี้ยน"] = "Min Keys to Enter Dungeon (0=Off)", ["รออีเวนต์ x2 กล่องดันเจี้ยน"] = "Wait for 2x Dungeon Chest Event Only", ["🛒 Summer Event Shop (ร้านค้าซัมเมอร์)"] = "🛒 Summer Event Shop (Auto-Buy)", ["ซื้อไอเทมอีเวนต์อัตโนมัติในร้านค้า"] = "Summer Shop Items (Check = Auto-Buy)", ["เหลือ Summer Pearls ขั้นต่ำไว้"] = "Keep Summer Pearls Min", ["Dungeon Key | กุญแจลงดันเจี้ยน"] = "Dungeon Run Key (Summer Merchant)", ["Star Remnant / Trait Reroll | เศษรีโรล (Remnant / Reroll)"] = "Star Remnant / Trait Reroll (Summer Merchant)", ["Stat Cube / Perfect Stat Cube | ลูกบาศก์รีสเตตัส"] = "Stat Cube / Perfect Stat Cube (Summer Merchant)", ["Sunny Star (Capsule - 150 Pearls) | กาชาซัมเมอร์"] = "Sunny Star Capsule (150 Pearls - Summer Market)", ["Summer Cosmetics / Items (5000 Pearls) | ของแต่งตัว/ไอเทม"] = "Summer Market Exclusive Items (5,000 Pearls)", ["Defense Place Timing (Empty = All)"] = "Defense Place Timing (Empty = All)", ["Swordsmith Day"] = "Swordsmith Day", ["Swordsmith Night"] = "Swordsmith Night", ["Blood Moon"] = "Blood Moon", ["Other Modes"] = "Other Modes (Non-Swordsmith)" }
 end
 local function fn25(arg)
@@ -6217,11 +6217,15 @@ local fn45, fn46, fn47, tbl32, fn48 do
         local _partyLastJoinErrAt = 0
 
         local function _getLoader()
-          local src = replicatedStorage:FindFirstChild("src")
-          local loaderMod = src and src:FindFirstChild("Loader")
-          if not loaderMod then return nil end
-          local ok, ldr = pcall(require, loaderMod)
-          return ok and ldr or nil
+          if type(GameLoader) == "table" then
+            return GameLoader
+          end
+          local ok, ldr = pcall(function()
+            local src = ReplicatedStorage:FindFirstChild("src")
+            local loaderMod = src and src:FindFirstChild("Loader")
+            return loaderMod and require(loaderMod) or nil
+          end)
+          return ok and type(ldr) == "table" and ldr or nil
         end
 
         local function _getPartyServiceCore()
@@ -6230,10 +6234,10 @@ local fn45, fn46, fn47, tbl32, fn48 do
             if ldr and type(ldr.load_core_service) == "function" then
               return ldr.load_core_service(nil, "PartyServiceCore")
             end
-            local mod = replicatedStorage:FindFirstChild("src")
-              and replicatedStorage.src:FindFirstChild("core")
-              and replicatedStorage.src.core:FindFirstChild("Services")
-              and replicatedStorage.src.core.Services:FindFirstChild("PartyServiceCore")
+            local mod = ReplicatedStorage:FindFirstChild("src")
+              and ReplicatedStorage.src:FindFirstChild("core")
+              and ReplicatedStorage.src.core:FindFirstChild("Services")
+              and ReplicatedStorage.src.core.Services:FindFirstChild("PartyServiceCore")
             return mod and require(mod) or nil
           end)
           return ok and type(svc) == "table" and svc or nil
@@ -6251,16 +6255,18 @@ local fn45, fn46, fn47, tbl32, fn48 do
         end
 
         local function _getEndpointsClient()
+          if type(loadClientService) == "table" and type(loadClientService.invoke_server) == "function" then
+            return loadClientService
+          end
           local ok, ep = pcall(function()
             local ldr = _getLoader()
-            if ldr and type(ldr.load_core_service) == "function" then
-              local res = ldr.load_core_service(nil, "EndpointsClient")
-              if res then return res end
+            if ldr and type(ldr.load_client_service) == "function" then
+              local res = ldr.load_client_service(nil, "EndpointsClient")
+              if type(res) == "table" and type(res.invoke_server) == "function" then
+                return res
+              end
             end
-            local mod = replicatedStorage:FindFirstChild("src")
-              and replicatedStorage.src:FindFirstChild("core")
-              and replicatedStorage.src.core:FindFirstChild("EndpointsClient")
-            return mod and require(mod) or nil
+            return nil
           end)
           return ok and type(ep) == "table" and ep or nil
         end
@@ -6274,18 +6280,80 @@ local fn45, fn46, fn47, tbl32, fn48 do
               return true, res, extra
             end
           end
-          local ok2, res2, extra2 = pcall(function()
-            return invokeEndpoint(epName, table.unpack(args))
+          local okRemote, rRes, rExtra = pcall(function()
+            local eps = ReplicatedStorage:FindFirstChild("endpoints")
+            local c2s = eps and eps:FindFirstChild("client_to_server")
+            local rem = c2s and c2s:FindFirstChild(epName)
+            if rem and rem:IsA("RemoteFunction") then
+              return rem:InvokeServer(table.unpack(args))
+            elseif rem and rem:IsA("RemoteEvent") then
+              rem:FireServer(table.unpack(args))
+              return true
+            end
+            error("missing_remote:" .. tostring(epName))
           end)
-          if ok2 then
-            return true, res2, extra2
+          if okRemote then
+            return true, rRes, rExtra
           end
-          return false, res2
+          return false, rRes
         end
 
-        local function _getHubId()
-          if game.PrivateServerId and game.PrivateServerId ~= "" then
-            return "VIP:" .. tostring(game.PrivateServerId):sub(1, 16)
+        local _cachedHubState = nil
+        local _cachedHubStateAt = 0
+
+        local function _readHubState(forceRefresh)
+          local now = os.clock()
+          if not forceRefresh and _cachedHubState and now - _cachedHubStateAt < 4.5 then
+            return _cachedHubState
+          end
+          _cachedHubStateAt = now
+          local ok, res = _invokeServerEndpoint("hub_get_state")
+          if ok and type(res) == "table" then
+            _cachedHubState = res
+            return res
+          end
+          return _cachedHubState
+        end
+
+        function tbl32.IsPrivateRoom()
+          if workspace:GetAttribute("IsHub") == true then
+            return true
+          end
+          return false
+        end
+
+        local function _isInsideOwnHub()
+          if workspace:GetAttribute("IsHub") ~= true then
+            return false
+          end
+          local hubOwner = workspace:GetAttribute("HubOwner")
+          return localPlayer ~= nil and hubOwner ~= nil and (tonumber(hubOwner) == localPlayer.UserId or tostring(hubOwner) == tostring(localPlayer.UserId))
+        end
+
+        local function _getHubId(forceRefresh)
+          if workspace:GetAttribute("IsHub") == true then
+            local st = _readHubState(forceRefresh)
+            if type(st) == "table" then
+              local curId = type(st.current) == "table" and tostring(st.current.id or "") or ""
+              if curId ~= "" then
+                return curId
+              end
+              if type(st.saved) == "table" then
+                for _, entry in ipairs(st.saved) do
+                  if type(entry) == "table" and entry.here == true and tostring(entry.id or "") ~= "" then
+                    return tostring(entry.id)
+                  end
+                end
+                local hubOwnAttr = workspace:GetAttribute("HubOwner")
+                if hubOwnAttr ~= nil then
+                  for _, entry in ipairs(st.saved) do
+                    if type(entry) == "table" and entry.owner ~= nil and tostring(entry.owner) == tostring(hubOwnAttr) and tostring(entry.id or "") ~= "" then
+                      return tostring(entry.id)
+                    end
+                  end
+                end
+              end
+            end
           end
           local str3 = ""
           pcall(function()
@@ -6294,7 +6362,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             local label = serverLabel and (serverLabel:FindFirstChild("Label") or serverLabel:FindFirstChild("Label", true))
             local str4 = label and tostring(label.Text or "") or ""
             if str4 ~= "" and not str4:lower():find("public", 1, true) then
-              local match = str4:match("([A-Z0-9][A-Z0-9]+%-[A-Z0-9]+)") or str4:match("ID[:%s]*([A-Za-z0-9%-_]+)")
+              local match = str4:match("ID[:%s]*([A-Za-z0-9%-_]+)") or str4:match("([A-Z0-9][A-Z0-9]+%-[A-Z0-9]+)")
               if match and #match >= 4 then
                 str3 = match
                 return
@@ -6347,7 +6415,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
               partyId = attrId
               local ownerAttr = localPlayer:GetAttribute("PartyOwnerId")
               isOwner = (ownerAttr == nil) or (tonumber(ownerAttr) == localPlayer.UserId) or (tostring(ownerAttr) == tostring(localPlayer.UserId))
-              for _, plr in ipairs(players:GetPlayers()) do
+              for _, plr in ipairs(Players:GetPlayers()) do
                 if plr:GetAttribute("PartyId") == attrId then
                   table.insert(members, plr)
                 end
@@ -6382,14 +6450,14 @@ local fn45, fn46, fn47, tbl32, fn48 do
             if type(pui) == "table" then
               if type(pui.incoming_invites) == "table" then
                 for sender, _ in pairs(pui.incoming_invites) do
-                  if typeof(sender) == "Instance" and sender:IsA("Player") and sender.Parent == players then
+                  if typeof(sender) == "Instance" and sender:IsA("Player") and sender.Parent == Players then
                     table.insert(incomingList, sender)
                   end
                 end
               end
               if type(pui.outgoing_invites) == "table" then
                 for target, active in pairs(pui.outgoing_invites) do
-                  if active and typeof(target) == "Instance" and target:IsA("Player") and target.Parent == players then
+                  if active and typeof(target) == "Instance" and target:IsA("Player") and target.Parent == Players then
                     table.insert(outgoingList, target)
                   end
                 end
@@ -6397,7 +6465,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             end
             if type(guiSvc and guiSvc.party_invites_waiting) == "table" then
               for sender, active in pairs(guiSvc.party_invites_waiting) do
-                if active and typeof(sender) == "Instance" and sender:IsA("Player") and sender.Parent == players then
+                if active and typeof(sender) == "Instance" and sender:IsA("Player") and sender.Parent == Players then
                   local seen = false
                   for _, s in ipairs(incomingList) do
                     if s == sender then seen = true break end
@@ -6426,7 +6494,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
             maxSize = maxSize,
             incomingInvites = incomingList,
             outgoingInvites = outgoingList,
-            hubId = _getHubId()
+            hubId = _getHubId(false),
+            isPrivateRoom = tbl32.IsPrivateRoom()
           }
           tbl32._lastNativeParty = state
           return state
@@ -6461,7 +6530,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           local tokens = tbl32.ParsePartyTargets()
           if #tokens == 0 then return {} end
           local found = {}
-          for _, plr in ipairs(players:GetPlayers()) do
+          for _, plr in ipairs(Players:GetPlayers()) do
             if _matchesTargetList(plr, tokens) then
               table.insert(found, plr)
             end
@@ -6480,6 +6549,16 @@ local fn45, fn46, fn47, tbl32, fn48 do
           if state.inParty and not state.isOwner then
             return "member"
           end
+          local hubCode = tostring(tbl2.PartyHubId or ""):upper():gsub("%s+", "")
+          if hubCode ~= "" and workspace:GetAttribute("IsHub") == true then
+            if _isInsideOwnHub() then
+              return "host"
+            end
+            return "member"
+          end
+          if hubCode ~= "" and tostring(state.hubId or ""):upper():gsub("%s+", "") ~= hubCode then
+            return "member"
+          end
           return "host"
         end
 
@@ -6495,14 +6574,14 @@ local fn45, fn46, fn47, tbl32, fn48 do
           if state.inParty and not state.isOwner then
             return true
           end
-          if cfg == "Member (ลูกตี้)" and #players:GetPlayers() > 1 then
+          if cfg == "Member (ลูกตี้)" and #Players:GetPlayers() > 1 then
             return true
           end
           return false
         end
 
         function tbl32.InvitePlayerToParty(targetPlr)
-          if typeof(targetPlr) ~= "Instance" or not targetPlr:IsA("Player") or targetPlr == localPlayer or targetPlr.Parent ~= players then
+          if typeof(targetPlr) ~= "Instance" or not targetPlr:IsA("Player") or targetPlr == localPlayer or targetPlr.Parent ~= Players then
             return false, "invalid_player"
           end
           local state = tbl32.GetNativePartyState()
@@ -6520,9 +6599,44 @@ local fn45, fn46, fn47, tbl32, fn48 do
           _partyInvitesAt[targetPlr.UserId] = os.clock() + 8
           local ok, res = _invokeServerEndpoint("party_invite", targetPlr)
           if ok and (res == true or res == nil) then
+            pcall(function()
+              local gs = _getGUIService()
+              if gs and gs.party_ui and type(gs.party_ui.outgoing_invites) == "table" then
+                gs.party_ui.outgoing_invites[targetPlr] = true
+              end
+            end)
             return true, "invited"
           end
           return false, tostring(res or "invite_failed")
+        end
+
+        function tbl32.InviteRoomPlayers(respectCooldown)
+          local state = tbl32.GetNativePartyState()
+          if state.inParty and not state.isOwner then
+            return 0, "คุณไม่ใช่หัวหน้าปาร์ตี้"
+          end
+          local now = os.clock()
+          local sent = 0
+          for _, plr in ipairs(Players:GetPlayers()) do
+            if plr ~= localPlayer then
+              local stNow = tbl32.GetNativePartyState()
+              if stNow.memberCount >= (stNow.maxSize or 6) then
+                break
+              end
+              local alreadyMember = false
+              for _, m in ipairs(stNow.members) do
+                if m == plr then alreadyMember = true break end
+              end
+              if not alreadyMember and (not respectCooldown or now >= (_partyInvitesAt[plr.UserId] or 0)) then
+                local ok = tbl32.InvitePlayerToParty(plr)
+                if ok then
+                  sent += 1
+                  task.wait(0.08)
+                end
+              end
+            end
+          end
+          return sent, sent > 0 and ("เชิญผู้เล่นในห้องแล้ว " .. tostring(sent) .. " คน") or "ทุกคนอยู่ในปาร์ตี้หรือได้รับคำเชิญแล้ว"
         end
 
         function tbl32.InviteListedPartyPlayers(respectCooldown)
@@ -6532,7 +6646,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           end
           local state = tbl32.GetNativePartyState()
           if state.inParty and not state.isOwner then
-            return 0, "คุณไม่ใช่หัวหน้าปาร์ตี้ (ต้องให้ Host กดเชิญ)"
+            return 0, "คุณไม่ใช่หัวหน้าปาร์ตี้"
           end
           local now = os.clock()
           local sent = 0
@@ -6562,7 +6676,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             return 0, 0, "คุณไม่ใช่หัวหน้าปาร์ตี้"
           end
           local sent, totalFriends = 0, 0
-          for _, plr in ipairs(players:GetPlayers()) do
+          for _, plr in ipairs(Players:GetPlayers()) do
             if plr ~= localPlayer then
               local isFriend = false
               pcall(function()
@@ -6582,25 +6696,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
         end
 
         function tbl32.InviteAllPlayersInServer()
-          local state = tbl32.GetNativePartyState()
-          if state.inParty and not state.isOwner then
-            return 0, "คุณไม่ใช่หัวหน้าปาร์ตี้"
-          end
-          local sent = 0
-          for _, plr in ipairs(players:GetPlayers()) do
-            if plr ~= localPlayer then
-              local st = tbl32.GetNativePartyState()
-              if st.memberCount >= (st.maxSize or 6) then
-                break
-              end
-              local ok = tbl32.InvitePlayerToParty(plr)
-              if ok then
-                sent += 1
-                task.wait(0.08)
-              end
-            end
-          end
-          return sent, sent > 0 and ("ส่งคำเชิญในเซิร์ฟแล้ว " .. tostring(sent) .. " คน") or "ไม่มีผู้เล่นที่เชิญได้เพิ่มเติม"
+          return tbl32.InviteRoomPlayers(false)
         end
 
         function tbl32.AcceptPendingPartyInvites()
@@ -6608,7 +6704,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
           if state.inParty then
             return 0
           end
-          local tokens = tbl32.ParsePartyTargets()
+          local inPrivate = tbl32.IsPrivateRoom()
+          local tokens = inPrivate and {} or tbl32.ParsePartyTargets()
           local guiSvc = _getGUIService()
           local now = os.clock()
           local accepted = 0
@@ -6657,55 +6754,126 @@ local fn45, fn46, fn47, tbl32, fn48 do
           return ok
         end
 
-        function tbl32.CreateAndCopyHubServer()
-          local ok, res = _invokeServerEndpoint("hub_my_server")
-          local hubCode = ""
-          if type(res) == "string" then
-            hubCode = res
-          elseif type(res) == "table" then
-            hubCode = tostring(res.id or res.code or res.hub_id or res.server_id or "")
+        function tbl32.CreatePartyRoomCode()
+          local hubSt = _readHubState(true)
+          local mine = type(hubSt) == "table" and type(hubSt.mine) == "table" and hubSt.mine or nil
+          local mineId = mine and tostring(mine.id or "") or ""
+          if mineId == "" then
+            local okCreate, resCreate = _invokeServerEndpoint("hub_create")
+            task.wait(0.6)
+            hubSt = _readHubState(true)
+            mine = type(hubSt) == "table" and type(hubSt.mine) == "table" and hubSt.mine or nil
+            mineId = mine and tostring(mine.id or "") or ""
+            if mineId == "" and type(resCreate) == "string" and #resCreate >= 4 then
+              mineId = resCreate
+            end
           end
-          if hubCode == "" then
-            task.wait(0.4)
-            hubCode = _getHubId()
+          if mine and mine.locked == true then
+            _invokeServerEndpoint("hub_set_locked", false)
           end
-          if hubCode ~= "" then
-            tbl2.PartyHubId = hubCode
-            fn9()
+          local roomCode = (mineId ~= "" and mineId or _getHubId(true)):upper():gsub("%s+", "")
+          tbl2.PartyRole = "Host (หัวหน้า)"
+          tbl2.PartyAutoHub = true
+          tbl2.PartyMemberFollowHost = true
+          tbl2.PartyAutoInviteRoom = true
+          tbl2.PartyEnabled = true
+          if roomCode ~= "" then
+            tbl2.PartyHubId = roomCode
             pcall(function()
               if type(setclipboard) == "function" then
-                setclipboard(hubCode)
+                setclipboard(roomCode)
               end
             end)
-            fn23("Party Hub: สร้าง/คัดลอก Hub ID (" .. hubCode .. ") แล้ว", tbl.Emerald)
+            fn23("Party Host: สร้างห้องสำเร็จ รหัสห้อง " .. roomCode .. " (คัดลอกแล้ว)", tbl.Emerald)
           else
-            fn23(ok and "Party Hub: ส่งคำสั่ง Hub Server แล้ว (ดู ID บนหน้าจอเกม)" or ("Party Hub Error: " .. tostring(res)), ok and tbl.Aurora or tbl.Red)
+            fn23("Party Host: ยังไม่ได้รับรหัส Hub (ลองกด Test Connection เพื่อดูรายละเอียด)", tbl.Amber)
           end
-          return hubCode
+          fn9()
+          if roomCode ~= "" and not _isInsideOwnHub() then
+            tbl32._partyHubActAt = os.clock() + 12
+            local okJoin, resJoin = _invokeServerEndpoint("hub_my_server")
+            if okJoin and resJoin == true then
+              fn23("Party Host: กำลังวาร์ปเข้าห้องปาร์ตี้ " .. roomCode .. "...", tbl.AccentBright)
+            elseif okJoin then
+              fn23("Party Host: รอคูลดาวน์เข้าห้อง Hub (" .. tostring(resJoin) .. ")", tbl.Amber)
+            end
+          end
+          return roomCode
         end
+        tbl32.CreateAndCopyHubServer = tbl32.CreatePartyRoomCode
 
-        function tbl32.JoinHubIdNow(rawId)
-          local hubId = tostring(rawId or tbl2.PartyHubId or ""):gsub("%s+", "")
+        function tbl32.JoinPartyRoomCode(rawId)
+          local hubId = tostring(rawId or tbl2.PartyHubId or ""):upper():gsub("%s+", "")
           if hubId == "" then
             return false, "missing_hub_id"
           end
           tbl2.PartyHubId = hubId
+          tbl2.PartyRole = "Member (ลูกตี้)"
+          tbl2.PartyAutoHub = true
+          tbl2.PartyAutoAccept = true
+          tbl2.PartyMemberFollowHost = true
+          tbl2.PartyEnabled = true
           fn9()
-          local ok, res = _invokeServerEndpoint("hub_join_id", hubId)
-          if ok then
-            fn23("Party Hub: กำลังวาร์ปไปที่ Hub ID " .. hubId .. "...", tbl.AccentBright)
-          else
-            fn23("Party Hub Join Fail: " .. tostring(res), tbl.Red)
+          local curHub = _getHubId(true):upper():gsub("%s+", "")
+          if curHub ~= "" and curHub == hubId then
+            tbl32.AcceptPendingPartyInvites()
+            fn23("Party Member: อยู่ในห้องรหัส " .. hubId .. " แล้ว รอ Host เชิญ/เริ่มด่าน", tbl.Emerald)
+            return true, "already_in_room"
           end
-          return ok, res
+          local ok, res = _invokeServerEndpoint("hub_join_id", hubId)
+          if ok and res == true then
+            fn23("Party Member: กำลังวาร์ปเข้าห้องรหัส " .. hubId .. "...", tbl.AccentBright)
+            return true, "warping"
+          end
+          local failReason = ok and tostring(res == false and "ไม่พบห้อง / ห้องล็อก / โปรดรอ Host เข้าห้อง Hub ก่อน" or (res or "hub_join_failed")) or tostring(res)
+          fn23("Party Join Fail: " .. failReason, tbl.Red)
+          return false, failReason
+        end
+        tbl32.JoinHubIdNow = tbl32.JoinPartyRoomCode
+
+        local function _partyDebug(msg, color)
+          if tbl2.PartyDebugLog then
+            fn23("[Party Debug] " .. tostring(msg), color or tbl.Muted)
+          end
+        end
+
+        function tbl32.SetPartyStatus(text, color)
+          tbl32._partyStatusText = tostring(text or "")
+          tbl32._partyStatusColor = color or tbl.Muted
+        end
+
+        function tbl32.TestPartyConnection()
+          local psc = _getPartyServiceCore()
+          local guiSvc = _getGUIService()
+          local hubOk, hubRes = _invokeServerEndpoint("hub_get_state")
+          local st = tbl32.GetNativePartyState()
+          local targetId = tostring(tbl2.PartyHubId or ""):gsub("%s+", "")
+          local sameSrv = (targetId == "" and true) or (st.hubId ~= "" and st.hubId == targetId) or (st.isOwner and #st.members >= 1)
+          local parts = {
+            "PartyService: " .. (psc and "OK" or "ERR"),
+            "PartyUI: " .. ((guiSvc and guiSvc.party_ui) and "OK" or "ERR"),
+            "HubAPI: " .. (hubOk and type(hubRes) == "table" and "OK" or "ERR"),
+            "InGameParty: " .. (st.inParty and ("Joined (" .. tostring(st.memberCount) .. "/" .. tostring(st.maxSize) .. ")") or "None")
+          }
+          if targetId ~= "" then
+            table.insert(parts, "HubMatch: " .. (sameSrv and "Yes" or ("No (At: " .. (st.hubId ~= "" and st.hubId or "Public") .. ")")))
+          end
+          local okAll = (psc ~= nil) and (guiSvc ~= nil) and hubOk
+          local msg = table.concat(parts, " · ")
+          tbl32.SetPartyStatus("Test Connection: " .. msg, okAll and tbl.Emerald or tbl.Amber)
+          _partyDebug("Test Connection -> " .. msg, okAll and tbl.Emerald or tbl.Amber)
+          return okAll, msg
         end
 
         function tbl32.SyncPartyPlayingHeartbeat()
           if not tbl2.PartyEnabled then return end
           local now = os.clock()
           if now < (tbl32._partyPlayNextAt or 0) then return end
-          tbl32._partyPlayNextAt = now + 15
-          pcall(tbl32.GetNativePartyState)
+          tbl32._partyPlayNextAt = now + 10
+          local st = tbl32.GetNativePartyState()
+          if st.inParty then
+            tbl32._expectedPartyMatchSize = math.max(tonumber(tbl32._expectedPartyMatchSize) or 0, st.memberCount)
+          end
         end
 
         function tbl32.StepPartyLobby(now)
@@ -6717,56 +6885,332 @@ local fn45, fn46, fn47, tbl32, fn48 do
           end
           now = now or os.clock()
           local state = tbl32.GetNativePartyState()
-          local targetHub = tostring(tbl2.PartyHubId or ""):gsub("%s+", "")
-          if tbl2.PartyAutoHub and targetHub ~= "" and state.hubId ~= "" and state.hubId ~= targetHub and now >= (tbl32._partyHubActAt or 0) then
-            tbl32._partyHubActAt = now + 25
-            tbl32.JoinHubIdNow(targetHub)
-            return true
-          end
-
           local role = tbl32.GetPartyRoleEffective(state)
-          if role == "member" then
-            tbl32.AcceptPendingPartyInvites()
-            if now >= (tbl32._partyLogWaitAt or 0) then
-              tbl32._partyLogWaitAt = now + 12
-              if not state.inParty then
-                fn23("Party Member: กำลังรอคำเชิญเข้าปาร์ตี้...", tbl.Aurora)
+          local targetHub = tostring(tbl2.PartyHubId or ""):upper():gsub("%s+", "")
+          local curHub = tostring(state.hubId or ""):upper():gsub("%s+", "")
+          local isTH = (tbl2.Language == "TH")
+
+          if role == "host" then
+            tbl32._expectedPartyMatchSize = state.memberCount
+            if (tbl2.PartyAutoHub ~= false) and targetHub ~= "" and curHub ~= targetHub and not _isInsideOwnHub() and now >= (tbl32._partyHubActAt or 0) then
+              tbl32._partyHubActAt = now + 20
+              local hubSt = _readHubState(true)
+              if type(hubSt) == "table" and hubSt.mine then
+                _invokeServerEndpoint("hub_my_server")
               else
-                fn23("Party Member: อยู่ในปาร์ตี้ของ " .. tostring(state.ownerName ~= "" and state.ownerName or "Host") .. " (" .. tostring(state.memberCount) .. " คน) — รอ Host เปิดด่าน...", tbl.Emerald)
+                _invokeServerEndpoint("hub_join_id", targetHub)
+              end
+              tbl32.SetPartyStatus(isTH and ("กำลังวาร์ปเข้าห้องปาร์ตี้ ID: " .. targetHub .. "...") or ("Host warping to Party Hub ID: " .. targetHub .. "..."), tbl.AccentBright)
+              _partyDebug("Host Hub mismatch (" .. tostring(curHub) .. " ~= " .. targetHub .. ") -> warping", tbl.Aurora)
+              return true
+            end
+
+            if tbl2.PartyAutoInviteRoom ~= false and state.memberCount < (state.maxSize or 6) and now >= (tbl32._partyHostInviteTickAt or 0) then
+              tbl32._partyHostInviteTickAt = now + 2.0
+              if tbl32.IsPrivateRoom() then
+                local sent = tbl32.InviteRoomPlayers(true)
+                if sent > 0 then
+                  _partyDebug("Auto-invited " .. tostring(sent) .. " room player(s)", tbl.Emerald)
+                end
+              elseif tostring(tbl2.PartyTargetPlayers or "") ~= "" then
+                tbl32.InviteListedPartyPlayers(true)
+              end
+              state = tbl32.GetNativePartyState()
+              tbl32._expectedPartyMatchSize = state.memberCount
+            end
+
+            if tbl2.PartyWaitFullParty ~= false then
+              local roomPlayers = tbl32.IsPrivateRoom() and math.min(state.maxSize or 6, #Players:GetPlayers()) or 1
+              local minTarget = math.max(math.clamp(math.floor(tonumber(tbl2.PartyMinSize) or 2), 1, state.maxSize or 6), roomPlayers)
+              if state.memberCount < minTarget then
+                tbl32.SetPartyStatus(isTH and string.format("กำลังรอสมาชิกเข้าปาร์ตี้ (%d/%d คน)...", state.memberCount, minTarget) or string.format("Waiting for party members (%d/%d in game party)...", state.memberCount, minTarget), tbl.Amber)
+                if now >= (tbl32._partyLogWaitAt or 0) then
+                  tbl32._partyLogWaitAt = now + 10
+                  local codeMsg = targetHub ~= "" and (" · ID: " .. targetHub) or ""
+                  fn23(string.format("Party Host: รอสมาชิกครบ %d/%d คน%s...", state.memberCount, minTarget, codeMsg), tbl.Amber)
+                end
+                return true
               end
             end
-            return true
+
+            tbl32.SetPartyStatus(isTH and string.format("ปาร์ตี้พร้อมแล้ว (%d/%d คน) — กำลังพาสมาชิกลงด่าน...", state.memberCount, state.maxSize or 6) or string.format("Party Ready (%d/%d) — Entering stage & pulling party...", state.memberCount, state.maxSize or 6), tbl.Emerald)
+            return false
           end
 
-          -- Host flow: Auto-invite target names if listed, wait until memberCount >= PartyMinSize
-          local minSize = math.clamp(math.floor(tonumber(tbl2.PartyMinSize) or 2), 1, state.maxSize or 6)
-          if state.memberCount < (state.maxSize or 6) and tostring(tbl2.PartyTargetPlayers or "") ~= "" then
-            if now >= (tbl32._partyHostInviteTickAt or 0) then
-              tbl32._partyHostInviteTickAt = now + 6
-              tbl32.InviteListedPartyPlayers(true)
-              state = tbl32.GetNativePartyState()
+          -- Member flow: Auto Follow Owner into Room Code + Auto Accept Owner Invite + wait in Lobby
+          if tbl2.PartyAutoHub ~= false and tbl2.PartyMemberFollowHost ~= false and targetHub ~= "" and not state.inParty and curHub ~= targetHub and now >= (tbl32._partyHubActAt or 0) then
+            local freshHub = _getHubId(true):upper():gsub("%s+", "")
+            if freshHub ~= targetHub then
+              tbl32._partyHubActAt = now + 15
+              _invokeServerEndpoint("hub_join_id", targetHub)
+              tbl32.SetPartyStatus(isTH and ("กำลังวาร์ปตามหัวหน้าเข้าห้องรหัส: " .. targetHub .. "...") or ("Following Owner to Party ID: " .. targetHub .. "..."), tbl.AccentBright)
+              fn23("Party Member: กำลังตาม Owner เข้าห้องรหัส " .. targetHub .. "...", tbl.AccentBright)
+              return true
             end
           end
 
-          if state.memberCount < minSize then
-            if now >= (tbl32._partyLogWaitAt or 0) then
-              tbl32._partyLogWaitAt = now + 10
-              local targetTxt = tostring(tbl2.PartyTargetPlayers or "")
-              fn23(string.format("Party Host: รอสมาชิกครบ %d/%d คน%s...", state.memberCount, minSize, targetTxt ~= "" and (" (กำลังเชิญ: " .. targetTxt .. ")") or " (เชิญเพื่อนหรือกำหนดชื่อ)"), tbl.Amber)
+          if tbl2.PartyAutoAccept ~= false then
+            local acc = tbl32.AcceptPendingPartyInvites()
+            if acc > 0 then
+              _partyDebug("Auto-accepted Owner invite", tbl.Emerald)
             end
-            return true
           end
 
-          -- Host ready (>= minSize members in native party): proceed with normal Lobby Entry (AA auto-pulls party members!)
-          return false
+          if not state.inParty then
+            tbl32.SetPartyStatus(isTH and "อยู่ในห้องแล้ว — กำลังรอรับคำเชิญจากหัวหน้าห้อง..." or "In room — Waiting for Owner invite...", tbl.Aurora)
+          else
+            local ownNm = tostring(state.ownerName ~= "" and state.ownerName or "")
+            tbl32.SetPartyStatus(isTH and string.format("เชื่อมต่อกับหัวหน้า %s (%d/6) — รอหัวหน้าเริ่มด่าน...", ownNm, state.memberCount) or string.format("Synced with Owner %s (%d/6) — Waiting for stage start...", ownNm, state.memberCount), tbl.Emerald)
+          end
+          if now >= (tbl32._partyLogWaitAt or 0) then
+            tbl32._partyLogWaitAt = now + 12
+            _partyDebug(tbl32._partyStatusText, tbl32._partyStatusColor)
+          end
+          return true
         end
 
+        fn20(Players.PlayerAdded:Connect(function(newPlr)
+          if tbl32._partyToken ~= _partySessionToken then return end
+          if workspace:FindFirstChild("_LOBBIES") and tbl2.PartyEnabled and tbl2.PartyAutoInviteRoom ~= false and tbl32.IsPrivateRoom() then
+            local role = tbl32.GetPartyRoleEffective()
+            if role == "host" then
+              task.delay(0.3, function()
+                if tbl32._partyToken == _partySessionToken and newPlr.Parent == Players then
+                  pcall(tbl32.InvitePlayerToParty, newPlr)
+                  if type(tbl32._firePartyUiRefresh) == "function" then
+                    pcall(tbl32._firePartyUiRefresh)
+                  end
+                end
+              end)
+            end
+          end
+        end))
+
+        function tbl32._findHostLobbyPod(ownerPlr)
+          if not ownerPlr then return nil, false end
+          local myName = localPlayer and localPlayer.Name or ""
+          local ownerName = ownerPlr.Name
+          local containers = {}
+          local lobbiesRoot = workspace:FindFirstChild("_LOBBIES")
+          if lobbiesRoot then
+            table.insert(containers, lobbiesRoot:FindFirstChild("Story"))
+            table.insert(containers, lobbiesRoot:FindFirstChild("Infinite"))
+          end
+          local raidRoot = workspace:FindFirstChild("_RAID")
+          if raidRoot then table.insert(containers, raidRoot:FindFirstChild("Raid") or raidRoot) end
+          local portalsRoot = workspace:FindFirstChild("_PORTALS")
+          if portalsRoot then table.insert(containers, portalsRoot:FindFirstChild("Lobbies") or portalsRoot) end
+          local evRoot = workspace:FindFirstChild("_EVENT_CHALLENGES")
+          if evRoot then table.insert(containers, evRoot:FindFirstChild("Lobbies") or evRoot) end
+          local dgRoot = workspace:FindFirstChild("_DUNGEONS")
+          if dgRoot then table.insert(containers, dgRoot:FindFirstChild("Lobbies") or dgRoot) end
+          local mapsRoot = workspace:FindFirstChild("_MAPS")
+          if mapsRoot then table.insert(containers, mapsRoot:FindFirstChild("Maps") or mapsRoot) end
+
+          for _, box in ipairs(containers) do
+            if box then
+              for _, pod in ipairs(box:GetChildren()) do
+                local matched = false
+                local ownerVal = pod:FindFirstChild("Owner") and pod.Owner.Value
+                local oName = typeof(ownerVal) == "Instance" and ownerVal.Name or tostring(ownerVal or "")
+                if oName == ownerName then
+                  matched = true
+                end
+                local plrsFolder = pod:FindFirstChild("Players")
+                local selfInPod = false
+                if plrsFolder then
+                  for _, ch in ipairs(plrsFolder:GetChildren()) do
+                    local cName = ch.Name
+                    if not cName or cName == "Value" then
+                      local v = ch:IsA("ObjectValue") and ch.Value or nil
+                      cName = v and v.Name or cName
+                    end
+                    if cName == ownerName then matched = true end
+                    if myName ~= "" and cName == myName then selfInPod = true end
+                  end
+                end
+                if matched then
+                  return pod, selfInPod
+                end
+              end
+            end
+          end
+          return nil, false
+        end
+
+        function tbl32._waitForPartyInPod(pod, maxWaitSec, label)
+          if not pod or not tbl2.PartyEnabled or tbl2.PartyWaitFullParty == false or (tbl32.IsPartyFollower and tbl32.IsPartyFollower()) then
+            return true
+          end
+          local st = tbl32.GetNativePartyState and tbl32.GetNativePartyState() or nil
+          if not st then return true end
+          local role = tbl32.GetPartyRoleEffective and tbl32.GetPartyRoleEffective(st) or "auto"
+          if role ~= "host" or not st.inParty or (st.memberCount or 1) < 2 then
+            return true
+          end
+
+          local presentMembers = {}
+          local expected = 0
+          for _, m in ipairs(st.members or {}) do
+            if m.player and m.player.Parent == Players then
+              presentMembers[m.name] = true
+              expected += 1
+            end
+          end
+          expected = math.max(expected, math.min(st.memberCount or 2, #Players:GetPlayers()))
+          if expected < 2 then return true end
+
+          local deadline = os.clock() + (tonumber(maxWaitSec) or 8)
+          local lastLog = 0
+          while os.clock() < deadline do
+            local plrsFolder = pod:FindFirstChild("Players")
+            local inPodCount = 0
+            local seen = {}
+            if plrsFolder then
+              for _, ch in ipairs(plrsFolder:GetChildren()) do
+                local n = (ch:IsA("ObjectValue") and ch.Value and ch.Value.Name) or ch.Name
+                if n ~= "" and not seen[n] then
+                  seen[n] = true
+                  inPodCount += 1
+                end
+              end
+            end
+            local allHere = (inPodCount >= expected)
+            if allHere then
+              for mName in pairs(presentMembers) do
+                if not seen[mName] then
+                  allHere = false
+                  break
+                end
+              end
+            end
+            if allHere then
+              tbl32._expectedPartyMatchSize = math.max(inPodCount, expected)
+              return true
+            end
+            if os.clock() - lastLog >= 2 then
+              lastLog = os.clock()
+              fn23(string.format("Party Host: รอสมาชิกเข้าห้อง %s (%d/%d)...", tostring(label or pod.Name), inPodCount, expected), tbl.Amber)
+            end
+            task.wait(0.25)
+          end
+
+          local plrsFolder = pod:FindFirstChild("Players")
+          local finalCount = plrsFolder and #plrsFolder:GetChildren() or 1
+          tbl32._expectedPartyMatchSize = math.max(finalCount, expected)
+          if finalCount < expected and tbl2.PartyWaitFullParty ~= false then
+            fn23(string.format("Party Host: สมาชิกเข้า Pod ไม่ครบ (%d/%d) — ยกเลิกเริ่มและรอตี้พร้อม", finalCount, expected), tbl.Amber)
+            pcall(invokeEndpoint, "request_leave_lobby", pod.Name)
+            return false
+          end
+          return true
+        end
+
+        function tbl32._stepMemberFollowBackground(st, role)
+          if not st or role ~= "member" or not tbl2.PartyEnabled or tbl2.PartyMemberFollowHost == false then
+            return
+          end
+          local now = os.clock()
+          local curHub = _getHubId(false)
+          local targetHub = tostring(tbl2.PartyHubId or ""):upper():gsub("%s+", "")
+          if tbl2.PartyAutoHub ~= false and targetHub ~= "" and not st.inParty and curHub ~= targetHub then
+            if now >= (tbl32._partyHubActAt or 0) and now >= (tbl32._partyHubBgJoinAt or 0) then
+              tbl32._partyHubBgJoinAt = now + 7
+              tbl32._partyHubActAt = now + 7
+              tbl32._logPartyDebug("bg member hub_join_id=" .. targetHub)
+              if type(tbl32.SetPartyStatus) == "function" then
+                pcall(tbl32.SetPartyStatus, "Auto-warping to Owner Hub " .. targetHub .. "...", tbl.AccentBright)
+              end
+              task.spawn(function()
+                pcall(_invokeServerEndpoint, "hub_join_id", targetHub)
+              end)
+            end
+            return
+          end
+
+          if not st.inParty then
+            if now >= (tbl32._partyHostLookupAt or 0) then
+              tbl32._partyHostLookupAt = now + 1.5
+              local hostIdNum = tonumber(tbl2.PartyHostUserId)
+              for _, plr in ipairs(Players:GetPlayers()) do
+                if plr ~= localPlayer and ((hostIdNum and plr.UserId == hostIdNum) or (not hostIdNum and tbl32.IsPrivateRoom() and plr == tbl32._resolveHubOwner())) then
+                  tbl2.PartyHostUserId = plr.UserId
+                  break
+                end
+              end
+            end
+            return
+          end
+
+          local ownerPlr = st.ownerPlayer
+          if ownerPlr and ownerPlr.Parent == Players then
+            local hostPod, selfInPod = tbl32._findHostLobbyPod(ownerPlr)
+            local curLobby = loadClientService3 and loadClientService3.current_lobby or nil
+            if hostPod then
+              if not selfInPod then
+                if not tbl32._hostPodSeenAt or tbl32._hostPodSeenName ~= hostPod.Name then
+                  tbl32._hostPodSeenName = hostPod.Name
+                  tbl32._hostPodSeenAt = now
+                end
+                if now - tbl32._hostPodSeenAt >= 0.35 and now >= (tbl32._partyPodJoinAt or 0) then
+                  tbl32._partyPodJoinAt = now + 1.5
+                  task.spawn(function()
+                    if curLobby and curLobby ~= "" and curLobby ~= hostPod.Name then
+                      pcall(invokeEndpoint, "request_leave_lobby", curLobby)
+                      task.wait(0.15)
+                    end
+                    tbl32._logPartyDebug("bg member request_join_lobby=" .. hostPod.Name)
+                    pcall(invokeEndpoint, "request_join_lobby", hostPod.Name)
+                  end)
+                end
+              else
+                tbl32._hostPodSeenName = hostPod.Name
+                tbl32._hostPodSeenAt = now
+              end
+            else
+              tbl32._hostPodSeenName = nil
+              tbl32._hostPodSeenAt = nil
+              if curLobby and curLobby ~= "" and now >= (tbl32._partyPodLeaveAt or 0) then
+                tbl32._partyPodLeaveAt = now + 2.0
+                task.spawn(function()
+                  pcall(invokeEndpoint, "request_leave_lobby", curLobby)
+                end)
+              end
+            end
+          end
+        end
+
+        local _lastBgHostInviteAt = 0
         task.spawn(function()
           while tbl32._partyToken == _partySessionToken do
-            if workspace:FindFirstChild("_LOBBIES") and (tbl2.PartyAutoAccept or (tbl2.PartyEnabled and tbl32.GetPartyRoleEffective() == "member")) then
-              pcall(tbl32.AcceptPendingPartyInvites)
+            if workspace:FindFirstChild("_LOBBIES") then
+              local st = nil
+              local okSt = pcall(function() st = tbl32.GetNativePartyState() end)
+              if okSt and st then
+                local role = tbl32.GetPartyRoleEffective(st)
+                if tbl2.PartyAutoAccept or (tbl2.PartyEnabled and role == "member") then
+                  local okAcc, accCnt = pcall(tbl32.AcceptPendingPartyInvites)
+                  if okAcc and tonumber(accCnt) and tonumber(accCnt) > 0 and type(tbl32._firePartyUiRefresh) == "function" then
+                    pcall(tbl32._firePartyUiRefresh)
+                  end
+                end
+                pcall(tbl32._stepMemberFollowBackground, st, role)
+                if tbl2.PartyEnabled and tbl2.PartyAutoInviteRoom ~= false and role == "host" and tbl32.IsPrivateRoom() and st.memberCount < (st.maxSize or 6) then
+                  local nowBg = os.clock()
+                  if nowBg - _lastBgHostInviteAt >= 2.0 then
+                    _lastBgHostInviteAt = nowBg
+                    local okInv, sent = pcall(tbl32.InviteRoomPlayers, true)
+                    if okInv and tonumber(sent) and tonumber(sent) > 0 then
+                      tbl32.SetPartyStatus((tbl2.Language == "TH") and ("ส่งคำเชิญเข้าปาร์ตี้ให้ผู้เล่นในห้องแล้ว " .. tostring(sent) .. " คน...") or ("Sent party invite to " .. tostring(sent) .. " room player(s)..."), tbl.Emerald)
+                      if type(tbl32._firePartyUiRefresh) == "function" then
+                        pcall(tbl32._firePartyUiRefresh)
+                      end
+                    end
+                  end
+                end
+              end
             end
-            task.wait(0.8)
+            task.wait(0.35)
           end
         end)
       end
@@ -7200,7 +7644,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
         elseif not tbl32._wasInLobby then
           tbl32._wasInLobby = true tbl32._mmState = nil
           tbl32._macroMatchPlayed = nil
-          if tbl2.Enabled and tbl2.FarmPlacementMode == "Macro" and tbl2.MacroAutoEquip then
+          if (tbl2.MacroAutoPlay or (tbl2.Enabled and tbl2.FarmPlacementMode == "Macro")) and tbl2.MacroAutoEquip then
             task.spawn(function()
               task.wait(2.5)
               if tbl32.EquipMacroUnits then
@@ -7319,6 +7763,38 @@ local fn45, fn46, fn47, tbl32, fn48 do
                 local n16 = (tbl32._summonCooldownUntil or 0) - os.clock() task.wait(math.max(0.5, n16))
               end tbl32._summonLoopRunning = false
             end)
+          end
+        end
+        local shouldRunMacro = (tbl2.MacroAutoPlay == true) or (tbl2.Enabled and tbl2.FarmPlacementMode == "Macro")
+        if not flag3 then
+          if fn57("GameFinished") then
+            if tbl32.IsMacroPlaying and tbl32.IsMacroPlaying() and tbl32.StopMacroPlayback then
+              pcall(tbl32.StopMacroPlayback)
+            end
+            tbl32._macroMatchPlayed = nil
+          elseif shouldRunMacro then
+            local matchKey = tostring(game.JobId) .. ":" .. tostring(tbl32._roundSeq or 1)
+            if tbl32._macroMatchPlayed ~= matchKey then
+              tbl32._macroMatchPlayed = matchKey
+              task.spawn(function()
+                local loadDeadline = os.clock() + 45
+                while os.clock() < loadDeadline and ((tbl2.MacroAutoPlay == true) or (tbl2.Enabled and tbl2.FarmPlacementMode == "Macro")) and not fn57("GameFinished") do
+                  local okReady = tbl32.IsMatchFullyLoaded and tbl32.IsMatchFullyLoaded()
+                  if okReady then break end
+                  task.wait(0.3)
+                end
+                task.wait(1.0)
+                if not fn57("GameFinished") and ((tbl2.MacroAutoPlay == true) or (tbl2.Enabled and tbl2.FarmPlacementMode == "Macro")) then
+                  if tbl32.StartMacroPlayback then
+                    tbl32.StartMacroPlayback(true)
+                  end
+                end
+              end)
+            end
+          end
+        else
+          if tbl32.IsMacroPlaying and tbl32.IsMacroPlaying() and tbl32.StopMacroPlayback then
+            pcall(tbl32.StopMacroPlayback)
           end
         end
         if not tbl2.Enabled then
@@ -7499,6 +7975,9 @@ local fn45, fn46, fn47, tbl32, fn48 do
                       task.wait(0.25)
                       local v28, v29 = fn78(lobbies)
                       if v28 and v29 then
+                        if tbl32._waitForPartyInPod and not tbl32._waitForPartyInPod(v28, 8, "Auto Quests Portal") then
+                          return
+                        end
                         invokeEndpoint("request_start_game", v28.Name)
                         break
                       end
@@ -7510,6 +7989,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
                       tbl32._applyModeTeamAndPreset("Auto Quests")
                       local flag6 = (getNextQuestAction.party == "Find Match")
                       local v29 = fn83("AutoQuests:" .. tostring(getNextQuestAction.levelId), flag6) tbl2._ActiveQuestRun = {levelId = getNextQuestAction.levelId, targetWave = getNextQuestAction.targetWave or 0, qClass = getNextQuestAction.qClass, uuids = getNextQuestAction.uuids, expiresAt = os.time() + 3600 } fn9() n8 = os.clock() + 25
+                      local partyHost = tbl2.PartyEnabled and not (tbl32.IsPartyFollower and tbl32.IsPartyFollower())
+                      local lockFriendsOnly = (not v29) and (not partyHost)
                       if v29 then
                         if v28 or (loadClientService3 and loadClientService3.current_lobby) then
                           pcall(invokeEndpoint, "request_leave_lobby") task.wait(0.25)
@@ -7525,14 +8006,18 @@ local fn45, fn46, fn47, tbl32, fn48 do
                           pcall(invokeEndpoint, "request_leave_lobby") task.wait(0.25)
                         end invokeEndpoint("request_join_lobby", Story.Name) task.wait(0.6)
                       end
-                      local requestLockLevel, v30 = invokeEndpoint("request_lock_level", Story.Name, getNextQuestAction.levelId, not v29, getNextQuestAction.diff or "Normal")
+                      local requestLockLevel, v30 = invokeEndpoint("request_lock_level", Story.Name, getNextQuestAction.levelId, lockFriendsOnly, getNextQuestAction.diff or "Normal")
                       if (not requestLockLevel or v30 == false) and getNextQuestAction.diff ~= "Normal" and not tostring(getNextQuestAction.levelId):find("infinite", 1, true) then
-                        requestLockLevel, v30 = invokeEndpoint("request_lock_level", Story.Name, getNextQuestAction.levelId, not v29, "Normal")
+                        requestLockLevel, v30 = invokeEndpoint("request_lock_level", Story.Name, getNextQuestAction.levelId, lockFriendsOnly, "Normal")
                       end
                       if not requestLockLevel or v30 == false then
                         tbl32._questSkipLevels[getNextQuestAction.levelId] = true tbl2._ActiveQuestRun = {} fn9() pcall(invokeEndpoint, "request_leave_lobby") fn23("Auto Quests: ข้าม " .. tostring(getNextQuestAction.levelId) .. " (ยังไม่ปลดล็อก / เลเวลไม่ถึง)", tbl.Amber) n8 = os.clock() + 1.5
                         return
-                      end task.wait(0.45) fn23("Auto Quests: " .. tostring(getNextQuestAction.quest.name) .. " -> " .. tostring(getNextQuestAction.levelId) .. (getNextQuestAction.targetWave > 0 and (" (W" .. tostring(getNextQuestAction.targetWave) .. ")") or ""), tbl.Emerald) invokeEndpoint("request_start_game", Story.Name)
+                      end task.wait(0.45)
+                      if tbl32._waitForPartyInPod and not tbl32._waitForPartyInPod(Story, 8, "Auto Quests") then
+                        return
+                      end
+                      fn23("Auto Quests: " .. tostring(getNextQuestAction.quest.name) .. " -> " .. tostring(getNextQuestAction.levelId) .. (getNextQuestAction.targetWave > 0 and (" (W" .. tostring(getNextQuestAction.targetWave) .. ")") or ""), tbl.Emerald) invokeEndpoint("request_start_game", Story.Name)
                       return
                     end
                   end
@@ -7558,6 +8043,9 @@ local fn45, fn46, fn47, tbl32, fn48 do
                     end
                   end
                   if v29 then
+                    if tbl32._waitForPartyInPod and not tbl32._waitForPartyInPod(v29, 8, "Portal") then
+                      return
+                    end
                     invokeEndpoint("request_start_game", v29.Name)
                   else
                     invokeEndpoint("request_start_game", v28.uuid)
@@ -7606,12 +8094,13 @@ local fn45, fn46, fn47, tbl32, fn48 do
                       return
                     end
                   else
-                    fn23("Lobby: Entering Swordsmith Solo (" .. getSwordsmithDesiredLevel .. ")...", tbl.Accent)
+                    local partyHost = tbl2.PartyEnabled and not (tbl32.IsPartyFollower and tbl32.IsPartyFollower())
+                    fn23("Lobby: Entering Swordsmith " .. (partyHost and "Party" or "Solo") .. " (" .. getSwordsmithDesiredLevel .. ")...", tbl.Accent)
                     local openPortalLevelNew = clientToServer and clientToServer:FindFirstChild("open_portal_level_new")
                     local flag7, result = false, nil
                     if openPortalLevelNew then
                       flag7, result = pcall(function ()
-                        return openPortalLevelNew:InvokeServer(getSwordsmithDesiredLevel, {difficulty = str3, friends_only = true })
+                        return openPortalLevelNew:InvokeServer(getSwordsmithDesiredLevel, {difficulty = str3, friends_only = not partyHost })
                       end)
                     end
                     if flag7 and result ~= false then
@@ -7621,6 +8110,9 @@ local fn45, fn46, fn47, tbl32, fn48 do
                         task.wait(0.25)
                         local v29, v30 = fn78(lobbies)
                         if v29 and v30 then
+                          if tbl32._waitForPartyInPod and not tbl32._waitForPartyInPod(v29, 8, "Swordsmith") then
+                            return
+                          end
                           local requestStartGame = clientToServer and clientToServer:FindFirstChild("request_start_game")
                           if requestStartGame then
                             pcall(function ()
@@ -7636,7 +8128,11 @@ local fn45, fn46, fn47, tbl32, fn48 do
                     if Raid then
                       if not v29 then
                         invokeEndpoint("request_join_lobby", Raid.Name) task.wait(0.5)
-                      end invokeEndpoint("request_lock_level", Raid.Name, getSwordsmithDesiredLevel, true, "Hard") task.wait(0.4) invokeEndpoint("request_start_game", Raid.Name)
+                      end invokeEndpoint("request_lock_level", Raid.Name, getSwordsmithDesiredLevel, not partyHost, "Hard") task.wait(0.4)
+                      if tbl32._waitForPartyInPod and not tbl32._waitForPartyInPod(Raid, 8, "Swordsmith Raid") then
+                        return
+                      end
+                      invokeEndpoint("request_start_game", Raid.Name)
                       return
                     end
                     local requestMatchmaking = clientToServer and clientToServer:FindFirstChild("request_matchmaking")
@@ -7698,19 +8194,20 @@ local fn45, fn46, fn47, tbl32, fn48 do
                       return
                     end
                   else
-                    fn23("Lobby: Entering Misty Tower F" .. tostring(n16) .. " Solo (" .. str4 .. ")...", tbl.Accent)
+                    local partyHost = tbl2.PartyEnabled and not (tbl32.IsPartyFollower and tbl32.IsPartyFollower())
+                    fn23("Lobby: Entering Misty Tower F" .. tostring(n16) .. (partyHost and " Party (" or " Solo (") .. str4 .. ")...", tbl.Accent)
                     local openPortalLevelNew = clientToServer and clientToServer:FindFirstChild("open_portal_level_new")
                     local flag7, result = false, nil
                     if openPortalLevelNew then
                       flag7, result = pcall(function ()
-                        return openPortalLevelNew:InvokeServer(str3, {difficulty = str4, friends_only = true })
+                        return openPortalLevelNew:InvokeServer(str3, {difficulty = str4, friends_only = not partyHost })
                       end)
                     end
                     if (not flag7 or result == false) and clientToServer then
                       local openEventPortal = clientToServer:FindFirstChild("open_event_portal")
                       if openEventPortal then
                         flag7, result = pcall(function ()
-                          return openEventPortal:InvokeServer(str3, {difficulty = str4, friends_only = true })
+                          return openEventPortal:InvokeServer(str3, {difficulty = str4, friends_only = not partyHost })
                         end)
                       end
                     end
@@ -7721,6 +8218,9 @@ local fn45, fn46, fn47, tbl32, fn48 do
                         task.wait(0.25)
                         local v30, v31 = fn78(lobbies)
                         if v30 and v31 then
+                          if tbl32._waitForPartyInPod and not tbl32._waitForPartyInPod(v30, 8, "Misty Tower") then
+                            return
+                          end
                           local requestStartGame = clientToServer and clientToServer:FindFirstChild("request_start_game")
                           if requestStartGame then
                             pcall(function ()
@@ -7827,11 +8327,13 @@ local fn45, fn46, fn47, tbl32, fn48 do
                 task.wait(0.15)
               end
             end
+            local partyHost = tbl2.PartyEnabled and not (tbl32.IsPartyFollower and tbl32.IsPartyFollower())
+            local lockFriendsOnly = flag7 and (not partyHost)
             if targetMode == "Story" or targetMode == "Infinite" or targetMode == "Raid" then
               local difficulty = (targetMode == "Infinite" or tostring(raidLevel):lower():find("infinite", 1, true)) and "Hard" or (v27.Difficulty or tbl2.Difficulty or "Normal")
-              local requestLockLevel, v29 = invokeEndpoint("request_lock_level", v25.Name, raidLevel, flag7, difficulty)
+              local requestLockLevel, v29 = invokeEndpoint("request_lock_level", v25.Name, raidLevel, lockFriendsOnly, difficulty)
               if (not requestLockLevel or v29 == false) and difficulty ~= "Normal" and targetMode ~= "Infinite" then
-                invokeEndpoint("request_lock_level", v25.Name, raidLevel, flag7, "Normal")
+                invokeEndpoint("request_lock_level", v25.Name, raidLevel, lockFriendsOnly, "Normal")
               end task.wait(0.5)
             end
             if v28 then
@@ -7841,7 +8343,11 @@ local fn45, fn46, fn47, tbl32, fn48 do
                 n8 = os.clock() + 4 fn23("Lobby: Waiting for party (" .. tostring(n16) .. "/2+)...", tbl.Amber)
                 return
               end
-            end fn23("Lobby: Starting " .. targetMode .. " & waiting for teleport...", tbl.Emerald) invokeEndpoint("request_start_game", v25.Name)
+            end
+            if tbl32._waitForPartyInPod and not tbl32._waitForPartyInPod(v25, 8, targetMode) then
+              return
+            end
+            fn23("Lobby: Starting " .. targetMode .. " & waiting for teleport...", tbl.Emerald) invokeEndpoint("request_start_game", v25.Name)
           else
             n8 = os.clock() + 6
             local v27 = nil
@@ -7860,27 +8366,6 @@ local fn45, fn46, fn47, tbl32, fn48 do
           return
         end
         local playerGui = localPlayer:FindFirstChild("PlayerGui")
-        if not fn57("GameFinished") and tbl2.Enabled and tbl2.FarmPlacementMode == "Macro" then
-          local matchKey = tostring(game.JobId) .. ":" .. tostring(tbl32._roundSeq or 1)
-          if tbl32._macroMatchPlayed ~= matchKey then
-            tbl32._macroMatchPlayed = matchKey
-            task.spawn(function()
-              -- Wait until the match is 100% loaded (Loading/TransitionUI cleared, units/map/collection ready)
-              local loadDeadline = os.clock() + 45
-              while os.clock() < loadDeadline and tbl2.Enabled and tbl2.FarmPlacementMode == "Macro" and not fn57("GameFinished") do
-                local okReady = tbl32.IsMatchFullyLoaded and tbl32.IsMatchFullyLoaded()
-                if okReady then break end
-                task.wait(0.3)
-              end
-              task.wait(1.0)
-              if not fn57("GameFinished") and tbl2.Enabled and tbl2.FarmPlacementMode == "Macro" then
-                if tbl32.StartMacroPlayback then
-                  tbl32.StartMacroPlayback(true)
-                end
-              end
-            end)
-          end
-        end
         if not fn57("GameFinished") and not tbl32._swModLeft and tbl32.DetectMatchMode and tbl32.DetectMatchMode() == "Swordsmith Stage" and tbl32.HasExcludedSwordsmithModifier then
           local v24 = tbl32.HasExcludedSwordsmithModifier()
           if v24 then
@@ -7998,7 +8483,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           if tbl32.IsPartyFollower and tbl32.IsPartyFollower() then
             local pState = tbl32.GetNativePartyState and tbl32.GetNativePartyState() or nil
             local hostPlr = pState and pState.ownerPlayer or nil
-            local hostPresent = (#players:GetPlayers() > 1) and (not hostPlr or hostPlr.Parent == players)
+            local hostPresent = (#Players:GetPlayers() > 1) and (not hostPlr or hostPlr.Parent == Players)
             if hostPresent then
               if resultsUI and resultsUI.Enabled then
                 local holder = resultsUI:FindFirstChild("Holder")
@@ -8023,6 +8508,34 @@ local fn45, fn46, fn47, tbl32, fn48 do
               return
             else
               fn23("Party Member: Host ออกจากห้องไปแล้ว -> กลับ Lobby ตาม Host", tbl.Amber)
+              if tbl32._flushDungeonWebhook then tbl32._flushDungeonWebhook() end
+              fn56("teleport_back_to_lobby")
+              v10 = nil tbl35 = {} table.clear(tbl5) table.clear(tbl6)
+              return
+            end
+          end
+          if tbl2.PartyEnabled and tbl2.PartyReturnMissingMembers ~= false and not (tbl32.IsPartyFollower and tbl32.IsPartyFollower()) then
+            local pState = tbl32.GetNativePartyState and tbl32.GetNativePartyState() or nil
+            local expectedCount = math.max(tonumber(tbl32._expectedPartyMatchSize) or 0, (pState and pState.inParty and pState.memberCount) or 0)
+            local presentCount = #Players:GetPlayers()
+            if expectedCount >= 2 and presentCount < expectedCount then
+              if resultsUI and resultsUI.Enabled then
+                local holder = resultsUI:FindFirstChild("Holder")
+                local finished = resultsUI:FindFirstChild("Finished")
+                local nextBtn = holder and holder.Visible and holder:FindFirstChild("Buttons") and holder.Buttons:FindFirstChild("Next")
+                if nextBtn and nextBtn:IsA("GuiButton") and (not finished or not finished.Visible) then
+                  pcall(function ()
+                    if firesignal then pcall(firesignal, nextBtn.Activated) end
+                    nextBtn:Activate()
+                  end)
+                  task.wait(0.25)
+                end
+              end
+              fn23(string.format("Party Host: สมาชิกไม่ครบในแมตช์ (%d/%d) -> กลับ Lobby เพื่อรับสมาชิกใหม่", presentCount, expectedCount), tbl.Amber)
+              if tbl32._flushDungeonWebhook then tbl32._flushDungeonWebhook() end
+              fn56("teleport_back_to_lobby")
+              v10 = nil tbl35 = {} table.clear(tbl5) table.clear(tbl6)
+              return
             end
           end
           local v27 = getLevelDataSafe()
@@ -9467,7 +9980,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           end
         end
         local curMatchKey = tostring(game.JobId) .. ":" .. tostring(tbl32._roundSeq or 1)
-        local allowMacroUpgrade = (tbl2.FarmPlacementMode == "Macro") and (tbl2.UpgradeAfterMacro == true) and (tbl32._macroCompletedMatchKey == curMatchKey) and not (tbl32.IsMacroPlaying and tbl32.IsMacroPlaying())
+        local allowMacroUpgrade = (tbl2.FarmPlacementMode == "Macro" or tbl2.MacroAutoPlay == true) and (tbl2.UpgradeAfterMacro == true) and (tbl32._macroCompletedMatchKey == curMatchKey) and not (tbl32.IsMacroPlaying and tbl32.IsMacroPlaying())
         if ((tbl2.AutoUpgrade and tbl2.FarmPlacementMode ~= "Macro") or allowMacroUpgrade) and now >= n7 then
           local flag13 = (not flag12 and v27) or fn82(fn64())
           local n20 = fn58()
@@ -12610,7 +13123,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           fn23("คำเตือน: โหมดฟาร์มเป็น Macro แต่ยังไม่ได้เลือกไฟล์มาโคร!", tbl.Amber)
         end
       end
-      if not tbl2.Enabled and tbl32.StopMacroPlayback then
+      if not tbl2.Enabled and not tbl2.MacroAutoPlay and tbl32.StopMacroPlayback then
         pcall(tbl32.StopMacroPlayback)
       end
     end) tbl32.SwitchModeSet = function (arg)
@@ -16181,243 +16694,633 @@ end do
         end
       end table.clear(tbl15) fn23("ล้างบันทึกกิจกรรมเรียบร้อยแล้ว", tbl.Muted)
     end) do
-      local v21, v22 = fn32(Party, 1)
-      local partyCtrlCard = fn36(v21, "Party Control (ระบบปาร์ตี้ในเกม)", 1, tbl.AccentBright)
-      tbl25.bind(partyCtrlCard, tbl2, {
-        {"toggle", "Enable Party Mode (เปิดระบบปาร์ตี้)", "PartyEnabled", default = false, after = function (arg)
-          fn9()
-          refreshAllControls()
-        end },
-        {"dropdown", "Party Role (บทบาท)", "PartyRole", {"Auto (อัตโนมัติ)", "Host (หัวหน้า)", "Member (ลูกตี้)" }, default = "Auto (อัตโนมัติ)" },
-        {"toggle", "Auto Accept Invites (รับคำเชิญอัตโนมัติ)", "PartyAutoAccept", default = true },
-        {"toggle", "Member Follow Host at End (จบรอบรอกดตามหัวหน้า)", "PartyMemberFollowHost", default = true },
-        {"stepper", "Min Party Size to Start (รอคนครบก่อนลงด่าน)", "PartyMinSize", 1, 6, 1, " คน", default = 2 },
-        {"input", "Target Players (ชื่อเป้าหมาย คั่นด้วย ,)", "PartyTargetPlayers", "เช่น Alt1, Alt2 (ว่าง = รับทุกคน)", after = function (arg)
-          tbl2.PartyTargetPlayers = tostring(arg or "")
-          fn9()
-        end }
-      }, refreshAllControls)
+      -- =========================================================
+      -- PARTY MANAGER UI (Room Code + 6-Slot Members)
+      -- =========================================================
+      local mgrCard = fn36(Party, "Party Manager", 1, tbl.AccentBright)
+      local tileRow = fn12("Frame", {
+        Size = UDim2.new(1, 0, 0, 62),
+        BackgroundTransparency = 1,
+        LayoutOrder = mgrCard[2]()
+      }, mgrCard[1])
+      fn12("UIListLayout", {
+        FillDirection = Enum.FillDirection.Horizontal,
+        Padding = UDim.new(0, 8),
+        SortOrder = Enum.SortOrder.LayoutOrder
+      }, tileRow)
 
-      fn43(partyCtrlCard, "Pick Player in Server to Invite (เลือกคนในเซิร์ฟ)", true, function ()
-        local listLabels = {}
-        local listPlayers = {}
-        local state = tbl32 and tbl32.GetNativePartyState and tbl32.GetNativePartyState() or {members = {} }
-        local inPartySet = {}
-        for _, m in ipairs(state.members or {}) do
-          inPartySet[m] = true
-        end
-        for _, plr in ipairs(players:GetPlayers()) do
-          if plr ~= localPlayer then
-            local isFriend = false
-            pcall(function() isFriend = localPlayer:IsFriendsWith(plr.UserId) == true end)
-            local tag = inPartySet[plr] and " [In Party]" or (isFriend and " [Friend]" or "")
-            local label = (plr.DisplayName ~= plr.Name)
-              and string.format("%s (@%s)%s", plr.Name, plr.DisplayName, tag)
-              or string.format("%s%s", plr.Name, tag)
-            table.insert(listLabels, label)
-            table.insert(listPlayers, plr)
-          end
-        end
-        if #listLabels == 0 then
-          pcall(fn21, "Party Invite", "ไม่มีผู้เล่นอื่นอยู่ในเซิร์ฟเวอร์นี้", tbl.Amber)
-          return
-        end
-        fn40("Select Player to Invite", listLabels, 1, function (idx, chosenText)
-          local targetPlr = listPlayers[tonumber(idx)]
-          if not targetPlr then
-            local nameGuess = tostring(chosenText or ""):match("^([^%s]+)")
-            targetPlr = nameGuess and players:FindFirstChild(nameGuess) or nil
-          end
-          if not targetPlr then
-            return
-          end
-          local curRaw = tostring(tbl2.PartyTargetPlayers or "")
-          local alreadyListed = false
-          for tok in curRaw:gmatch("[^,%s;]+") do
-            if tok:lower() == targetPlr.Name:lower() then
-              alreadyListed = true
-              break
-            end
-          end
-          if not alreadyListed then
-            tbl2.PartyTargetPlayers = (curRaw:gsub("%s+$", "") == "") and targetPlr.Name or (curRaw:gsub("[,%s]+$", "") .. ", " .. targetPlr.Name)
-            fn9()
-            refreshAllControls()
-          end
-          task.spawn(function ()
-            local ok, msg = tbl32.InvitePlayerToParty(targetPlr)
-            pcall(fn21, "Party Invite", ok and ("ส่งคำเชิญไปที่ " .. targetPlr.Name .. " แล้ว!") or ("เชิญไม่สำเร็จ: " .. tostring(msg)), ok and tbl.Emerald or tbl.Amber)
-          end)
-        end)
-      end)
+      local function _makeStatTile(title, order)
+        local box = fn12("Frame", {
+          Size = UDim2.new(0.25, -6, 1, 0),
+          BackgroundColor3 = tbl.Bg,
+          BackgroundTransparency = 0.08,
+          LayoutOrder = order
+        }, tileRow)
+        fn13(box, 8)
+        fn14(box, tbl.Border, 0.55, 1)
+        fn15(box, 10, 8, 10, 8)
+        local statTitleLbl = fn12("TextLabel", {
+          Size = UDim2.new(1, 0, 0, 15),
+          BackgroundTransparency = 1,
+          Font = Enum.Font.GothamBold,
+          TextSize = 11,
+          TextColor3 = tbl.Muted,
+          TextXAlignment = Enum.TextXAlignment.Left,
+          Text = fn25(title)
+        }, box)
+        fn26(statTitleLbl, title)
+        local valLbl = fn12("TextLabel", {
+          Position = UDim2.fromOffset(0, 22),
+          Size = UDim2.new(1, 0, 0, 22),
+          BackgroundTransparency = 1,
+          Font = Enum.Font.GothamBold,
+          TextSize = 15,
+          TextColor3 = tbl.Text,
+          TextXAlignment = Enum.TextXAlignment.Left,
+          TextTruncate = Enum.TextTruncate.AtEnd,
+          Text = "-"
+        }, box)
+        return valLbl
+      end
 
-      fn43(partyCtrlCard, "Invite Target Players Now (เชิญตามรายชื่อ)", false, function ()
-        task.spawn(function ()
-          local cnt, msg = tbl32.InviteListedPartyPlayers(false)
-          pcall(fn21, "Party Invite", tostring(msg or ""), cnt > 0 and tbl.Emerald or tbl.Amber)
-        end)
-      end)
+      local tileRoleVal = _makeStatTile("Role", 1)
+      local tileMembersVal = _makeStatTile("Members", 2)
+      local tileSameSrvVal = _makeStatTile("Same Server", 3)
+      local tileInGameVal = _makeStatTile("In Game Party", 4)
+      tileRoleVal.Text = "—"
+      tileMembersVal.Text = "0/6"
 
-      fn43(partyCtrlCard, "Invite All Friends in Server (เชิญเพื่อนทุกคน)", false, function ()
-        task.spawn(function ()
-          local cnt, total, msg = tbl32.InviteAllFriendsInServer()
-          pcall(fn21, "Invite Friends", tostring(msg or ""), cnt > 0 and tbl.Emerald or tbl.Amber)
-        end)
-      end)
+      local statusBox = fn12("Frame", {
+        Size = UDim2.new(1, 0, 0, 48),
+        BackgroundColor3 = tbl.Bg,
+        BackgroundTransparency = 0.08,
+        LayoutOrder = mgrCard[2]()
+      }, mgrCard[1])
+      fn13(statusBox, 8)
+      fn14(statusBox, tbl.Border, 0.55, 1)
+      fn15(statusBox, 12, 8, 12, 8)
+      local statusTitleLbl = fn12("TextLabel", {
+        Size = UDim2.new(1, 0, 0, 14),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.GothamBold,
+        TextSize = 11,
+        TextColor3 = tbl.Frost,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Text = fn25("Status")
+      }, statusBox)
+      fn26(statusTitleLbl, "Status")
+      local statusMsgLbl = fn12("TextLabel", {
+        Position = UDim2.fromOffset(0, 17),
+        Size = UDim2.new(1, 0, 0, 16),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.GothamMedium,
+        TextSize = 11.5,
+        TextColor3 = tbl.Muted,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextTruncate = Enum.TextTruncate.AtEnd,
+        Text = fn25("Create a party or paste a Party ID to join one.")
+      }, statusBox)
 
-      fn43(partyCtrlCard, "Accept Pending Invites Now (กดรับคำเชิญ)", false, function ()
-        task.spawn(function ()
-          local cnt = tbl32.AcceptPendingPartyInvites()
-          pcall(fn21, "Accept Invites", cnt > 0 and ("รับคำเชิญแล้ว " .. tostring(cnt) .. " รายการ") or "ยังไม่มีคำเชิญที่รอรับ", cnt > 0 and tbl.Emerald or tbl.Amber)
-        end)
-      end)
+      local v21, v22 = fn32(Party, 2)
 
-      fn43(partyCtrlCard, "Leave Party Now (ออกจากปาร์ตี้)", false, function ()
-        task.spawn(function ()
-          tbl32.LeavePartyNow()
-          pcall(fn21, "Leave Party", "ออกจากปาร์ตี้เรียบร้อยแล้ว", tbl.Amber)
-        end)
-      end)
+      -- Left Column: Party (Create / Join / Party ID)
+      local partyCard = fn36(v21, "Party", 1, tbl.AccentBright)
+      local partyIdBtn = fn12("TextButton", {
+        Size = UDim2.new(1, 0, 0, 48),
+        BackgroundColor3 = tbl.Bg,
+        BackgroundTransparency = 0.08,
+        Text = "",
+        AutoButtonColor = false,
+        LayoutOrder = partyCard[2]()
+      }, partyCard[1])
+      fn13(partyIdBtn, 8)
+      fn14(partyIdBtn, tbl.Border, 0.55, 1)
+      fn15(partyIdBtn, 12, 7, 12, 7)
+      fn18(partyIdBtn, tbl.Bg, tbl.ControlHover)
+      local partyIdTitleLbl = fn12("TextLabel", {
+        Size = UDim2.new(1, -56, 0, 14),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.GothamBold,
+        TextSize = 11.5,
+        TextColor3 = tbl.Frost,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Text = fn25("Party ID")
+      }, partyIdBtn)
+      fn26(partyIdTitleLbl, "Party ID")
+      local partyIdValLbl = fn12("TextLabel", {
+        Position = UDim2.fromOffset(0, 18),
+        Size = UDim2.new(1, -56, 0, 16),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.GothamMedium,
+        TextSize = 11.5,
+        TextColor3 = tbl.Muted,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextTruncate = Enum.TextTruncate.AtEnd,
+        Text = fn25("Not in a party")
+      }, partyIdBtn)
+      local copyBadge = fn12("TextLabel", {
+        Position = UDim2.new(1, -56, 0.5, -10),
+        Size = UDim2.fromOffset(56, 20),
+        BackgroundColor3 = tbl.Control,
+        Font = Enum.Font.GothamBold,
+        TextSize = 10.5,
+        TextColor3 = tbl.AccentBright,
+        Text = fn25("Copy")
+      }, partyIdBtn)
+      fn26(copyBadge, "Copy")
+      fn13(copyBadge, 5)
+      fn14(copyBadge, tbl.Border, 0.5, 1)
 
-      local hubCard = fn36(v22, "AA Hub Server (รวมเซิร์ฟเวอร์ส่วนตัว)", 1, tbl.Aurora)
-      tbl25.bind(hubCard, tbl2, {
-        {"input", "Target Hub ID (รหัสห้อง Hub)", "PartyHubId", "วางรหัส Hub ID ที่นี่", after = function (arg)
-          tbl2.PartyHubId = tostring(arg or ""):gsub("%s+", "")
-          fn9()
-        end },
-        {"toggle", "Auto Join Hub ID in Lobby (วาร์ปเข้า Hub อัตโนมัติ)", "PartyAutoHub", default = false }
-      }, refreshAllControls)
-
-      fn43(hubCard, "Create & Copy My Hub Server (สร้างห้อง Hub)", true, function ()
-        task.spawn(function ()
-          local code = tbl32.CreateAndCopyHubServer()
-          refreshAllControls()
-          if code ~= "" then
-            pcall(fn21, "Hub Server Created", "รหัส Hub: " .. code .. " (คัดลอกแล้ว)", tbl.Emerald)
-          else
-            pcall(fn21, "Hub Server", "ส่งคำสั่งสร้างห้อง Hub แล้ว (ดูรหัสที่มุมจอเกม)", tbl.Aurora)
-          end
-        end)
-      end)
-
-      fn43(hubCard, "Join Target Hub Server Now (วาร์ปเข้าห้องตาม ID)", false, function ()
-        task.spawn(function ()
-          local ok, res = tbl32.JoinHubIdNow(tbl2.PartyHubId)
-          if not ok then
-            pcall(fn21, "Join Hub Fail", tostring(res == "missing_hub_id" and "กรุณาใส่ Target Hub ID ก่อน" or res), tbl.Red)
-          else
-            pcall(fn21, "Joining Hub", "กำลังวาร์ปไปที่ Hub ID: " .. tostring(tbl2.PartyHubId), tbl.AccentBright)
-          end
-        end)
-      end)
-
-      fn43(hubCard, "Copy Active / Target Hub ID (คัดลอกรหัส)", false, function ()
-        local curId = (tbl32 and tbl32._partyHubId and tbl32._partyHubId()) or ""
+      local function _copyActivePartyId()
+        local curId = (tbl32 and tbl32._partyHubId and tbl32._partyHubId(false)) or ""
         local useId = (curId ~= "") and curId or tostring(tbl2.PartyHubId or "")
         if useId == "" then
-          pcall(fn21, "Copy Hub ID", "ยังไม่มี Hub ID (กด Create Hub หรือกรอก ID)", tbl.Amber)
+          pcall(fn21, "Party ID", "ยังไม่มีรหัสปาร์ตี้ กด Create Party ก่อนครับ", tbl.Amber)
           return
         end
         if type(setclipboard) == "function" then
           pcall(setclipboard, useId)
         end
-        pcall(fn21, "Copied Hub ID", "คัดลอกรหัส: " .. useId, tbl.Emerald)
-      end)
+        pcall(fn21, "Copied Party ID", "คัดลอกรหัส: " .. useId, tbl.Emerald)
+      end
+      partyIdBtn.MouseButton1Click:Connect(_copyActivePartyId)
 
-      local livePartyCard = fn36(v22, "Live In-Game Party Status (สถานะปาร์ตี้)", 2, tbl.Emerald)
-      local TextLabel8 = fn12("TextLabel", {
-        Size = UDim2.new(1, 0, 0, 128),
-        BackgroundColor3 = tbl.Bg,
-        Font = Enum.Font.GothamMedium,
-        TextSize = 11.5,
-        TextColor3 = tbl.Muted,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        TextYAlignment = Enum.TextYAlignment.Top,
-        TextWrapped = true,
-        Text = "กำลังโหลดข้อมูลปาร์ตี้...",
-        LayoutOrder = livePartyCard[2]()
-      }, livePartyCard[1])
-      fn13(TextLabel8, 8)
-      fn14(TextLabel8, tbl.Border, 0.55, 1)
-      fn15(TextLabel8, 10, 8, 10, 8)
-
-      fn43(livePartyCard, "Invite Everyone in Server (เชิญทุกคนในเซิร์ฟ)", false, function ()
+      fn43(partyCard, "Create Party", true, function ()
         task.spawn(function ()
-          local cnt, msg = tbl32.InviteAllPlayersInServer()
-          pcall(fn21, "Invite Server", tostring(msg or ""), cnt > 0 and tbl.Emerald or tbl.Amber)
+          local code = tbl32.CreatePartyRoomCode()
+          refreshAllControls()
+          if code ~= "" then
+            tbl32.SetPartyStatus("Party Created! ID: " .. code .. " (Copied to clipboard)", tbl.Emerald)
+            pcall(fn21, "Party Created", "รหัสห้อง: " .. code .. " (คัดลอกแล้ว ส่งให้เพื่อนกด Join ได้เลย)", tbl.Emerald)
+          else
+            tbl32.SetPartyStatus("Creating private Hub room & warping...", tbl.Aurora)
+            pcall(fn21, "Party Room", "สร้างห้องแล้ว กำลังวาร์ปเข้าห้องของคุณ...", tbl.Aurora)
+          end
         end)
       end)
 
-      fn43(livePartyCard, "Kick Party Member (เตะสมาชิก)", false, function ()
-        local state = tbl32 and tbl32.GetNativePartyState and tbl32.GetNativePartyState() or nil
-        if not state or not state.inParty or not state.isOwner then
-          pcall(fn21, "Kick Member", "ต้องเป็นหัวหน้าปาร์ตี้ (Host) จึงจะเตะสมาชิกได้", tbl.Amber)
-          return
+      local ownerHintLbl = fn12("TextLabel", {
+        Size = UDim2.new(1, 0, 0, 14),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.GothamMedium,
+        TextSize = 10.5,
+        TextColor3 = tbl.Muted,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Text = fn25("You become the owner. Up to 6 players."),
+        LayoutOrder = partyCard[2]()
+      }, partyCard[1])
+      fn26(ownerHintLbl, "You become the owner. Up to 6 players.")
+
+      local joinRow = fn12("Frame", {
+        Size = UDim2.new(1, 0, 0, 38),
+        BackgroundColor3 = tbl.Bg,
+        BackgroundTransparency = 0.08,
+        LayoutOrder = partyCard[2]()
+      }, partyCard[1])
+      fn13(joinRow, 8)
+      fn14(joinRow, tbl.Border, 0.55, 1)
+      fn15(joinRow, 12, 6, 10, 6)
+      local joinPartyIdLbl = fn12("TextLabel", {
+        Size = UDim2.new(0.42, 0, 1, 0),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.GothamBold,
+        TextSize = 11.5,
+        TextColor3 = tbl.Frost,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Text = fn25("Join Party ID")
+      }, joinRow)
+      fn26(joinPartyIdLbl, "Join Party ID")
+      local joinInputBox = fn12("TextBox", {
+        Position = UDim2.new(0.42, 4, 0, 0),
+        Size = UDim2.new(0.58, -4, 1, 0),
+        BackgroundColor3 = tbl.Control,
+        ClipsDescendants = true,
+        Font = Enum.Font.GothamMedium,
+        TextSize = 11.5,
+        TextColor3 = tbl.Text,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        PlaceholderText = "วางไอดีปาร์ตี้",
+        PlaceholderColor3 = tbl.Subtle,
+        ClearTextOnFocus = false,
+        Text = tostring(tbl2.PartyHubId or "")
+      }, joinRow)
+      fn13(joinInputBox, 6)
+      fn14(joinInputBox, tbl.Border, 0.45, 1)
+      fn15(joinInputBox, 8, 0, 8, 0)
+      joinInputBox.FocusLost:Connect(function ()
+        tbl2.PartyHubId = tostring(joinInputBox.Text or ""):upper():gsub("%s+", "")
+        joinInputBox.Text = tbl2.PartyHubId
+        fn9()
+      end)
+      table.insert(tbl20, function ()
+        if not joinInputBox:IsFocused() then
+          joinInputBox.Text = tostring(tbl2.PartyHubId or "")
         end
-        local kickLabels, kickTargets = {}, {}
-        for _, plr in ipairs(state.members or {}) do
-          if plr ~= localPlayer then
-            table.insert(kickLabels, plr.Name)
-            table.insert(kickTargets, plr)
+        joinInputBox.PlaceholderText = (tbl2.Language == "TH") and "วางไอดีปาร์ตี้" or "Paste Party ID"
+      end)
+
+      fn43(partyCard, "Join Party", false, function ()
+        local typedId = tostring(joinInputBox.Text or ""):gsub("%s+", "")
+        if typedId ~= "" then
+          tbl2.PartyHubId = typedId
+        end
+        task.spawn(function ()
+          local ok, res = tbl32.JoinPartyRoomCode(tbl2.PartyHubId)
+          refreshAllControls()
+          if not ok then
+            local errMsg = (res == "missing_hub_id") and "กรุณาวาง Party ID ก่อนกด Join" or tostring(res)
+            tbl32.SetPartyStatus("Join Failed: " .. errMsg, tbl.Red)
+            pcall(fn21, "Join Party", errMsg, tbl.Red)
+          elseif res == "already_in_room" then
+            tbl32.SetPartyStatus("In room " .. tostring(tbl2.PartyHubId) .. " — Waiting for Owner invite...", tbl.Emerald)
+            pcall(fn21, "Party Joined Room", "อยู่ในห้อง " .. tostring(tbl2.PartyHubId) .. " แล้ว รอรับคำเชิญจาก Owner", tbl.Emerald)
+          else
+            tbl32.SetPartyStatus("Warping to Party ID: " .. tostring(tbl2.PartyHubId) .. "...", tbl.AccentBright)
+            pcall(fn21, "Joining Party", "กำลังวาร์ปเข้าห้องไอดี: " .. tostring(tbl2.PartyHubId), tbl.AccentBright)
           end
-        end
-        if #kickLabels == 0 then
-          pcall(fn21, "Kick Member", "ไม่มีสมาชิกคนอื่นในปาร์ตี้", tbl.Amber)
-          return
-        end
-        fn40("Kick Party Member", kickLabels, 1, function (idx)
-          local target = kickTargets[tonumber(idx)]
-          if target then
+        end)
+      end)
+
+      local joinHintLbl = fn12("TextLabel", {
+        Size = UDim2.new(1, 0, 0, 14),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.GothamMedium,
+        TextSize = 10.5,
+        TextColor3 = tbl.Muted,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Text = fn25("Joins the party with the ID above."),
+        LayoutOrder = partyCard[2]()
+      }, partyCard[1])
+      fn26(joinHintLbl, "Joins the party with the ID above.")
+
+      tbl25.bind(partyCard, tbl2, {
+        {"stepper", "Min Members To Start", "PartyMinSize", 1, 6, 1, " / 6", default = 2 }
+      }, refreshAllControls)
+
+      fn43(partyCard, "Leave Party", false, function ()
+        task.spawn(function ()
+          tbl2.PartyEnabled = false
+          tbl2.PartyHubId = ""
+          tbl2.PartyRole = "Auto (อัตโนมัติ)"
+          fn9()
+          tbl32.LeavePartyNow()
+          tbl32.SetPartyStatus("Left party. Create a party or paste a Party ID to join one.", tbl.Muted)
+          refreshAllControls()
+          pcall(fn21, "Leave Party", "ออกจากปาร์ตี้เรียบร้อยแล้ว", tbl.Amber)
+        end)
+      end)
+
+      -- Right Column: Party Options (matching screenshot switches + Test Connection)
+      local optCard = fn36(v22, "Party Options", 1, tbl.Aurora)
+      tbl25.bind(optCard, tbl2, {
+        {"toggle", "Auto Follow Owner", "PartyMemberFollowHost", default = true, after = function (arg)
+          tbl2.PartyAutoHub = (arg == true)
+          fn9()
+        end },
+        {"toggle", "Auto Invite Members", "PartyAutoInviteRoom", default = true },
+        {"toggle", "Auto Accept Owner Invite", "PartyAutoAccept", default = true },
+        {"toggle", "Wait For Full Party", "PartyWaitFullParty", default = true },
+        {"toggle", "Return To Lobby For Missing Members", "PartyReturnMissingMembers", default = true },
+        {"toggle", "Party Debug Log", "PartyDebugLog", default = false }
+      }, refreshAllControls)
+
+      fn43(optCard, "Test Connection", false, function ()
+        task.spawn(function ()
+          local okAll, msg = tbl32.TestPartyConnection()
+          pcall(fn21, okAll and "Connection OK" or "Connection Check", tostring(msg), okAll and tbl.Emerald or tbl.Amber)
+        end)
+      end)
+
+      -- Bottom Full-Width Card: Members (6 visual slots)
+      local membersCard = fn36(Party, "Members", 3, tbl.Emerald)
+      local slotRefs = {}
+      for slotIdx = 1, 6 do
+        local rowBtn = fn12("TextButton", {
+          Size = UDim2.new(1, 0, 0, 48),
+          BackgroundColor3 = tbl.Bg,
+          BackgroundTransparency = 0.08,
+          Text = "",
+          AutoButtonColor = false,
+          LayoutOrder = membersCard[2]()
+        }, membersCard[1])
+        fn13(rowBtn, 8)
+        local rowStroke = fn14(rowBtn, tbl.Border, 0.55, 1)
+        fn15(rowBtn, 10, 6, 10, 6)
+        fn18(rowBtn, tbl.Bg, tbl.ControlHover)
+
+        local avatarWrap = fn12("Frame", {
+          Position = UDim2.new(0, 0, 0.5, -17),
+          Size = UDim2.fromOffset(34, 34),
+          BackgroundColor3 = tbl.Control
+        }, rowBtn)
+        fn13(avatarWrap, 17)
+        fn14(avatarWrap, tbl.Border, 0.5, 1)
+
+        local plusLbl = fn12("TextLabel", {
+          Size = UDim2.fromScale(1, 1),
+          BackgroundTransparency = 1,
+          Font = Enum.Font.GothamBold,
+          TextSize = 16,
+          TextColor3 = tbl.Muted,
+          Text = "+"
+        }, avatarWrap)
+
+        local avatarImg = fn12("ImageLabel", {
+          Size = UDim2.fromScale(1, 1),
+          BackgroundTransparency = 1,
+          Visible = false,
+          Image = ""
+        }, avatarWrap)
+        fn13(avatarImg, 17)
+
+        local nameLbl = fn12("TextLabel", {
+          Position = UDim2.fromOffset(44, 2),
+          Size = UDim2.new(1, -124, 0, 18),
+          BackgroundTransparency = 1,
+          Font = Enum.Font.GothamBold,
+          TextSize = 12,
+          TextColor3 = tbl.Muted,
+          TextXAlignment = Enum.TextXAlignment.Left,
+          TextTruncate = Enum.TextTruncate.AtEnd,
+          Text = "Empty slot"
+        }, rowBtn)
+
+        local subLbl = fn12("TextLabel", {
+          Position = UDim2.fromOffset(44, 20),
+          Size = UDim2.new(1, -124, 0, 14),
+          BackgroundTransparency = 1,
+          Font = Enum.Font.GothamMedium,
+          TextSize = 10.5,
+          TextColor3 = tbl.Subtle,
+          TextXAlignment = Enum.TextXAlignment.Left,
+          TextTruncate = Enum.TextTruncate.AtEnd,
+          Text = ""
+        }, rowBtn)
+
+        local actionBtn = fn12("TextButton", {
+          Position = UDim2.new(1, -68, 0.5, -12),
+          Size = UDim2.fromOffset(68, 24),
+          BackgroundColor3 = tbl.Control,
+          Font = Enum.Font.GothamBold,
+          TextSize = 10.5,
+          TextColor3 = tbl.Frost,
+          Text = "",
+          Visible = false,
+          AutoButtonColor = false
+        }, rowBtn)
+        fn13(actionBtn, 6)
+        fn14(actionBtn, tbl.Border, 0.45, 1)
+
+        local slotInfo = {
+          btn = rowBtn,
+          stroke = rowStroke,
+          plus = plusLbl,
+          avatar = avatarImg,
+          name = nameLbl,
+          sub = subLbl,
+          action = actionBtn,
+          player = nil,
+          inRoomOnly = false
+        }
+
+        rowBtn.MouseButton1Click:Connect(function ()
+          if slotInfo.player == nil then
+            local st = tbl32 and tbl32.GetNativePartyState and tbl32.GetNativePartyState() or nil
+            if st and (not st.inParty or st.isOwner) and tbl32.IsPrivateRoom and tbl32.IsPrivateRoom() then
+              task.spawn(function ()
+                local cnt, msg = tbl32.InviteRoomPlayers(false)
+                pcall(fn21, "Invite Slot", cnt > 0 and msg or "คัดลอกรหัสให้เพื่อนเข้าห้อง แล้วระบบจะเชิญให้อัตโนมัติ", cnt > 0 and tbl.Emerald or tbl.Amber)
+              end)
+            else
+              _copyActivePartyId()
+            end
+          end
+        end)
+
+        actionBtn.MouseButton1Click:Connect(function ()
+          local target = slotInfo.player
+          local st = tbl32 and tbl32.GetNativePartyState and tbl32.GetNativePartyState() or nil
+          if slotInfo.inRoomOnly and target and target ~= localPlayer then
+            task.spawn(function ()
+              local ok, msg = tbl32.InvitePlayerToParty(target)
+              pcall(fn21, "Party Invite", ok and ("ส่งคำเชิญไปหา " .. target.Name .. " แล้ว!") or ("เชิญไม่สำเร็จ: " .. tostring(msg)), ok and tbl.Emerald or tbl.Amber)
+            end)
+          elseif target and target ~= localPlayer and st and st.isOwner then
             task.spawn(function ()
               local ok = tbl32.KickPartyMember(target)
-              pcall(fn21, "Kick Member", ok and ("เตะ " .. target.Name .. " แล้ว") or "เตะไม่สำเร็จ", ok and tbl.Amber or tbl.Red)
+              pcall(fn21, "Kick Member", ok and ("เตะ " .. target.Name .. " ออกจากปาร์ตี้แล้ว") or "เตะไม่สำเร็จ", ok and tbl.Amber or tbl.Red)
             end)
           end
         end)
-      end)
 
-      local function _refreshLivePartyCard()
-        if not (tbl32 and tbl32.GetNativePartyState) then return end
-        local st = tbl32.GetNativePartyState()
-        local roleMode = tostring(tbl2.PartyRole or "Auto (อัตโนมัติ)")
-        local effRole = tbl32.GetPartyRoleEffective and tbl32.GetPartyRoleEffective(st) or "host"
-        local memTexts = {}
-        for _, plr in ipairs(st.members or {}) do
-          local suffix = ""
-          if st.ownerPlayer == plr then
-            suffix = " [Host]"
-          elseif plr == localPlayer then
-            suffix = " (You)"
-          end
-          table.insert(memTexts, plr.Name .. suffix)
-        end
-        local invTexts = {}
-        for _, sender in ipairs(st.incomingInvites or {}) do
-          table.insert(invTexts, sender.Name)
-        end
-        local minSz = math.clamp(math.floor(tonumber(tbl2.PartyMinSize) or 2), 1, st.maxSize or 6)
-        local statusHeader = st.inParty
-          and string.format("สถานะ: อยู่ในปาร์ตี้ (%s | %d/%d คน | Min Start: %d)", st.isOwner and "คุณเป็น Host" or "คุณเป็น Member", st.memberCount, st.maxSize or 6, minSz)
-          or string.format("สถานะ: ยังไม่อยู่ในปาร์ตี้ (Role: %s -> %s)", roleMode, effRole == "host" and "Host" or "Member")
-        local lines = {
-          statusHeader,
-          "สมาชิก: " .. (#memTexts > 0 and table.concat(memTexts, ", ") or (localPlayer and localPlayer.Name or "-")),
-          "คำเชิญเข้า (" .. tostring(#invTexts) .. "): " .. (#invTexts > 0 and table.concat(invTexts, ", ") or "ไม่มี"),
-          "Hub ปัจจุบัน: " .. (st.hubId ~= "" and st.hubId or "Public / Normal Server"),
-          "Auto-Accept: " .. (tbl2.PartyAutoAccept and "ON" or "OFF") .. " | Party Mode: " .. (tbl2.PartyEnabled and "ON" or "OFF")
-        }
-        TextLabel8.Text = table.concat(lines, "\n")
-        TextLabel8.TextColor3 = st.inParty and tbl.Emerald or (tbl2.PartyEnabled and tbl.Amber or tbl.Muted)
+        slotRefs[slotIdx] = slotInfo
       end
 
+      local function _refreshPartyManagerUI()
+        if not (tbl32 and tbl32.GetNativePartyState) then return end
+        local st = tbl32.GetNativePartyState()
+        local isTH = (tbl2.Language == "TH")
+        local curHubUpper = tostring(st.hubId or ""):upper():gsub("%s+", "")
+        local targetHubUpper = tostring(tbl2.PartyHubId or ""):upper():gsub("%s+", "")
+        local activeId = (curHubUpper ~= "" and curHubUpper) or targetHubUpper
+        local inLobby = workspace:FindFirstChild("_LOBBIES") ~= nil
+        local effRole = tbl32.GetPartyRoleEffective and tbl32.GetPartyRoleEffective(st) or "host"
+
+        -- 1) Top 4 Stat Tiles
+        if st.inParty or (tbl2.PartyEnabled and activeId ~= "") then
+          local isOwn = st.inParty and st.isOwner or (not st.inParty and effRole == "host")
+          tileRoleVal.Text = isOwn and fn25("Owner") or fn25("Member")
+          tileRoleVal.TextColor3 = isOwn and tbl.AccentBright or tbl.Emerald
+        else
+          tileRoleVal.Text = "—"
+          tileRoleVal.TextColor3 = tbl.Text
+        end
+
+        -- Build Real-Time Display List: In-Game Party Members first, then Private Hub room guests
+        local displayList = {}
+        local seen = {}
+        if st.ownerPlayer and st.ownerPlayer.Parent == Players then
+          table.insert(displayList, {player = st.ownerPlayer, inRoomOnly = false })
+          seen[st.ownerPlayer] = true
+        end
+        for _, plr in ipairs(st.members or {}) do
+          if not seen[plr] and plr.Parent == Players then
+            table.insert(displayList, {player = plr, inRoomOnly = false })
+            seen[plr] = true
+          end
+        end
+        if #displayList == 0 and (tbl2.PartyEnabled or activeId ~= "") and localPlayer then
+          table.insert(displayList, {player = localPlayer, inRoomOnly = false })
+          seen[localPlayer] = true
+        end
+
+        local roomGuestCount = 0
+        if tbl32.IsPrivateRoom and tbl32.IsPrivateRoom() then
+          for _, plr in ipairs(Players:GetPlayers()) do
+            if not seen[plr] and #displayList < 6 then
+              table.insert(displayList, {player = plr, inRoomOnly = true })
+              seen[plr] = true
+              roomGuestCount += 1
+            end
+          end
+        end
+
+        local shownCount = st.inParty and st.memberCount or (tbl2.PartyEnabled and 1 or 0)
+        tileMembersVal.Text = roomGuestCount > 0
+          and string.format("%d/%d (+%d)", shownCount, st.maxSize or 6, roomGuestCount)
+          or string.format("%d/%d", shownCount, st.maxSize or 6)
+        tileMembersVal.TextColor3 = shownCount >= 2 and tbl.Emerald or (roomGuestCount > 0 and tbl.Aurora or tbl.Text)
+
+        if activeId ~= "" or st.inParty then
+          local sameSrv = (not inLobby) or (targetHubUpper == "") or (curHubUpper == targetHubUpper) or (st.memberCount > 1)
+          tileSameSrvVal.Text = inLobby and (sameSrv and fn25("Yes") or fn25("Diff Hub")) or fn25("In Match")
+          tileSameSrvVal.TextColor3 = (sameSrv or not inLobby) and tbl.Emerald or tbl.Amber
+        else
+          tileSameSrvVal.Text = "-"
+          tileSameSrvVal.TextColor3 = tbl.Muted
+        end
+
+        if st.inParty then
+          tileInGameVal.Text = fn25("Synced")
+          tileInGameVal.TextColor3 = tbl.Emerald
+        elseif #st.incomingInvites > 0 then
+          tileInGameVal.Text = fn25("Invite!")
+          tileInGameVal.TextColor3 = tbl.Aurora
+        elseif tbl2.PartyEnabled or activeId ~= "" then
+          tileInGameVal.Text = fn25("Waiting")
+          tileInGameVal.TextColor3 = tbl.Amber
+        else
+          tileInGameVal.Text = "-"
+          tileInGameVal.TextColor3 = tbl.Muted
+        end
+
+        -- 2) Status Bar & Party ID Box
+        if activeId ~= "" then
+          partyIdValLbl.Text = activeId
+          partyIdValLbl.TextColor3 = tbl.Emerald
+        else
+          partyIdValLbl.Text = fn25("Not in a party")
+          partyIdValLbl.TextColor3 = tbl.Muted
+        end
+
+        if type(tbl32._partyStatusText) == "string" and tbl32._partyStatusText ~= "" and tbl2.PartyEnabled then
+          statusMsgLbl.Text = tbl32._partyStatusText
+          statusMsgLbl.TextColor3 = tbl32._partyStatusColor or tbl.Text
+        elseif st.inParty then
+          local ownName = st.ownerName ~= "" and st.ownerName or "-"
+          statusMsgLbl.Text = isTH
+            and string.format("ปาร์ตี้ในเกมทำงานอยู่ (%d/%d) — หัวหน้าห้อง: %s", st.memberCount, st.maxSize or 6, ownName)
+            or string.format("In-Game Party active (%d/%d) — Owner: %s", st.memberCount, st.maxSize or 6, ownName)
+          statusMsgLbl.TextColor3 = tbl.Emerald
+        elseif activeId ~= "" then
+          statusMsgLbl.Text = isTH
+            and ("รหัสห้องพร้อมใช้งาน: " .. activeId .. " — กด 'เริ่มฟาร์ม' หรือ 'เข้าร่วมปาร์ตี้'")
+            or ("Party ID ready: " .. activeId .. " — Turn on Start Farm or press Join Party.")
+          statusMsgLbl.TextColor3 = tbl.Text
+        else
+          statusMsgLbl.Text = fn25("Create a party or paste a Party ID to join one.")
+          statusMsgLbl.TextColor3 = tbl.Muted
+        end
+
+        -- 3) 6-Slot Members List
+        for i = 1, 6 do
+          local slot = slotRefs[i]
+          local entry = displayList[i]
+          local plr = entry and entry.player or nil
+          local isRoomOnly = entry and entry.inRoomOnly == true
+          slot.player = plr
+          slot.inRoomOnly = isRoomOnly
+          if plr then
+            local isOwnerPlr = (not isRoomOnly) and ((st.ownerPlayer == plr) or (#displayList == 1 and effRole == "host" and plr == localPlayer))
+            local isSelf = (plr == localPlayer)
+            slot.plus.Visible = false
+            slot.avatar.Visible = true
+            slot.avatar.Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(plr.UserId) .. "&w=100&h=100"
+            slot.name.Text = (plr.DisplayName ~= plr.Name and (plr.DisplayName .. " (@" .. plr.Name .. ")") or plr.Name) .. (isSelf and ("  " .. fn25("(You)")) or "")
+            slot.name.TextColor3 = tbl.Frost
+            if isRoomOnly then
+              slot.sub.Text = fn25("In Room · Inviting...")
+              slot.sub.TextColor3 = tbl.Aurora
+              slot.stroke.Color = tbl.Aurora
+              slot.stroke.Transparency = 0.45
+              slot.action.Visible = true
+              slot.action.Text = fn25("Invite")
+              slot.action.TextColor3 = tbl.AccentBright
+              slot.action.BackgroundColor3 = tbl.Control
+            else
+              slot.sub.Text = (isOwnerPlr and fn25("Owner") or fn25("Member")) .. " · " .. (st.inParty and fn25("In Game Party") or fn25("Same Server"))
+              slot.sub.TextColor3 = isOwnerPlr and tbl.AccentBright or tbl.Emerald
+              slot.stroke.Color = isOwnerPlr and tbl.AccentBright or tbl.Emerald
+              slot.stroke.Transparency = 0.45
+              if st.isOwner and not isSelf then
+                slot.action.Visible = true
+                slot.action.Text = fn25("Kick")
+                slot.action.TextColor3 = tbl.Danger
+                slot.action.BackgroundColor3 = tbl.ControlActive
+              else
+                slot.action.Visible = true
+                slot.action.Text = isOwnerPlr and fn25("Owner") or fn25("Synced")
+                slot.action.TextColor3 = isOwnerPlr and tbl.AccentBright or tbl.Emerald
+                slot.action.BackgroundColor3 = tbl.Control
+              end
+            end
+          else
+            slot.plus.Visible = true
+            slot.avatar.Visible = false
+            slot.avatar.Image = ""
+            slot.name.Text = fn25("Empty slot")
+            slot.name.TextColor3 = tbl.Muted
+            slot.sub.Text = ""
+            slot.stroke.Color = tbl.Border
+            slot.stroke.Transparency = 0.65
+            slot.action.Visible = false
+          end
+        end
+      end
+
+      tbl32._firePartyUiRefresh = _refreshPartyManagerUI
+
+      table.insert(tbl20, function ()
+        pcall(_refreshPartyManagerUI)
+      end)
+
+      local function _bindRealtimePartyPlayer(plr)
+        if typeof(plr) ~= "Instance" or not plr:IsA("Player") then return end
+        fn20(plr:GetAttributeChangedSignal("PartyId"):Connect(function ()
+          task.defer(function () pcall(_refreshPartyManagerUI) end)
+        end))
+        fn20(plr:GetAttributeChangedSignal("PartyOwnerId"):Connect(function ()
+          task.defer(function () pcall(_refreshPartyManagerUI) end)
+        end))
+      end
+
+      for _, existingPlr in ipairs(Players:GetPlayers()) do
+        _bindRealtimePartyPlayer(existingPlr)
+      end
+
+      fn20(Players.PlayerAdded:Connect(function (newPlr)
+        _bindRealtimePartyPlayer(newPlr)
+        task.defer(function () pcall(_refreshPartyManagerUI) end)
+      end))
+
+      fn20(Players.PlayerRemoving:Connect(function ()
+        task.defer(function () pcall(_refreshPartyManagerUI) end)
+      end))
+
+      fn20(Party:GetPropertyChangedSignal("Visible"):Connect(function ()
+        if Party.Visible then
+          task.defer(function () pcall(_refreshPartyManagerUI) end)
+        end
+      end))
+
       task.spawn(function ()
-        task.wait(0.8)
-        pcall(_refreshLivePartyCard)
+        task.wait(0.5)
+        pcall(_refreshPartyManagerUI)
         while ScreenGui and ScreenGui.Parent do
           if Party.Visible then
-            pcall(_refreshLivePartyCard)
+            pcall(_refreshPartyManagerUI)
           end
-          task.wait(1.2)
+          task.wait(0.4)
         end
       end)
     end do
@@ -16545,7 +17448,7 @@ end do
           local s = sec % 60
           timeLine = string.format("\r\nTime: %02d:%02d (%d วินาที)", m, s, sec)
         end
-        local modeStr = (tbl2.FarmPlacementMode == "Macro") and "Macro Playback (รันตามมาโคร)" or "AI Auto-Place (AI วางตัว)"
+        local modeStr = tbl2.MacroAutoPlay and "Play Macro: ON (เล่นอัตโนมัติ)" or ((tbl2.FarmPlacementMode == "Macro") and "Macro Playback (รันตามมาโคร)" or "AI Auto-Place (AI วางตัว)")
         local txt = string.format("Farm Engine: %s\r\nStatus: %s%s\r\nProgress: Step %d/%d\r\nDetail: %s", modeStr, tostring(MacroState.Status), timeLine, MacroState.StepIndex or 0, MacroState.TotalSteps or 0, tostring(MacroState.LiveDetail or "-"))
         StatusBadge.Text = txt
         if MacroState.Status == "RECORDING" then
@@ -17649,6 +18552,38 @@ end do
       _G.__SH_MacroSelected = MacroState.SelectedMacro
 
       -- Card 2: Record & Playback
+      fn37(macroCtrlCard, "Play Macro (เปิด-ปิด เล่นมาโครอัตโนมัติ)", tbl2.MacroAutoPlay == true, function(val)
+        tbl2.MacroAutoPlay = (val == true)
+        fn9()
+        if tbl2.MacroAutoPlay then
+          local sel = MacroState.SelectedMacro
+          if not sel or sel == "" or sel == "(ไม่มีมาโคร)" then
+            fn23("Play Macro: เปิดใช้งานแล้ว (กรุณาเลือกไฟล์มาโคร)", tbl.Amber)
+            pcall(fn21, "Play Macro: ON", "เปิดแล้ว — กรุณาเลือกไฟล์มาโครก่อนลงด่าน", tbl.Amber)
+          else
+            fn23("Play Macro: เปิดใช้งาน (" .. tostring(sel) .. " · ไม่ต้องกดเริ่มฟาร์ม)", tbl.Emerald)
+            pcall(fn21, "Play Macro: ON", "เปิดเล่นมาโครอัตโนมัติแล้ว (" .. tostring(sel) .. ")", tbl.Emerald)
+            local df = workspace:FindFirstChild("_DATA")
+            local gf = df and df:FindFirstChild("GameFinished")
+            local isFinished = gf and gf:IsA("ValueBase") and gf.Value == true
+            if workspace:FindFirstChild("_LOBBIES") == nil and not isFinished then
+              tbl32._macroMatchPlayed = tostring(game.JobId) .. ":" .. tostring(tbl32._roundSeq or 1)
+              task.spawn(function() startPlayback(true) end)
+            end
+          end
+        else
+          tbl32._macroMatchPlayed = nil
+          if not (tbl2.Enabled and tbl2.FarmPlacementMode == "Macro") then
+            stopPlayback()
+          end
+          fn23("Play Macro: ปิดใช้งานแล้ว", tbl.Muted)
+          pcall(fn21, "Play Macro: OFF", "ปิดการเล่นมาโครแล้ว", tbl.Amber)
+        end
+        updateStatusUI()
+      end, function()
+        return tbl2.MacroAutoPlay == true
+      end)
+
       local farmModeChoices = {"AI วางตัวอัตโนมัติ (AI Auto-Place)", "รันตามมาโคร (Macro Playback)"}
       local curModeIdx = (tbl2.FarmPlacementMode == "Macro") and 2 or 1
       fn41(macroCtrlCard, "โหมดเมื่อกดเริ่มฟาร์ม (Farm Mode)", farmModeChoices, curModeIdx, function(sel)
