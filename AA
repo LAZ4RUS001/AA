@@ -4692,7 +4692,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
         local session = loadClientService5 and loadClientService5.session
         if arg and not StreetHub and type(v21) == "table" and type(v21.load_core_service) == "function" then
           pcall(function ()
-            Street Hub = v21.load_core_service("Street Hub", "LevelServiceCore")
+            StreetHub = v21.load_core_service("Street Hub", "LevelServiceCore")
           end)
         end
         if arg and not session and type(v21) == "table" and type(v21.load_client_service) == "function" then
@@ -11789,8 +11789,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
         if tbl32.IsModeInPriority and not tbl32.IsModeInPriority("Swordsmith Stage", false) then
           return nil
         end
-        local flag, flag2, Street Hub = false, false, nil pcall(function ()
-          local v8 = tbl32.GetLoader() Street Hub = v8 and v8.load_core_service("Street Hub", "SwordsmithServiceCore")
+        local flag, flag2, StreetHub = false, false, nil pcall(function ()
+          local v8 = tbl32.GetLoader() StreetHub = v8 and v8.load_core_service("Street Hub", "SwordsmithServiceCore")
           if StreetHub then
             flag = StreetHub.is_blood_moon() == true flag2 = StreetHub.is_night() == true
           end
@@ -12034,7 +12034,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
       local tbl39 = {SSS = 12, SS = 11, ["S+"] = 10, S = 9, ["S-"] = 8, ["A+"] = 7, A = 6, ["A-"] = 5, ["B+"] = 4, B = 3, ["B-"] = 2, C = 1 }
       local function fn57()
         local StreetHub, StreetHub2, GameplaySettings, StreetHub3, Items = nil, nil, nil, nil, nil pcall(function ()
-          local v8 = tbl32.GetLoader() Street Hub = v8 and v8.load_client_service("Street Hub", "ItemInventoryServiceClient") StreetHub2 = v8 and v8.load_client_service("Street Hub", "GUIService") StreetHub3 = v8 and v8.load_core_service("Street Hub", "DefenseServiceCore") GameplaySettings = require(ReplicatedStorage.src.Data.GameplaySettings) Items = require(ReplicatedStorage.src.Data.Items)
+          local v8 = tbl32.GetLoader() StreetHub = v8 and v8.load_client_service("Street Hub", "ItemInventoryServiceClient") StreetHub2 = v8 and v8.load_client_service("Street Hub", "GUIService") StreetHub3 = v8 and v8.load_core_service("Street Hub", "DefenseServiceCore") GameplaySettings = require(ReplicatedStorage.src.Data.GameplaySettings) Items = require(ReplicatedStorage.src.Data.Items)
         end)
         if not StreetHub or not StreetHub.session then
           return
@@ -12359,7 +12359,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
         local defenseUnits, Defenses, StreetHub, StreetHub2 = nil, nil, nil, nil pcall(function ()
           local v8 = tbl32.GetLoader()
           local StreetHub3 = v8 and v8.load_client_service("Street Hub", "GUIService")
-          local defensesPanelUi = StreetHub3 and StreetHub3.defenses_panel_ui defenseUnits = (defensesPanelUi and ((defensesPanelUi.session and defensesPanelUi.session.defense_units) or defensesPanelUi.defenses)) or nil Street Hub = v8 and v8.load_core_service("Street Hub", "PlacementCore") StreetHub2 = v8 and v8.load_core_service("Street Hub", "PathService") Defenses = require(ReplicatedStorage.src.Data.Defenses)
+          local defensesPanelUi = StreetHub3 and StreetHub3.defenses_panel_ui defenseUnits = (defensesPanelUi and ((defensesPanelUi.session and defensesPanelUi.session.defense_units) or defensesPanelUi.defenses)) or nil StreetHub = v8 and v8.load_core_service("Street Hub", "PlacementCore") StreetHub2 = v8 and v8.load_core_service("Street Hub", "PathService") Defenses = require(ReplicatedStorage.src.Data.Defenses)
         end)
         if type(defenseUnits) ~= "table" or not next(defenseUnits) then
           return
@@ -12716,8 +12716,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
           end
         end tbl32._defenseCooldownUntil = os.clock() + 4.0
       end tbl32.GetSwordsmithDesiredLevel = function (arg)
-        local flag, flag2, Street Hub = false, false, nil pcall(function ()
-          local v8 = tbl32.GetLoader() Street Hub = v8 and v8.load_core_service("Street Hub", "SwordsmithServiceCore")
+        local flag, flag2, StreetHub = false, false, nil pcall(function ()
+          local v8 = tbl32.GetLoader() StreetHub = v8 and v8.load_core_service("Street Hub", "SwordsmithServiceCore")
           if StreetHub then
             flag = StreetHub.is_blood_moon() == true flag2 = StreetHub.is_night() == true
           end
@@ -12838,7 +12838,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           return
         end
         local StreetHub, GameplaySettings = nil, nil pcall(function ()
-          local v8 = tbl32.GetLoader() Street Hub = v8 and v8.load_core_service("Street Hub", "VillageServiceCore") GameplaySettings = require(ReplicatedStorage.src.Data.GameplaySettings)
+          local v8 = tbl32.GetLoader() StreetHub = v8 and v8.load_core_service("Street Hub", "VillageServiceCore") GameplaySettings = require(ReplicatedStorage.src.Data.GameplaySettings)
         end)
         if tbl2.AutoVillageSellSwords ~= false and type(result.rack) == "table" then
           local n2 = 0
@@ -15191,7 +15191,7 @@ end
                 local n3 = tonumber(result.s) or 1
                 local n4 = tonumber(result.f) or 1
                 local StreetHub, GameplaySettings = nil, nil pcall(function ()
-                  local getLoader = tbl32 and tbl32.GetLoader and tbl32.GetLoader() Street Hub = getLoader and getLoader.load_core_service("Street Hub", "VillageServiceCore") GameplaySettings = require(ReplicatedStorage.src.Data.GameplaySettings)
+                  local getLoader = tbl32 and tbl32.GetLoader and tbl32.GetLoader() StreetHub = getLoader and getLoader.load_core_service("Street Hub", "VillageServiceCore") GameplaySettings = require(ReplicatedStorage.src.Data.GameplaySettings)
                 end)
                 local n5 = StreetHub and StreetHub.average_sword_value and tonumber(StreetHub.average_sword_value(n3)) or 0
                 local n6 = StreetHub and StreetHub.ore_in_forge and tonumber(StreetHub.ore_in_forge(result)) or (tonumber(result.fuel) or 0)
