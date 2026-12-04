@@ -1234,7 +1234,7 @@ local TextButton4 = fn12("TextButton", {Position = UDim2.new(1, - 156, 0.5, - 14
 end)
 local TextButton5 = fn12("TextButton", {Position = UDim2.new(1, - 86, 0.5, - 14), Size = UDim2.fromOffset(32, 28), BackgroundColor3 = tbl.Control, BackgroundTransparency = 0.15, Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = tbl.Frost, Text = "—", AutoButtonColor = false, ZIndex = 7 }, Frame7) fn13(TextButton5, 7)
 local TextButton6 = fn12("TextButton", {Position = UDim2.new(1, - 48, 0.5, - 14), Size = UDim2.fromOffset(32, 28), BackgroundColor3 = Color3.fromRGB(64, 22, 36), BackgroundTransparency = 0.15, Font = Enum.Font.GothamBold, TextSize = 12.5, TextColor3 = tbl.Danger, Text = "X", AutoButtonColor = false, ZIndex = 7 }, Frame7) fn13(TextButton6, 7)
-local TextButton7 = fn12("TextButton", {Position = UDim2.new(1, - 22, 1, - 22), Size = UDim2.fromOffset(22, 22), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = tbl.Subtle, Text = "โ—ข", AutoButtonColor = false, ZIndex = 20 }, Frame6) do
+local TextButton7 = fn12("TextButton", {Position = UDim2.new(1, - 22, 1, - 22), Size = UDim2.fromOffset(22, 22), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = tbl.Subtle, Text = "◢", AutoButtonColor = false, ZIndex = 20 }, Frame6) do
   local flag, n2, n3 = false, 0, 100 TextButton7.InputBegan:Connect(function (input)
     if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
       flag = true n2 = input.Position.X n3 = tbl2.UiScale or 100
@@ -1524,8 +1524,8 @@ local function fn36(arg, arg2, arg3, arg4)
   local Frame17 = fn12("Frame", {Position = UDim2.fromOffset(2, 5), Size = UDim2.fromOffset(9, 9), BackgroundColor3 = accent, Rotation = 45, BorderSizePixel = 0 }, Frame16) fn13(Frame17, 2) fn14(Frame17, tbl.Frost, 0.35, 1)
   local TextLabel6 = fn12("TextLabel", {Position = UDim2.fromOffset(17, 0), Size = UDim2.new(1, - 42, 0, 19), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 12.5, TextColor3 = tbl.Frost, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = fn25(arg2) }, Frame16) fn26(TextLabel6, arg2) fn12("Frame", {Position = UDim2.new(0, 0, 1, - 1), Size = UDim2.new(1, 0, 0, 1), BackgroundColor3 = accent, BackgroundTransparency = 0.65, BorderSizePixel = 0 }, Frame16)
   local Frame18 = fn12("Frame", {Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, LayoutOrder = 2 }, Frame15) fn16(Frame18, 5) do
-    local TextButton9 = fn12("TextButton", {Position = UDim2.new(1, - 20, 0, 0), Size = UDim2.fromOffset(18, 18), BackgroundColor3 = tbl.Control, BackgroundTransparency = 0.35, Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = tbl.AccentBright, Text = "โ’", AutoButtonColor = false }, Frame16) fn13(TextButton9, 5) TextButton9.MouseButton1Click:Connect(function ()
-      Frame18.Visible = not Frame18.Visible TextButton9.Text = Frame18.Visible and "โ’" or "+"
+    local TextButton9 = fn12("TextButton", {Position = UDim2.new(1, - 20, 0, 0), Size = UDim2.fromOffset(18, 18), BackgroundColor3 = tbl.Control, BackgroundTransparency = 0.35, Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = tbl.AccentBright, Text = "−", AutoButtonColor = false }, Frame16) fn13(TextButton9, 5) TextButton9.MouseButton1Click:Connect(function ()
+      Frame18.Visible = not Frame18.Visible TextButton9.Text = Frame18.Visible and "−" or "+"
     end)
   end
   local n2 = 1
@@ -3740,7 +3740,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
         local TextLabel7 = fn12("TextLabel", {Size = UDim2.fromOffset(0, 30), AutomaticSize = Enum.AutomaticSize.X, BackgroundTransparency = 1, RichText = true, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = tbl.Text, Text = "", ZIndex = 97 }, Frame17)
         return TextLabel7
       end
-      local v13 = fn68(30, tbl.AccentBright) v13.Text = "โ" v13.TextColor3 = tbl.AccentBright
+      local v13 = fn68(30, tbl.AccentBright) v13.Text = "❄" v13.TextColor3 = tbl.AccentBright
       local v14 = fn68(92, tbl.Accent)
       local v15 = fn68(88, tbl.Accent, "rbxassetid://116030223007249")
       local v16 = fn68(82, tbl.Amber, "rbxassetid://131900384494075")
@@ -3848,7 +3848,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
         local n16 = tonumber(resources.money) or 0
         local tbl38 = fn60 and fn60() or {}
         local n17 = tonumber(tbl38.inventory and tbl38.inventory.normal_items and tbl38.inventory.normal_items.dungeon_key) or 0
-        local n18 = tonumber((type(arg.selected_next) == "table" and arg.selected_next.lives) or v11) or 5 v14.Text = string.format("<b>%d/%d</b> <font color=\"#94A3B8\" size=\"10\">FLOOR</font>", n13, n12) v15.Text = string.format("<b>%d</b> <font color=\"#94A3B8\" size=\"10\">CHESTS</font>", n14) v16.Text = string.format("<b>%d</b> <font color=\"#FBBF24\" size=\"10\">GOLD</font>", n15) v17.Text = string.format("<b>%d</b> <font color=\"#94A3B8\" size=\"10\">COINS</font>", n16) v18.Text = string.format("๐— <b>%d</b> <font color=\"#7DD3FC\" size=\"10\">KEYS</font>", n17) v19.Text = string.format("โ… <b>%d/5</b> <font color=\"#34D399\" size=\"10\">LIVES</font>", n18)
+        local n18 = tonumber((type(arg.selected_next) == "table" and arg.selected_next.lives) or v11) or 5 v14.Text = string.format("<b>%d/%d</b> <font color=\"#94A3B8\" size=\"10\">FLOOR</font>", n13, n12) v15.Text = string.format("<b>%d</b> <font color=\"#94A3B8\" size=\"10\">CHESTS</font>", n14) v16.Text = string.format("<b>%d</b> <font color=\"#FBBF24\" size=\"10\">GOLD</font>", n15) v17.Text = string.format("<b>%d</b> <font color=\"#94A3B8\" size=\"10\">COINS</font>", n16) v18.Text = string.format("🗝 <b>%d</b> <font color=\"#7DD3FC\" size=\"10\">KEYS</font>", n17) v19.Text = string.format("★ <b>%d/5</b> <font color=\"#34D399\" size=\"10\">LIVES</font>", n18)
         if not tween or tween.PlaybackState ~= Enum.PlaybackState.Playing then
           syncDungeonHudPos(false)
         end Frame16.Visible = true
@@ -10278,7 +10278,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
               if v29.Id ~= "unknown" then
                 tbl5[v29.Id] = (tbl5[v29.Id] or 0) + 1 tbl6[v29.Id] = (tbl6[v29.Id] or 0) + (v29.Val or 1)
               end
-              local str5 = (v29.MaxBuff > 0) and (tostring(v29.MaxBuff) .. v29.Unit) or "โ" fn23(string.format("Card: %s T%d (%s%s / %s)", v29.Name, v29.Tier, tostring(tbl6[v29.Id] or v29.Val), v29.Unit, str5), tbl.Emerald)
+              local str5 = (v29.MaxBuff > 0) and (tostring(v29.MaxBuff) .. v29.Unit) or "∞" fn23(string.format("Card: %s T%d (%s%s / %s)", v29.Name, v29.Tier, tostring(tbl6[v29.Id] or v29.Val), v29.Unit, str5), tbl.Emerald)
             end
           end
         end
@@ -11311,7 +11311,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             end
           end
           local str6 = tostring(levelData._difficulty or tbl2.Difficulty or "Normal")
-          local str7 = flag4 and "๐ Victory" or (sessionCountedAsDefeat and "๐’€ Defeat" or ("๐“ " .. tostring(text2)))
+          local str7 = flag4 and "🏆 Victory" or (sessionCountedAsDefeat and "💀 Defeat" or ("📊 " .. tostring(text2)))
           local v27 = fn85(os.clock() - now)
           if not arg and middle and middle:FindFirstChild("Timer") and middle.Timer:IsA("TextLabel") then
             local match = tostring(middle.Timer.Text):match(":%s*(.+)$")
@@ -11374,7 +11374,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
               table.insert(tbl51, "> " .. tbl50.summer_pearls .. " + " .. fn83(ResourceReward) .. " Summer Pearls [" .. fn83(v29.Pearls) .. "]")
             end
             if n21 > 0 then
-              table.insert(tbl51, "> โญ + " .. fn83(n21) .. " Holiday Stars [" .. fn83(v29.HolidayStars) .. "]")
+              table.insert(tbl51, "> ⭐ + " .. fn83(n21) .. " Holiday Stars [" .. fn83(v29.HolidayStars) .. "]")
             end
             if n22 > 0 then
               table.insert(tbl51, "> " .. tbl50.trait_rerolls .. " + " .. fn83(n22) .. " Trait Rerolls [" .. fn83(v29.Rerolls) .. "]")
@@ -11422,7 +11422,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
               for k, ownedUnit in pairs(ownedUnits) do
                 if type(ownedUnit) == "table" and not tbl42[tostring(k)] and ownedUnit.unit_id then
                   local v35 = loadData and loadData[ownedUnit.unit_id]
-                  local str9 = tostring((type(v35) == "table" and v35.name) or ownedUnit.unit_id) flag5 = true table.insert(tbl51, "> + 1 Unit: **" .. str9 .. "**" .. (ownedUnit.shiny and " โจ (Shiny)" or ""))
+                  local str9 = tostring((type(v35) == "table" and v35.name) or ownedUnit.unit_id) flag5 = true table.insert(tbl51, "> + 1 Unit: **" .. str9 .. "**" .. (ownedUnit.shiny and " ✨ (Shiny)" or ""))
                 end
               end
             end
@@ -11557,7 +11557,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
                 table.insert(tbl53, tbl50.legacy_gems .. " Legacy Gems: " .. fn83(v29.LegacyGems))
               end
               if v29.HolidayStars > 0 then
-                table.insert(tbl53, "โญ Holiday Stars: " .. fn83(v29.HolidayStars))
+                table.insert(tbl53, "⭐ Holiday Stars: " .. fn83(v29.HolidayStars))
               end table.insert(tbl52, "> " .. table.concat(tbl53, "  ·  "))
             end
             if levelData._dungeon ~= nil or v29.Keys > 0 then
@@ -11575,17 +11575,17 @@ local fn45, fn46, fn47, tbl32, fn48 do
             local tbl54 = {}
             for i, v34 in ipairs(tbl48) do
               table.insert(tbl54, v34.title)
-            end table.insert(tbl53, "> ๐ Cards: " .. table.concat(tbl54, ", "))
+            end table.insert(tbl53, "> 🃏 Cards: " .. table.concat(tbl54, ", "))
           end
           local tbl54 = {}
           for k in pairs(tbl47) do
             table.insert(tbl54, k)
           end
           if #tbl54 > 0 then
-            table.insert(tbl53, "> ๐”ฎ Dungeon Buffs: " .. table.concat(tbl54, ", "))
+            table.insert(tbl53, "> 🔮 Dungeon Buffs: " .. table.concat(tbl54, ", "))
           end
           if type(tbl32._whVillageBought) == "table" and #tbl32._whVillageBought > 0 then
-            table.insert(tbl51, "> ๐ช Village Shop: " .. table.concat(tbl32._whVillageBought, ", ")) table.clear(tbl32._whVillageBought)
+            table.insert(tbl51, "> 🏪 Village Shop: " .. table.concat(tbl32._whVillageBought, ", ")) table.clear(tbl32._whVillageBought)
           end
           local tbl55 = {}
           for i, v34 in ipairs(fn92()) do
@@ -14705,7 +14705,7 @@ end
       local v16 = fn14(Frame21, tbl.AccentBright, 0.25, 1.3) fn12("UIGradient", {Color = ColorSequence.new({ColorSequenceKeypoint.new(0, tbl.AccentBright), ColorSequenceKeypoint.new(0.5, tbl.Accent), ColorSequenceKeypoint.new(1, tbl.Aurora) }), Rotation = 25 }, v16)
       local ImageLabel2 = fn12("ImageLabel", {Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Crop, ImageTransparency = 0.28, Image = "", ZIndex = 2 }, Frame21) fn13(ImageLabel2, 11)
       local Frame22 = fn12("Frame", {Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(9, 15, 27), BackgroundTransparency = 0.16, ZIndex = 3 }, Frame21) fn13(Frame22, 11) fn12("UIGradient", {Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.08), NumberSequenceKeypoint.new(0.55, 0.25), NumberSequenceKeypoint.new(1, 0.55) }) }, Frame22) fn12("TextLabel", {Position = UDim2.fromOffset(14, 12), Size = UDim2.fromOffset(120, 14), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = tbl.AccentBright, TextXAlignment = Enum.TextXAlignment.Left, Text = "LIVE MATCH", ZIndex = 5 }, Frame21)
-      local TextLabel10 = fn12("TextLabel", {Position = UDim2.new(1, - 116, 0, 10), Size = UDim2.fromOffset(104, 20), BackgroundColor3 = tbl.Bg, BackgroundTransparency = 0.25, Font = Enum.Font.GothamBold, TextSize = 10.5, TextColor3 = tbl.Emerald, Text = "โ— Standby", ZIndex = 5 }, Frame21) fn13(TextLabel10, 99)
+      local TextLabel10 = fn12("TextLabel", {Position = UDim2.new(1, - 116, 0, 10), Size = UDim2.fromOffset(104, 20), BackgroundColor3 = tbl.Bg, BackgroundTransparency = 0.25, Font = Enum.Font.GothamBold, TextSize = 10.5, TextColor3 = tbl.Emerald, Text = "● Standby", ZIndex = 5 }, Frame21) fn13(TextLabel10, 99)
       local v17 = fn14(TextLabel10, tbl.Emerald, 0.72, 1)
       local TextLabel11 = fn12("TextLabel", {Position = UDim2.fromOffset(14, 34), Size = UDim2.new(1, - 126, 0, 26), BackgroundTransparency = 1, Font = Enum.Font.GothamBlack, TextSize = 18, TextColor3 = tbl.Text, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = "Lobby", ZIndex = 5 }, Frame21)
       local TextLabel12 = fn12("TextLabel", {Position = UDim2.fromOffset(14, 62), Size = UDim2.new(1, - 126, 0, 18), BackgroundTransparency = 1, Font = Enum.Font.GothamMedium, TextSize = 11.5, TextColor3 = tbl.Frost, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = "Anime Adventures", ZIndex = 5 }, Frame21)
@@ -14817,11 +14817,11 @@ end
                 table.insert(tbl46, v21.name)
               end TextLabel14.Text = #tbl46 > 0 and ("Team: " .. table.concat(tbl46, " · ")) or "Team: -"
               if tbl2.Enabled then
-                TextLabel10.Text = fn25("โ— Farming") TextLabel10.TextColor3 = tbl.Emerald v17.Color = tbl.Emerald v16.Color = tbl.Emerald
+                TextLabel10.Text = fn25("● Farming") TextLabel10.TextColor3 = tbl.Emerald v17.Color = tbl.Emerald v16.Color = tbl.Emerald
               elseif flag then
-                TextLabel10.Text = fn25("โ— Ready") TextLabel10.TextColor3 = tbl.Amber v17.Color = tbl.Amber v16.Color = tbl.Accent
+                TextLabel10.Text = fn25("● Ready") TextLabel10.TextColor3 = tbl.Amber v17.Color = tbl.Amber v16.Color = tbl.Accent
               else
-                TextLabel10.Text = fn25("โ— Standby") TextLabel10.TextColor3 = tbl.AccentBright v17.Color = tbl.AccentBright v16.Color = tbl.Accent
+                TextLabel10.Text = fn25("● Standby") TextLabel10.TextColor3 = tbl.AccentBright v17.Color = tbl.AccentBright v16.Color = tbl.Accent
               end
               local n10 = 0
               if tbl2.Enabled then
@@ -14935,7 +14935,7 @@ end
           for i, v21 in ipairs(tbl47) do
             local flag = (v21 == v20)
             local flag2 = (v21:match("^slot_[1-4]$") ~= nil)
-            local Frame20 = fn12("Frame", {Size = UDim2.new(1, 0, 0, 36), BackgroundColor3 = flag and tbl.ControlActive or tbl.Control, LayoutOrder = i, ZIndex = 34 }, Frame19) fn13(Frame20, 7) fn14(Frame20, flag and tbl.AccentBright or tbl.Border, flag and 0.25 or 0.65, 1) fn15(Frame20, 10, 0, 8, 0) fn12("TextLabel", {Size = UDim2.new(1, - 168, 1, 0), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 11.5, TextColor3 = flag and tbl.AccentBright or tbl.Text, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = (flag and ("โ… " .. fn56(v21)) or fn56(v21)), ZIndex = 35 }, Frame20)
+            local Frame20 = fn12("Frame", {Size = UDim2.new(1, 0, 0, 36), BackgroundColor3 = flag and tbl.ControlActive or tbl.Control, LayoutOrder = i, ZIndex = 34 }, Frame19) fn13(Frame20, 7) fn14(Frame20, flag and tbl.AccentBright or tbl.Border, flag and 0.25 or 0.65, 1) fn15(Frame20, 10, 0, 8, 0) fn12("TextLabel", {Size = UDim2.new(1, - 168, 1, 0), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 11.5, TextColor3 = flag and tbl.AccentBright or tbl.Text, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = (flag and ("★ " .. fn56(v21)) or fn56(v21)), ZIndex = 35 }, Frame20)
             local TextButton16 = fn12("TextButton", {Position = UDim2.new(1, flag2 and - 106 or - 160, 0.5, - 12), Size = UDim2.fromOffset(50, 24), BackgroundColor3 = flag and tbl.Emerald or tbl.Accent, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = Color3.fromRGB(10, 14, 22), Text = flag and fn25("Active") or fn25("Load"), AutoButtonColor = false, ZIndex = 35 }, Frame20) fn13(TextButton16, 5) TextButton16.MouseButton1Click:Connect(function ()
               fn58(v21) parent.Visible = false
             end)
@@ -16121,7 +16121,7 @@ end
         local Frame22 = fn12("Frame", {AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, - 14, 0.5, 0), Size = UDim2.fromOffset(94, 28), BackgroundColor3 = tbl.CardHeader, ZIndex = 93 }, Frame19) fn13(Frame22, 8) fn14(Frame22, tbl.Accent, 0.35, 1) fn12("TextLabel", {Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Font = Enum.Font.GothamBlack, TextSize = 10, TextColor3 = tbl.AccentBright, Text = "0% 3D GPU", ZIndex = 94 }, Frame22)
       end
       local Frame22 = fn12("Frame", {Position = UDim2.fromOffset(14, 62), Size = UDim2.fromOffset(274, 250), BackgroundColor3 = tbl.Card, BackgroundTransparency = 0.05, ZIndex = 92 }, Frame18) fn13(Frame22, 11) fn14(Frame22, tbl.Border, 0.2, 1.1) do
-        local Frame23 = fn12("Frame", {Size = UDim2.new(1, 0, 0, 32), BackgroundColor3 = tbl.CardHeader, BackgroundTransparency = 0.15, ZIndex = 93 }, Frame22) fn13(Frame23, 11) fn12("Frame", {Position = UDim2.new(0, 0, 1, - 10), Size = UDim2.new(1, 0, 0, 10), BackgroundColor3 = tbl.CardHeader, BackgroundTransparency = 0.15, BorderSizePixel = 0, ZIndex = 93 }, Frame23) fn12("TextLabel", {Position = UDim2.fromOffset(12, 0), Size = UDim2.new(1, - 24, 1, 0), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 11.5, TextColor3 = tbl.Frost, TextXAlignment = Enum.TextXAlignment.Left, Text = "โ— Stealth Session", ZIndex = 94 }, Frame23)
+        local Frame23 = fn12("Frame", {Size = UDim2.new(1, 0, 0, 32), BackgroundColor3 = tbl.CardHeader, BackgroundTransparency = 0.15, ZIndex = 93 }, Frame22) fn13(Frame23, 11) fn12("Frame", {Position = UDim2.new(0, 0, 1, - 10), Size = UDim2.new(1, 0, 0, 10), BackgroundColor3 = tbl.CardHeader, BackgroundTransparency = 0.15, BorderSizePixel = 0, ZIndex = 93 }, Frame23) fn12("TextLabel", {Position = UDim2.fromOffset(12, 0), Size = UDim2.new(1, - 24, 1, 0), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 11.5, TextColor3 = tbl.Frost, TextXAlignment = Enum.TextXAlignment.Left, Text = "◆ Stealth Session", ZIndex = 94 }, Frame23)
       end
       local TextLabel8 = fn12("TextLabel", {Position = UDim2.fromOffset(14, 42), Size = UDim2.new(1, - 28, 0, 28), BackgroundTransparency = 1, Font = Enum.Font.GothamBlack, TextSize = 17.5, TextColor3 = tbl.Frost, TextXAlignment = Enum.TextXAlignment.Left, Text = "AFK Time: 00:00:00", ZIndex = 93 }, Frame22)
       local TextLabel9 = fn12("TextLabel", {Position = UDim2.fromOffset(14, 76), Size = UDim2.new(1, - 28, 0, 18), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = tbl.AccentBright, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = "Stage: -", ZIndex = 93 }, Frame22)
@@ -16136,7 +16136,7 @@ end
         end)
       end
       local Frame23 = fn12("Frame", {Position = UDim2.fromOffset(300, 62), Size = UDim2.fromOffset(376, 250), BackgroundColor3 = tbl.Card, BackgroundTransparency = 0.05, ZIndex = 92 }, Frame18) fn13(Frame23, 11) fn14(Frame23, tbl.Border, 0.2, 1.1) do
-        local Frame24 = fn12("Frame", {Size = UDim2.new(1, 0, 0, 32), BackgroundColor3 = tbl.CardHeader, BackgroundTransparency = 0.15, ZIndex = 93 }, Frame23) fn13(Frame24, 11) fn12("Frame", {Position = UDim2.new(0, 0, 1, - 10), Size = UDim2.new(1, 0, 0, 10), BackgroundColor3 = tbl.CardHeader, BackgroundTransparency = 0.15, BorderSizePixel = 0, ZIndex = 93 }, Frame24) fn12("TextLabel", {Position = UDim2.fromOffset(12, 0), Size = UDim2.new(1, - 24, 1, 0), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 11.5, TextColor3 = tbl.Frost, TextXAlignment = Enum.TextXAlignment.Left, Text = "โ— Live Currencies", ZIndex = 94 }, Frame24)
+        local Frame24 = fn12("Frame", {Size = UDim2.new(1, 0, 0, 32), BackgroundColor3 = tbl.CardHeader, BackgroundTransparency = 0.15, ZIndex = 93 }, Frame23) fn13(Frame24, 11) fn12("Frame", {Position = UDim2.new(0, 0, 1, - 10), Size = UDim2.new(1, 0, 0, 10), BackgroundColor3 = tbl.CardHeader, BackgroundTransparency = 0.15, BorderSizePixel = 0, ZIndex = 93 }, Frame24) fn12("TextLabel", {Position = UDim2.fromOffset(12, 0), Size = UDim2.new(1, - 24, 1, 0), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 11.5, TextColor3 = tbl.Frost, TextXAlignment = Enum.TextXAlignment.Left, Text = "◈ Live Currencies", ZIndex = 94 }, Frame24)
       end
       local Frame24 = fn12("Frame", {Position = UDim2.fromOffset(12, 42), Size = UDim2.new(1, - 24, 1, - 54), BackgroundTransparency = 1, ZIndex = 92 }, Frame23) fn12("UIListLayout", {FillDirection = Enum.FillDirection.Vertical, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, Frame24)
       local function fn56(arg, arg2, arg3, arg4, arg5)
