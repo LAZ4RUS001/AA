@@ -156,7 +156,7 @@ local hui = (gethui and gethui()) or game:GetService("CoreGui") _G.__SH_RT = _G.
 if type(_G.__SH_CLEANUP) == "function" then
   pcall(_G.__SH_CLEANUP) _G.__SH_CLEANUP = nil
 end
-for i, v in ipairs({"StreetHubUI", "AAStreetHubUI", "SnowHubCryoUI", "SnowHubAutoFarmUI" }) do
+for i, v in ipairs({"StreetHubUI", "AAStreetHubUI", "StreetHubCryoUI", "StreetHubAutoFarmUI" }) do
   local v2 = hui:FindFirstChild(v)
   if v2 then
     _G.__SH_RT._hadExistingUI = true v2:Destroy()
@@ -578,7 +578,7 @@ local function fn9()
 end
 local v = fn7()
 local function fn10()
-  local str3 = (isfile and readfile and isfile(str2)) and str2 or ((isfile and readfile and isfile("snowhub_cryo_config_" .. tostring(localPlayer.UserId) .. ".json")) and "snowhub_cryo_config_" .. tostring(localPlayer.UserId) .. ".json" or ((isfile and readfile and isfile("snowhub_cryo_config.json")) and "snowhub_cryo_config.json" or nil))
+  local str3 = (isfile and readfile and isfile(str2)) and str2 or ((isfile and readfile and isfile("streethub_cryo_config_" .. tostring(localPlayer.UserId) .. ".json")) and "streethub_cryo_config_" .. tostring(localPlayer.UserId) .. ".json" or ((isfile and readfile and isfile("streethub_cryo_config.json")) and "streethub_cryo_config.json" or nil))
   if not str3 then
     return
   end pcall(function ()
@@ -638,18 +638,18 @@ local function fn10()
       tbl2.SessionElapsed = math.max(0, os.time() - tbl2.SessionStartUnix) tbl2.SessionStartUnix = 0
     end
   end)
-  local snowHubConfig = _G and (_G.StreetHubConfig or _G.StreetHubLoader or _G.SnowHubConfig or _G.SnowHubLoader)
-  if type(snowHubConfig) == "table" then
+  local streetHubConfig = _G and (_G.StreetHubConfig or _G.StreetHubLoader or _G.StreetHubConfig or _G.StreetHubLoader)
+  if type(streetHubConfig) == "table" then
     local ok, result = pcall(function ()
-      return HttpService:JSONEncode(snowHubConfig)
+      return HttpService:JSONEncode(streetHubConfig)
     end)
     local loaderSig = ok and tostring(result) or ""
-    local flag = (snowHubConfig.ForceOverride == true) or (loaderSig ~= "" and loaderSig ~= tostring(tbl2._loaderSig or ""))
+    local flag = (streetHubConfig.ForceOverride == true) or (loaderSig ~= "" and loaderSig ~= tostring(tbl2._loaderSig or ""))
     if flag then
       tbl2._loaderSig = loaderSig
-      if snowHubConfig.Profile ~= nil then
+      if streetHubConfig.Profile ~= nil then
         local tbl13 = {["summer event"] = 1, ["summer"] = 1, ["farm gems"] = 2, ["gems"] = 2, ["challenge"] = 3, ["story"] = 4, ["story / xp"] = 4 }
-        local profile = snowHubConfig.Profile
+        local profile = streetHubConfig.Profile
         if type(profile) == "string" then
           local v2 = tbl13[profile:lower()]
           if v2 then
@@ -661,55 +661,55 @@ local function fn10()
           fn8(tbl12[str4], true)
         end tbl2.ActiveProfile = profile
       end
-      if type(snowHubConfig.FastMode) == "boolean" then
-        tbl2.FastMode = snowHubConfig.FastMode
+      if type(streetHubConfig.FastMode) == "boolean" then
+        tbl2.FastMode = streetHubConfig.FastMode
       end
-      if type(snowHubConfig.BlackScreen) == "boolean" then
-        tbl2.BlackScreen = snowHubConfig.BlackScreen
+      if type(streetHubConfig.BlackScreen) == "boolean" then
+        tbl2.BlackScreen = streetHubConfig.BlackScreen
       end
-      if type(snowHubConfig.ClearMap) == "boolean" then
-        tbl2.ClearMap = snowHubConfig.ClearMap
+      if type(streetHubConfig.ClearMap) == "boolean" then
+        tbl2.ClearMap = streetHubConfig.ClearMap
       end
-      if tonumber(snowHubConfig.FpsCap) then
-        local n = math.floor(tonumber(snowHubConfig.FpsCap))
+      if tonumber(streetHubConfig.FpsCap) then
+        local n = math.floor(tonumber(streetHubConfig.FpsCap))
         if n > 0 then
           tbl2.CustomFps = true tbl2.FpsLimit = math.clamp(n, 5, 240)
         else
           tbl2.CustomFps = false
         end
       end
-      if tonumber(snowHubConfig.LobbyDelay) then
-        tbl2.LobbyEntryDelay = math.clamp(math.floor(tonumber(snowHubConfig.LobbyDelay)), 0, 30)
+      if tonumber(streetHubConfig.LobbyDelay) then
+        tbl2.LobbyEntryDelay = math.clamp(math.floor(tonumber(streetHubConfig.LobbyDelay)), 0, 30)
       end
-      if tonumber(snowHubConfig.LeaveDelay) then
-        tbl2.LeaveMatchDelay = math.clamp(math.floor(tonumber(snowHubConfig.LeaveDelay)), 0, 30)
+      if tonumber(streetHubConfig.LeaveDelay) then
+        tbl2.LeaveMatchDelay = math.clamp(math.floor(tonumber(streetHubConfig.LeaveDelay)), 0, 30)
       end
-      if type(snowHubConfig.WebhookUrl) == "string" and snowHubConfig.WebhookUrl ~= "" then
-        tbl2.WebhookUrl = snowHubConfig.WebhookUrl tbl2.WebhookEnabled = true
+      if type(streetHubConfig.WebhookUrl) == "string" and streetHubConfig.WebhookUrl ~= "" then
+        tbl2.WebhookUrl = streetHubConfig.WebhookUrl tbl2.WebhookEnabled = true
       end
-      if type(snowHubConfig.PartyRole) == "string" and snowHubConfig.PartyRole ~= "" then
-        tbl2.PartyRole = snowHubConfig.PartyRole
+      if type(streetHubConfig.PartyRole) == "string" and streetHubConfig.PartyRole ~= "" then
+        tbl2.PartyRole = streetHubConfig.PartyRole
       end
-      if type(snowHubConfig.PartyTargetPlayers) == "string" then
-        tbl2.PartyTargetPlayers = snowHubConfig.PartyTargetPlayers
+      if type(streetHubConfig.PartyTargetPlayers) == "string" then
+        tbl2.PartyTargetPlayers = streetHubConfig.PartyTargetPlayers
       end
-      if tonumber(snowHubConfig.PartyMinSize) then
-        tbl2.PartyMinSize = math.clamp(math.floor(tonumber(snowHubConfig.PartyMinSize)), 1, 6)
+      if tonumber(streetHubConfig.PartyMinSize) then
+        tbl2.PartyMinSize = math.clamp(math.floor(tonumber(streetHubConfig.PartyMinSize)), 1, 6)
       end
-      if type(snowHubConfig.PartyHubId) == "string" and snowHubConfig.PartyHubId ~= "" then
-        tbl2.PartyHubId = snowHubConfig.PartyHubId:gsub("%s+", "")
+      if type(streetHubConfig.PartyHubId) == "string" and streetHubConfig.PartyHubId ~= "" then
+        tbl2.PartyHubId = streetHubConfig.PartyHubId:gsub("%s+", "")
       end
-      if type(snowHubConfig.PartyAutoAccept) == "boolean" then
-        tbl2.PartyAutoAccept = snowHubConfig.PartyAutoAccept
+      if type(streetHubConfig.PartyAutoAccept) == "boolean" then
+        tbl2.PartyAutoAccept = streetHubConfig.PartyAutoAccept
       end
-      if snowHubConfig.PartyEnabled == true or snowHubConfig.PartyAutoJoin == true then
+      if streetHubConfig.PartyEnabled == true or streetHubConfig.PartyAutoJoin == true then
         tbl2.PartyEnabled = true
-        if snowHubConfig.PartyAutoJoin == true then
+        if streetHubConfig.PartyAutoJoin == true then
           tbl2.Enabled = true
         end
       end
-      if type(snowHubConfig.AutoStart) == "boolean" then
-        tbl2.Enabled = snowHubConfig.AutoStart
+      if type(streetHubConfig.AutoStart) == "boolean" then
+        tbl2.Enabled = streetHubConfig.AutoStart
       end fn9()
     end
   end
@@ -793,7 +793,7 @@ local function GetStreetHubLogo()
   local getAsset = getcustomasset or getsynasset
   pcall(function()
     if isfile and type(delfile) == "function" then
-      if isfile("snowhub_crystal_logo_156.webp") then pcall(delfile, "snowhub_crystal_logo_156.webp") end
+      if isfile("streethub_crystal_logo_156.webp") then pcall(delfile, "streethub_crystal_logo_156.webp") end
       if isfile(fileName) and type(readfile) == "function" then
         local ok, data = pcall(readfile, fileName)
         if ok and type(data) == "string" and #data < 30000 then pcall(delfile, fileName) end
@@ -923,7 +923,7 @@ local TextLabel3 = nil
 local fn22 = nil
 local function fn23(arg, arg2)
   local str3 = tostring(arg or "")
-  if str3 == "" or str3:match("^%[UnitSpawn%]") or str3:match("^%[EnterTry%]") or str3:match("^%[EngineErr%]") or str3:find("snowhub_.*%.txt") or str3:find("Placement Spy") then
+  if str3 == "" or str3:match("^%[UnitSpawn%]") or str3:match("^%[EnterTry%]") or str3:match("^%[EngineErr%]") or str3:find("streethub_.*%.txt") or str3:find("Placement Spy") then
     return
   end text = str3
   local str4 = string.format("[%s] %s", os.date("%H:%M:%S"), str3) table.insert(tbl16, str4)
@@ -981,7 +981,7 @@ local TextButton = fn12("TextButton", {Name = "MiniLogo", Size = UDim2.fromOffse
 end
 local v5 = fn19(TextButton, 40) v5.Position = UDim2.new(0.5, - 20, 0.5, - 20) v5.ZIndex = 42
 local tbl18 = {["Auto Buff Rotation (เธเธฑเธเธงเธเธญเธฑเธ•เนเธเธกเธฑเธ•เธด)"] = "เน€เธเธดเธ”เธฃเธฐเธเธเธเธฑเธเธงเธเธญเธฑเธ•เนเธเธกเธฑเธ•เธด (100% Buff Uptime)", ["Home & 1-Click"] = "เธซเธเนเธฒเธซเธฅเธฑเธ & One-Click", ["Farm & Team"] = "เธ•เธฑเนเธเธเนเธฒเธเธฒเธฃเนเธก & เธ—เธตเธก", ["Placement"] = "เธ•เธณเนเธซเธเนเธเธงเธฒเธเธ•เธฑเธง", ["Party"] = "เธเธฒเธฃเนเธ•เธตเน & เธซเธฒเธ•เธตเน", ["Party Cluster & Matchmaker"] = "เน€เธเธทเนเธญเธกเธ•เนเธญเธเธฒเธฃเนเธ•เธตเน & เธเธฅเธฑเธชเน€เธ•เธญเธฃเน", ["Enable Party Mode"] = "เน€เธเธดเธ”เธฃเธฐเธเธเธเธฒเธฃเนเธ•เธตเน", ["Party Join Mode"] = "เธฃเธนเธเนเธเธเธเธฒเธฃเน€เธเนเธฒเธฃเนเธงเธก", ["Cluster Code"] = "เนเธชเนเนเธเนเธ”เน€เธ”เธตเธขเธงเธเธฑเธ (Cluster Code)", ["Public Auto-Match"] = "เธชเธธเนเธกเธ•เธตเนเธเธฒเธเธเธญเธฃเนเธ”เธชเธฒเธเธฒเธฃเธ“เธฐ", ["Party Config Code"] = "เนเธเนเธ”เธเธฒเธฃเนเธ•เธตเน (เธงเธฒเธเนเธเนเธ”เธ—เธตเนเธเธตเน)", ["Connect / Sync Party Now"] = "เน€เธเธทเนเธญเธกเธ•เนเธญ / เธเธดเธเธเนเธเธฒเธฃเนเธ•เธตเนเน€เธ”เธตเนเธขเธงเธเธตเน", ["Target Party Mode"] = "เนเธซเธกเธ”เธเธฒเธฃเนเธ•เธตเนเน€เธเนเธฒเธซเธกเธฒเธข", ["Auto Hub Server (Keep Party)"] = "เธขเนเธฒเธขเน€เธเนเธฒ AA Hub Server เธญเธฑเธ•เนเธเธกเธฑเธ•เธด (เธเธเธเธฒเธฃเนเธ•เธตเนเนเธงเน)", ["Create Party Room (Get Code)"] = "เธชเธฃเนเธฒเธเธซเนเธญเธเธเธฒเธฃเนเธ•เธตเน (เธฃเธฑเธเนเธเนเธ”)", ["Browse Public Party Board"] = "เน€เธเธดเธ”เธ”เธนเธเธญเธฃเนเธ”เธเธฒเธฃเนเธ•เธตเนเธชเธฒเธเธฒเธฃเธ“เธฐ", ["Sky Portal Team Audit"] = "เธ•เธฃเธงเธเธเธงเธฒเธกเธเธฃเนเธญเธกเธ—เธตเธก Sky Portal", ["Re-Check Audit & Portals"] = "เธ•เธฃเธงเธเธชเธญเธเธเธงเธฒเธกเธเธฃเนเธญเธกเนเธซเธกเน & เธเธฃเธฐเธ•เธน", ["Live Party Status & Squad"] = "เธชเธ–เธฒเธเธฐเธซเนเธญเธเธ•เธตเน & เธชเธกเธฒเธเธดเธเธชเธ”", ["Cards & Buffs"] = "เธเธฒเธฃเนเธ”เธเธฑเธ (Buff Vote)", ["Status & System"] = "เธ เธฒเธเธฃเธงเธก & เธฃเธฐเธเธ", ["Dashboard"] = "เธ เธฒเธเธฃเธงเธก & เธฃเธฐเธเธ", ["Auto Farm"] = "เธญเธญเนเธ•เนเธเธฒเธฃเนเธก", ["Team & Units"] = "เธ—เธตเธกเธ•เธฑเธงเธฅเธฐเธเธฃ", ["Auto Placement"] = "เธ•เธฑเนเธเธเนเธฒเธงเธฒเธเธ•เธฑเธง", ["Portals & Cards"] = "เธเธฒเธฃเนเธ” & เธชเธเธดเธฅ", ["Unit Inspector"] = "เธ•เธฑเนเธเธเนเธฒเนเธฅเธฐเธ•เธฃเธงเธเธชเธญเธเธ•เธฑเธงเธฅเธฐเธเธฃ", ["START FARM"] = "เน€เธฃเธดเนเธกเธเธฒเธฃเนเธก", ["STOP FARM"] = "เธซเธขเธธเธ”เธเธฒเธฃเนเธก", ["Session Time"] = "เน€เธงเธฅเธฒเธ—เธตเนเธเธฒเธฃเนเธก", ["Current Stage"] = "เธ”เนเธฒเธ / เน€เธงเธ", ["Client FPS"] = "เน€เธเธฃเธกเน€เธฃเธ• (FPS)", ["Ping (ms)"] = "เธเธดเธ (ms)", ["Diagnostics & System"] = "เธฃเธฐเธเธ & เธ•เธฑเนเธเธเนเธฒเธเธฒเธฃเธ•เธฃเธงเธเน€เธเนเธ", ["Run Self-Test (Remotes & Nodes)"] = "เธ—เธ”เธชเธญเธเธฃเธฐเธเธ & เธชเนเธเธเนเธซเธเธ” Remotes", ["Placement Spy (Log Unit Spawns)"] = "เธเธฑเธเธ—เธถเธเธเธดเธเธฑเธ”เธเธฒเธฃเธงเธฒเธเธ•เธฑเธงเธฅเธฐเธเธฃ (Spy)", ["Anti-AFK Protection"] = "เธเธฑเธเธซเธฅเธธเธ” (Anti-AFK)", ["Auto Claim Quests (Lobby)"] = "เน€เธเธฅเธกเน€เธเธงเธชเธญเธฑเธ•เนเธเธกเธฑเธ•เธด (เนเธเธฅเนเธญเธเธเธตเน)", ["Gem Goal Stop (0=Off)"] = "เน€เธเนเธฒเธซเธกเธฒเธข Gem (0=เนเธกเนเธเธณเธเธฑเธ”)", ["One-Click Farm (Instant Presets)"] = "เนเธเธฃเนเธเธฅเนเธเธฒเธฃเนเธกเธ”เนเธงเธ (Instant Presets)", ["1-Click: Summer Event (Pearls)"] = "เธเธฒเธฃเนเธกเธเธดเธเธเธฃเธฃเธก (Summer Pearls)", ["1-Click: Farm Gems (Inf ยท W35)"] = "เธเธฒเธฃเนเธกเน€เธเธเธฃ (Infinite ยท W35)", ["1-Click: Challenge (Fruit/Ticket)"] = "เธเธฒเธฃเนเธก Challenge (เธเธฅเนเธกเน/เธ•เธฑเนเธง)", ["1-Click: Story Mode (XP/Clear)"] = "เธเธฒเธฃเนเธกเน€เธเธทเนเธญเน€เธฃเธทเนเธญเธ (XP/เธเนเธฒเธเธ”เนเธฒเธ)", ["FPS Limit"] = "เธเธณเธเธฑเธ” FPS", ["Live Activity Feed"] = "เธเธฑเธเธ—เธถเธเธเธฒเธฃเธ—เธณเธเธฒเธเธชเธ” (Live Feed)", ["Stage & Match Loop"] = "เนเธซเธกเธ”เธ”เนเธฒเธ & เธเธฒเธฃเธงเธเธฅเธนเธเน€เธฅเนเธ", ["Target Mode"] = "เนเธซเธกเธ”เธซเธฅเธฑเธ (Priority 1)", ["Priority 2 (Next)"] = "เนเธซเธกเธ”เธชเธณเธฃเธญเธ 2 (เน€เธกเธทเนเธญเธเธเนเธซเธกเธ”เธซเธฅเธฑเธ)", ["Priority 3 (Fallback)"] = "เนเธซเธกเธ”เธชเธณเธฃเธญเธ 3 (เธชเธณเธฃเธญเธเน€เธเธดเนเธกเน€เธ•เธดเธก)", ["Priority 4 (Last)"] = "เนเธซเธกเธ”เธชเธณเธฃเธญเธ 4 (เธฅเธณเธ”เธฑเธเธชเธธเธ”เธ—เนเธฒเธข)", ["None"] = "เนเธกเนเนเธเน (เธเธดเธ”)", ["Any"] = "เธ—เธฑเนเธเธซเธกเธ” (เนเธกเนเธเธฃเธญเธ)", ["Difficulty"] = "เธเธงเธฒเธกเธขเธฒเธ", ["Play Party Mode"] = "เธฃเธนเธเนเธเธเน€เธเนเธฒเธซเนเธญเธ (Party / Solo)", ["Solo"] = "เธฅเธเธเธเน€เธ”เธตเธขเธง (Solo)", ["Find Match"] = "เธซเธฒเธ•เธตเน (Find Match)", ["Level & Raid / Challenge"] = "เธ•เธฑเนเธเธเนเธฒเธ”เนเธฒเธ, Raid & Challenge", ["Story / Inf Level"] = "เธ”เนเธฒเธ Story / Infinite", ["Raid Level"] = "เธ”เนเธฒเธ Raid", ["Challenge Reward Filter"] = "เธเธฃเธญเธเธฃเธฒเธเธงเธฑเธฅ Challenge", ["Auto Next Story"] = "เนเธเธ”เนเธฒเธเธ–เธฑเธ”เนเธเธญเธฑเธ•เนเธเธกเธฑเธ•เธด (Auto Next)", ["Auto Next"] = "เนเธเธ”เนเธฒเธเธ–เธฑเธ”เนเธเธญเธฑเธ•เนเธเธกเธฑเธ•เธด", ["Auto Hide Menu in Match"] = "เธเนเธญเธเน€เธกเธเธนเธญเธฑเธ•เนเธเธกเธฑเธ•เธดเน€เธกเธทเนเธญเน€เธฃเธดเนเธกเน€เธเธก", ["Leave on Low-Level Players"] = "เธญเธญเธเธซเนเธญเธเน€เธกเธทเนเธญเน€เธเธญเธเธนเนเน€เธฅเนเธเน€เธฅเน€เธงเธฅเธ•เนเธณ", ["Low-Level Threshold (< Lv)"] = "เธ–เธทเธญเธงเนเธฒเน€เธฅเน€เธงเธฅเธ•เนเธณเธ–เนเธฒเธ•เนเธณเธเธงเนเธฒ (< Lv)", ["Min Low-Level Players (>=)"] = "เธเธณเธเธงเธเธเธนเนเน€เธฅเนเธเน€เธฅเน€เธงเธฅเธ•เนเธณเธ—เธตเนเธเธ (>=)", ["Per-Mode Placement & Upgrade Sets"] = "เน€เธเนเธ•เธงเธฒเธเธ•เธฑเธง & เธญเธฑเธเน€เธเธฃเธ”เนเธขเธเธ•เธฒเธกเนเธซเธกเธ”", ["Separate Sets by Mode / Event"] = "เนเธขเธเธ•เธฑเนเธเธเนเธฒเธงเธฒเธเธ•เธฑเธงเธ•เธฒเธกเนเธซเธกเธ”/เธญเธตเน€เธงเธเธ•เน", ["Editing Mode Set"] = "เธเธณเธฅเธฑเธเนเธเนเนเธเน€เธเนเธ•เธเธญเธเนเธซเธกเธ”", ["Auto Portal Settings"] = "เธ•เธฑเนเธเธเนเธฒเธฅเธเธเธฃเธฐเธ•เธนเธกเธดเธ•เธดเธญเธฑเธ•เนเธเธกเธฑเธ•เธด", ["Auto Next Portal"] = "เน€เธเธดเธ”/เธฅเธเธเธฃเธฐเธ•เธนเธกเธดเธ•เธดเธ–เธฑเธ”เนเธเธญเธฑเธ•เนเธเธกเธฑเธ•เธด", ["Portal Type"] = "เน€เธฅเธทเธญเธเธเธฃเธฐเน€เธ เธ—เธเธฃเธฐเธ•เธนเธกเธดเธ•เธด", ["Tier Priority"] = "เธฅเธณเธ”เธฑเธเน€เธฅเธทเธญเธเน€เธ—เธตเธขเธฃเน", ["Highest first"] = "เน€เธ—เธตเธขเธฃเนเธชเธนเธเธชเธธเธ”เธเนเธญเธ", ["Lowest first"] = "เน€เธ—เธตเธขเธฃเนเธ•เนเธณเธชเธธเธ”เธเนเธญเธ", ["Portal Min Tier (0=Off)"] = "เน€เธ—เธตเธขเธฃเนเธเธฑเนเธเธ•เนเธณ (0=เนเธกเนเธเธณเธเธฑเธ”)", ["Portal Max Tier (0=Off)"] = "เน€เธ—เธตเธขเธฃเนเธชเธนเธเธชเธธเธ” (0=เนเธกเนเธเธณเธเธฑเธ”)", ["Skip Tier (0=Off)"] = "เธเนเธฒเธกเน€เธ—เธตเธขเธฃเนเธเธตเน (0=เนเธกเนเธเนเธฒเธก)", ["Exclude Buffs / Modifiers"] = "เนเธกเนเธฅเธเธเธฑเธ (Modifiers)", ["Exclude Lanes"] = "เนเธกเนเธฅเธเธเธตเนเน€เธฅเธ", ["Exclude Tiers"] = "เนเธกเนเธฅเธเน€เธ—เธตเธขเธฃเน", ["Infinity Mansion Difficulty"] = "เธเธงเธฒเธกเธขเธฒเธ Infinity Mansion", ["Stop at Room (0=Off)"] = "เธซเธขเธธเธ”เน€เธกเธทเนเธญเธ–เธถเธเธซเนเธญเธเธ—เธตเนเธเธณเธซเธเธ” (0=เธเธดเธ”)", ["Mode Options (Click to Configure)"] = "เธ•เธฑเนเธเธเนเธฒเนเธซเธกเธ” & เน€เธเธทเนเธญเธเนเธเธเธดเน€เธจเธฉ", ["Mode Priority & Failover"] = "เธฅเธณเธ”เธฑเธเธเธงเธฒเธกเธชเธณเธเธฑเธเธเธญเธเนเธ•เนเธฅเธฐเนเธซเธกเธ”", ["All Modes"] = "เธ—เธธเธเนเธซเธกเธ” (All Modes)", ["Current Mode"] = "เน€เธเธเธฒเธฐเนเธซเธกเธ”เธเธฑเธเธเธธเธเธฑเธ", ["Unit Config Scope"] = "เธเธญเธเน€เธเธ•เธเธฒเธฃเธ•เธฑเนเธเธเนเธฒเธ•เธฑเธงเธฅเธฐเธเธฃ", ["Edit Mode Rule"] = "เนเธเนเนเธเธเธเธเธญเธเนเธซเธกเธ”เธเธตเน", ["Mode Reward Filter"] = "เธเธฃเธญเธเธเธญเธเธฃเธฒเธเธงเธฑเธฅเธเธญเธเนเธซเธกเธ”", ["Mode Party Rule"] = "เธเธเธเธฒเธฃเนเธ•เธตเนเธเธญเธเนเธซเธกเธ”เธเธตเน", ["Mode Script Preset"] = "เธเธฃเธตเน€เธเนเธ•เธชเธเธฃเธดเธเธ•เนเธชเธณเธซเธฃเธฑเธเนเธซเธกเธ”เธเธตเน", ["Current"] = "เนเธเนเธเนเธฒเธเธฑเธเธเธธเธเธฑเธ (เนเธกเนเน€เธเธฅเธตเนเธขเธ)", ["Auto Quests"] = "เธ—เธณเน€เธเธงเธชเธญเธฑเธ•เนเธเธกเธฑเธ•เธด", ["Min Stack / Bar (0=Auto)"] = "เธชเนเธ•เนเธ/เธซเธฅเธญเธ”เธเธฑเนเธเธ•เนเธณ (0=เธญเธญเนเธ•เน)", ["Quest Tabs to Run"] = "เนเธ—เนเธเน€เธเธงเธชเธ—เธตเนเธ•เนเธญเธเธเธฒเธฃเธ—เธณ", ["Skip Infinite Quests (Wave/Map)"] = "เธเนเธฒเธกเน€เธเธงเธช Infinite เธ—เธตเนเนเธกเนเธ•เนเธญเธเธเธฒเธฃ", ["Infinite Quest Rewards (Only)"] = "เน€เธเธเธฒเธฐเธเธญเธเธฃเธฒเธเธงเธฑเธฅเน€เธเธงเธช Infinite เธ—เธตเนเน€เธฅเธทเธญเธ", ["Quest Summon Method"] = "เธงเธดเธเธตเธชเธธเนเธกเธ•เธฑเธงเธชเธณเธซเธฃเธฑเธเน€เธเธงเธช", ["Keep Min Gems (Quest Summon)"] = "เน€เธเนเธ Gems เธเธฑเนเธเธ•เนเธณเนเธงเน (เนเธกเนเนเธเนเธชเธธเนเธกเน€เธเธงเธช)", ["Mode Game Team"] = "เธ—เธตเธกเนเธเน€เธเธก (Slot AA)", ["Dungeon: Retry Lost Room"] = "เธ”เธฑเธเน€เธเธตเนเธขเธ: เน€เธฅเนเธเธเนเธณเน€เธกเธทเนเธญเนเธเนเธซเนเธญเธ", ["Dungeon: On Room Defeat"] = "เธ”เธฑเธเน€เธเธตเนเธขเธ: เน€เธกเธทเนเธญเนเธเนเนเธเธซเนเธญเธ", ["Off (No Retry)"] = "เธเธดเธ” (เนเธกเน Retry)", ["Retry (Same Plan)"] = "Retry เนเธเธเน€เธ”เธดเธก", ["AI Adaptive Retry"] = "AI เธเธฃเธฑเธเนเธเธเธชเธนเน & Retry", ["AI Adaptive Retry (After 2 Losses)"] = "AI เธเธฃเธฑเธเนเธเธเธชเธนเน & Retry (เธซเธฅเธฑเธเนเธเน 2 เธเธฃเธฑเนเธ)", ["Dungeon: Losses Before AI Adapt"] = "เนเธเนเธเธตเนเธเธฃเธฑเนเธเธเนเธญเธ AI เธเธฃเธฑเธเนเธเธเธชเธนเน", ["Dungeon: AI Adapt Actions"] = "เธเธฒเธฃเธเธฃเธฐเธ—เธณเธ—เธตเนเนเธซเน AI เธเธฃเธฑเธเนเธเนเน€เธเธก", ["Turn Off AutoSkip"] = "เธเธดเธ” AutoSkip เน€เธงเธ", ["Combat First (FocusFarm Off)"] = "เธงเธฒเธเธ•เธฑเธงเธ”เธฒเน€เธกเธเธเนเธญเธ (เธเธดเธ”เนเธเธเธฑเธชเธเธฒเธฃเนเธก)", ["Adjust Path % / Zone"] = "เธเธขเธฑเธเธ•เธณเนเธซเธเนเธเธงเธฒเธ % เธ—เธฒเธเน€เธ”เธดเธ/เนเธเธ", ["Damage Priority & Spend All"] = "เน€เธเนเธเธญเธฑเธเน€เธเธฃเธ”เธ”เธฒเน€เธกเธเธเนเธญเธ & เนเธเนเน€เธเธดเธเธซเธกเธ”", ["Leave to Lobby for Team Counter"] = "เธญเธญเธเธฅเนเธญเธเธเธตเนเน€เธเธทเนเธญเธเธฑเธ”เธ—เธตเธกเนเธเนเธ—เธฒเธ", ["Dungeon: Team & Unit Counter"] = "เธฃเธฐเธเธเธเธฑเธ”เธ—เธตเธกเนเธเนเธ—เธฒเธเธ”เธฑเธเน€เธเธตเนเธขเธ", ["Off (Use Current Team)"] = "เธเธดเธ” (เนเธเนเธ—เธตเธกเธเธฑเธเธเธธเธเธฑเธ)", ["Match Game Loadout (Loadouts 1-6)"] = "เธชเธฅเธฑเธเธ—เธตเธกเธ•เธฒเธก Loadout เนเธเน€เธเธก (1-6)", ["Smart Swap DPS (Owned Units)"] = "เธชเธฅเธฑเธเธ•เธฑเธงเธ—เธณเธ”เธฒเน€เธกเธเนเธเนเธ—เธฒเธเธญเธฑเธ•เนเธเธกเธฑเธ•เธด", ["Dungeon: When to Counter Team"] = "เธเธฑเธเธซเธงเธฐเธ—เธตเนเนเธซเนเธชเธฅเธฑเธเธ—เธตเธกเนเธเนเธ—เธฒเธ", ["Before Room & On Defeat"] = "เธเนเธญเธเน€เธเนเธฒเธซเนเธญเธ & เน€เธกเธทเนเธญเนเธเน", ["Every Room (In Lobby)"] = "เธ—เธธเธเธซเนเธญเธ (เนเธเธฅเนเธญเธเธเธตเน)", ["On Defeat Only"] = "เน€เธเธเธฒเธฐเน€เธกเธทเนเธญเนเธเนเธซเนเธญเธเน€เธ—เนเธฒเธเธฑเนเธ", ["Dungeon: Min Unit Level to Swap"] = "เน€เธฅเน€เธงเธฅเธเธฑเนเธเธ•เนเธณเธเธญเธเธ•เธฑเธงเธฅเธฐเธเธฃเธ—เธตเนเธเธฐเธชเธฅเธฑเธเน€เธเนเธฒ", ["Dungeon Settings (Rooms, Bans & Shop)"] = "เธ•เธฑเนเธเธเนเธฒเธ”เธฑเธเน€เธเธตเนเธขเธ (เธซเนเธญเธ, เนเธเธ & เธฃเนเธฒเธเธเนเธฒ)", ["Apply Preset: Luck + Gold Chest + Low Curse"] = "เนเธเนเธเธฃเธตเน€เธเนเธ•: เน€เธเนเธเธ”เธงเธ + เธเธฅเนเธญเธเธ—เธญเธ + เธเธณเธชเธฒเธเธ•เนเธณ", ["Room Priority"] = "เธฅเธณเธ”เธฑเธเธเธงเธฒเธกเธชเธณเธเธฑเธเนเธเธเธฒเธฃเน€เธฅเธทเธญเธเธซเนเธญเธ", ["Avoid Maps"] = "เนเธเธเนเธกเธ (เธซเธฅเธตเธเน€เธฅเธตเนเธขเธ)", ["Avoid Curses"] = "เนเธเธเธเธณเธชเธฒเธ (เธซเธฅเธตเธเน€เธฅเธตเนเธขเธ)", ["Open At Depth"] = "เน€เธเธดเธ”เธเธฅเนเธญเธเธ—เธตเนเธเธงเธฒเธกเธฅเธถเธเธเธฑเนเธเธ—เธตเน", ["Gold Chests"] = "เน€เธเนเธเธเธฅเนเธญเธเธ—เธญเธ (Gold Chests)", ["Shop Buy Items"] = "เธเธทเนเธญเนเธญเน€เธ—เธกเนเธเธฃเนเธฒเธเธเนเธฒเธ”เธฑเธเน€เธเธตเนเธขเธ", ["Accept Shrines"] = "เธขเธญเธกเธฃเธฑเธเธจเธฒเธฅเน€เธเนเธฒ / เธเธฑเธ Shrine", ["Accepted Curses (Shrine)"] = "เธเธณเธชเธฒเธ Shrine เธ—เธตเนเธขเธญเธกเธฃเธฑเธเนเธ”เน", ["Open Modal"] = "เน€เธเธดเธ”เธ•เธฑเนเธเธเนเธฒ >", ["Auto Vote Start"] = "เธเธ”เน€เธฃเธดเนเธกเน€เธเธกเธญเธฑเธ•เนเธเธกเธฑเธ•เธด (Vote Start)", ["Auto Skip Wave"] = "เธเธ”เธเนเธฒเธกเน€เธงเธเธญเธฑเธ•เนเธเธกเธฑเธ•เธด (Auto Skip)", ["Auto Replay on Match End"] = "เน€เธฅเนเธเธเนเธณเธ—เธฑเธเธ—เธตเน€เธกเธทเนเธญเธเธเน€เธเธก (Auto Replay)", ["Restart Delay"] = "เธซเธเนเธงเธเน€เธงเธฅเธฒเธเนเธญเธเน€เธฃเธดเนเธกเนเธซเธกเน (เธงเธดเธเธฒเธ—เธต)", ["Stop Dungeon at Last Life (1 Star)"] = "เธซเธขเธธเธ”เธ”เธฑเธเน€เธเธตเนเธขเธเน€เธกเธทเนเธญเน€เธซเธฅเธทเธญ 1 เธ”เธฒเธง (เธเธตเธงเธดเธ•เธชเธธเธ”เธ—เนเธฒเธข)", ["Max Losses Before Switch (0=Off)"] = "เนเธเนเธ•เธดเธ”เธ•เนเธญเธเธฑเธเธเธตเนเธเธฃเธฑเนเธเนเธฅเนเธงเธชเธฅเธฑเธเนเธซเธกเธ” (0=เธเธดเธ”)", ["Wave Limits & Farm Sell"] = "เธฅเธดเธกเธดเธ•เน€เธงเธ & เธเธฒเธขเธ•เธฑเธงเธเธฒเธฃเนเธกเน€เธเธดเธ", ["Auto Sell Farms"] = "เธเธฒเธขเธขเธนเธเธดเธ•เธเธฒเธฃเนเธกเน€เธเธดเธเธญเธฑเธ•เนเธเธกเธฑเธ•เธด", ["Sell Farms at Wave (0=Final Wave)"] = "เธเธฒเธขเธ•เธฑเธงเธเธฒเธฃเนเธกเธ—เธตเนเน€เธงเธ (0 = เธเธฒเธขเน€เธงเธเธชเธธเธ”เธ—เนเธฒเธข)", ["Max Wave Stop (0=Off)"] = "เธซเธขเธธเธ”เธซเธฃเธทเธญเธฃเธตเน€เธเนเธ•เน€เธกเธทเนเธญเธ–เธถเธเน€เธงเธเธ—เธตเนเธเธณเธซเธเธ” (0 = เธเธดเธ”)", ["Team Units (Click Card to Configure)"] = "เธ—เธตเธกเธ•เธฑเธงเธฅเธฐเธเธฃ 6 เธเนเธญเธ (เธเธฅเธดเธเธเธฒเธฃเนเธ”เน€เธเธทเนเธญเธ•เธฑเนเธเธเนเธฒ)", ["Auto Upgrade Priority"] = "เธฃเธฐเธเธเธเธฑเธ”เธฅเธณเธ”เธฑเธเธเธฒเธฃเธญเธฑเธเน€เธเธฃเธ” & เธชเธเธดเธฅ", ["Auto Upgrade Units"] = "เธญเธฑเธเน€เธเธฃเธ”เธ•เธฑเธงเธฅเธฐเธเธฃเธญเธฑเธ•เนเธเธกเธฑเธ•เธด", ["Focus Farm (Upgrade Farm First)"] = "เธญเธฑเธเธ•เธฑเธงเธเธฒเธฃเนเธกเธเนเธญเธ (เน€เธเนเธเน€เธเธดเธ)", ["Upgrade Mode"] = "เธฃเธนเธเนเธเธเธเธฒเธฃเนเธเนเน€เธเธดเธเธญเธฑเธเน€เธเธฃเธ”", ["Combat Units (Normal)"] = "เธ•เธฑเธงเธฅเธฐเธเธฃเนเธเธกเธ•เธต (Combat Units)", ["Auto Place Units"] = "เธงเธฒเธเธ•เธฑเธงเธฅเธฐเธเธฃเธญเธฑเธ•เนเธเธกเธฑเธ•เธด", ["Use Enemy Spawn Path %"] = "เธงเธฒเธเธ•เธฒเธกเธฃเธฐเธขเธฐ % เน€เธชเนเธเธ—เธฒเธเน€เธเธดเธ”เธกเธญเธเธชเน€เธ•เธญเธฃเน", ["Normal Unit Path %"] = "เธ•เธณเนเธซเธเนเธ % เน€เธชเนเธเธ—เธฒเธเน€เธ”เธดเธเธเธญเธเธ•เธฑเธงเธ•เธต", ["Normal Path Edge"] = "เธฃเธฐเธขเธฐเธเธญเธเธ—เธฒเธเน€เธ”เธดเธเธเธญเธเธ•เธฑเธงเธ•เธต", ["Normal Ring Zone"] = "เนเธเธเนเธเธงเธ (เธ•เธฑเธงเธ•เธต)", ["Unit Ring Size (Cyan)"] = "เธเธเธฒเธ”เธงเธเธ•เธฑเธงเธ•เธต (เธชเธตเธเนเธฒ)", ["Quick Spot Override"] = "เธ•เธฑเนเธเธเธธเธ”เธงเธฒเธเธ”เนเธงเธเนเธ—เธเธ—เธตเน", ["Set Area Here (Stand at Spot)"] = "เธ•เธฑเนเธเธเธธเธ”เธงเธฒเธเธ•เธฃเธเธ•เธณเนเธซเธเนเธเธ—เธตเนเธขเธทเธเธญเธขเธนเน", ["Reset to Enemy Spawn Path"] = "เธฃเธตเน€เธเนเธ•เธ•เธฒเธกเน€เธชเนเธเธ—เธฒเธเน€เธ”เธดเธเธกเธญเธเธชเน€เธ•เธญเธฃเน", ["Maps with 2+ Paths"] = "เนเธกเธเธซเธฅเธฒเธขเน€เธชเนเธเธ—เธฒเธ (2 เธ—เธฒเธเธเธถเนเธเนเธ)", ["Multi-Path Placement"] = "เธเธฒเธฃเธงเธฒเธเธ•เธฑเธงเธฅเธฐเธเธฃเน€เธกเธทเนเธญเธกเธตเธซเธฅเธฒเธขเน€เธชเนเธเธ—เธฒเธ", ["Cover All Paths"] = "เธเธฃเธฐเธเธฒเธขเธเธฃเธญเธเธเธฅเธธเธกเธ—เธธเธเน€เธชเนเธเธ—เธฒเธ", ["Split Across Paths"] = "เธเธฃเธฐเธเธฒเธขเธงเธฒเธเธเธฃเธเธ—เธธเธเน€เธชเนเธเธ—เธฒเธ", ["Default (Single Path)"] = "เธ•เธฒเธกเน€เธ”เธดเธก (เน€เธชเนเธเธ—เธฒเธเธซเธฅเธฑเธเธ—เธฒเธเน€เธ”เธตเธขเธง)", ["Ground units %"] = "เธ•เธณเนเธซเธเนเธ % เธเธธเธ”เธ•เธฑเธ”เธเธญเธเธ•เธฑเธงเธเธทเนเธเธ”เธดเธ", ["Hill units %"] = "เธ•เธณเนเธซเธเนเธ % เธเธธเธ”เธ•เธฑเธ”เธเธญเธเธ•เธฑเธงเธเธเน€เธเธดเธ", ["Buff units %"] = "เธ•เธณเนเธซเธเนเธ % เธเธธเธ”เธ•เธฑเธ”เธเธญเธเธ•เธฑเธงเธเธฑเธ", ["Farm units %"] = "เธ•เธณเนเธซเธเนเธ % เธ•เธฑเธงเธเธฒเธฃเนเธก", ["Intersection Reach"] = "เธฃเธฑเธจเธกเธตเธเธณเธเธงเธ“เธเธธเธ”เธ•เธฑเธ”เน€เธชเนเธเธ—เธฒเธ", ["Farm Units & Visual Rings"] = "เธ•เธฑเธงเธเธฒเธฃเนเธก (Farm Units) & เธเธฒเธฃเนเธชเธ”เธเธงเธเธฃเธฑเธจเธกเธต", ["Farm Unit Path %"] = "เธ•เธณเนเธซเธเนเธเธ•เธฑเธงเธเธฒเธฃเนเธก (% เธ—เธฒเธเน€เธ”เธดเธ)", ["Farm Path Edge"] = "เธฃเธฐเธขเธฐเธเธญเธเธ—เธฒเธเน€เธ”เธดเธเธเธญเธเธ•เธฑเธงเธเธฒเธฃเนเธก", ["Farm Ring Zone"] = "เนเธเธเนเธเธงเธ (เธเธฒเธฃเนเธก)", ["Separate Outer Farm Ring"] = "เนเธขเธเธงเธเธ•เธฑเธงเธเธฒเธฃเนเธก", ["Farm Ring Size (Frost)"] = "เธเธเธฒเธ”เธงเธเธ•เธฑเธงเธเธฒเธฃเนเธก (เธชเธตเธเธฒเธงเธเนเธณเนเธเนเธ)", ["Show Placement Rings"] = "เนเธชเธ”เธเธงเธเธ•เธณเนเธซเธเนเธเนเธฅเธฐเธฃเธฑเธจเธกเธตเธงเธฒเธเธ•เธฑเธงเธฅเธฐเธเธฃ", ["Character Movement"] = "เธเธฒเธฃเน€เธ”เธดเธเนเธฅเธฐเน€เธเธฅเธทเนเธญเธเธ—เธตเนเธ•เธฑเธงเธฅเธฐเธเธฃ", ["Walk To Placed Units"] = "เน€เธ”เธดเธเธ•เธฒเธกเธ•เธฑเธงเธฅเธฐเธเธฃเธ—เธตเนเธงเธฒเธ", ["Walk Through Walls (Noclip)"] = "เน€เธ”เธดเธเธ—เธฐเธฅเธธเธเธณเนเธเธ (Noclip)", ["Auto Jump Obstacles"] = "เธเธฃเธฐเนเธ”เธ”เธเนเธฒเธกเธชเธดเนเธเธเธตเธ”เธเธงเธฒเธเธญเธฑเธ•เนเธเธกเธฑเธ•เธด", ["Modifier Cards (Summer / Roguelike)"] = "เน€เธฅเธทเธญเธเธเธฒเธฃเนเธ”เธเธฑเธ (Summer / Roguelike)", ["Auto Pick Modifier Cards"] = "เน€เธฅเธทเธญเธเธเธฒเธฃเนเธ”เธญเธฑเธ•เนเธเธกเธฑเธ•เธด", ["Card Strategy"] = "เนเธเธงเธ—เธฒเธเน€เธฅเธทเธญเธเธเธฒเธฃเนเธ”เธเธฑเธ", ["Skills & Match Exit"] = "เธเธ”เธชเธเธดเธฅเธญเธฑเธ•เนเธเธกเธฑเธ•เธด & เธญเธญเธเธเธฒเธเธ”เนเธฒเธ", ["Auto Activate Unit Skills"] = "เธเธ”เธชเธเธดเธฅเธ•เธฑเธงเธฅเธฐเธเธฃเธญเธฑเธ•เนเธเธกเธฑเธ•เธด", ["Auto Leave on Defeat"] = "เธญเธญเธเธเธฒเธเธ”เนเธฒเธเธญเธฑเธ•เนเธเธกเธฑเธ•เธดเน€เธกเธทเนเธญเนเธเน", ["Modifier Cards (Priority & Max Buff)"] = "เน€เธฅเธทเธญเธเธเธฒเธฃเนเธ”เธญเธฑเธ•เนเธเธกเธฑเธ•เธด (เธฅเธณเธ”เธฑเธเธเธงเธฒเธกเธชเธณเธเธฑเธ & เธเธฑเธเธชเธนเธเธชเธธเธ”)", ["Card Presets & Match Counters"] = "เธเธฃเธตเน€เธเนเธ•เธเธฒเธฃเนเธ” & เธ•เธฑเธงเธเธฑเธเธฃเธญเธ", ["Preset: Safe Clear (Buffs First)"] = "เธเธฃเธตเน€เธเนเธ•: เน€เธเนเธเธเธฑเธเธเธฅเธญเธ”เธ เธฑเธข (เธเนเธฒเธเธเธฑเธงเธฃเน)", ["Preset: Summer Pearls (Reward First)"] = "เธเธฃเธตเน€เธเนเธ•: เน€เธเนเธเธเธฒเธฃเนเธกเนเธเนเธกเธธเธ (เธเธญเธเธฃเธฒเธเธงเธฑเธฅเธเนเธญเธ)", ["Scan System Cards & Reset Counts"] = "เธ”เธถเธเธเธฒเธฃเนเธ”เธเธฒเธเธฃเธฐเธเธ & เธฃเธตเน€เธเนเธ•เธ•เธฑเธงเธเธฑเธ", ["Open Buff Vote Settings (All Cards)"] = "เธ•เธฑเนเธเธเนเธฒเธเธฒเธฃเนเธ”เธ—เธฑเนเธเธซเธกเธ” (เนเธซเธงเธ•เธเธฑเธ)", ["Fallback Rule"] = "เธชเธณเธฃเธญเธ", ["Bad first (more pearls)"] = "เธเธฑเนเธเนเธ”เธเธเนเธญเธ (เนเธ”เนเนเธเนเธกเธธเธเน€เธเธดเนเธก)", ["Good first (safest)"] = "เธเธฑเนเธเน€เธเธตเธขเธงเธเนเธญเธ (เธเธฅเธญเธ”เธ เธฑเธขเธชเธธเธ”)", ["Summer Event"] = "Summer Event", ["Dungeon"] = "Dungeon (เธ”เธฑเธเน€เธเธตเนเธขเธ)", ["Raid"] = "Raid (เน€เธฃเธ”)", ["Portal"] = "Portal (เธเธฃเธฐเธ•เธน)", ["Infinity Mansion"] = "Infinity Mansion", ["Daily Challenge"] = "Daily Challenge", ["Normal Challenge"] = "Challenge เธเธเธ•เธด", ["Story"] = "Story (เน€เธเธทเนเธญเน€เธฃเธทเนเธญเธ)", ["Infinite"] = "Infinite (เนเธกเนเธชเธดเนเธเธชเธธเธ”)", ["Normal"] = "เธเธเธ•เธด", ["Nightmare"] = "Nightmare", ["Hard"] = "เธขเธฒเธ", ["Spend All"] = "เนเธเนเน€เธเธดเธเธ—เธฑเนเธเธซเธกเธ”เธ—เธตเนเธกเธต", ["By Priority"] = "เธ•เธฒเธก Priority", ["Smart 25% Prio"] = "25% P (เนเธเธฐเธเธณ)", ["Near Path Edge"] = "เธเธดเธ”เธเธญเธเธ—เธฒเธเน€เธ”เธดเธ", ["Mid Distance"] = "เธฃเธฐเธขเธฐเธเธฅเธฒเธ", ["Far from Path"] = "เธซเนเธฒเธเธเธฒเธเธ—เธฒเธเน€เธ”เธดเธ", ["Inner Ring"] = "เธงเธเนเธซเธงเธเธ”เนเธฒเธเนเธ (เนเธเธฅเนเธเธธเธ”เน€เธ”เธดเธ)", ["Ring Center"] = "เธเธฅเธฒเธเธงเธ", ["Ring Front"] = "เธเธญเธเธงเธเธซเธเนเธฒ", ["Ring Back"] = "เธเธญเธเธงเธเธซเธฅเธฑเธ", ["Ring Left"] = "เธเธญเธเธงเธเธเนเธฒเธข", ["Ring Right"] = "เธเธญเธเธงเธเธเธงเธฒ", ["Outer Ring"] = "เธงเธเนเธซเธงเธเธ”เนเธฒเธเธเธญเธ (เธเธงเนเธฒเธ)", ["Anywhere"] = "เธ—เธฑเนเธเธซเธกเธ”", ["Place This Unit"] = "เน€เธเธดเธ”เธงเธฒเธเธ•เธฑเธงเธเธตเน", ["Priority"] = "เธฅเธณเธ”เธฑเธ P", ["Max Placed"] = "เธเธณเธเธงเธเธงเธฒเธ", ["Upgrade To"] = "เธญเธฑเธเธ–เธถเธ Lv", ["Place From Wave"] = "เน€เธฃเธดเนเธกเธงเธฒเธ W", ["Upgrade From Wave"] = "เน€เธฃเธดเนเธกเธญเธฑเธ W", ["Sell At Wave (0=Off)"] = "เธเธฒเธขเธ—เธตเน W", ["Auto Skill"] = "เธเธ”เธชเธเธดเธฅเธญเธญเนเธ•เน", ["Buff Loop (Staggered Casts)"] = "เธเธฑเธเธงเธ (Buff Loop)", ["Skill From Wave"] = "เน€เธฃเธดเนเธกเธชเธเธดเธฅ W", ["Follow Allies (Placement)"] = "เธงเธฒเธเธ•เธฒเธกเธ•เธณเนเธซเธเนเธเน€เธเธทเนเธญเธเธฃเนเธงเธกเธ—เธตเธก", ["Enable Follow Allies (No Farm)"] = "เน€เธเธดเธ”เธงเธฒเธเธ•เธฒเธกเธเธเธญเธทเนเธ (เนเธกเนเธฃเธงเธกเธ•เธฑเธงเธเธฒเธฃเนเธก)", ["Follow Mode"] = "เธฃเธนเธเนเธเธเธเธฒเธฃเธ•เธฒเธก (Follow Mode)", ["Ally Spot Position"] = "เธเธธเธ”เธงเธฒเธเน€เธ—เธตเธขเธเธเธฅเธธเนเธกเน€เธเธทเนเธญเธ", ["Front of Allies"] = "เธ”เนเธฒเธเธซเธเนเธฒเน€เธเธทเนเธญเธเธฃเนเธงเธกเธ—เธตเธก", ["Center of Allies"] = "เธเธฅเธฒเธเธเธฅเธธเนเธกเน€เธเธทเนเธญเธ", ["Back of Allies"] = "เธซเธฅเธฑเธเน€เธเธทเนเธญเธ", ["Around Allies"] = "เธฃเธญเธเธเธฅเธธเนเธกเน€เธเธทเนเธญเธ", ["Target Player"] = "เน€เธฅเธทเธญเธเธเธทเนเธญเธเธนเนเน€เธฅเนเธเน€เธเนเธฒเธซเธกเธฒเธข", ["Ally Role Filter"] = "เธเธฃเธญเธเธชเธฒเธขเธ•เธฑเธงเธฅเธฐเธเธฃเธ—เธตเนเธ•เนเธญเธเธเธฒเธฃเธ•เธฒเธก", ["If Ally Has Not Placed"] = "เธ–เนเธฒเน€เธเธทเนเธญเธเธขเธฑเธเนเธกเนเธงเธฒเธเธ•เธฑเธงเธฅเธฐเธเธฃ", ["Ignore Off-Path Allies"] = "เนเธกเนเธ•เธฒเธกเน€เธเธทเนเธญเธเธ—เธตเนเธญเธขเธนเนเธเธญเธเธ—เธฒเธเน€เธ”เธดเธ", ["Auto (All)"] = "Auto (เธ—เธธเธเธเธ)", ["Walk To Placed Units (Target)"] = "เน€เธ”เธดเธเธ•เธฒเธกเธ•เธฑเธงเธฅเธฐเธเธฃเน€เธเนเธฒเธซเธกเธฒเธข", ["Enable Walk To Units"] = "เน€เธเธดเธ”เน€เธ”เธดเธเธ•เธฒเธกเธ•เธฑเธงเธฅเธฐเธเธฃ", ["Walk Target Mode"] = "เน€เธเนเธฒเธซเธกเธฒเธขเธเธฒเธฃเน€เธ”เธดเธเนเธเธซเธฒ", ["Select Team Unit (Selected Unit)"] = "เน€เธฅเธทเธญเธเธ•เธฑเธงเธฅเธฐเธเธฃเนเธเธ—เธตเธกเน€เธเนเธฒเธซเธกเธฒเธข", ["Configure Cards & Buffs"] = "เธ•เธฑเนเธเธเนเธฒเธเธฒเธฃเนเธ” & เธเธฑเธเนเธเธ”เนเธฒเธ", ["Hide Characters / Units"] = "เธเนเธญเธเนเธกเน€เธ”เธฅเธ•เธฑเธงเธฅเธฐเธเธฃ / เธขเธนเธเธดเธ•", ["Enemies"] = "เธจเธฑเธ•เธฃเธน (Enemies)", ["Our Units"] = "เธ•เธฑเธงเน€เธฃเธฒ (Our Units)", ["Allies"] = "เธ•เธฑเธงเน€เธเธทเนเธญเธ (Allies)", ["Summons"] = "เธขเธนเธเธดเธ•เธ—เธตเนเธ–เธนเธเน€เธชเธเธญเธญเธเธกเธฒ", ["< Back (Summer Rules)"] = "โ เธเธฅเธฑเธ (เธเธ Summer)", ["Enable Discord Webhook"] = "เน€เธเธดเธ”เธชเนเธเธเธฅเธฅเธ Discord Webhook", ["Discord User ID (Unit/Secret Ping)"] = "Discord User ID (เนเธ—เนเธเน€เธกเธทเนเธญเนเธ”เนเธ•เธฑเธงเธฅเธฑเธ)", ["Optional (17-20 digit ID)"] = "เนเธกเนเธเธฑเธเธเธฑเธเนเธชเน (เน€เธฅเธเนเธญเธ”เธต 17-20 เธซเธฅเธฑเธ)", ["Ping on Unit / Secret Drop"] = "เนเธ—เนเธเน€เธ•เธทเธญเธเน€เธกเธทเนเธญเนเธ”เนเธ•เธฑเธงเธฅเธฐเธเธฃเธฃเธฐเธ”เธฑเธ Secret", ["Test Webhook"] = "เธ—เธ”เธชเธญเธเธชเนเธ Webhook", ["Realtime Unit Takedown & Worth"] = "เนเธชเธ”เธ Takedown & Worth เนเธเธ Realtime", ["Rule"] = "เธ•เธฑเนเธเธเธ", ["< Back"] = "< เธขเนเธญเธเธเธฅเธฑเธ", ["+ Create"] = "+ เธชเธฃเนเธฒเธ", ["Save"] = "เธเธฑเธเธ—เธถเธ", ["Reset"] = "เธฃเธตเน€เธเนเธ•", ["Create New Profile"] = "เธชเธฃเนเธฒเธเนเธเธฃเนเธเธฅเนเธเธฒเธฃเธ•เธฑเนเธเธเนเธฒเนเธซเธกเน", ["Save as New Profile"] = "เธเธฑเธเธ—เธถเธเน€เธเนเธเนเธเธฃเนเธเธฅเนเนเธซเธกเน", ["โ— Farming"] = "โ— เธเธณเธฅเธฑเธเธเธฒเธฃเนเธก", ["โ— Ready"] = "โ— เธเธฃเนเธญเธกเน€เธฅเนเธ", ["โ— Standby"] = "โ— เธชเนเธ•เธเธ”เนเธเธฒเธข", ["Summer Map Filter"] = "เธเธฃเธญเธเนเธกเธ (Summer Bingo)", ["All Maps"] = "เธ—เธธเธเนเธกเธ", ["Uncompleted Bingo Only"] = "เน€เธเธเธฒเธฐเนเธกเธเธ—เธตเนเธเธดเธเนเธเธขเธฑเธเนเธกเนเน€เธชเธฃเนเธ", ["Summer Weather Filter"] = "เธเธฃเธญเธเธชเธ เธฒเธเธญเธฒเธเธฒเธจเธญเธตเน€เธงเธเธ•เน Summer", ["All Weathers"] = "เธ—เธธเธเธชเธ เธฒเธเธญเธฒเธเธฒเธจ", ["Unseen Weathers Only"] = "เน€เธเธเธฒเธฐเธชเธ เธฒเธเธญเธฒเธเธฒเธจเธ—เธตเนเธขเธฑเธเนเธกเนเน€เธเธขเน€เธเธญ", ["Specific Weather"] = "เธฃเธฐเธเธธเธชเธ เธฒเธเธญเธฒเธเธฒเธจเน€เธเธเธฒเธฐเน€เธเธฒเธฐเธเธ", ["Selected Weathers"] = "เน€เธฅเธทเธญเธเธชเธ เธฒเธเธญเธฒเธเธฒเธจเธ—เธตเนเธ•เนเธญเธเธเธฒเธฃ", ["Privacy / Identity Spoof"] = "เธเนเธญเธเนเธฅเธฐเธเธฅเธญเธกเธเธทเนเธญ/เน€เธฅเน€เธงเธฅ", ["Hide / Spoof Name & Level"] = "เน€เธเธดเธ”เธฃเธฐเธเธเธเนเธญเธ/เธเธฅเธญเธกเนเธเธฅเธเธเธทเนเธญ", ["Identity Mode"] = "เธฃเธนเธเนเธเธเธเธฒเธฃเธเธฅเธญเธกเธ•เธฑเธงเธ•เธ", ["Custom Name & Lv"] = "เธเธณเธซเธเธ”เธเธทเนเธญ & เน€เธฅเน€เธงเธฅเน€เธญเธ", ["Hide Completely"] = "เธเนเธญเธเธ—เธฑเนเธเธซเธกเธ”", ["Custom Display Name"] = "เธเธทเนเธญเธ—เธตเนเธ•เนเธญเธเธเธฒเธฃเนเธชเธ”เธ", ["Custom Level"] = "เน€เธฅเน€เธงเธฅเธ—เธตเนเธ•เนเธญเธเธเธฒเธฃเนเธชเธ”เธ", ["Surrender / Stop at Wave (0=Off)"] = "เธขเธญเธกเนเธเน / เธซเธขเธธเธ”เน€เธกเธทเนเธญเธ–เธถเธเน€เธงเธ (0=เธเธดเธ”)", ["Action at Stop Wave"] = "เธเธฒเธฃเธเธฃเธฐเธ—เธณเน€เธกเธทเนเธญเธ–เธถเธเน€เธงเธเน€เธเนเธฒเธซเธกเธฒเธข", ["Sell All & Lose (Get Rewards)"] = "เธเธฒเธขเธ•เธฑเธงเธ—เธฑเนเธเธซเธกเธ”เนเธฅเนเธงเธขเธญเธกเนเธเน (เธฃเธฑเธเธฃเธฒเธเธงเธฑเธฅ)", ["Return to Lobby (No Wait)"] = "เธเธฅเธฑเธ Lobby เธ—เธฑเธเธ—เธต", ["Stop Auto Place Only"] = "เธซเธขเธธเธ”เธงเธฒเธเธ•เธฑเธงเธฅเธฐเธเธฃเน€เธเธดเนเธกเน€เธ—เนเธฒเธเธฑเนเธ", ["Manage Profiles"] = "เธเธฑเธ”เธเธฒเธฃเนเธเธฃเนเธเธฅเน", ["Profile Manager"] = "เธเธฑเธ”เธเธฒเธฃเนเธเธฃเนเธเธฅเนเธเธฒเธฃเธ•เธฑเนเธเธเนเธฒ", ["Profile Name..."] = "เธเธดเธกเธเนเธเธทเนเธญเนเธเธฃเนเธเธฅเนเธ—เธตเนเธเธตเน...", ["Rename"] = "เน€เธเธฅเธตเนเธขเธเธเธทเนเธญ", ["Load"] = "เนเธเน", ["Active"] = "เนเธเนเธญเธขเธนเน", ["Del"] = "เธฅเธ", ["Swap"] = "เน€เธเธฅเธตเนเธขเธ", ["Quick Slots (Click to Load ยท Swap to Pin Custom Profile)"] = "เธเธ”เธเธฒเธฃเนเธ”เน€เธเธทเนเธญเธชเธฅเธฑเธ / เธเธฑเธเธซเธกเธธเธ”เนเธเธฃเนเธเธฅเนเธ”เนเธงเธ", ["Restore System Preset"] = "เธเธทเธเธเนเธฒเธเธฃเธตเน€เธเนเธ•เน€เธฃเธดเนเธกเธ•เนเธเธเธญเธเธฃเธฐเธเธ", ["Lobby Time Filter (Swordsmith)"] = "เธเนเธงเธเน€เธงเธฅเธฒเน€เธเนเธฒเธ”เนเธฒเธ Swordsmith", ["Auto Switch Stage (In Swordsmith)"] = "เธขเนเธฒเธขเธ”เนเธฒเธ Swordsmith เธญเธฑเธ•เนเธเธกเธฑเธ•เธด", ["Interrupt Other Modes -> Night"] = "เนเธ—เธฃเธเธเธดเธงเธเธฒเธฃเนเธกเน€เธกเธทเนเธญเน€เธเนเธฒเธชเธนเนเธเนเธงเธเธเธฅเธฒเธเธเธทเธ", ["Interrupt Mode"] = "เธฃเธนเธเนเธเธเธเธฒเธฃเนเธ—เธฃเธเธเธดเธง", ["Auto"] = "เธญเธฑเธ•เนเธเธกเธฑเธ•เธด (Blood Moon > เธเธฅเธฒเธเธเธทเธ)", ["Day Only"] = "เน€เธเธเธฒเธฐเธเนเธงเธเธเธฅเธฒเธเธงเธฑเธเน€เธ—เนเธฒเธเธฑเนเธ", ["Night Only"] = "เน€เธเธเธฒเธฐเธเนเธงเธเธเธฅเธฒเธเธเธทเธเน€เธ—เนเธฒเธเธฑเนเธ", ["Blood Moon Only"] = "Blood Moon เน€เธ—เนเธฒเธเธฑเนเธ", ["Night + Blood Moon"] = "เธเธฅเธฒเธเธเธทเธ + Blood Moon", ["Day + Blood Moon"] = "เธเธฅเธฒเธเธงเธฑเธ + Blood Moon", ["Day + Night + Blood Moon"] = "เธ—เธฑเนเธเธซเธกเธ” (Day + Night + Blood Moon)", ["Wait Match End"] = "เธฃเธญเธเธเธ”เนเธฒเธเธเนเธญเธเธเนเธญเธขเธชเธฅเธฑเธ", ["Leave Immediately"] = "เธญเธญเธเธเธฒเธเธ”เนเธฒเธเธ—เธฑเธเธ—เธตเน€เธกเธทเนเธญเธ–เธถเธเน€เธงเธฅเธฒ", ["Allow All Shrines"] = "เธฃเธฑเธเธ—เธธเธ Shrine เนเธเธ”เนเธฒเธ", ["Free Shrines Only"] = "เธฃเธฑเธเน€เธเธเธฒเธฐ Shrine เธ—เธตเนเธเธฃเธตเนเธฅเธฐเธเธฅเธญเธ”เธ เธฑเธข", ["Misty Tower Difficulty"] = "เธเธงเธฒเธกเธขเธฒเธ Misty Tower", ["Max Floor Stop (0=Unlimited)"] = "เธซเธขเธธเธ”เน€เธกเธทเนเธญเธ–เธถเธเธเธฑเนเธเธ—เธตเนเธเธณเธซเธเธ” (0=เนเธกเนเธเธณเธเธฑเธ”)", ["Auto Summon (Lobby)"] = "เธชเธธเนเธกเธ•เธฑเธงเธฅเธฐเธเธฃเธญเธฑเธ•เนเธเธกเธฑเธ•เธด (เนเธเธฅเนเธญเธเธเธตเน)", ["Auto Village (Lobby)"] = "เธเธฑเธ”เธเธฒเธฃเธซเธกเธนเนเธเนเธฒเธเธเนเธฒเธเธ•เธตเธ”เธฒเธเธญเธฑเธ•เนเธเธกเธฑเธ•เธด", ["Webhook URL"] = "เธฅเธดเธเธเน Discord Webhook URL", ["Black Screen (AFK 0% GPU)"] = "เธซเธเนเธฒเธเธญเธ”เธณเน€เธเธทเนเธญเธเธฃเธฐเธซเธขเธฑเธ”เธ—เธฃเธฑเธเธขเธฒเธเธฃเธเธฒเธฃเนเธ”เธเธญ", ["Fast Mode (Low FX)"] = "เนเธซเธกเธ”เธเธฃเธฐเธซเธขเธฑเธ”เธชเน€เธเธ (เธเธดเธ”เน€เธญเธเน€เธเธเธ•เน)", ["Custom FPS"] = "เธเธณเธเธฑเธ”เธญเธฑเธ•เธฃเธฒเน€เธเธฃเธกเน€เธฃเธ• (FPS)", ["Clear Map Props"] = "เธฅเธเธเธญเธเธ•เธเนเธ•เนเธเนเธฅเธฐเธเธฃเธญเธเนเธเนเธเธเธ—เธตเน", ["Remote Web Control (SiteToken)"] = "เธเธงเธเธเธธเธกเธชเธเธฃเธดเธเธ•เนเธเนเธฒเธเน€เธงเนเธ (SiteToken)", ["Enable Remote Web Control"] = "เน€เธเธดเธ”เธฃเธฐเธเธเธเธงเธเธเธธเธกเธเนเธฒเธเน€เธงเนเธ", ["Site Token (dl_...)"] = "เธฃเธซเธฑเธชเน€เธเธทเนเธญเธกเธ•เนเธญ Site Token", ["Connect / Sync Web Control"] = "เน€เธเธทเนเธญเธกเธ•เนเธญ / เธเธดเธเธเนเธเนเธญเธกเธนเธฅเธเธฑเธเน€เธงเนเธ", ["Remote Control Status"] = "เธชเธ–เธฒเธเธฐเธเธฒเธฃเน€เธเธทเนเธญเธกเธ•เนเธญเธฃเธตเนเธกเธ•", ["Leave Party Room"] = "เธญเธญเธเธเธฒเธเธซเนเธญเธเธเธฒเธฃเนเธ•เธตเน", ["Defense Place Timing (Empty = All)"] = "เธเนเธงเธเน€เธงเธฅเธฒเธเธฒเธฃเธงเธฒเธเนเธเธงเธเนเธญเธเธเธฑเธ (เธงเนเธฒเธ=เธ—เธฑเนเธเธซเธกเธ”)", ["Swordsmith Day"] = "เธเธฅเธฒเธเธงเธฑเธ (Swordsmith Day)", ["Swordsmith Night"] = "เธเธฅเธฒเธเธเธทเธ (Swordsmith Night)", ["Blood Moon"] = "เธเธทเธเธเธฃเธฐเธเธฑเธเธ—เธฃเนเธชเธตเน€เธฅเธทเธญเธ” (Blood Moon)", ["Other Modes"] = "เธ”เนเธฒเธเธญเธทเนเธ (เธเธญเธ Swordsmith)", ["Party Manager"] = "เธเธฑเธ”เธเธฒเธฃเธเธฒเธฃเนเธ•เธตเน (Party Manager)", ["Role"] = "เธเธ—เธเธฒเธ—", ["Members"] = "เธชเธกเธฒเธเธดเธเธเธฒเธฃเนเธ•เธตเน", ["Same Server"] = "เน€เธเธดเธฃเนเธเน€เธ”เธตเธขเธงเธเธฑเธ", ["In Game Party"] = "เธเธฒเธฃเนเธ•เธตเนเนเธเน€เธเธก", ["Status"] = "เธชเธ–เธฒเธเธฐ", ["Party Options"] = "เธ•เธฑเนเธเธเนเธฒเธเธฒเธฃเนเธ•เธตเน (Options)", ["Party ID"] = "เธฃเธซเธฑเธชเธเธฒเธฃเนเธ•เธตเน (Party ID)", ["Copy"] = "เธเธฑเธ”เธฅเธญเธ", ["Not in a party"] = "เธขเธฑเธเนเธกเนเนเธ”เนเธญเธขเธนเนเนเธเธเธฒเธฃเนเธ•เธตเน", ["Create Party"] = "เธชเธฃเนเธฒเธเธเธฒเธฃเนเธ•เธตเน (Create Party)", ["You become the owner. Up to 6 players."] = "เธเธธเธ“เธเธฐเน€เธเนเธเธซเธฑเธงเธซเธเนเธฒเธซเนเธญเธ (เธฃเธญเธเธฃเธฑเธเธชเธนเธเธชเธธเธ” 6 เธเธ)", ["Join Party ID"] = "เธฃเธซเธฑเธชเน€เธเนเธฒเธฃเนเธงเธกเธเธฒเธฃเนเธ•เธตเน", ["Join Party"] = "เน€เธเนเธฒเธฃเนเธงเธกเธเธฒเธฃเนเธ•เธตเน (Join Party)", ["Joins the party with the ID above."] = "เธเธ”เน€เธเธทเนเธญเธงเธฒเธฃเนเธเน€เธเนเธฒเธฃเนเธงเธกเธซเนเธญเธเธ•เธฒเธกเธฃเธซเธฑเธชเธเธฒเธฃเนเธ•เธตเนเธ”เนเธฒเธเธเธ", ["Min Members To Start"] = "เธเธณเธเธงเธเธชเธกเธฒเธเธดเธเธเธฑเนเธเธ•เนเธณเธเนเธญเธเน€เธฃเธดเนเธก", ["Leave Party"] = "เธญเธญเธเธเธฒเธเธเธฒเธฃเนเธ•เธตเน (Leave Party)", ["Auto Follow Owner"] = "เธ•เธฒเธกเธซเธฑเธงเธซเธเนเธฒเธเธฒเธฃเนเธ•เธตเนเธญเธฑเธ•เนเธเธกเธฑเธ•เธด", ["Auto Invite Members"] = "เน€เธเธดเธเธชเธกเธฒเธเธดเธเน€เธเนเธฒเธเธฒเธฃเนเธ•เธตเนเธญเธฑเธ•เนเธเธกเธฑเธ•เธด", ["Auto Accept Owner Invite"] = "เธฃเธฑเธเธเธณเน€เธเธดเธเธเธฒเธเธซเธฑเธงเธซเธเนเธฒเธญเธฑเธ•เนเธเธกเธฑเธ•เธด", ["Wait For Full Party"] = "เธฃเธญเธชเธกเธฒเธเธดเธเน€เธเนเธฒเธเธฒเธฃเนเธ•เธตเนเธเธฃเธเธเนเธญเธเน€เธฃเธดเนเธก", ["Return To Lobby For Missing Members"] = "เธเธฅเธฑเธเธฅเนเธญเธเธเธตเนเน€เธกเธทเนเธญเธชเธกเธฒเธเธดเธเนเธเธฃเธญเธเนเธกเนเธเธฃเธ", ["Party Debug Log"] = "เธเธฑเธเธ—เธถเธ Log เธฃเธฐเธเธเธเธฒเธฃเนเธ•เธตเน (Debug)", ["Test Connection"] = "เธ—เธ”เธชเธญเธเธเธฒเธฃเน€เธเธทเนเธญเธกเธ•เนเธญเธเธฒเธฃเนเธ•เธตเน", ["Empty slot"] = "เธเนเธญเธเธงเนเธฒเธ (เธขเธฑเธเนเธกเนเธกเธตเธชเธกเธฒเธเธดเธ)", ["Owner"] = "เธซเธฑเธงเธซเธเนเธฒเธซเนเธญเธ", ["Member"] = "เธฅเธนเธเธ•เธตเน (เธชเธกเธฒเธเธดเธ)", ["Synced"] = "เน€เธเธทเนเธญเธกเธ•เนเธญเนเธฅเนเธง", ["Waiting"] = "เธเธณเธฅเธฑเธเธฃเธญ...", ["Not Joined"] = "เธขเธฑเธเนเธกเนเน€เธเนเธฒเธ•เธตเน", ["Invite!"] = "เธกเธตเธเธณเน€เธเธดเธ!", ["Yes"] = "เธญเธขเธนเนเธ”เนเธงเธขเธเธฑเธ", ["Diff Hub"] = "เธเธเธฅเธฐเธซเนเธญเธ", ["In Match"] = "เธญเธขเธนเนเนเธเธ”เนเธฒเธ", ["Kick"] = "เน€เธ•เธฐเธญเธญเธ", ["(You)"] = "(เธเธธเธ“)", ["In Room ยท Inviting..."] = "เธญเธขเธนเนเนเธเธซเนเธญเธ Hub ยท เธเธณเธฅเธฑเธเธชเนเธเธเธณเน€เธเธดเธ...", ["Invite"] = "เน€เธเธดเธ", ["Pending"] = "เธฃเธญเธฃเธฑเธเน€เธเธดเธ", ["Create a party or paste a Party ID to join one."] = "เธเธ” 'เธชเธฃเนเธฒเธเธเธฒเธฃเนเธ•เธตเน' เธซเธฃเธทเธญเธงเธฒเธ 'เธฃเธซเธฑเธชเธเธฒเธฃเนเธ•เธตเน' เน€เธเธทเนเธญเน€เธเนเธฒเธฃเนเธงเธกเธซเนเธญเธ" } do
-  _G.__SH_EN = {["Auto Summon (เน€เธฅเธทเธญเธ Banner)"] = "Auto Summon (Banners)", ["Auto Village (Swordsmith Forge)"] = "Auto Village (Swordsmith Forge)", ["Off (เนเธกเนเนเธ—เธฃเธ)"] = "Off (Don't Interrupt)", ["Interrupt Mode"] = "Interrupt Other Modes", ["Interrupt Other Modes -> Night"] = "Interrupt Other Modes -> Swordsmith", ["เธเธฑเธเธซเธงเธฐเธญเธญเธเธเธฒเธเธ”เนเธฒเธ"] = "Interrupt Leave Timing", ["เนเธกเนเน€เธญเธฒ Modifier เธ—เธตเนเนเธกเนเธ•เนเธญเธเธเธฒเธฃ"] = "Exclude Modifiers (Empty = Any)", ["เธงเธฒเธเธเธฑเธเธ”เธฑเธ / Defense เธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Place Traps / Defenses (Best Spot)", ["เธเนเธญเธก Defense เธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Repair Defenses (In Lobby)", ["เธขเนเธญเธข Defense เธญเธฑเธ•เนเธเธกเธฑเธ•เธดเธ•เนเธณเธเธงเนเธฒเธฃเธฐเธ”เธฑเธเธ—เธตเนเน€เธฅเธทเธญเธ"] = "Auto Discard Defense (Below Rank)", ["เน€เธฃเธดเนเธกเธงเธฒเธ Defense เธ—เธตเน Wave"] = "Place Defenses From Wave", ["เธขเนเธฒเธข Defense เนเธเธเธฅเธธเนเธกเธขเธนเธเธดเธ•เธซเธฅเธฑเธ"] = "Relocate Defense to Densest Group at Wave (0=Off)", ["เธเธทเนเธญเธเธญเธเนเธ Village Shop เธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Village Shop Auto-Buy (Check = Buy)", ["เธเธเธชเธนเธเธชเธธเธ”เธ•เนเธญเธเธดเนเธ (0=เนเธกเนเธเธณเธเธฑเธ”)"] = "Max Price Per Item in Shop (0=No Limit)", ["เธ•เธฑเนเธเธเนเธฒเนเธซเธกเธ” & เน€เธเธทเนเธญเธเนเธเธเธดเน€เธจเธฉ"] = "Mode Settings & Conditions", ["เธเธฃเธญเธเธซเนเธญเธ & เธซเธฒเธ•เธตเนเธ”เธฑเธเน€เธเธตเนเธขเธ"] = "Lobby Filter & Matchmaking", ["เธเธฑเธเธ”เธฑเธ & เธงเธเธเธฑเธ"] = "Traps & Buff Auras", ["เธ—เธตเธก & เธซเธขเธธเธ”เน€เธงเธ"] = "Team & Wave Stop", ["เธญเธฑเธเน€เธเธฃเธ”เธขเธนเธเธดเธ•เธ—เธตเนเธกเธตเธเนเธฒเธชเนเธ•เธ—เธ•เนเธณเธเนเธญเธ"] = "Late-Wave Cheap Upgrades (Spare Cash)", ["เนเธชเธ”เธเนเธ–เธเธชเธ–เธดเธ•เธดเธ”เธฑเธเน€เธเธตเนเธขเธ (HUD)"] = "Show Dungeon Stats HUD", ["เธชเธฃเธธเธเธเนเธญเธกเธนเธฅเธเธนเนเน€เธฅเนเธเนเธเธเธเธฃเธฐเธเธฑเธ"] = "Compact Player Summary (Webhook)", ["เธฅเธณเธ”เธฑเธเน€เธฅเธทเธญเธเธซเนเธญเธเธ”เธฑเธเน€เธเธตเนเธขเธ"] = "Room Priority Order (Drag or Up/Down)", ["เธเธงเธฒเธกเน€เธฃเนเธงเนเธเธเธฒเธฃเธชเธธเนเธก (x1, x2, x4, Turbo)"] = "Summon Speed", ["เน€เธฅเธทเธญเธเธชเธเธธเธฅเน€เธเธดเธเธ—เธตเนเธ•เนเธญเธเธเธฒเธฃเนเธชเธ”เธเธเธฅ"] = "Display Currencies", ["เธ•เธฑเนเธเธเธ"] = "Rules", ["Banner Rules"] = "Banner Rules", ["เธ•เธฑเนเธเธเนเธฒเน€เธเธทเนเธญเธเนเธเธเธฒเธฃเธชเธธเนเธกเธ•เธนเน"] = "Configure Banner Rules", ["เน€เธเธดเธ” Auto Summon Banner เธเธตเน"] = "Enable This Banner", ["เธฃเธนเธเนเธเธเธเธฒเธฃเธชเธธเนเธก"] = "Summon Mode", ["เน€เธเนเธเธชเธเธธเธฅเน€เธเธดเธเธเธฑเนเธเธ•เนเธณเนเธงเน (เนเธกเนเธชเธธเนเธกเธเธเธซเธกเธ”)"] = "Keep Currency Min", ["เธซเธขเธธเธ”เน€เธกเธทเนเธญเธเธฃเธเธเธฒเธฃเธฑเธเธ•เธต (Pity)"] = "Stop on Pity Guarantee", ["เธซเธขเธธเธ”เน€เธกเธทเนเธญเนเธ”เนเธ•เธฑเธงเธฅเธฐเธเธฃเธ—เธตเนเธ•เนเธญเธเธเธฒเธฃ"] = "Stop on Units", ["เธชเธธเนเธกเน€เธเธเธฒเธฐเธ•เธญเธเธกเธตเธขเธนเธเธดเธ•เน€เธเนเธฒเธซเธกเธฒเธขเนเธเธ•เธนเน"] = "Wait for Target Unit", ["เธ•เธฑเธงเธฅเธฐเธเธฃเธ—เธตเนเธฃเธญเนเธซเนเน€เธเธดเธ”เนเธ”เน"] = "Wait Banner Units", ["เนเธเน Summon Ticket เธเนเธญเธ"] = "Use Summon Tickets First", ["เนเธฅเธ Gems เน€เธเนเธเน€เธซเธฃเธตเธขเธเธชเธธเนเธกเธ•เธนเน Legacy เธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Exchange Gems -> Legacy", ["เน€เธเนเธ Gems เธเธเธ•เธดเธเธฑเนเธเธ•เนเธณเนเธงเน"] = "Keep Regular Gems", ["โก Smart Preset (เธ•เธฑเนเธเธเนเธฒเธญเธฑเธเธเธฃเธดเธขเธฐเธญเธฑเธ•เนเธเธกเธฑเธ•เธด)"] = "โก Smart Preset (Optimal Settings)", ["เธเธฒเธขเธ”เธฒเธเธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Sell Swords", ["เธญเธฑเธเน€เธเธฃเธ” Swordsmith & Forge"] = "Upgrade Swordsmith & Forge", ["เธฅเธณเธ”เธฑเธเธเธฒเธฃเธญเธฑเธเน€เธเธฃเธ”เธชเธดเนเธเธเนเธญเธชเธฃเนเธฒเธ"] = "Upgrade Order", ["เธ–เธญเธเนเธฃเนเธเธฒเธเน€เธ•เธฒเน€เธเธฒเธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Take Back to Upgrade", ["เน€เธ•เธดเธกเนเธฃเนเน€เธเนเธฒเน€เธ•เธฒเน€เธเธฒเธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Feed Forge", ["เธเธณเธเธฑเธ”เนเธฃเนเธชเธนเธเธชเธธเธ”เนเธเน€เธ•เธฒ"] = "Max Ore in Forge (0=Full)", ["เธซเธฅเธญเธกเน€เธเธเธฒเธฐเธ•เธญเธเนเธ”เนเธเธณเนเธฃเน€เธ—เนเธฒเธเธฑเนเธ"] = "Profitable Only (Lv.3+)", ["เน€เธเนเธเนเธฃเน Scarlet Ore เธเธฑเนเธเธ•เนเธณเนเธงเน (เนเธกเนเนเธเนเธ•เนเธณเธเธงเนเธฒเธเธตเน)"] = "Keep Scarlet Ore (Min)", ["เธงเธฒเธเนเธเธงเธเธเธฑเธ Whetstone / War Drum"] = "Place in Buff Aura (Whetstone/Drum)", ["เธเธฑเธ”เธฅเธญเธเน€เธเนเธ•เธเธฒเธเนเธซเธกเธ”เธญเธทเนเธ"] = "Copy Set From Mode", ["เธฃเธฒเธขเธเธทเนเธญ Relic เธ—เธฑเนเธเธซเธกเธ”"] = "All Relics", ["เธฃเธฒเธขเธฅเธฐเน€เธญเธตเธขเธ” & เธชเธนเธ•เธฃเธเธฒเธฃเธเธฃเธฒเธ Relic"] = "Relic Details & Recipe", ["Auto เธเธฒเธฃเนเธกเธงเธฑเธ•เธ–เธธเธ”เธดเธเธเธฃเธฒเธ Relic"] = "Auto Farm Mats & Craft", ["เธซเธขเธธเธ”เน€เธกเธทเนเธญเธกเธตเนเธเธเธฃเธฐเน€เธเนเธฒเธเธฃเธ (เธเธดเนเธ)"] = "Stop Owned Goal (0=Off)", ["เธเธณเธเธงเธเธ—เธตเนเธ•เนเธญเธเธเธฒเธฃเธเธฃเธฒเธ (เธเธฃเธฑเนเธ)"] = "Craft Count Goal (0=Off)", ["เธเธฃเธฒเธ Relic เธเธตเนเธ—เธฑเธเธ—เธต"] = "Craft Relic Now", ["เธงเธฒเธเธฃเธซเธฑเธช Config (SnowHub_Config:...)"] = "Paste Config Code (SnowHub_Config:...)", ["Export เธ—เธฑเนเธเธซเธกเธ” (เธเธฑเธ”เธฅเธญเธเธฅเธเธเธฅเธดเธเธเธญเธฃเนเธ”)"] = "Export All (Copy Short Code)", ["Export เน€เธเธเธฒเธฐ Quick Profile เธเธตเน"] = "Export Current Quick Profile", ["Import Config เธเธฒเธเธฃเธซเธฑเธช"] = "Import Config from Code", ["เธเธฑเธ”เธฅเธญเธ Loader Config (_G.SnowHubConfig)"] = "Copy Loader Config (_G.SnowHubConfig)", ["เธเธฃเธฒเธเนเธ”เน ยท เธเธฅเธดเธเน€เธเธทเนเธญเน€เธฃเธดเนเธกเธเธฃเธฒเธ"] = "Craftable ยท Click to view mats", ["เธเนเธเธซเธฒ Relic..."] = "Search Relics...", ["เธเธดเธ”เนเธซเธกเธ”เธเธฑเธเธซเธเนเธฒเธเธญ (Black Screen)"] = "Exit Stealth Mode", ["< เธขเนเธญเธเธเธฅเธฑเธ"] = "< Back", ["เนเธ—เธฃเธเธเธดเธงเนเธเธฅเธเธ”เนเธฒเธเธเธฅเธฒเธเธเธทเธ / เธเธฃเธฐเธเธฑเธเธ—เธฃเนเธชเธตเน€เธฅเธทเธญเธ” เธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Interrupt for Night / Blood Moon", ["เน€เธเนเธฒเธซเธกเธฒเธขเธ•เธญเธเนเธ—เธฃเธเธเธดเธงเธเธฅเธฒเธเธเธทเธ"] = "Night Interrupt Target", ["เนเธ—เธฃเธเธเธดเธงเนเธเธฅเธเธเธฅเธฒเธเธเธทเธ / Blood Moon"] = "Night / BM Interrupt", ["Off (เนเธกเนเนเธ—เธฃเธ)"] = "Off", ["Off (เธเธดเธ”)"] = "Off", ["เธเธฑเธเธซเธงเธฐเธญเธญเธเธเธฒเธเธ”เนเธฒเธ"] = "Interrupt Leave Timing", ["เนเธกเนเน€เธญเธฒ Modifier เธ—เธตเนเนเธกเนเธ•เนเธญเธเธเธฒเธฃ"] = "Exclude Modifiers (Empty = Ignore)", ["เธงเธฒเธเธเธฑเธเธ”เธฑเธ / Defense เธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Place Defenses (Best Spot)", ["เธเนเธญเธก Defense เธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Repair Defenses (Lobby)", ["เธขเนเธญเธข Defense เธญเธฑเธ•เนเธเธกเธฑเธ•เธดเธ•เนเธณเธเธงเนเธฒเธฃเธฐเธ”เธฑเธเธ—เธตเนเน€เธฅเธทเธญเธ"] = "Auto Discard Defense Below Rank", ["เน€เธฃเธดเนเธกเธงเธฒเธ Defense เธ—เธตเน Wave"] = "Start Placing Defenses at Wave", ["เธขเนเธฒเธข Defense เนเธเธเธฅเธธเนเธกเธขเธนเธเธดเธ•เธซเธฅเธฑเธ"] = "Relocate Defense to Densest Units at Wave (0=Off)", ["เน€เธฃเธดเนเธกเธงเธฒเธ Defense เธ—เธตเนเน€เธงเธ"] = "Auto Buy Village Shop", ["เธเธญเธเธ—เธตเนเธเธฐเธเธทเนเธญเนเธ Village Shop (เน€เธงเนเธเธงเนเธฒเธ = เธ—เธฑเนเธเธซเธกเธ”)"] = "Village Shop Target Items (Empty = All)", ["เธเธเธชเธนเธเธชเธธเธ”เธ•เนเธญเธเธดเนเธ (0=เนเธกเนเธเธณเธเธฑเธ”)"] = "Village Shop Max Price (0=No Limit)", ["เธจเธฒเธฅเน€เธเนเธฒเธเธฅเธฒเธเธเธทเธ: เธกเธญเธเน€เธฅเธทเธญเธ” +30%, เนเธ”เน Dawn Coins เน€เธเธดเนเธกเน€เธกเธทเนเธญเธเนเธฒ (เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: เธกเธญเธเธชเน€เธ•เธญเธฃเน 7,500 เธ•เธฑเธง)"] = "Night Shrine: +30% Enemy HP, bonus Dawn Coins on kill (Durability: 7,500 enemies)", ["เธจเธฒเธฅเน€เธเนเธฒเธเธฅเธฒเธเธเธทเธ: เธกเธญเธเน€เธฅเธทเธญเธ” +15% เนเธฅเธฐเธเธทเนเธเน€เธฅเธทเธญเธ” 1%/เธงเธด, เนเธ”เนเนเธเธเธฑเธช Dawn Coins (เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: 7,500 เธ•เธฑเธง)"] = "Night Shrine: +15% Enemy HP & 1%/s Regen, bonus Dawn Coins (Durability: 7,500 enemies)", ["เธจเธฒเธฅเน€เธเนเธฒเธเธฅเธฒเธเธเธทเธ: เธกเธญเธเธงเธดเนเธเน€เธฃเนเธง +20% เนเธฅเธฐเน€เธฅเธทเธญเธ” +15%, เนเธ”เนเนเธเธเธฑเธช Dawn Coins (เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: 7,500 เธ•เธฑเธง)"] = "Night Shrine: +20% Enemy Speed & +15% HP, bonus Dawn Coins (Durability: 7,500 enemies)", ["เธเธฑเธเธงเธเธญเธญเธฃเนเธฒ: เธ•เธฑเธงเธฅเธฐเธเธฃเนเธเธฃเธฐเธขเธฐเธเธฅเธฑเธเนเธเธกเธ•เธต +5% เธ–เธถเธ +15% (เธฃเธฐเธขเธฐ 28 ยท เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: 4,000 เธงเธดเธเธฒเธ—เธต)"] = "Aura Buff: Units in range get +5% to +15% Damage (Range 28 ยท Durability: 4,000s)", ["เธเธฑเธเธงเธเธญเธญเธฃเนเธฒ: เธฅเธ”เธเนเธฒเธงเธฒเธ/เธญเธฑเธเน€เธเธฃเธ” -5% เธ–เธถเธ -15% & เนเธ”เนเน€เธเธดเธเธเนเธฒเธกเธญเธ +10% เธ–เธถเธ +25% (เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: 5,400 เธงเธดเธเธฒเธ—เธต)"] = "Aura Buff: -5% to -15% Place/Upgrade Cost & +10% to +25% Kill Money (Durability: 5,400s)", ["เธเธฑเธเธงเธเธญเธญเธฃเนเธฒ: เธ•เธฑเธงเธฅเธฐเธเธฃเนเธเธฃเธฐเธขเธฐเนเธ”เนเธฃเธฐเธขเธฐเนเธเธกเธ•เธต +8% เธ–เธถเธ +20% (เธฃเธฐเธขเธฐเธญเธญเธฃเนเธฒ 44 ยท เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: 5,400 เธงเธดเธเธฒเธ—เธต)"] = "Aura Buff: Units in range get +8% to +20% Range (Aura Range 44 ยท Durability: 5,400s)", ["เธเธฑเธเธงเธเธญเธญเธฃเนเธฒ: เธเธฅเธฑเธเนเธเธกเธ•เธต +10% เธ–เธถเธ +25% (เธเธธเนเธกเธเนเธฒเธ—เธตเนเธชเธธเธ”เธชเธณเธซเธฃเธฑเธเธชเธฒเธขเธ—เธณเธ”เธฒเน€เธกเธ ยท เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: 5,400 เธงเธดเธเธฒเธ—เธต)"] = "Aura Buff: +10% to +25% Attack Damage (Best value for DPS ยท Durability: 5,400s)", ["เธเธฑเธเธงเธเธญเธญเธฃเนเธฒ: เธฅเธ”เธเธนเธฅเธ”เธฒเธงเธเนเนเธเธกเธ•เธต -8% เธ–เธถเธ -20% (เนเธเนเธเธนเนเธเธฑเธเธซเธดเธเธฅเธฑเธเธกเธตเธ”เธ”เธตเธ—เธตเนเธชเธธเธ” ยท เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: 5,400 เธงเธดเธเธฒเธ—เธต)"] = "Aura Buff: -8% to -20% Attack Cooldown (Best paired with Whetstone ยท Durability: 5,400s)", ["เธเธฃเธฐเธ–เธฒเธเธเธนเธเธเธดเธฉ: เธงเธฒเธเธเธดเธฉเธซเธกเธนเน + เธเนเธญเธเธชเธ–เธฒเธเธฐ Wisteria (เนเธเธกเธ•เธตเธ•เธฑเธงเธเธดเธเนเธ”เนเน€เธกเธทเนเธญเธงเธฒเธเธเธเน€เธเธดเธ ยท เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: 4,000 เธงเธดเธเธฒเธ—เธต)"] = "Hybrid AoE Poison + Wisteria stacks (Hits Flying when placed on hill ยท Durability: 4,000s)", ["เธเธฑเธเธ”เธฑเธเธ—เธฒเธเน€เธ”เธดเธ: เธ”เธฒเน€เธกเธ + เธชเธ–เธฒเธเธฐเน€เธฅเธทเธญเธ”เนเธซเธฅ 10 เธงเธด, เนเธ”เธเธ•เธฑเธงเธเธดเธ (เธ—เธเธ—เธฒเธเนเธ”เน 1,000 เธ•เธฑเธงเธเนเธญเธเธเธฑเธ)"] = "Road Trap: Damage + 10s Bleed, hits Flying (Durability: 1,000 enemies before breaking)", ["เธเธฑเธเธ”เธฑเธเธ—เธฒเธเน€เธ”เธดเธ: เธชเธ•เธฑเนเธเธเธฃเธฐเน€เธ”เนเธเธ–เธญเธขเธซเธฅเธฑเธ 2 เธงเธด, เนเธ”เธเธเธญเธชเนเธฅเธฐเธ•เธฑเธงเธเธดเธ (เธ—เธเธ—เธฒเธเนเธ”เน 625 เธ•เธฑเธง ยท เธเธญเธชเธฅเธ”เธเธงเธฒเธกเธ—เธเธ—เธฒเธ 10)"] = "Road Trap: 2s Knockback, affects Bosses & Flying (Durability: 625 enemies ยท Boss costs 10)", ["เธชเธฃเธธเธเธเนเธญเธกเธนเธฅเธเธนเนเน€เธฅเนเธเนเธเธเธเธฃเธฐเธเธฑเธ"] = "Compact Webhook Player Summary", ["เธ•เธฑเนเธเธเนเธฒเนเธซเธกเธ” & เน€เธเธทเนเธญเธเนเธเธเธดเน€เธจเธฉ"] = "Mode & Stage Settings", ["เธเธฃเธญเธเธซเนเธญเธ & เธซเธฒเธ•เธตเนเธ”เธฑเธเน€เธเธตเนเธขเธ"] = "Room Filter & Party", ["เธเธฑเธเธ”เธฑเธ & เธงเธเธเธฑเธ"] = "Defenses & Buffs", ["เธ—เธตเธก & เธซเธขเธธเธ”เน€เธงเธ"] = "Team & Stop Rules", ["เธ•เธฑเธงเธเธฑเธ / Slow Loop (Buff/Slow)"] = "Buff / Slow Loop (Buffer / Rukia)", ["เธเธฑเนเธเธ•เนเธณเธเธธเธเนเธเธเนเธญเธเธฅเธเธ”เธฑเธเน€เธเธตเนเธขเธ"] = "Min Keys to Enter Dungeon (0=Off)", ["เธฃเธญเธญเธตเน€เธงเธเธ•เน x2 เธเธฅเนเธญเธเธ”เธฑเธเน€เธเธตเนเธขเธ"] = "Wait for 2x Dungeon Chest Event Only", ["๐’ Summer Event Shop (เธฃเนเธฒเธเธเนเธฒเธเธฑเธกเน€เธกเธญเธฃเน)"] = "๐’ Summer Event Shop (Auto-Buy)", ["เธเธทเนเธญเนเธญเน€เธ—เธกเธญเธตเน€เธงเธเธ•เนเธญเธฑเธ•เนเธเธกเธฑเธ•เธดเนเธเธฃเนเธฒเธเธเนเธฒ"] = "Summer Shop Items (Check = Auto-Buy)", ["เน€เธซเธฅเธทเธญ Summer Pearls เธเธฑเนเธเธ•เนเธณเนเธงเน"] = "Keep Summer Pearls Min", ["Dungeon Key | เธเธธเธเนเธเธฅเธเธ”เธฑเธเน€เธเธตเนเธขเธ"] = "Dungeon Run Key (Summer Merchant)", ["Star Remnant / Trait Reroll | เน€เธจเธฉเธฃเธตเนเธฃเธฅ (Remnant / Reroll)"] = "Star Remnant / Trait Reroll (Summer Merchant)", ["Stat Cube / Perfect Stat Cube | เธฅเธนเธเธเธฒเธจเธเนเธฃเธตเธชเน€เธ•เธ•เธฑเธช"] = "Stat Cube / Perfect Stat Cube (Summer Merchant)", ["Sunny Star (Capsule - 150 Pearls) | เธเธฒเธเธฒเธเธฑเธกเน€เธกเธญเธฃเน"] = "Sunny Star Capsule (150 Pearls - Summer Market)", ["Summer Cosmetics / Items (5000 Pearls) | เธเธญเธเนเธ•เนเธเธ•เธฑเธง/เนเธญเน€เธ—เธก"] = "Summer Market Exclusive Items (5,000 Pearls)", ["Defense Place Timing (Empty = All)"] = "Defense Place Timing (Empty = All)", ["Swordsmith Day"] = "Swordsmith Day", ["Swordsmith Night"] = "Swordsmith Night", ["Blood Moon"] = "Blood Moon", ["Other Modes"] = "Other Modes (Non-Swordsmith)" }
+  _G.__SH_EN = {["Auto Summon (เน€เธฅเธทเธญเธ Banner)"] = "Auto Summon (Banners)", ["Auto Village (Swordsmith Forge)"] = "Auto Village (Swordsmith Forge)", ["Off (เนเธกเนเนเธ—เธฃเธ)"] = "Off (Don't Interrupt)", ["Interrupt Mode"] = "Interrupt Other Modes", ["Interrupt Other Modes -> Night"] = "Interrupt Other Modes -> Swordsmith", ["เธเธฑเธเธซเธงเธฐเธญเธญเธเธเธฒเธเธ”เนเธฒเธ"] = "Interrupt Leave Timing", ["เนเธกเนเน€เธญเธฒ Modifier เธ—เธตเนเนเธกเนเธ•เนเธญเธเธเธฒเธฃ"] = "Exclude Modifiers (Empty = Any)", ["เธงเธฒเธเธเธฑเธเธ”เธฑเธ / Defense เธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Place Traps / Defenses (Best Spot)", ["เธเนเธญเธก Defense เธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Repair Defenses (In Lobby)", ["เธขเนเธญเธข Defense เธญเธฑเธ•เนเธเธกเธฑเธ•เธดเธ•เนเธณเธเธงเนเธฒเธฃเธฐเธ”เธฑเธเธ—เธตเนเน€เธฅเธทเธญเธ"] = "Auto Discard Defense (Below Rank)", ["เน€เธฃเธดเนเธกเธงเธฒเธ Defense เธ—เธตเน Wave"] = "Place Defenses From Wave", ["เธขเนเธฒเธข Defense เนเธเธเธฅเธธเนเธกเธขเธนเธเธดเธ•เธซเธฅเธฑเธ"] = "Relocate Defense to Densest Group at Wave (0=Off)", ["เธเธทเนเธญเธเธญเธเนเธ Village Shop เธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Village Shop Auto-Buy (Check = Buy)", ["เธเธเธชเธนเธเธชเธธเธ”เธ•เนเธญเธเธดเนเธ (0=เนเธกเนเธเธณเธเธฑเธ”)"] = "Max Price Per Item in Shop (0=No Limit)", ["เธ•เธฑเนเธเธเนเธฒเนเธซเธกเธ” & เน€เธเธทเนเธญเธเนเธเธเธดเน€เธจเธฉ"] = "Mode Settings & Conditions", ["เธเธฃเธญเธเธซเนเธญเธ & เธซเธฒเธ•เธตเนเธ”เธฑเธเน€เธเธตเนเธขเธ"] = "Lobby Filter & Matchmaking", ["เธเธฑเธเธ”เธฑเธ & เธงเธเธเธฑเธ"] = "Traps & Buff Auras", ["เธ—เธตเธก & เธซเธขเธธเธ”เน€เธงเธ"] = "Team & Wave Stop", ["เธญเธฑเธเน€เธเธฃเธ”เธขเธนเธเธดเธ•เธ—เธตเนเธกเธตเธเนเธฒเธชเนเธ•เธ—เธ•เนเธณเธเนเธญเธ"] = "Late-Wave Cheap Upgrades (Spare Cash)", ["เนเธชเธ”เธเนเธ–เธเธชเธ–เธดเธ•เธดเธ”เธฑเธเน€เธเธตเนเธขเธ (HUD)"] = "Show Dungeon Stats HUD", ["เธชเธฃเธธเธเธเนเธญเธกเธนเธฅเธเธนเนเน€เธฅเนเธเนเธเธเธเธฃเธฐเธเธฑเธ"] = "Compact Player Summary (Webhook)", ["เธฅเธณเธ”เธฑเธเน€เธฅเธทเธญเธเธซเนเธญเธเธ”เธฑเธเน€เธเธตเนเธขเธ"] = "Room Priority Order (Drag or Up/Down)", ["เธเธงเธฒเธกเน€เธฃเนเธงเนเธเธเธฒเธฃเธชเธธเนเธก (x1, x2, x4, Turbo)"] = "Summon Speed", ["เน€เธฅเธทเธญเธเธชเธเธธเธฅเน€เธเธดเธเธ—เธตเนเธ•เนเธญเธเธเธฒเธฃเนเธชเธ”เธเธเธฅ"] = "Display Currencies", ["เธ•เธฑเนเธเธเธ"] = "Rules", ["Banner Rules"] = "Banner Rules", ["เธ•เธฑเนเธเธเนเธฒเน€เธเธทเนเธญเธเนเธเธเธฒเธฃเธชเธธเนเธกเธ•เธนเน"] = "Configure Banner Rules", ["เน€เธเธดเธ” Auto Summon Banner เธเธตเน"] = "Enable This Banner", ["เธฃเธนเธเนเธเธเธเธฒเธฃเธชเธธเนเธก"] = "Summon Mode", ["เน€เธเนเธเธชเธเธธเธฅเน€เธเธดเธเธเธฑเนเธเธ•เนเธณเนเธงเน (เนเธกเนเธชเธธเนเธกเธเธเธซเธกเธ”)"] = "Keep Currency Min", ["เธซเธขเธธเธ”เน€เธกเธทเนเธญเธเธฃเธเธเธฒเธฃเธฑเธเธ•เธต (Pity)"] = "Stop on Pity Guarantee", ["เธซเธขเธธเธ”เน€เธกเธทเนเธญเนเธ”เนเธ•เธฑเธงเธฅเธฐเธเธฃเธ—เธตเนเธ•เนเธญเธเธเธฒเธฃ"] = "Stop on Units", ["เธชเธธเนเธกเน€เธเธเธฒเธฐเธ•เธญเธเธกเธตเธขเธนเธเธดเธ•เน€เธเนเธฒเธซเธกเธฒเธขเนเธเธ•เธนเน"] = "Wait for Target Unit", ["เธ•เธฑเธงเธฅเธฐเธเธฃเธ—เธตเนเธฃเธญเนเธซเนเน€เธเธดเธ”เนเธ”เน"] = "Wait Banner Units", ["เนเธเน Summon Ticket เธเนเธญเธ"] = "Use Summon Tickets First", ["เนเธฅเธ Gems เน€เธเนเธเน€เธซเธฃเธตเธขเธเธชเธธเนเธกเธ•เธนเน Legacy เธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Exchange Gems -> Legacy", ["เน€เธเนเธ Gems เธเธเธ•เธดเธเธฑเนเธเธ•เนเธณเนเธงเน"] = "Keep Regular Gems", ["โก Smart Preset (เธ•เธฑเนเธเธเนเธฒเธญเธฑเธเธเธฃเธดเธขเธฐเธญเธฑเธ•เนเธเธกเธฑเธ•เธด)"] = "โก Smart Preset (Optimal Settings)", ["เธเธฒเธขเธ”เธฒเธเธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Sell Swords", ["เธญเธฑเธเน€เธเธฃเธ” Swordsmith & Forge"] = "Upgrade Swordsmith & Forge", ["เธฅเธณเธ”เธฑเธเธเธฒเธฃเธญเธฑเธเน€เธเธฃเธ”เธชเธดเนเธเธเนเธญเธชเธฃเนเธฒเธ"] = "Upgrade Order", ["เธ–เธญเธเนเธฃเนเธเธฒเธเน€เธ•เธฒเน€เธเธฒเธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Take Back to Upgrade", ["เน€เธ•เธดเธกเนเธฃเนเน€เธเนเธฒเน€เธ•เธฒเน€เธเธฒเธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Feed Forge", ["เธเธณเธเธฑเธ”เนเธฃเนเธชเธนเธเธชเธธเธ”เนเธเน€เธ•เธฒ"] = "Max Ore in Forge (0=Full)", ["เธซเธฅเธญเธกเน€เธเธเธฒเธฐเธ•เธญเธเนเธ”เนเธเธณเนเธฃเน€เธ—เนเธฒเธเธฑเนเธ"] = "Profitable Only (Lv.3+)", ["เน€เธเนเธเนเธฃเน Scarlet Ore เธเธฑเนเธเธ•เนเธณเนเธงเน (เนเธกเนเนเธเนเธ•เนเธณเธเธงเนเธฒเธเธตเน)"] = "Keep Scarlet Ore (Min)", ["เธงเธฒเธเนเธเธงเธเธเธฑเธ Whetstone / War Drum"] = "Place in Buff Aura (Whetstone/Drum)", ["เธเธฑเธ”เธฅเธญเธเน€เธเนเธ•เธเธฒเธเนเธซเธกเธ”เธญเธทเนเธ"] = "Copy Set From Mode", ["เธฃเธฒเธขเธเธทเนเธญ Relic เธ—เธฑเนเธเธซเธกเธ”"] = "All Relics", ["เธฃเธฒเธขเธฅเธฐเน€เธญเธตเธขเธ” & เธชเธนเธ•เธฃเธเธฒเธฃเธเธฃเธฒเธ Relic"] = "Relic Details & Recipe", ["Auto เธเธฒเธฃเนเธกเธงเธฑเธ•เธ–เธธเธ”เธดเธเธเธฃเธฒเธ Relic"] = "Auto Farm Mats & Craft", ["เธซเธขเธธเธ”เน€เธกเธทเนเธญเธกเธตเนเธเธเธฃเธฐเน€เธเนเธฒเธเธฃเธ (เธเธดเนเธ)"] = "Stop Owned Goal (0=Off)", ["เธเธณเธเธงเธเธ—เธตเนเธ•เนเธญเธเธเธฒเธฃเธเธฃเธฒเธ (เธเธฃเธฑเนเธ)"] = "Craft Count Goal (0=Off)", ["เธเธฃเธฒเธ Relic เธเธตเนเธ—เธฑเธเธ—เธต"] = "Craft Relic Now", ["เธงเธฒเธเธฃเธซเธฑเธช Config (StreetHub_Config:...)"] = "Paste Config Code (StreetHub_Config:...)", ["Export เธ—เธฑเนเธเธซเธกเธ” (เธเธฑเธ”เธฅเธญเธเธฅเธเธเธฅเธดเธเธเธญเธฃเนเธ”)"] = "Export All (Copy Short Code)", ["Export เน€เธเธเธฒเธฐ Quick Profile เธเธตเน"] = "Export Current Quick Profile", ["Import Config เธเธฒเธเธฃเธซเธฑเธช"] = "Import Config from Code", ["เธเธฑเธ”เธฅเธญเธ Loader Config (_G.StreetHubConfig)"] = "Copy Loader Config (_G.StreetHubConfig)", ["เธเธฃเธฒเธเนเธ”เน ยท เธเธฅเธดเธเน€เธเธทเนเธญเน€เธฃเธดเนเธกเธเธฃเธฒเธ"] = "Craftable ยท Click to view mats", ["เธเนเธเธซเธฒ Relic..."] = "Search Relics...", ["เธเธดเธ”เนเธซเธกเธ”เธเธฑเธเธซเธเนเธฒเธเธญ (Black Screen)"] = "Exit Stealth Mode", ["< เธขเนเธญเธเธเธฅเธฑเธ"] = "< Back", ["เนเธ—เธฃเธเธเธดเธงเนเธเธฅเธเธ”เนเธฒเธเธเธฅเธฒเธเธเธทเธ / เธเธฃเธฐเธเธฑเธเธ—เธฃเนเธชเธตเน€เธฅเธทเธญเธ” เธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Interrupt for Night / Blood Moon", ["เน€เธเนเธฒเธซเธกเธฒเธขเธ•เธญเธเนเธ—เธฃเธเธเธดเธงเธเธฅเธฒเธเธเธทเธ"] = "Night Interrupt Target", ["เนเธ—เธฃเธเธเธดเธงเนเธเธฅเธเธเธฅเธฒเธเธเธทเธ / Blood Moon"] = "Night / BM Interrupt", ["Off (เนเธกเนเนเธ—เธฃเธ)"] = "Off", ["Off (เธเธดเธ”)"] = "Off", ["เธเธฑเธเธซเธงเธฐเธญเธญเธเธเธฒเธเธ”เนเธฒเธ"] = "Interrupt Leave Timing", ["เนเธกเนเน€เธญเธฒ Modifier เธ—เธตเนเนเธกเนเธ•เนเธญเธเธเธฒเธฃ"] = "Exclude Modifiers (Empty = Ignore)", ["เธงเธฒเธเธเธฑเธเธ”เธฑเธ / Defense เธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Place Defenses (Best Spot)", ["เธเนเธญเธก Defense เธญเธฑเธ•เนเธเธกเธฑเธ•เธด"] = "Auto Repair Defenses (Lobby)", ["เธขเนเธญเธข Defense เธญเธฑเธ•เนเธเธกเธฑเธ•เธดเธ•เนเธณเธเธงเนเธฒเธฃเธฐเธ”เธฑเธเธ—เธตเนเน€เธฅเธทเธญเธ"] = "Auto Discard Defense Below Rank", ["เน€เธฃเธดเนเธกเธงเธฒเธ Defense เธ—เธตเน Wave"] = "Start Placing Defenses at Wave", ["เธขเนเธฒเธข Defense เนเธเธเธฅเธธเนเธกเธขเธนเธเธดเธ•เธซเธฅเธฑเธ"] = "Relocate Defense to Densest Units at Wave (0=Off)", ["เน€เธฃเธดเนเธกเธงเธฒเธ Defense เธ—เธตเนเน€เธงเธ"] = "Auto Buy Village Shop", ["เธเธญเธเธ—เธตเนเธเธฐเธเธทเนเธญเนเธ Village Shop (เน€เธงเนเธเธงเนเธฒเธ = เธ—เธฑเนเธเธซเธกเธ”)"] = "Village Shop Target Items (Empty = All)", ["เธเธเธชเธนเธเธชเธธเธ”เธ•เนเธญเธเธดเนเธ (0=เนเธกเนเธเธณเธเธฑเธ”)"] = "Village Shop Max Price (0=No Limit)", ["เธจเธฒเธฅเน€เธเนเธฒเธเธฅเธฒเธเธเธทเธ: เธกเธญเธเน€เธฅเธทเธญเธ” +30%, เนเธ”เน Dawn Coins เน€เธเธดเนเธกเน€เธกเธทเนเธญเธเนเธฒ (เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: เธกเธญเธเธชเน€เธ•เธญเธฃเน 7,500 เธ•เธฑเธง)"] = "Night Shrine: +30% Enemy HP, bonus Dawn Coins on kill (Durability: 7,500 enemies)", ["เธจเธฒเธฅเน€เธเนเธฒเธเธฅเธฒเธเธเธทเธ: เธกเธญเธเน€เธฅเธทเธญเธ” +15% เนเธฅเธฐเธเธทเนเธเน€เธฅเธทเธญเธ” 1%/เธงเธด, เนเธ”เนเนเธเธเธฑเธช Dawn Coins (เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: 7,500 เธ•เธฑเธง)"] = "Night Shrine: +15% Enemy HP & 1%/s Regen, bonus Dawn Coins (Durability: 7,500 enemies)", ["เธจเธฒเธฅเน€เธเนเธฒเธเธฅเธฒเธเธเธทเธ: เธกเธญเธเธงเธดเนเธเน€เธฃเนเธง +20% เนเธฅเธฐเน€เธฅเธทเธญเธ” +15%, เนเธ”เนเนเธเธเธฑเธช Dawn Coins (เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: 7,500 เธ•เธฑเธง)"] = "Night Shrine: +20% Enemy Speed & +15% HP, bonus Dawn Coins (Durability: 7,500 enemies)", ["เธเธฑเธเธงเธเธญเธญเธฃเนเธฒ: เธ•เธฑเธงเธฅเธฐเธเธฃเนเธเธฃเธฐเธขเธฐเธเธฅเธฑเธเนเธเธกเธ•เธต +5% เธ–เธถเธ +15% (เธฃเธฐเธขเธฐ 28 ยท เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: 4,000 เธงเธดเธเธฒเธ—เธต)"] = "Aura Buff: Units in range get +5% to +15% Damage (Range 28 ยท Durability: 4,000s)", ["เธเธฑเธเธงเธเธญเธญเธฃเนเธฒ: เธฅเธ”เธเนเธฒเธงเธฒเธ/เธญเธฑเธเน€เธเธฃเธ” -5% เธ–เธถเธ -15% & เนเธ”เนเน€เธเธดเธเธเนเธฒเธกเธญเธ +10% เธ–เธถเธ +25% (เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: 5,400 เธงเธดเธเธฒเธ—เธต)"] = "Aura Buff: -5% to -15% Place/Upgrade Cost & +10% to +25% Kill Money (Durability: 5,400s)", ["เธเธฑเธเธงเธเธญเธญเธฃเนเธฒ: เธ•เธฑเธงเธฅเธฐเธเธฃเนเธเธฃเธฐเธขเธฐเนเธ”เนเธฃเธฐเธขเธฐเนเธเธกเธ•เธต +8% เธ–เธถเธ +20% (เธฃเธฐเธขเธฐเธญเธญเธฃเนเธฒ 44 ยท เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: 5,400 เธงเธดเธเธฒเธ—เธต)"] = "Aura Buff: Units in range get +8% to +20% Range (Aura Range 44 ยท Durability: 5,400s)", ["เธเธฑเธเธงเธเธญเธญเธฃเนเธฒ: เธเธฅเธฑเธเนเธเธกเธ•เธต +10% เธ–เธถเธ +25% (เธเธธเนเธกเธเนเธฒเธ—เธตเนเธชเธธเธ”เธชเธณเธซเธฃเธฑเธเธชเธฒเธขเธ—เธณเธ”เธฒเน€เธกเธ ยท เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: 5,400 เธงเธดเธเธฒเธ—เธต)"] = "Aura Buff: +10% to +25% Attack Damage (Best value for DPS ยท Durability: 5,400s)", ["เธเธฑเธเธงเธเธญเธญเธฃเนเธฒ: เธฅเธ”เธเธนเธฅเธ”เธฒเธงเธเนเนเธเธกเธ•เธต -8% เธ–เธถเธ -20% (เนเธเนเธเธนเนเธเธฑเธเธซเธดเธเธฅเธฑเธเธกเธตเธ”เธ”เธตเธ—เธตเนเธชเธธเธ” ยท เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: 5,400 เธงเธดเธเธฒเธ—เธต)"] = "Aura Buff: -8% to -20% Attack Cooldown (Best paired with Whetstone ยท Durability: 5,400s)", ["เธเธฃเธฐเธ–เธฒเธเธเธนเธเธเธดเธฉ: เธงเธฒเธเธเธดเธฉเธซเธกเธนเน + เธเนเธญเธเธชเธ–เธฒเธเธฐ Wisteria (เนเธเธกเธ•เธตเธ•เธฑเธงเธเธดเธเนเธ”เนเน€เธกเธทเนเธญเธงเธฒเธเธเธเน€เธเธดเธ ยท เธเธงเธฒเธกเธ—เธเธ—เธฒเธ: 4,000 เธงเธดเธเธฒเธ—เธต)"] = "Hybrid AoE Poison + Wisteria stacks (Hits Flying when placed on hill ยท Durability: 4,000s)", ["เธเธฑเธเธ”เธฑเธเธ—เธฒเธเน€เธ”เธดเธ: เธ”เธฒเน€เธกเธ + เธชเธ–เธฒเธเธฐเน€เธฅเธทเธญเธ”เนเธซเธฅ 10 เธงเธด, เนเธ”เธเธ•เธฑเธงเธเธดเธ (เธ—เธเธ—เธฒเธเนเธ”เน 1,000 เธ•เธฑเธงเธเนเธญเธเธเธฑเธ)"] = "Road Trap: Damage + 10s Bleed, hits Flying (Durability: 1,000 enemies before breaking)", ["เธเธฑเธเธ”เธฑเธเธ—เธฒเธเน€เธ”เธดเธ: เธชเธ•เธฑเนเธเธเธฃเธฐเน€เธ”เนเธเธ–เธญเธขเธซเธฅเธฑเธ 2 เธงเธด, เนเธ”เธเธเธญเธชเนเธฅเธฐเธ•เธฑเธงเธเธดเธ (เธ—เธเธ—เธฒเธเนเธ”เน 625 เธ•เธฑเธง ยท เธเธญเธชเธฅเธ”เธเธงเธฒเธกเธ—เธเธ—เธฒเธ 10)"] = "Road Trap: 2s Knockback, affects Bosses & Flying (Durability: 625 enemies ยท Boss costs 10)", ["เธชเธฃเธธเธเธเนเธญเธกเธนเธฅเธเธนเนเน€เธฅเนเธเนเธเธเธเธฃเธฐเธเธฑเธ"] = "Compact Webhook Player Summary", ["เธ•เธฑเนเธเธเนเธฒเนเธซเธกเธ” & เน€เธเธทเนเธญเธเนเธเธเธดเน€เธจเธฉ"] = "Mode & Stage Settings", ["เธเธฃเธญเธเธซเนเธญเธ & เธซเธฒเธ•เธตเนเธ”เธฑเธเน€เธเธตเนเธขเธ"] = "Room Filter & Party", ["เธเธฑเธเธ”เธฑเธ & เธงเธเธเธฑเธ"] = "Defenses & Buffs", ["เธ—เธตเธก & เธซเธขเธธเธ”เน€เธงเธ"] = "Team & Stop Rules", ["เธ•เธฑเธงเธเธฑเธ / Slow Loop (Buff/Slow)"] = "Buff / Slow Loop (Buffer / Rukia)", ["เธเธฑเนเธเธ•เนเธณเธเธธเธเนเธเธเนเธญเธเธฅเธเธ”เธฑเธเน€เธเธตเนเธขเธ"] = "Min Keys to Enter Dungeon (0=Off)", ["เธฃเธญเธญเธตเน€เธงเธเธ•เน x2 เธเธฅเนเธญเธเธ”เธฑเธเน€เธเธตเนเธขเธ"] = "Wait for 2x Dungeon Chest Event Only", ["๐’ Summer Event Shop (เธฃเนเธฒเธเธเนเธฒเธเธฑเธกเน€เธกเธญเธฃเน)"] = "๐’ Summer Event Shop (Auto-Buy)", ["เธเธทเนเธญเนเธญเน€เธ—เธกเธญเธตเน€เธงเธเธ•เนเธญเธฑเธ•เนเธเธกเธฑเธ•เธดเนเธเธฃเนเธฒเธเธเนเธฒ"] = "Summer Shop Items (Check = Auto-Buy)", ["เน€เธซเธฅเธทเธญ Summer Pearls เธเธฑเนเธเธ•เนเธณเนเธงเน"] = "Keep Summer Pearls Min", ["Dungeon Key | เธเธธเธเนเธเธฅเธเธ”เธฑเธเน€เธเธตเนเธขเธ"] = "Dungeon Run Key (Summer Merchant)", ["Star Remnant / Trait Reroll | เน€เธจเธฉเธฃเธตเนเธฃเธฅ (Remnant / Reroll)"] = "Star Remnant / Trait Reroll (Summer Merchant)", ["Stat Cube / Perfect Stat Cube | เธฅเธนเธเธเธฒเธจเธเนเธฃเธตเธชเน€เธ•เธ•เธฑเธช"] = "Stat Cube / Perfect Stat Cube (Summer Merchant)", ["Sunny Star (Capsule - 150 Pearls) | เธเธฒเธเธฒเธเธฑเธกเน€เธกเธญเธฃเน"] = "Sunny Star Capsule (150 Pearls - Summer Market)", ["Summer Cosmetics / Items (5000 Pearls) | เธเธญเธเนเธ•เนเธเธ•เธฑเธง/เนเธญเน€เธ—เธก"] = "Summer Market Exclusive Items (5,000 Pearls)", ["Defense Place Timing (Empty = All)"] = "Defense Place Timing (Empty = All)", ["Swordsmith Day"] = "Swordsmith Day", ["Swordsmith Night"] = "Swordsmith Night", ["Blood Moon"] = "Blood Moon", ["Other Modes"] = "Other Modes (Non-Swordsmith)" }
 end
 local function fn25(arg)
   if tbl2.Language == "TH" and tbl18[arg] then
@@ -1261,7 +1261,7 @@ end TextButton5.MouseButton1Click:Connect(minimizeToBubble) TextButton6.MouseBut
   if UserInputService.TouchEnabled then
     minimizeToBubble() fn21("เธเธฑเธเธซเธเนเธฒเธ•เนเธฒเธเน€เธฃเธตเธขเธเธฃเนเธญเธขเนเธฅเนเธง", "เนเธ•เธฐเธเธธเนเธก Street Hub เธฅเธญเธขเน€เธเธทเนเธญเน€เธเธดเธ”เธซเธเนเธฒเธ•เนเธฒเธเธญเธตเธเธเธฃเธฑเนเธ")
   else
-    Frame6.Visible = false TextButton.Visible = false fn21("Street Hub: เธเนเธญเธเธซเธเนเธฒเธ•เนเธฒเธเนเธฅเนเธง", "เธเธ” LeftControl เน€เธเธทเนเธญเน€เธเธดเธ”เธซเธฃเธทเธญเธเธดเธ”เน€เธกเธเธน")
+    Frame6.Visible = false TextButton.Visible = false fn21("StreetHub: เธเนเธญเธเธซเธเนเธฒเธ•เนเธฒเธเนเธฅเนเธง", "เธเธ” LeftControl เน€เธเธทเนเธญเน€เธเธดเธ”เธซเธฃเธทเธญเธเธดเธ”เน€เธกเธเธน")
   end
 end) do
   local flag, position, position2 Frame7.InputBegan:Connect(function (input)
@@ -3586,14 +3586,14 @@ local fn45, fn46, fn47, tbl32, fn48 do
         return arg2 + n5 * n6, true
       end
       local function fn67(arg, arg2, arg3)
-        local snowHubAreaRings = workspace:FindFirstChild("SnowHubAreaRings")
-        if snowHubAreaRings then
-          snowHubAreaRings:Destroy()
+        local streetHubAreaRings = workspace:FindFirstChild("StreetHubAreaRings")
+        if streetHubAreaRings then
+          streetHubAreaRings:Destroy()
         end
         if not tbl2.ShowArea or not arg then
           return
         end pcall(function ()
-          local folder = Instance.new("Folder") folder.Name = "SnowHubAreaRings"
+          local folder = Instance.new("Folder") folder.Name = "StreetHubAreaRings"
           local function fn68(arg4, arg5, color)
             if not arg5 then
               return
@@ -3731,7 +3731,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
       local n9 = 0
       local n10 = 0
       local tbl37 = {}
-      local Frame16 = fn12("Frame", {Name = "SnowHubDungeonHUD", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 86), Size = UDim2.fromOffset(0, 32), AutomaticSize = Enum.AutomaticSize.X, BackgroundTransparency = 1, Visible = false, ZIndex = 95 }, ScreenGui) fn12("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 6) }, Frame16)
+      local Frame16 = fn12("Frame", {Name = "StreetHubDungeonHUD", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 86), Size = UDim2.fromOffset(0, 32), AutomaticSize = Enum.AutomaticSize.X, BackgroundTransparency = 1, Visible = false, ZIndex = 95 }, ScreenGui) fn12("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 6) }, Frame16)
       local function fn68(arg, arg2, arg3)
         local Frame17 = fn12("Frame", {Size = UDim2.fromOffset(arg or 86, 30), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = tbl.Card, BackgroundTransparency = 0.08, ZIndex = 96 }, Frame16) fn13(Frame17, 9) fn14(Frame17, arg2 or tbl.Accent, 0.35, 1) fn12("UIPadding", {PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 10) }, Frame17) fn12("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 5) }, Frame17)
         if arg3 then
@@ -3870,13 +3870,13 @@ local fn45, fn46, fn47, tbl32, fn48 do
             local v21 = tbl32.GetLoader()
             if type(v21) == "table" then
               if not DungeonServiceClient and type(v21.load_client_service) == "function" then
-                local ok, result = pcall(v21.load_client_service, "SnowHub", "DungeonServiceClient")
+                local ok, result = pcall(v21.load_client_service, "Street Hub", "DungeonServiceClient")
                 if ok and result ~= nil then
                   DungeonServiceClient = result
                 end
               end
               if not DungeonServiceCore and type(v21.load_core_service) == "function" then
-                local ok, result = pcall(v21.load_core_service, "SnowHub", "DungeonServiceCore")
+                local ok, result = pcall(v21.load_core_service, "Street Hub", "DungeonServiceCore")
                 if ok and result ~= nil then
                   DungeonServiceCore = result
                 end
@@ -4155,9 +4155,9 @@ local fn45, fn46, fn47, tbl32, fn48 do
       local function fn73(arg)
         pcall(function ()
           if type(appendfile) == "function" then
-            appendfile("snowhub_dungeon_spy.txt", arg .. "\010")
+            appendfile("streethub_dungeon_spy.txt", arg .. "\010")
           elseif type(writefile) == "function" then
-            local txt = (type(isfile) == "function" and type(readfile) == "function" and isfile("snowhub_dungeon_spy.txt")) and readfile("snowhub_dungeon_spy.txt") or "" writefile("snowhub_dungeon_spy.txt", txt .. arg .. "\010")
+            local txt = (type(isfile) == "function" and type(readfile) == "function" and isfile("streethub_dungeon_spy.txt")) and readfile("streethub_dungeon_spy.txt") or "" writefile("streethub_dungeon_spy.txt", txt .. arg .. "\010")
           end
         end)
       end
@@ -4373,8 +4373,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
           end
           if not flag then
             local getLoader = tbl32.GetLoader and tbl32.GetLoader()
-            local SnowHub = getLoader and getLoader.load_client_service("SnowHub", "StatsServiceClient")
-            local activeBoosts = SnowHub and SnowHub.session and SnowHub.session.profile_data and SnowHub.session.profile_data.active_boosts
+            local StreetHub = getLoader and getLoader.load_client_service("Street Hub", "StatsServiceClient")
+            local activeBoosts = StreetHub and StreetHub.session and StreetHub.session.profile_data and StreetHub.session.profile_data.active_boosts
             if type(activeBoosts) == "table" then
               for k, activeBoost in pairs(activeBoosts) do
                 if fn76(k) or (type(activeBoost) == "table" and fn76(activeBoost.name or activeBoost.id or "")) then
@@ -4673,7 +4673,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
         local v21 = tbl32.GetLoader()
         local v22 = nil
         if type(v21) == "table" and type(v21.load_client_service) == "function" then
-          local ok, result = pcall(v21.load_client_service, "SnowHub", "ItemInventoryServiceClient")
+          local ok, result = pcall(v21.load_client_service, "Street Hub", "ItemInventoryServiceClient")
           if ok then
             v22 = result
           end
@@ -4688,19 +4688,19 @@ local fn45, fn46, fn47, tbl32, fn48 do
             module = require(items)
           end
         end)
-        local SnowHub = loadCoreService4
+        local StreetHub = loadCoreService4
         local session = loadClientService5 and loadClientService5.session
-        if arg and not SnowHub and type(v21) == "table" and type(v21.load_core_service) == "function" then
+        if arg and not StreetHub and type(v21) == "table" and type(v21.load_core_service) == "function" then
           pcall(function ()
-            SnowHub = v21.load_core_service("SnowHub", "LevelServiceCore")
+            Street Hub = v21.load_core_service("Street Hub", "LevelServiceCore")
           end)
         end
         if arg and not session and type(v21) == "table" and type(v21.load_client_service) == "function" then
           pcall(function ()
-            local SnowHub2 = v21.load_client_service("SnowHub", "StatsServiceClient") session = SnowHub2 and SnowHub2.session
+            local StreetHub2 = v21.load_client_service("Street Hub", "StatsServiceClient") session = StreetHub2 and StreetHub2.session
           end)
         end
-        local flag = arg and type(SnowHub) == "table" and type(SnowHub.is_valid_replay_portal_item) == "function" and type(session) == "table" and type(v21) == "table" and type(v21.LevelData) == "table" and v21.LevelData.portal_group ~= nil
+        local flag = arg and type(StreetHub) == "table" and type(StreetHub.is_valid_replay_portal_item) == "function" and type(session) == "table" and type(v21) == "table" and type(v21.LevelData) == "table" and v21.LevelData.portal_group ~= nil
         local tbl38 = {}
         local str3 = tostring(tbl2.PortalName or "Any"):lower()
         local portalExcludeModifiers = type(tbl2.PortalExcludeModifiers) == "table" and tbl2.PortalExcludeModifiers or nil
@@ -4715,7 +4715,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             local flag2 = not (num and num2 and num2 >= num)
             local flag3 = true
             if flag then
-              local ok, result = pcall(SnowHub.is_valid_replay_portal_item, session, uniqueItem.uuid)
+              local ok, result = pcall(StreetHub.is_valid_replay_portal_item, session, uniqueItem.uuid)
               if ok then
                 flag3 = (result == true)
               end
@@ -5048,8 +5048,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
       end tbl32._findPodForMode = findPodForMode function tbl32.GetNormalInventoryCounts()
         local tbl39 = {} pcall(function ()
           local v21 = tbl32.GetLoader()
-          local SnowHub = v21 and v21.load_client_service("SnowHub", "ItemInventoryServiceClient")
-          local normalItems = SnowHub and SnowHub.session and SnowHub.session.inventory and SnowHub.session.inventory.inventory_profile_data and SnowHub.session.inventory.inventory_profile_data.normal_items
+          local StreetHub = v21 and v21.load_client_service("Street Hub", "ItemInventoryServiceClient")
+          local normalItems = StreetHub and StreetHub.session and StreetHub.session.inventory and StreetHub.session.inventory.inventory_profile_data and StreetHub.session.inventory.inventory_profile_data.normal_items
           if type(normalItems) == "table" then
             for k, normalItem in pairs(normalItems) do
               tbl39[tostring(k)] = tonumber(type(normalItem) == "table" and (normalItem.amount or normalItem.count) or normalItem) or 0
@@ -5113,8 +5113,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
           return 0
         end pcall(function ()
           local v21 = tbl32.GetLoader()
-          local SnowHub = v21 and v21.load_client_service("SnowHub", "ItemInventoryServiceClient")
-          local inventoryProfileData = SnowHub and SnowHub.session and SnowHub.session.inventory and SnowHub.session.inventory.inventory_profile_data
+          local StreetHub = v21 and v21.load_client_service("Street Hub", "ItemInventoryServiceClient")
+          local inventoryProfileData = StreetHub and StreetHub.session and StreetHub.session.inventory and StreetHub.session.inventory.inventory_profile_data
           if type(inventoryProfileData) == "table" then
             if type(inventoryProfileData.normal_items) == "table" and inventoryProfileData.normal_items[str3] then
               local v22 = inventoryProfileData.normal_items[str3] n12 += tonumber(type(v22) == "table" and (v22.amount or v22.count) or v22) or 0
@@ -5181,8 +5181,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
         local function fn81()
           local tbl39 = {} pcall(function ()
             local v21 = tbl32.GetLoader()
-            local SnowHub = v21 and v21.load_client_service("SnowHub", "StatsServiceClient")
-            local completedStoryLevels = SnowHub and SnowHub.session and SnowHub.session.profile_data and SnowHub.session.profile_data.level_data and SnowHub.session.profile_data.level_data.completed_story_levels
+            local StreetHub = v21 and v21.load_client_service("Street Hub", "StatsServiceClient")
+            local completedStoryLevels = StreetHub and StreetHub.session and StreetHub.session.profile_data and StreetHub.session.profile_data.level_data and StreetHub.session.profile_data.level_data.completed_story_levels
             if type(completedStoryLevels) == "table" then
               for k, completedStoryLevel in pairs(completedStoryLevels) do
                 tbl39[tostring(k)] = completedStoryLevel
@@ -5194,8 +5194,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
         local function fn82(arg, arg2)
           local tbl39 = nil pcall(function ()
             local v21 = tbl32.GetLoader()
-            local SnowHub = v21 and v21.load_client_service("SnowHub", "ItemInventoryServiceClient")
-            local uniqueItems = SnowHub and SnowHub.session and SnowHub.session.inventory and SnowHub.session.inventory.inventory_profile_data and SnowHub.session.inventory.inventory_profile_data.unique_items
+            local StreetHub = v21 and v21.load_client_service("Street Hub", "ItemInventoryServiceClient")
+            local uniqueItems = StreetHub and StreetHub.session and StreetHub.session.inventory and StreetHub.session.inventory.inventory_profile_data and StreetHub.session.inventory.inventory_profile_data.unique_items
             if type(uniqueItems) ~= "table" then
               return
             end
@@ -5221,7 +5221,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           local v21 = tbl32.GetLoader()
           local v22 = nil
           if type(v21) == "table" and type(v21.load_client_service) == "function" then
-            local ok, result = pcall(v21.load_client_service, "SnowHub", "QuestServiceClient")
+            local ok, result = pcall(v21.load_client_service, "Street Hub", "QuestServiceClient")
             if ok then
               v22 = result
             end
@@ -5428,7 +5428,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           local v21 = tbl32.GetLoader()
           local v22 = nil
           if type(v21) == "table" and type(v21.load_client_service) == "function" then
-            local ok, result = pcall(v21.load_client_service, "SnowHub", "QuestServiceClient")
+            local ok, result = pcall(v21.load_client_service, "Street Hub", "QuestServiceClient")
             if ok then
               v22 = result
             end
@@ -5993,7 +5993,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           if type(dungeonOrigTeam.slots) == "table" then
             local equippedUnits = nil pcall(function ()
               local v21 = tbl32.GetLoader()
-              local SnowHub = v21 and v21.load_client_service("SnowHub", "ItemInventoryServiceClient") equippedUnits = SnowHub and SnowHub.session and SnowHub.session.collection and SnowHub.session.collection.collection_profile_data and SnowHub.session.collection.collection_profile_data.equipped_units
+              local StreetHub = v21 and v21.load_client_service("Street Hub", "ItemInventoryServiceClient") equippedUnits = StreetHub and StreetHub.session and StreetHub.session.collection and StreetHub.session.collection.collection_profile_data and StreetHub.session.collection.collection_profile_data.equipped_units
             end) fn83(dungeonOrigTeam.slots, equippedUnits) fn23("Dungeon Counter: เธเธทเธเธ—เธตเธกเน€เธ”เธดเธกเน€เธฃเธตเธขเธเธฃเนเธญเธขเนเธฅเนเธง", tbl.Emerald)
           end tbl2._DungeonOrigTeam = {} fn9()
           return true
@@ -6017,9 +6017,9 @@ local fn45, fn46, fn47, tbl32, fn48 do
             return false
           end
           local v21 = tbl32.GetLoader()
-          local SnowHub = v21 and v21.load_client_service("SnowHub", "ItemInventoryServiceClient")
-          local SnowHub2 = v21 and v21.load_core_service("SnowHub", "UnitServiceCore")
-          local collectionProfileData = SnowHub and SnowHub.session and SnowHub.session.collection and SnowHub.session.collection.collection_profile_data
+          local StreetHub = v21 and v21.load_client_service("Street Hub", "ItemInventoryServiceClient")
+          local StreetHub2 = v21 and v21.load_core_service("Street Hub", "UnitServiceCore")
+          local collectionProfileData = StreetHub and StreetHub.session and StreetHub.session.collection and StreetHub.session.collection.collection_profile_data
           local ownedUnits = collectionProfileData and collectionProfileData.owned_units
           local equippedUnits = collectionProfileData and collectionProfileData.equipped_units
           if type(ownedUnits) ~= "table" or type(equippedUnits) ~= "table" then
@@ -6098,7 +6098,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             return false
           end
           if str3 == "Match Game Loadout (Loadouts 1-6)" then
-            local profileData = SnowHub and SnowHub.session and SnowHub.session.profile_data
+            local profileData = StreetHub and StreetHub.session and StreetHub.session.profile_data
             local loadoutsV2 = type(profileData) == "table" and profileData.loadouts_v2
             if type(loadoutsV2) ~= "table" then
               return false
@@ -6106,7 +6106,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             local function fn85(arg5)
               local n12 = 0
               for k, v22 in pairs(arg5 or {}) do
-                local v23 = fn81(tbl42[tostring(v22)], SnowHub2)
+                local v23 = fn81(tbl42[tostring(v22)], StreetHub2)
                 if v23 and not isFarmUnit(v23.unitId) and not isBuffUnit(v23.unitId, v23.def) and not isSlowLoopUnit(v23.unitId, v23.def) then
                   local v24 = fn82(v23, tbl43, flag) n12 = n12 + v24
                 end
@@ -6141,7 +6141,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           local n12 = math.clamp(math.floor(tonumber(Dungeon.DungeonSwapMinLevel) or 60), 1, 150)
           local tbl44 = {}
           for k, ownedUnit in pairs(ownedUnits) do
-            local v22 = fn81(ownedUnit, SnowHub2)
+            local v22 = fn81(ownedUnit, StreetHub2)
             if v22 then
               tbl44[tostring(k)] = v22
             end
@@ -7279,17 +7279,17 @@ local fn45, fn46, fn47, tbl32, fn48 do
       local function fn79(arg)
         if appendfile and writefile and isfile then
           pcall(function ()
-            if not isfile("snowhub_place_log.txt") then
-              writefile("snowhub_place_log.txt", "")
-            end appendfile("snowhub_place_log.txt", os.date("%H:%M:%S ") .. arg .. "\010")
+            if not isfile("streethub_place_log.txt") then
+              writefile("streethub_place_log.txt", "")
+            end appendfile("streethub_place_log.txt", os.date("%H:%M:%S ") .. arg .. "\010")
           end)
         end
       end function tbl32.SetPlacementSpy(arg)
         if setthreadidentity then
           pcall(setthreadidentity, 8)
         end flag = arg == true
-        if flag and writefile and isfile and not isfile("snowhub_place_log.txt") then
-          pcall(writefile, "snowhub_place_log.txt", "-- STREET HUB Placement Spy Log\010")
+        if flag and writefile and isfile and not isfile("streethub_place_log.txt") then
+          pcall(writefile, "streethub_place_log.txt", "-- STREET HUB Placement Spy Log\010")
         end
         if flag and not flag2 then
           flag2 = true
@@ -7702,7 +7702,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
               local v24 = tbl32.GetLoader()
               local v25 = nil
               if type(v24) == "table" and type(v24.load_client_service) == "function" then
-                local ok, result = pcall(v24.load_client_service, "SnowHub", "QuestServiceClient")
+                local ok, result = pcall(v24.load_client_service, "Street Hub", "QuestServiceClient")
                 if ok then
                   v25 = result
                 end
@@ -8088,8 +8088,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
               elseif v27 == "Infinity Mansion" then
                 local n16 = 1 pcall(function ()
                   local v28 = tbl32.GetLoader()
-                  local SnowHub = v28 and v28.load_client_service("SnowHub", "StatsServiceClient")
-                  local infiniteTower = SnowHub and SnowHub.session and SnowHub.session.profile_data and SnowHub.session.profile_data.level_data and SnowHub.session.profile_data.level_data.infinite_tower
+                  local StreetHub = v28 and v28.load_client_service("Street Hub", "StatsServiceClient")
+                  local infiniteTower = StreetHub and StreetHub.session and StreetHub.session.profile_data and StreetHub.session.profile_data.level_data and StreetHub.session.profile_data.level_data.infinite_tower
                   if type(infiniteTower) == "table" and tonumber(infiniteTower.floor_reached) then
                     n16 = tonumber(infiniteTower.floor_reached)
                   end
@@ -8180,19 +8180,19 @@ local fn45, fn46, fn47, tbl32, fn48 do
               elseif v27 == "Misty Tower" then
                 local v28, n16, str3 = nil, 1, nil pcall(function ()
                   local v29 = tbl32.GetLoader()
-                  local SnowHub = v29 and v29.load_core_service("SnowHub", "EventTowerServiceCore")
-                  local SnowHub2 = v29 and v29.load_client_service("SnowHub", "ItemInventoryServiceClient")
-                  if SnowHub then
-                    v28 = SnowHub.get_current(workspace:GetServerTimeNow())
-                    if v28 and SnowHub2 and SnowHub2.session then
-                      local num = SnowHub.get_floors_cleared and tonumber(SnowHub.get_floors_cleared(SnowHub2.session, v28))
+                  local StreetHub = v29 and v29.load_core_service("Street Hub", "EventTowerServiceCore")
+                  local StreetHub2 = v29 and v29.load_client_service("Street Hub", "ItemInventoryServiceClient")
+                  if StreetHub then
+                    v28 = StreetHub.get_current(workspace:GetServerTimeNow())
+                    if v28 and StreetHub2 and StreetHub2.session then
+                      local num = StreetHub.get_floors_cleared and tonumber(StreetHub.get_floors_cleared(StreetHub2.session, v28))
                       if num ~= nil then
                         n16 = math.max(1, num + 1)
                       else
-                        local n17 = tonumber(SnowHub.get_floor_reached(SnowHub2.session, v28)) or 1 n16 = math.max(1, n17)
+                        local n17 = tonumber(StreetHub.get_floor_reached(StreetHub2.session, v28)) or 1 n16 = math.max(1, n17)
                       end
-                      if SnowHub.get_floor_level_id then
-                        local ok, result = pcall(SnowHub.get_floor_level_id, v28, n16)
+                      if StreetHub.get_floor_level_id then
+                        local ok, result = pcall(StreetHub.get_floor_level_id, v28, n16)
                         if ok and type(result) == "string" and result ~= "" then
                           str3 = result
                         end
@@ -8461,8 +8461,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
                 while os.clock() < n16 do
                   local ok, result = pcall(function ()
                     local v24 = tbl32.GetLoader()
-                    local SnowHub = v24 and v24.load_client_service("SnowHub", "GUIService")
-                    local villageShop = SnowHub and (SnowHub.village_shop or SnowHub.village_shop_ui)
+                    local StreetHub = v24 and v24.load_client_service("Street Hub", "GUIService")
+                    local villageShop = StreetHub and (StreetHub.village_shop or StreetHub.village_shop_ui)
                     return villageShop and type(villageShop.offers) == "table" and #villageShop.offers > 0
                   end)
                   if ok and result then
@@ -8741,8 +8741,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
             if not sessionCountedAsDefeat then
               local n17 = 1 pcall(function ()
                 local v30 = tbl32.GetLoader()
-                local SnowHub = v30 and v30.load_client_service("SnowHub", "StatsServiceClient")
-                local infiniteTower = SnowHub and SnowHub.session and SnowHub.session.profile_data and SnowHub.session.profile_data.level_data and SnowHub.session.profile_data.level_data.infinite_tower
+                local StreetHub = v30 and v30.load_client_service("Street Hub", "StatsServiceClient")
+                local infiniteTower = StreetHub and StreetHub.session and StreetHub.session.profile_data and StreetHub.session.profile_data.level_data and StreetHub.session.profile_data.level_data.infinite_tower
                 if type(infiniteTower) == "table" and tonumber(infiniteTower.floor_reached) then
                   n17 = tonumber(infiniteTower.floor_reached)
                 end
@@ -10820,7 +10820,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
                 v23 = result
               end
             elseif GameLoader and type(GameLoader.load_data) == "function" then
-              local ok, result = pcall(GameLoader.load_data, "SnowHub", "Items")
+              local ok, result = pcall(GameLoader.load_data, "Street Hub", "Items")
               if ok and type(result) == "table" then
                 v23 = result
               end
@@ -11779,10 +11779,10 @@ local fn45, fn46, fn47, tbl32, fn48 do
         if tbl32.IsModeInPriority and not tbl32.IsModeInPriority("Swordsmith Stage", false) then
           return nil
         end
-        local flag, flag2, SnowHub = false, false, nil pcall(function ()
-          local v8 = tbl32.GetLoader() SnowHub = v8 and v8.load_core_service("SnowHub", "SwordsmithServiceCore")
-          if SnowHub then
-            flag = SnowHub.is_blood_moon() == true flag2 = SnowHub.is_night() == true
+        local flag, flag2, Street Hub = false, false, nil pcall(function ()
+          local v8 = tbl32.GetLoader() Street Hub = v8 and v8.load_core_service("Street Hub", "SwordsmithServiceCore")
+          if StreetHub then
+            flag = StreetHub.is_blood_moon() == true flag2 = StreetHub.is_night() == true
           end
         end)
         local str4 = nil
@@ -11816,7 +11816,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
         if not str4 then
           return nil
         end
-        if str4 ~= "swordsmith_day" and fn55(SnowHub) then
+        if str4 ~= "swordsmith_day" and fn55(StreetHub) then
           return nil
         end
         return str4
@@ -11975,12 +11975,12 @@ local fn45, fn46, fn47, tbl32, fn48 do
                   elseif v8 == "Misty Tower" then
                     pcall(function ()
                       local v10 = tbl32.GetLoader()
-                      local SnowHub = v10 and v10.load_core_service("SnowHub", "EventTowerServiceCore")
-                      local SnowHub2 = v10 and v10.load_client_service("SnowHub", "ItemInventoryServiceClient")
-                      if SnowHub then
-                        local v11 = SnowHub.get_current(workspace:GetServerTimeNow())
+                      local StreetHub = v10 and v10.load_core_service("Street Hub", "EventTowerServiceCore")
+                      local StreetHub2 = v10 and v10.load_client_service("Street Hub", "ItemInventoryServiceClient")
+                      if StreetHub then
+                        local v11 = StreetHub.get_current(workspace:GetServerTimeNow())
                         if v11 then
-                          local n2 = SnowHub.get_floors_cleared and SnowHub2 and SnowHub2.session and tonumber(SnowHub.get_floors_cleared(SnowHub2.session, v11)) or 0
+                          local n2 = StreetHub.get_floors_cleared and StreetHub2 and StreetHub2.session and tonumber(StreetHub.get_floors_cleared(StreetHub2.session, v11)) or 0
                           local n3 = tonumber(tbl2.EventTowerMaxFloor) or 0 flag = (n3 <= 0 or n2 < n3)
                         end
                       end
@@ -12023,10 +12023,10 @@ local fn45, fn46, fn47, tbl32, fn48 do
       local tbl38 = {swordsmith_rare_blood_shrine = 6, swordsmith_blue_lily_shrine = 6, swordsmith_biwa_shrine = 6, swordsmith_sun_lamp = 5, swordsmith_watchtower = 4, swordsmith_ore_cart = 4, swordsmith_whetstone = 3, swordsmith_war_drum = 3, swordsmith_wisteria_incense = 3, swordsmith_spike_trap = 2, swordsmith_barricade = 2 }
       local tbl39 = {SSS = 12, SS = 11, ["S+"] = 10, S = 9, ["S-"] = 8, ["A+"] = 7, A = 6, ["A-"] = 5, ["B+"] = 4, B = 3, ["B-"] = 2, C = 1 }
       local function fn57()
-        local SnowHub, SnowHub2, GameplaySettings, SnowHub3, Items = nil, nil, nil, nil, nil pcall(function ()
-          local v8 = tbl32.GetLoader() SnowHub = v8 and v8.load_client_service("SnowHub", "ItemInventoryServiceClient") SnowHub2 = v8 and v8.load_client_service("SnowHub", "GUIService") SnowHub3 = v8 and v8.load_core_service("SnowHub", "DefenseServiceCore") GameplaySettings = require(ReplicatedStorage.src.Data.GameplaySettings) Items = require(ReplicatedStorage.src.Data.Items)
+        local StreetHub, StreetHub2, GameplaySettings, StreetHub3, Items = nil, nil, nil, nil, nil pcall(function ()
+          local v8 = tbl32.GetLoader() Street Hub = v8 and v8.load_client_service("Street Hub", "ItemInventoryServiceClient") StreetHub2 = v8 and v8.load_client_service("Street Hub", "GUIService") StreetHub3 = v8 and v8.load_core_service("Street Hub", "DefenseServiceCore") GameplaySettings = require(ReplicatedStorage.src.Data.GameplaySettings) Items = require(ReplicatedStorage.src.Data.Items)
         end)
-        if not SnowHub or not SnowHub.session then
+        if not StreetHub or not StreetHub.session then
           return
         end
         local n2 = (type(GameplaySettings) == "table" and tonumber(GameplaySettings.MAX_EQUIPPED_DEFENSES)) or 9
@@ -12036,8 +12036,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
           local n3 = (type(Items) == "table" and type(Items[str3]) == "table" and tbl37[Items[str3].rarity]) or tbl38[str3] or 0
           local n4 = (type(uniqueDefenseData) == "table" and tonumber(uniqueDefenseData.x)) or 0
           local n5 = 1
-          if SnowHub3 and type(SnowHub3.calculate_level) == "function" then
-            local ok, result = pcall(SnowHub3.calculate_level, n4)
+          if StreetHub3 and type(StreetHub3.calculate_level) == "function" then
+            local ok, result = pcall(StreetHub3.calculate_level, n4)
             if ok and tonumber(result) then
               n5 = tonumber(result)
             end
@@ -12066,13 +12066,13 @@ local fn45, fn46, fn47, tbl32, fn48 do
         local function fn60(arg, arg2)
           return n3 > 0 and not arg2 and arg.gRank > 0 and arg.gRank < n3 and arg.rRank < 5 and arg.lvl < 10
         end
-        local defenseOffer = SnowHub.session.defense_offer or (SnowHub2 and SnowHub2.defenses_ui and SnowHub2.defenses_ui.offer)
+        local defenseOffer = StreetHub.session.defense_offer or (StreetHub2 and StreetHub2.defenses_ui and StreetHub2.defenses_ui.offer)
         if type(defenseOffer) == "table" and defenseOffer.item_id then
           local v8 = fn58(defenseOffer, "offer")
           if n3 > 0 and v8.gRank > 0 and v8.gRank < n3 and v8.rRank < 5 then
             tbl32.InvokeEndpoint("request_discard_defense_offer") fn23("Auto Discarded Offer: " .. tostring(tbl36[defenseOffer.item_id] or defenseOffer.item_id) .. " [" .. tostring(v8.dd and v8.dd.g or "?") .. "]", tbl.Amber) task.wait(0.2)
           else
-            local inventoryProfileData = SnowHub.session.inventory and SnowHub.session.inventory.inventory_profile_data
+            local inventoryProfileData = StreetHub.session.inventory and StreetHub.session.inventory.inventory_profile_data
             local uniqueItems = type(inventoryProfileData) == "table" and inventoryProfileData.unique_items
             local v9 = nil
             if type(uniqueItems) == "table" then
@@ -12095,7 +12095,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             end task.wait(0.2)
           end
         end
-        local profileData = SnowHub.session.profile_data
+        local profileData = StreetHub.session.profile_data
         local equippedDefenses = type(profileData) == "table" and type(profileData.equipped_defenses) == "table" and profileData.equipped_defenses or {}
         local n4 = 0
         local tbl41 = {}
@@ -12104,7 +12104,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             n4 = n4 + 1 tbl41[equippedDefense] = true
           end
         end
-        local inventoryProfileData = SnowHub.session.inventory and SnowHub.session.inventory.inventory_profile_data
+        local inventoryProfileData = StreetHub.session.inventory and StreetHub.session.inventory.inventory_profile_data
         local uniqueItems = type(inventoryProfileData) == "table" and inventoryProfileData.unique_items
         if type(uniqueItems) ~= "table" then
           return
@@ -12116,7 +12116,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           end
         end
         if tbl2.SwordsmithAutoRepairDefenses ~= false and workspace:FindFirstChild("_LOBBIES") ~= nil then
-          if SnowHub3 and type(SnowHub3.repair_ore) == "function" then
+          if StreetHub3 and type(StreetHub3.repair_ore) == "function" then
             local v8 = tbl32.GetNormalInventoryCounts()
             local n6 = tonumber(v8["swordsmith_scarlet_ore"]) or 0
             local tbl42 = {}
@@ -12128,7 +12128,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
                 local num = type(v9.dd) == "table" and tonumber(v9.dd.d)
                 local n7 = 0
                 if not flag2 and num ~= nil then
-                  local ok, result = pcall(SnowHub3.repair_ore, v9.id, num) n7 = ok and tonumber(result) or 0
+                  local ok, result = pcall(StreetHub3.repair_ore, v9.id, num) n7 = ok and tonumber(result) or 0
                 end
                 if v9.uuid ~= "" and n7 > 0 then
                   table.insert(tbl42, {uuid = v9.uuid, id = v9.id, cost = n7, eq = flag, dd = v9.dd })
@@ -12146,7 +12146,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
                 if requestRepairDefenses and v10 ~= false then
                   n6 = n6 - v9.cost
                   if type(v9.dd) == "table" then
-                    local ok, result = pcall(SnowHub3.max_durability, v9.id) v9.dd.d = (ok and tonumber(result)) or math.max(tonumber(v9.dd.d) or 100, 1000)
+                    local ok, result = pcall(StreetHub3.max_durability, v9.id) v9.dd.d = (ok and tonumber(result)) or math.max(tonumber(v9.dd.d) or 100, 1000)
                   end
                   local id = tbl36[v9.id] or v9.id fn23("Auto Repaired Defense: " .. id .. " (-" .. tostring(v9.cost) .. " Ore)", tbl.Emerald) task.wait(0.2)
                 end
@@ -12205,7 +12205,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           end
         end
         if n3 > 0 and workspace:FindFirstChild("_LOBBIES") ~= nil and n5 > n2 then
-          local profileData2 = SnowHub.session.profile_data
+          local profileData2 = StreetHub.session.profile_data
           local equippedDefenses2 = type(profileData2) == "table" and type(profileData2.equipped_defenses) == "table" and profileData2.equipped_defenses or {}
           local tbl42 = {}
           for k, v8 in pairs(equippedDefenses2) do
@@ -12267,7 +12267,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
         end
         local villageShop = nil pcall(function ()
           local v9 = tbl32.GetLoader()
-          local SnowHub = v9 and v9.load_client_service("SnowHub", "GUIService") villageShop = SnowHub and (SnowHub.village_shop or SnowHub.village_shop_ui)
+          local StreetHub = v9 and v9.load_client_service("Street Hub", "GUIService") villageShop = StreetHub and (StreetHub.village_shop or StreetHub.village_shop_ui)
         end)
         if not villageShop or type(villageShop.offers) ~= "table" or #villageShop.offers == 0 then
           tbl32._villageShopCooldownUntil = now + 0.6
@@ -12346,10 +12346,10 @@ local fn45, fn46, fn47, tbl32, fn48 do
         if now < (tbl32._defenseCooldownUntil or 0) then
           return
         end tbl32._defenseCooldownUntil = now + 2.0
-        local defenseUnits, Defenses, SnowHub, SnowHub2 = nil, nil, nil, nil pcall(function ()
+        local defenseUnits, Defenses, StreetHub, StreetHub2 = nil, nil, nil, nil pcall(function ()
           local v8 = tbl32.GetLoader()
-          local SnowHub3 = v8 and v8.load_client_service("SnowHub", "GUIService")
-          local defensesPanelUi = SnowHub3 and SnowHub3.defenses_panel_ui defenseUnits = (defensesPanelUi and ((defensesPanelUi.session and defensesPanelUi.session.defense_units) or defensesPanelUi.defenses)) or nil SnowHub = v8 and v8.load_core_service("SnowHub", "PlacementCore") SnowHub2 = v8 and v8.load_core_service("SnowHub", "PathService") Defenses = require(ReplicatedStorage.src.Data.Defenses)
+          local StreetHub3 = v8 and v8.load_client_service("Street Hub", "GUIService")
+          local defensesPanelUi = StreetHub3 and StreetHub3.defenses_panel_ui defenseUnits = (defensesPanelUi and ((defensesPanelUi.session and defensesPanelUi.session.defense_units) or defensesPanelUi.defenses)) or nil Street Hub = v8 and v8.load_core_service("Street Hub", "PlacementCore") StreetHub2 = v8 and v8.load_core_service("Street Hub", "PathService") Defenses = require(ReplicatedStorage.src.Data.Defenses)
         end)
         if type(defenseUnits) ~= "table" or not next(defenseUnits) then
           return
@@ -12454,9 +12454,9 @@ local fn45, fn46, fn47, tbl32, fn48 do
           end
         end
         local tbl43 = {}
-        if SnowHub2 and type(SnowHub2.PATH_CACHE) == "table" then
+        if StreetHub2 and type(StreetHub2.PATH_CACHE) == "table" then
           local pve = workspace:FindFirstChild("_BASES") and workspace._BASES:FindFirstChild("pve")
-          local v11 = pve and SnowHub2.PATH_CACHE[pve]
+          local v11 = pve and StreetHub2.PATH_CACHE[pve]
           if type(v11) == "table" then
             local v12 = nil
             local huge = math.huge
@@ -12643,15 +12643,15 @@ local fn45, fn46, fn47, tbl32, fn48 do
                   local v16 = tbl43[v15]
                   if v16 then
                     local position = v16
-                    if SnowHub and type(SnowHub.raycast) == "function" then
-                      local ok, result = pcall(SnowHub.raycast, v16 + Vector3.new(0, 15, 0), Vector3.new(0, - 30, 0))
+                    if StreetHub and type(StreetHub.raycast) == "function" then
+                      local ok, result = pcall(StreetHub.raycast, v16 + Vector3.new(0, 15, 0), Vector3.new(0, - 30, 0))
                       if ok and result and result.Position then
                         position = result.Position
                       end
                     end
                     local flag7 = true
-                    if SnowHub and type(SnowHub.is_on_road) == "function" then
-                      local ok, result = pcall(SnowHub.is_on_road, position)
+                    if StreetHub and type(StreetHub.is_on_road) == "function" then
+                      local ok, result = pcall(StreetHub.is_on_road, position)
                       if ok and result == false then
                         flag7 = false
                       end
@@ -12706,10 +12706,10 @@ local fn45, fn46, fn47, tbl32, fn48 do
           end
         end tbl32._defenseCooldownUntil = os.clock() + 4.0
       end tbl32.GetSwordsmithDesiredLevel = function (arg)
-        local flag, flag2, SnowHub = false, false, nil pcall(function ()
-          local v8 = tbl32.GetLoader() SnowHub = v8 and v8.load_core_service("SnowHub", "SwordsmithServiceCore")
-          if SnowHub then
-            flag = SnowHub.is_blood_moon() == true flag2 = SnowHub.is_night() == true
+        local flag, flag2, Street Hub = false, false, nil pcall(function ()
+          local v8 = tbl32.GetLoader() Street Hub = v8 and v8.load_core_service("Street Hub", "SwordsmithServiceCore")
+          if StreetHub then
+            flag = StreetHub.is_blood_moon() == true flag2 = StreetHub.is_night() == true
           end
         end)
         local str3 = arg and "Auto" or tostring(tbl2.SwordsmithTimeFilter or "Auto")
@@ -12735,7 +12735,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             str4 = "swordsmith_day"
           end
         end
-        if str4 and str4 ~= "swordsmith_day" and fn55(SnowHub) then
+        if str4 and str4 ~= "swordsmith_day" and fn55(StreetHub) then
           return nil
         end
         return str4
@@ -12827,8 +12827,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
         if not ok or type(result) ~= "table" or not result.unlocked then
           return
         end
-        local SnowHub, GameplaySettings = nil, nil pcall(function ()
-          local v8 = tbl32.GetLoader() SnowHub = v8 and v8.load_core_service("SnowHub", "VillageServiceCore") GameplaySettings = require(ReplicatedStorage.src.Data.GameplaySettings)
+        local StreetHub, GameplaySettings = nil, nil pcall(function ()
+          local v8 = tbl32.GetLoader() Street Hub = v8 and v8.load_core_service("Street Hub", "VillageServiceCore") GameplaySettings = require(ReplicatedStorage.src.Data.GameplaySettings)
         end)
         if tbl2.AutoVillageSellSwords ~= false and type(result.rack) == "table" then
           local n2 = 0
@@ -12854,7 +12854,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
         local n4 = math.max(0, tonumber(tbl2.KeepScarletOre) or 0)
         local n5 = math.max(0, n3 - n4)
         local n6 = (type(GameplaySettings) == "table" and type(GameplaySettings.SWORDSMITH_VILLAGE) == "table" and tonumber(GameplaySettings.SWORDSMITH_VILLAGE.ore_per_sword)) or 5
-        local n7 = (SnowHub and SnowHub.ore_in_forge and tonumber(SnowHub.ore_in_forge(result))) or (tonumber(result.fuel) or 0)
+        local n7 = (StreetHub and StreetHub.ore_in_forge and tonumber(StreetHub.ore_in_forge(result))) or (tonumber(result.fuel) or 0)
         if flag and type(GameplaySettings) == "table" and type(GameplaySettings.SWORDSMITH_VILLAGE) == "table" then
           local swordsmithVillage = GameplaySettings.SWORDSMITH_VILLAGE
           local requestVillageUpgrade = clientToServer:FindFirstChild("request_village_upgrade")
@@ -12885,7 +12885,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
                     return getSwordsmithVillage:InvokeServer()
                   end)
                   if ok3 and type(result2) == "table" then
-                    result = result2 n7 = (SnowHub and SnowHub.ore_in_forge and tonumber(SnowHub.ore_in_forge(result))) or (tonumber(result.fuel) or 0)
+                    result = result2 n7 = (StreetHub and StreetHub.ore_in_forge and tonumber(StreetHub.ore_in_forge(result))) or (tonumber(result.fuel) or 0)
                   end fn23("Auto Village: Took back Ore from Forge for " .. arg4 .. " upgrade", tbl.Amber)
                 end
               end
@@ -12907,9 +12907,9 @@ local fn45, fn46, fn47, tbl32, fn48 do
         end
         if flag3 and n5 > 0 then
           local n8 = tonumber(result.s) or 1
-          local n9 = SnowHub and SnowHub.average_sword_value and tonumber(SnowHub.average_sword_value(n8)) or 0
+          local n9 = StreetHub and StreetHub.average_sword_value and tonumber(StreetHub.average_sword_value(n8)) or 0
           local flag5 = (not flag4) or (n9 >= n6)
-          local n10 = (SnowHub and SnowHub.rack_room and tonumber(SnowHub.rack_room(result))) or 10
+          local n10 = (StreetHub and StreetHub.rack_room and tonumber(StreetHub.rack_room(result))) or 10
           local n11 = (n2 > 0) and math.min(n10 * n6, n2) or (n10 * n6)
           local n12 = math.max(0, n11 - n7)
           local n13 = math.min(n5, n12)
@@ -12946,10 +12946,10 @@ local fn45, fn46, fn47, tbl32, fn48 do
             end
           end
           local v8 = tbl32.GetLoader()
-          local SnowHub = v8 and v8.load_client_service("SnowHub", "ItemInventoryServiceClient")
-          local inventoryProfileData = SnowHub and SnowHub.session and SnowHub.session.inventory and SnowHub.session.inventory.inventory_profile_data
+          local StreetHub = v8 and v8.load_client_service("Street Hub", "ItemInventoryServiceClient")
+          local inventoryProfileData = StreetHub and StreetHub.session and StreetHub.session.inventory and StreetHub.session.inventory.inventory_profile_data
           local normalItems = inventoryProfileData and inventoryProfileData.normal_items or {} tbl40.Tickets = tonumber(normalItems.summon_ticket) or 0 tbl40.DawnCoins = tonumber(normalItems.swordsmith_dawn_coin) or 0 tbl40.ScarletOre = tonumber(normalItems.swordsmith_scarlet_ore) or 0
-          local profileData = SnowHub and SnowHub.session and SnowHub.session.profile_data or {}
+          local profileData = StreetHub and StreetHub.session and StreetHub.session.profile_data or {}
           if type(profileData.resources) == "table" then
             if not flag and tonumber(profileData.resources.SummerPearls) then
               tbl40.SummerPearls = tonumber(profileData.resources.SummerPearls)
@@ -12977,8 +12977,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
       end tbl32._getOwnedUnitCounts = function ()
         local tbl40 = {} pcall(function ()
           local v8 = tbl32.GetLoader()
-          local SnowHub = v8 and v8.load_client_service("SnowHub", "ItemInventoryServiceClient")
-          local ownedUnits = SnowHub and SnowHub.session and SnowHub.session.collection and SnowHub.session.collection.collection_profile_data and SnowHub.session.collection.collection_profile_data.owned_units
+          local StreetHub = v8 and v8.load_client_service("Street Hub", "ItemInventoryServiceClient")
+          local ownedUnits = StreetHub and StreetHub.session and StreetHub.session.collection and StreetHub.session.collection.collection_profile_data and StreetHub.session.collection.collection_profile_data.owned_units
           local Units = nil pcall(function ()
             Units = require(ReplicatedStorage.src.Data.Units)
           end)
@@ -13289,7 +13289,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           return
         end
         local str4 = tostring((localPlayer and localPlayer.Name) or ("User_" .. str3))
-        local str5 = "snowhub_tele_" .. str3 .. ".json"
+        local str5 = "streethub_tele_" .. str3 .. ".json"
         local shTeleSessionId = _G.__SH_TeleSessionId
         local str6 = "ping"
         if type(shTeleSessionId) ~= "string" or shTeleSessionId == "" then
@@ -13326,7 +13326,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           end
         end
         local str9 = UserInputService.TouchEnabled and "Mobile" or "PC"
-        local str10 = tostring((_G.__SH_TELEMETRY_URL or (_G.SnowHubConfig and _G.SnowHubConfig.TelemetryUrl)) or "https://snowhub.tmkc.xyz/api/script-telemetry")
+        local str10 = tostring((_G.__SH_TELEMETRY_URL or (_G.StreetHubConfig and _G.StreetHubConfig.TelemetryUrl)) or "https://StreetHub.tmkc.xyz/api/script-telemetry")
         local function fn56(arg)
           if _G.__SH_RT and type(_G.__SH_RT.setTelemetryText) == "function" then
             _G.__SH_RT.setTelemetryText(string.format("Street Hub Active  ยท  Runs: %d  ยท  Wins: %d", tonumber(tbl2.SessionRuns) or 0, tonumber(tbl2.SessionWins) or 0))
@@ -13686,7 +13686,7 @@ end
           end
           local getLoader = tbl32 and tbl32.GetLoader and tbl32.GetLoader()
           if type(getLoader) == "table" and type(getLoader.load_core_service) == "function" then
-            local ok, result = pcall(getLoader.load_core_service, "SnowHub", "DungeonServiceCore")
+            local ok, result = pcall(getLoader.load_core_service, "Street Hub", "DungeonServiceCore")
             if ok and type(result) == "table" and type(result.ITEMS) == "table" then
               for k, item in pairs(result.ITEMS) do
                 if type(item) == "table" and item.name then
@@ -14637,7 +14637,7 @@ end
           return nil
         end
         local ok, result = pcall(function ()
-          local str3 = "snowhub_stage_" .. v16 .. ".webp"
+          local str3 = "streethub_stage_" .. v16 .. ".webp"
           local flag = false
           if isfile(str3) and type(readfile) == "function" then
             local ok, result = pcall(readfile, str3) flag = ok and type(result) == "string" and #result > 200 and ((result:sub(1, 4) == "RIFF" and result:sub(9, 12) == "WEBP") or result:sub(1, 8) == "\137PNG\013\010\026\010")
@@ -14646,7 +14646,7 @@ end
             end
           end
           if not flag then
-            local str4 = "https://snowhub.tmkc.xyz/game-art/stages/" .. v16 .. ".webp"
+            local str4 = "https://StreetHub.tmkc.xyz/game-art/stages/" .. v16 .. ".webp"
             local body = nil
             local request_ = request or http_request or (syn and syn.request)
             if type(request_) == "function" then
@@ -15180,11 +15180,11 @@ end
               if flag and type(result) == "table" then
                 local n3 = tonumber(result.s) or 1
                 local n4 = tonumber(result.f) or 1
-                local SnowHub, GameplaySettings = nil, nil pcall(function ()
-                  local getLoader = tbl32 and tbl32.GetLoader and tbl32.GetLoader() SnowHub = getLoader and getLoader.load_core_service("SnowHub", "VillageServiceCore") GameplaySettings = require(ReplicatedStorage.src.Data.GameplaySettings)
+                local StreetHub, GameplaySettings = nil, nil pcall(function ()
+                  local getLoader = tbl32 and tbl32.GetLoader and tbl32.GetLoader() Street Hub = getLoader and getLoader.load_core_service("Street Hub", "VillageServiceCore") GameplaySettings = require(ReplicatedStorage.src.Data.GameplaySettings)
                 end)
-                local n5 = SnowHub and SnowHub.average_sword_value and tonumber(SnowHub.average_sword_value(n3)) or 0
-                local n6 = SnowHub and SnowHub.ore_in_forge and tonumber(SnowHub.ore_in_forge(result)) or (tonumber(result.fuel) or 0)
+                local n5 = StreetHub and StreetHub.average_sword_value and tonumber(StreetHub.average_sword_value(n3)) or 0
+                local n6 = StreetHub and StreetHub.ore_in_forge and tonumber(StreetHub.ore_in_forge(result)) or (tonumber(result.fuel) or 0)
                 local swordsmithVillage = type(GameplaySettings) == "table" and GameplaySettings.SWORDSMITH_VILLAGE
                 local cost = type(swordsmithVillage) == "table" and swordsmithVillage.swordsmith and swordsmithVillage.swordsmith[n3 + 1] and swordsmithVillage.swordsmith[n3 + 1].cost
                 local cost2 = type(swordsmithVillage) == "table" and swordsmithVillage.forge and swordsmithVillage.forge[n4 + 1] and swordsmithVillage.forge[n4 + 1].cost
@@ -15377,7 +15377,7 @@ end
       local v20 = fn36(v18, "Share Config (Import / Export)", 2, tbl.Frost)
       local str3 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
       local function fn56(arg)
-        local str4 = "SnowHubCryo_v23!"
+        local str4 = "StreetHubCryo_v23!"
         local v21 = table.create(#arg)
         for i = 1, #arg do
           local v22 = string.byte(str4, ((i - 1) % #str4) + 1) v21[i] = string.char(bit32.bxor(string.byte(arg, i), v22))
@@ -15501,7 +15501,7 @@ end
       end
       local function fn63(arg)
         local str4 = tostring(arg or ""):gsub("%s+", "")
-        local match, v21 = str4:match("^SnowHub_[%w_]+:([0-9A-Fa-f]+):(.+)$")
+        local match, v21 = str4:match("^StreetHub_[%w_]+:([0-9A-Fa-f]+):(.+)$")
         if not match then
           match, v21 = str4:match("^SHCF1:([0-9A-Fa-f]+):(.+)$")
         end
@@ -15522,7 +15522,7 @@ end
         end
         return result2
       end
-      local str4 = "" tbl25.addTextInput(v20, "เธงเธฒเธเธฃเธซเธฑเธช Config (SnowHub_Config:...)", "SnowHub_Config:...", function ()
+      local str4 = "" tbl25.addTextInput(v20, "เธงเธฒเธเธฃเธซเธฑเธช Config (StreetHub_Config:...)", "StreetHub_Config:...", function ()
         return str4
       end, function (arg)
         str4 = arg
@@ -15533,16 +15533,16 @@ end
             tbl44[k] = fn60(v21)
           end
         end
-        local SnowHub_Config = fn62("SnowHub_Config", {k = "all", s = fn60(fn7()), p = tbl44 })
+        local StreetHub_Config = fn62("StreetHub_Config", {k = "all", s = fn60(fn7()), p = tbl44 })
         if type(setclipboard) == "function" then
-          pcall(setclipboard, SnowHub_Config)
-        end fn21("Export SnowHub Config", string.format("เธเธฑเธ”เธฅเธญเธเธฃเธซเธฑเธช Config เน€เธฃเธตเธขเธเธฃเนเธญเธขเนเธฅเนเธง", #SnowHub_Config), tbl.Emerald)
+          pcall(setclipboard, StreetHub_Config)
+        end fn21("Export Street Hub Config", string.format("เธเธฑเธ”เธฅเธญเธเธฃเธซเธฑเธช Config เน€เธฃเธตเธขเธเธฃเนเธญเธขเนเธฅเนเธง", #StreetHub_Config), tbl.Emerald)
       end) fn43(v20, "Export เน€เธเธเธฒเธฐ Quick Profile เธเธตเน", false, function ()
         local exportProfile = fn54()
-        local SnowHub_Profile = fn62("SnowHub_Profile", {k = "prof", n = exportProfile, s = fn60(fn7()) })
+        local StreetHub_Profile = fn62("StreetHub_Profile", {k = "prof", n = exportProfile, s = fn60(fn7()) })
         if type(setclipboard) == "function" then
-          pcall(setclipboard, SnowHub_Profile)
-        end fn21("Export Profile: " .. exportProfile, string.format("เธเธฑเธ”เธฅเธญเธเธฃเธซเธฑเธช Config เน€เธฃเธตเธขเธเธฃเนเธญเธขเนเธฅเนเธง", #SnowHub_Profile), tbl.AccentBright)
+          pcall(setclipboard, StreetHub_Profile)
+        end fn21("Export Profile: " .. exportProfile, string.format("เธเธฑเธ”เธฅเธญเธเธฃเธซเธฑเธช Config เน€เธฃเธตเธขเธเธฃเนเธญเธขเนเธฅเนเธง", #StreetHub_Profile), tbl.AccentBright)
       end) fn43(v20, "Import Config เธเธฒเธเธฃเธซเธฑเธช", false, function ()
         local v21, v22 = fn63(str4)
         if not v21 then
@@ -15564,12 +15564,12 @@ end
                 tbl12[k2] = fn61(v23)
               end
             end
-          end fn8(flag, true) fn21("Import SnowHub Config เธชเธณเน€เธฃเนเธ", "เนเธซเธฅเธ”เธเธฒเธฃเธ•เธฑเนเธเธเนเธฒ Config เธชเธณเน€เธฃเนเธ", tbl.Emerald)
+          end fn8(flag, true) fn21("Import Street Hub Config เธชเธณเน€เธฃเนเธ", "เนเธซเธฅเธ”เธเธฒเธฃเธ•เธฑเนเธเธเนเธฒ Config เธชเธณเน€เธฃเนเธ", tbl.Emerald)
         end fn9() _G.__SH_RT.suppressDirty = false fn53() refreshAllControls()
         for i = 1, 6 do
           fn46(i)
         end fn55()
-      end) fn43(v20, "เธเธฑเธ”เธฅเธญเธ Loader Config (_G.SnowHubConfig)", false, function ()
+      end) fn43(v20, "เธเธฑเธ”เธฅเธญเธ Loader Config (_G.StreetHubConfig)", false, function ()
         local str5 = table.concat({"_G.StreetHubConfig = {", "    Profile = \"" .. tostring(fn54()) .. "\",", "    AutoStart = true,", "    AutoQuickPriority = false,", "    FastMode = " .. tostring(tbl2.FastMode == true) .. ",", "    BlackScreen = " .. tostring(tbl2.BlackScreen == true) .. ",", "    ClearMap = " .. tostring(tbl2.ClearMap == true) .. ",", "    HideUI = false,", "    FpsCap = " .. tostring(tbl2.CustomFps and (tbl2.FpsLimit or 60) or 0) .. ",", "    LobbyDelay = " .. tostring(tbl2.LobbyEntryDelay or 4) .. ",", "    LeaveDelay = " .. tostring(tbl2.LeaveMatchDelay or 3) .. ",", "    ForceOverride = false,", "}", "--  Street Hub Config" }, "\010")
         if type(setclipboard) == "function" then
           pcall(setclipboard, str5)
@@ -15610,16 +15610,16 @@ end
               if not tbl2.ShowUnitTelemetry then
                 for i = 1, 6 do
                   local v22 = units:FindFirstChild(tostring(i))
-                  local snowHubUnitTelemetry = v22 and v22:FindFirstChild("SnowHubUnitTelemetry")
-                  if snowHubUnitTelemetry then
-                    snowHubUnitTelemetry.Visible = false
+                  local streetHubUnitTelemetry = v22 and v22:FindFirstChild("StreetHubUnitTelemetry")
+                  if streetHubUnitTelemetry then
+                    streetHubUnitTelemetry.Visible = false
                   end
                 end
                 return
               end
               local getLoader = tbl32 and tbl32.GetLoader and tbl32.GetLoader()
               if not v21 and type(getLoader) == "table" and type(getLoader.load_client_service) == "function" then
-                local ok, result = pcall(getLoader.load_client_service, "SnowHub", "EndpointsClient")
+                local ok, result = pcall(getLoader.load_client_service, "Street Hub", "EndpointsClient")
                 if ok and type(result) == "table" then
                   v21 = result
                 end
@@ -15634,25 +15634,25 @@ end
               for i = 1, 6 do
                 local v22 = units:FindFirstChild(tostring(i))
                 if v22 then
-                  local snowHubUnitTelemetry = v22:FindFirstChild("SnowHubUnitTelemetry")
+                  local streetHubUnitTelemetry = v22:FindFirstChild("StreetHubUnitTelemetry")
                   local v23 = equippedUnits[tostring(i)] or equippedUnits[i]
                   local v24 = v23 and (ownedUnits[v23] or ownedUnits[tostring(v23)])
                   local num = type(v24) == "table" and tonumber(v24.total_takedowns) or nil
                   local num2 = type(v24) == "table" and tonumber(v24.stat_luck) or nil
                   if num ~= nil or num2 ~= nil then
-                    if not snowHubUnitTelemetry or not snowHubUnitTelemetry:FindFirstChild("CompactTop") then
-                      if snowHubUnitTelemetry then
-                        snowHubUnitTelemetry:Destroy()
-                      end snowHubUnitTelemetry = fn12("Frame", {Name = "SnowHubUnitTelemetry", Position = UDim2.new(0, 3, 0, - 22), Size = UDim2.new(1, - 6, 0, 20), BackgroundColor3 = Color3.fromRGB(8, 13, 24), BackgroundTransparency = 0.26, ClipsDescendants = true, ZIndex = 20 }, v22) fn13(snowHubUnitTelemetry, 5)
-                      local v25 = fn14(snowHubUnitTelemetry, tbl.AccentBright, 0.35, 1) v25.Name = "PStroke" fn15(snowHubUnitTelemetry, 4, 0, 4, 0)
-                      local folder = Instance.new("Folder") folder.Name = "CompactTop" folder.Parent = snowHubUnitTelemetry fn12("TextLabel", {Name = "TdVal", Position = UDim2.fromOffset(0, 1), Size = UDim2.new(0.56, 0, 0, 15), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 10.5, TextColor3 = Color3.new(1, 1, 1), TextStrokeColor3 = Color3.new(0, 0, 0), TextStrokeTransparency = 0.5, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 21 }, snowHubUnitTelemetry) fn12("TextLabel", {Name = "WVal", Position = UDim2.new(0.54, 0, 0, 1), Size = UDim2.new(0.46, 0, 0, 15), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 10.5, TextColor3 = tbl.AccentBright, TextStrokeColor3 = Color3.new(0, 0, 0), TextStrokeTransparency = 0.5, TextXAlignment = Enum.TextXAlignment.Right, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 21 }, snowHubUnitTelemetry)
-                      local Frame16 = fn12("Frame", {Name = "BarBg", Position = UDim2.new(0, - 4, 1, - 2), Size = UDim2.new(1, 8, 0, 2), BackgroundColor3 = Color3.fromRGB(20, 30, 48), BorderSizePixel = 0, ZIndex = 21 }, snowHubUnitTelemetry) fn12("Frame", {Name = "Fill", Size = UDim2.fromScale(0, 1), BackgroundColor3 = tbl.AccentBright, BorderSizePixel = 0, ZIndex = 22 }, Frame16)
+                    if not streetHubUnitTelemetry or not streetHubUnitTelemetry:FindFirstChild("CompactTop") then
+                      if streetHubUnitTelemetry then
+                        streetHubUnitTelemetry:Destroy()
+                      end streetHubUnitTelemetry = fn12("Frame", {Name = "StreetHubUnitTelemetry", Position = UDim2.new(0, 3, 0, - 22), Size = UDim2.new(1, - 6, 0, 20), BackgroundColor3 = Color3.fromRGB(8, 13, 24), BackgroundTransparency = 0.26, ClipsDescendants = true, ZIndex = 20 }, v22) fn13(streetHubUnitTelemetry, 5)
+                      local v25 = fn14(streetHubUnitTelemetry, tbl.AccentBright, 0.35, 1) v25.Name = "PStroke" fn15(streetHubUnitTelemetry, 4, 0, 4, 0)
+                      local folder = Instance.new("Folder") folder.Name = "CompactTop" folder.Parent = streetHubUnitTelemetry fn12("TextLabel", {Name = "TdVal", Position = UDim2.fromOffset(0, 1), Size = UDim2.new(0.56, 0, 0, 15), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 10.5, TextColor3 = Color3.new(1, 1, 1), TextStrokeColor3 = Color3.new(0, 0, 0), TextStrokeTransparency = 0.5, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 21 }, streetHubUnitTelemetry) fn12("TextLabel", {Name = "WVal", Position = UDim2.new(0.54, 0, 0, 1), Size = UDim2.new(0.46, 0, 0, 15), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 10.5, TextColor3 = tbl.AccentBright, TextStrokeColor3 = Color3.new(0, 0, 0), TextStrokeTransparency = 0.5, TextXAlignment = Enum.TextXAlignment.Right, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 21 }, streetHubUnitTelemetry)
+                      local Frame16 = fn12("Frame", {Name = "BarBg", Position = UDim2.new(0, - 4, 1, - 2), Size = UDim2.new(1, 8, 0, 2), BackgroundColor3 = Color3.fromRGB(20, 30, 48), BorderSizePixel = 0, ZIndex = 21 }, streetHubUnitTelemetry) fn12("Frame", {Name = "Fill", Size = UDim2.fromScale(0, 1), BackgroundColor3 = tbl.AccentBright, BorderSizePixel = 0, ZIndex = 22 }, Frame16)
                     end
                     local flag = (num2 ~= nil and num2 >= 400)
-                    local tdVal = snowHubUnitTelemetry:FindFirstChild("TdVal")
-                    local wVal = snowHubUnitTelemetry:FindFirstChild("WVal")
-                    local pStroke = snowHubUnitTelemetry:FindFirstChild("PStroke")
-                    local barBg = snowHubUnitTelemetry:FindFirstChild("BarBg")
+                    local tdVal = streetHubUnitTelemetry:FindFirstChild("TdVal")
+                    local wVal = streetHubUnitTelemetry:FindFirstChild("WVal")
+                    local pStroke = streetHubUnitTelemetry:FindFirstChild("PStroke")
+                    local barBg = streetHubUnitTelemetry:FindFirstChild("BarBg")
                     local fill = barBg and barBg:FindFirstChild("Fill")
                     if tdVal then
                       tdVal.Text = num ~= nil and fn56(num) or "-"
@@ -15665,9 +15665,9 @@ end
                     end
                     if fill then
                       local n2 = math.clamp((num2 or 0) / 400, 0, 1) fill.Size = UDim2.fromScale(n2, 1) fill.BackgroundColor3 = flag and tbl.Emerald or tbl.AccentBright
-                    end snowHubUnitTelemetry.Visible = true
-                  elseif snowHubUnitTelemetry then
-                    snowHubUnitTelemetry.Visible = false
+                    end streetHubUnitTelemetry.Visible = true
+                  elseif streetHubUnitTelemetry then
+                    streetHubUnitTelemetry.Visible = false
                   end
                 end
               end
@@ -15680,9 +15680,9 @@ end
               if units then
                 for i = 1, 6 do
                   local v22 = units:FindFirstChild(tostring(i))
-                  local snowHubUnitTelemetry = v22 and v22:FindFirstChild("SnowHubUnitTelemetry")
-                  if snowHubUnitTelemetry then
-                    snowHubUnitTelemetry.Visible = false
+                  local streetHubUnitTelemetry = v22 and v22:FindFirstChild("StreetHubUnitTelemetry")
+                  if streetHubUnitTelemetry then
+                    streetHubUnitTelemetry.Visible = false
                   end
                 end
               end
@@ -15741,7 +15741,7 @@ end
       end
       local raycastParams = RaycastParams.new() raycastParams.FilterType = Enum.RaycastFilterType.Exclude raycastParams.RespectCanCollide = true raycastParams.IgnoreWater = false
       local filterDescendantsInstances, v26, n5 = {}, nil, 0
-      local tbl47 = {"_UNITS", "_DEAD_UNITS", "_PETS", "_ENEMIES", "_EFFECTS", "_FX", "_water_blocks", "SnowHubAreaRings", "ignore" }
+      local tbl47 = {"_UNITS", "_DEAD_UNITS", "_PETS", "_ENEMIES", "_EFFECTS", "_FX", "_water_blocks", "StreetHubAreaRings", "ignore" }
       local function fn60(arg, arg2)
         if arg ~= v26 or (arg2 - n5) >= 2.0 then
           v26 = arg n5 = arg2 table.clear(filterDescendantsInstances)
@@ -15758,7 +15758,7 @@ end
       end
       local function fn61()
         pcall(function ()
-          RunService:UnbindFromRenderStep("SnowHubAutoWalk")
+          RunService:UnbindFromRenderStep("StreetHubAutoWalk")
         end)
       end
       local function fn62()
@@ -15771,7 +15771,7 @@ end
         end
         if tbl2.WalkToUnits then
           pcall(function ()
-            RunService:BindToRenderStep("SnowHubAutoWalk", Enum.RenderPriority.Last.Value + 5, function ()
+            RunService:BindToRenderStep("StreetHubAutoWalk", Enum.RenderPriority.Last.Value + 5, function ()
               if not ScreenGui.Parent or not tbl2.WalkToUnits then
                 fn61()
                 return
@@ -15989,7 +15989,7 @@ end
       local function fn60()
         local flag = (tbl2.HideIdentity == true)
         local flag2 = (tbl2.SpoofMode == "Hide Completely")
-        local str3 = (tostring(tbl2.SpoofName or "") ~= "" and tostring(tbl2.SpoofName)) or "SnowHub"
+        local str3 = (tostring(tbl2.SpoofName or "") ~= "" and tostring(tbl2.SpoofName)) or "Street Hub"
         local str4 = (tostring(tbl2.SpoofLevel or "") ~= "" and tostring(tbl2.SpoofLevel)) or "???"
         local character = localPlayer.Character
         local head = character and character:FindFirstChild("Head")
@@ -18785,7 +18785,7 @@ end
           end
         end)
       end _G.__SH_RT = _G.__SH_RT or {}
-      if type(snowHubConfig) == "table" and snowHubConfig.AutoQuickPriority == true and not _G.__SH_RT.didAutoPrio then
+      if type(streetHubConfig) == "table" and streetHubConfig.AutoQuickPriority == true and not _G.__SH_RT.didAutoPrio then
         _G.__SH_RT.didAutoPrio = true task.spawn(function ()
           for i = 1, 10 do
             if tbl32 and tbl32.QuickPriorityAI and tbl32.QuickPriorityAI() then
