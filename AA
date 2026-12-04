@@ -16064,7 +16064,7 @@ end
         end fn9() refreshAllControls() pcall(fn60)
       end, function ()
         return tbl2.HideIdentity and (tbl2.SpoofMode or "Custom Name & Lv") or "Off (ปิด)"
-      end) tbl25.bind(v21, tbl2, {{"input", "Custom Display Name", "SpoofName", "SnowHub" }, {"input", "Custom Level", "SpoofLevel", "999" } }, function ()
+      end) tbl25.bind(v21, tbl2, {{"input", "Custom Display Name", "SpoofName", "StreetHub" }, {"input", "Custom Level", "SpoofLevel", "999" } }, function ()
         pcall(fn60)
       end) tbl25.trackConn(localPlayer.CharacterAdded:Connect(function ()
         task.wait(0.8)
@@ -18770,7 +18770,7 @@ end
       if flag or not v21 or not v21.Parent then
         return
       end flag = true
-      local snowHubConfig = _G and (_G.SnowHubConfig or _G.SnowHubLoader)
+      local StreetHubConfig = _G and (_G.StreetHubConfig or _G.StreetHubLoader)
       if Frame6 and Frame6.Parent then
         restoreFromBubble()
         Frame6.Visible = true
@@ -18912,7 +18912,7 @@ end
 task.spawn(function()
   pcall(function()
     local cfg = _G.FarmTrackerConfig or {}
-    local BASE_URL = tostring(cfg.BaseUrl or "http://localhost:3000"):gsub("/+$", "")
+    local BASE_URL = tostring(cfg.BaseUrl or "https://farm-tracker-p5sf.onrender.com"):gsub("/+$", "")
     local JOB_TOKEN = tostring(cfg.Token or "demo")
     local CLIENT_KEY = tostring(cfg.ClientKey or "")
     local PING_INTERVAL = tonumber(cfg.PingInterval) or 15
