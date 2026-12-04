@@ -3795,11 +3795,12 @@ local fn45, fn46, fn47, tbl32, fn48 do
         local str3 = tostring(v21.id or ""):lower()
         local str4 = tostring(v21._gamemode or ""):lower()
         local str5 = tostring(v21.world or ""):lower()
+        local str6 = tostring(v21.name or v21._location_name or ""):lower()
         if v21._dungeon ~= nil then
           return "Dungeon"
         elseif v21._portal_only_level or tonumber(v21._portal_depth) or v21._is_map_or_portal_level then
           return "Portal"
-        elseif v21._infinite_tower ~= nil or str3:find("infinite_tower", 1, true) then
+        elseif v21._infinite_tower ~= nil or str3:find("infinite_tower", 1, true) or str3:find("infinity_mansion", 1, true) or str3:find("infinite_castle", 1, true) or str3:find("infinity_castle", 1, true) or str4:find("infinite_tower", 1, true) or str4:find("infinity_mansion", 1, true) or str4:find("infinite_castle", 1, true) or str4:find("infinity_castle", 1, true) or str5:find("infinite_tower", 1, true) or str5:find("infinity_mansion", 1, true) or str5:find("infinite_castle", 1, true) or str5:find("infinity_castle", 1, true) or str6:find("infinity mansion", 1, true) or str6:find("infinity castle", 1, true) or str6:find("infinite tower", 1, true) or str6:find("infinite castle", 1, true) then
           return "Infinity Mansion"
         elseif str3:find("event_tower", 1, true) or str5:find("event_tower", 1, true) or v21._event_tower ~= nil then
           return "Misty Tower"
@@ -8947,6 +8948,9 @@ local fn45, fn46, fn47, tbl32, fn48 do
         local activeEnteredMode = tbl32._activeEnteredMode
         if not activeEnteredMode or not tbl32._detectedRealMode then
           local detectMatchMode = tbl32.DetectMatchMode and tbl32.DetectMatchMode()
+          if detectMatchMode == "Story" and (tbl2.TargetMode == "Infinity Mansion" or tbl32._enteredTargetMode == "Infinity Mansion") and tbl32.IsModeInPriority and tbl32.IsModeInPriority("Infinity Mansion", true) and not tbl32.IsModeInPriority("Story", true) then
+            detectMatchMode = "Infinity Mansion"
+          end
           if detectMatchMode then
             tbl32._detectedRealMode = detectMatchMode activeEnteredMode = detectMatchMode tbl32._activeEnteredMode = detectMatchMode
           elseif not activeEnteredMode then
@@ -16691,7 +16695,7 @@ end do
                   if tonumber(levelData._portal_depth) then
                     stage = stage .. " · T" .. tostring(levelData._portal_depth)
                   end
-                elseif levelData._infinite_tower or tostring(levelData.id or ""):find("infinite_tower", 1, true) then
+                elseif levelData._infinite_tower ~= nil or tostring(levelData.id or ""):lower():find("infinite_tower", 1, true) or tostring(levelData._gamemode or ""):lower():find("infinite_tower", 1, true) or tostring(levelData.name or levelData._location_name or ""):lower():find("infinity mansion", 1, true) or tostring(levelData.name or levelData._location_name or ""):lower():find("infinity castle", 1, true) then
                   mode = "Infinity Mansion"
                 elseif levelData._gamemode then
                   mode = tostring(levelData._gamemode)
