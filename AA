@@ -13352,7 +13352,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
       function tbl32.TriggerRemotePoll() end
     end
   end fn49()
-end do
+end
+ do
   local fn49 = function ()
     local v8 = fn31("Home & 1-Click", 1)
     local v9 = fn31("Farm & Team", 2)
@@ -18903,3 +18904,189 @@ end do
     end)
   end fn49()
 end
+
+-- ============================================================================
+-- Street Hub 24/7 Farm Tracker Integration (Auto Heartbeat + Auto Match Report)
+-- ตั้งค่าได้ผ่าน _G.FarmTrackerConfig ก่อนรันสคริปต์ หรือใช้ค่าเริ่มต้นด้านล่าง
+-- ============================================================================
+task.spawn(function()
+  pcall(function()
+    local cfg = _G.FarmTrackerConfig or {}
+    local BASE_URL = tostring(cfg.BaseUrl or "http://localhost:3000"):gsub("/+$", "")
+    local JOB_TOKEN = tostring(cfg.Token or "demo")
+    local CLIENT_KEY = tostring(cfg.ClientKey or "")
+    local PING_INTERVAL = tonumber(cfg.PingInterval) or 15
+
+    if cfg.Enabled == false then return end
+
+    local httpReq = (syn and syn.request)
+      or (http and http.request)
+      or http_request
+      or (fluxus and fluxus.request)
+      or request
+    if type(httpReq) ~= "function" then return end
+
+    local PlayersSvc = game:GetService("Players")
+    local HttpSvc = game:GetService("HttpService")
+    local WorkspaceSvc = game:GetService("Workspace")
+    local MarketplaceSvc = game:GetService("MarketplaceService")
+    local lp = PlayersSvc.LocalPlayer
+    if not lp then return end
+
+    local gameTitle = "Anime Adventures"
+    pcall(function()
+      gameTitle = MarketplaceSvc:GetProductInfo(game.PlaceId).Name
+    end)
+
+    local function numVal(inst, fallback)
+      if inst and (inst:IsA("IntValue") or inst:IsA("NumberValue")) then
+        return tonumber(inst.Value) or (fallback or 0)
+      end
+      return fallback or 0
+    end
+
+    local function strVal(inst, fallback)
+      if inst and inst:IsA("StringValue") then
+        return tostring(inst.Value)
+      end
+      return fallback or ""
+    end
+
+    local function readState()
+      local stats = lp:FindFirstChild("_stats")
+      local mapCfg = WorkspaceSvc:FindFirstChild("_MAP_CONFIG")
+      local inMatch = (mapCfg ~= nil) or (WorkspaceSvc:FindFirstChild("_ENEMIES") ~= nil)
+
+      local level = stats and numVal(stats:FindFirstChild("player_level") or stats:FindFirstChild("level"), 0) or 0
+      local xp = stats and numVal(stats:FindFirstChild("player_xp") or stats:FindFirstChild("xp"), 0) or 0
+      local xpMax = stats and numVal(stats:FindFirstChild("player_xp_max") or stats:FindFirstChild("xp_max"), 0) or 0
+
+      local gems = stats and numVal(stats:FindFirstChild("gem_amount") or stats:FindFirstChild("Gems"), 0) or 0
+      local pearls = stats and numVal(stats:FindFirstChild("summer_pearls") or stats:FindFirstChild("SummerPearls"), 0) or 0
+      local gold = stats and numVal(stats:FindFirstChild("gold_amount") or stats:FindFirstChild("Gold"), 0) or 0
+      local tickets = stats and numVal(stats:FindFirstChild("summon_ticket") or stats:FindFirstChild("Tickets"), 0) or 0
+
+      local waveObj = WorkspaceSvc:FindFirstChild("_wave_num") or WorkspaceSvc:FindFirstChild("_WAVE")
+      local wave = waveObj and numVal(waveObj, 0) or 0
+      local maxWave = mapCfg and numVal(mapCfg:FindFirstChild("max_wave") or mapCfg:FindFirstChild("MaxWave"), 0) or 0
+
+      local mapName = inMatch and "In Match" or "Lobby"
+      local mode = inMatch and "Farming" or "Lobby"
+      local difficulty = "Normal"
+      if mapCfg then
+        mapName = strVal(mapCfg:FindFirstChild("map_name") or mapCfg:FindFirstChild("MapName"), mapName)
+        mode = strVal(mapCfg:FindFirstChild("mode") or mapCfg:FindFirstChild("Mode"), mode)
+        difficulty = strVal(mapCfg:FindFirstChild("difficulty") or mapCfg:FindFirstChild("Difficulty"), difficulty)
+      end
+
+      return {
+        token = JOB_TOKEN,
+        clientKey = CLIENT_KEY,
+        player = {
+          userId = tostring(lp.UserId),
+          username = lp.Name,
+          level = level,
+          xp = xp,
+          xpMax = xpMax,
+          executor = (identifyexecutor and identifyexecutor()) or "Unknown",
+          gameName = gameTitle,
+        },
+        status = {
+          state = inMatch and "farming" or "lobby",
+          mapName = mapName,
+          mode = mode,
+          difficulty = difficulty,
+          wave = wave,
+          maxWave = maxWave,
+        },
+        resources = {
+          gems = gems,
+          pearls = pearls,
+          gold = gold,
+          tickets = tickets,
+        },
+      }
+    end
+
+    local function postJson(endpoint, bodyTbl)
+      pcall(function()
+        httpReq({
+          Url = BASE_URL .. endpoint,
+          Method = "POST",
+          Headers = {
+            ["Content-Type"] = "application/json",
+            ["x-client-key"] = CLIENT_KEY,
+          },
+          Body = HttpSvc:JSONEncode(bodyTbl),
+        })
+      end)
+    end
+
+    -- Track baseline resources for match delta calculation
+    local baseSnap = readState()
+    local matchStartTick = os.clock()
+    local lastReportedKey = ""
+
+    local function checkResultsUI()
+      local pg = lp:FindFirstChild("PlayerGui")
+      local resUI = pg and pg:FindFirstChild("ResultsUI")
+      if not resUI then return end
+      local isVisible = false
+      pcall(function()
+        isVisible = resUI.Enabled == true
+        local holder = resUI:FindFirstChild("Holder")
+        if holder and holder:IsA("GuiObject") and not holder.Visible then
+          isVisible = false
+        end
+      end)
+      if not isVisible then
+        lastReportedKey = ""
+        return
+      end
+
+      local snap = readState()
+      local matchKey = tostring(game.JobId) .. ":" .. tostring(snap.status.wave)
+      if lastReportedKey == matchKey then return end
+      lastReportedKey = matchKey
+
+      local titleText = "VICTORY"
+      pcall(function()
+        local holder = resUI:FindFirstChild("Holder")
+        local titleLbl = holder and holder:FindFirstChild("Title")
+        if titleLbl and titleLbl:IsA("TextLabel") then
+          titleText = tostring(titleLbl.Text)
+        end
+      end)
+
+      local won = string.upper(titleText):find("DEFEAT", 1, true) == nil
+      local durationSec = math.max(0, math.floor(os.clock() - matchStartTick))
+
+      postJson("/api/match", {
+        token = JOB_TOKEN,
+        clientKey = CLIENT_KEY,
+        matchId = HttpSvc:GenerateGUID(false),
+        won = won,
+        mapName = snap.status.mapName,
+        mode = snap.status.mode,
+        difficulty = snap.status.difficulty,
+        waveReached = snap.status.wave,
+        durationSec = durationSec,
+        pearlsGained = math.max(0, snap.resources.pearls - baseSnap.resources.pearls),
+        gemsGained = math.max(0, snap.resources.gems - baseSnap.resources.gems),
+        goldGained = math.max(0, snap.resources.gold - baseSnap.resources.gold),
+        xpGained = math.max(0, snap.player.xp - baseSnap.player.xp),
+      })
+
+      baseSnap = snap
+      matchStartTick = os.clock()
+    end
+
+    postJson("/api/heartbeat", readState())
+    task.spawn(function()
+      while task.wait(PING_INTERVAL) do
+        postJson("/api/heartbeat", readState())
+        checkResultsUI()
+      end
+    end)
+  end)
+end)
