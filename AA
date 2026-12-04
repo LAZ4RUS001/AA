@@ -11299,6 +11299,16 @@ local fn45, fn46, fn47, tbl32, fn48 do
             local num2 = type(levelData._dungeon) == "table" and tonumber(levelData._dungeon.depth) or nil str5 = str5 .. (num2 and (" ยท Dungeon Room (Depth " .. tostring(num2) .. ")") or " ยท Dungeon Room")
           elseif tonumber(levelData._portal_depth) then
             str5 = str5 .. " (Tier " .. tostring(levelData._portal_depth) .. ")"
+          elseif targetMode == "Infinity Castle" or levelData._infinite_tower ~= nil or str4 == "infinite_tower" then
+            local profIc = fn60()
+            local itData = type(profIc) == "table" and type(profIc.level_data) == "table" and profIc.level_data.infinite_tower or nil
+            local icFloor = tonumber(levelData._infinite_tower)
+              or (type(levelData._infinite_tower) == "table" and tonumber(levelData._infinite_tower.floor or levelData._infinite_tower.room or levelData._infinite_tower.floor_reached))
+              or tonumber(levelData._floor or levelData.floor or levelData.room)
+              or (type(itData) == "table" and tonumber(itData.floor_reached))
+            if icFloor then
+              str5 = str5 .. " (Floor " .. tostring(icFloor) .. ")"
+            end
           end
           local str6 = tostring(levelData._difficulty or tbl2.Difficulty or "Normal")
           local str7 = flag4 and "๐ Victory" or (sessionCountedAsDefeat and "๐’€ Defeat" or ("๐“ " .. tostring(text2)))
