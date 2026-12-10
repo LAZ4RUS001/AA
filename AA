@@ -165,7 +165,7 @@ end
 local str = ""
 local str2 = "streethub_aa_config_" .. tostring(localPlayer.UserId) .. ".json"
 local tbl = {Bg = Color3.fromRGB(13, 14, 18), Topbar = Color3.fromRGB(18, 19, 24), TabBar = Color3.fromRGB(15, 16, 21), Card = Color3.fromRGB(20, 19, 25), CardHeader = Color3.fromRGB(30, 24, 30), Control = Color3.fromRGB(18, 17, 23), ControlActive = Color3.fromRGB(60, 20, 28), ControlHover = Color3.fromRGB(42, 22, 30), Accent = Color3.fromRGB(235, 38, 52), AccentBright = Color3.fromRGB(255, 75, 90), Aurora = Color3.fromRGB(245, 105, 45), Frost = Color3.fromRGB(255, 240, 242), Emerald = Color3.fromRGB(16, 185, 129), Amber = Color3.fromRGB(245, 158, 11), Danger = Color3.fromRGB(244, 63, 94), Text = Color3.fromRGB(250, 250, 252), Muted = Color3.fromRGB(175, 170, 180), Subtle = Color3.fromRGB(125, 115, 125), Border = Color3.fromRGB(75, 32, 42) }
-local tbl2 = {Language = "TH", UiScale = 100, ActiveProfile = 0, DailyClearedUtc = "", _loaderSig = "", Enabled = false, AutoHideMenu = false, SeparateModeUnitSets = true, ActiveSetMode = "", TargetMode = "Story", Priority2 = "Daily Challenge", Priority3 = "Infinite", Priority4 = "None", Priority5 = "None", Priority6 = "None", Priority7 = "None", Priority8 = "None", StopDungeonLastLife = true, MaxLossesFallback = 3, Difficulty = "Normal", PlayPartyMode = "Solo", TargetLevel = "namek_infinite", RaidLevel = "None", AutoNextStory = false, ChallengeRewardFilter = "Any", AutoChallenge30m = false, AutoChallengeTiming = "Wait Match End", AutoNextPortal = false, PortalName = "Any", PortalTierOrder = "Highest first", PortalMinTier = 0, PortalMaxTier = 0, PortalSkipTier = 0, PortalExcludeModifiers = {}, PortalExcludeLanes = {}, PortalExcludeTiers = {}, InfinityMansionDifficulty = "Normal", InfinityMansionMaxRoom = 0, SwordsmithTimeFilter = "Auto", SwordsmithAutoSwitch = true, SwordsmithUseBuffDefenses = true, SwordsmithInterruptNight = false, SwordsmithNightTarget = "Night + Blood Moon", SwordsmithInterruptTiming = "Wait Match End", SwordsmithIgnoreNightModifiers = false, SwordsmithExcludeModifiers = {}, SwordsmithAutoPlaceDefenses = true, SwordsmithDefenseTimeFilter = {}, SwordsmithAutoRepairDefenses = true, SwordsmithAutoDiscardBelow = "Off (ปิด)", SwordsmithDefenseStartWave = 1, SwordsmithDefenseRelocateWave = 0, AutoNextFloor = true, EventTowerMaxFloor = 0, AutoVillageEnabled = false, AutoVillageSellSwords = true, AutoVillageUpgrade = true, AutoVillageFeedForge = true, AutoVillageProfitOnly = true, AutoVillageUpgradeOrder = "Cheapest First", AutoVillageTakeBack = true, AutoVillageMaxForgeOre = 10, AutoVillageBuyShop = false, AutoVillageShopItems = {}, AutoVillageShopMaxPrice = 0, KeepScarletOre = 0, AutoSummonEnabled = false, _InterruptCooldowns = {}, SummonSpeed = "x2", SummonActiveBanner = "Summer2026", AutoSummerShopItems = {}, AutoSummerShopKeepPearls = 0, DungeonMinKeys = 0, DungeonWaitX2Event = false, DisplayCurrencies = {SummerPearls = true, Gems = true, Gold = true, Tickets = true, GemsLegacy = true, DawnCoins = true, ScarletOre = true }, SummonBanners = {Summer2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, EventClover = {Enabled = false, Mode = "x10", UseTickets = true, KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Legacy = {Enabled = false, Mode = "x10", KeepCurrency = 0, AutoExchange = false, KeepGems = 500, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, MistyVillage = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} } }, AutoVoteStart = true, AutoSkipWave = true, AutoReplay = true, AutoLeaveDefeat = false, RestartDelay = 2, LobbyEntryDelay = 4, LeaveMatchDelay = 3, AutoPlace = true, AutoUpgrade = true, LateSpareUpgrade = true, SequentialUpgrade = false, FocusFarm = true, UpgradeMode = "Spend All", NormalZone = "Inner Ring", FarmZone = "Outer Ring", UnitEdgeMode = "Near Path Edge", FarmEdgeMode = "Far from Path", UpgradePriority = "Farm First", AutoAbilities = true, AutoBuffLoop = true, SkillPosMode = "Best Cluster (Most Enemies)", MaxWaveStop = 0, AutoSellFarm = false, SellFarmWave = 0, GemGoal = 0, AutoClaimQuests = true, AutoQuestTabs = {["Daily"] = true, ["Infinite"] = true, ["Story"] = true }, AutoQuestSkipInf = {}, AutoQuestInfRewards = {}, AutoQuestSummonBanner = "EventClover (Ticket > Gems)", AutoQuestMinGems = 0, _ActiveQuestRun = {}, _QuestFailCounts = {}, _DungeonAdapt = {}, _DungeonOrigTeam = {}, PartyEnabled = false, PartyRole = "Auto (อัตโนมัติ)", PartyAutoAccept = true, PartyAutoInviteRoom = true, PartyWaitFullParty = true, PartyReturnMissingMembers = true, PartyDebugLog = false, PartyTargetPlayers = "", PartyMinSize = 2, PartyHubId = "", PartyAutoHub = true, PartyMemberFollowHost = true, AutoRelicCraft = false, TargetRelicId = "", RelicTargetOwned = 1, RelicCraftGoal = 1, UsePathPercent = true, PathPercent = 50, FarmPathPercent = 65, MultiPathMode = "Cover All Paths", MultiPathGroundPct = 50, MultiPathHillPct = 50, MultiPathBuffPct = 50, MultiPathFarmPct = 10, MultiPathRadius = 18, ShowArea = false, UnitRingSize = 14, FarmRing = true, FarmRingSize = 26, HasCustomArea = false, CustomX = 0, CustomY = 0, CustomZ = 0, FollowAllies = false, FollowMode = "Main Carry (Auto)", FollowZone = "Front of Allies", FollowPlayerName = "", FollowRoleFilter = "DPS Only", FollowFallback = "Use Own Path %", FollowIgnoreOffPath = true, WalkToUnits = false, WalkTarget = "Top Damage", WalkTargetSlot = 1, WalkNoclip = true, WalkAutoJump = true, AutoPickCards = true, CardStrategy = "Reward Boost", CardFallback = "Bad first (more pearls)", AntiAfk = true, BlackScreen = false, BlackScreenStartEpoch = 0, FastMode = false, CustomFps = false, FpsLimit = 10, ClearMap = false, HideEntities = {}, IsCustomConfig = false, ShowUnitTelemetry = true, ShowDungeonHud = true, HideIdentity = false, SpoofMode = "Custom Name & Lv", SpoofName = "StreetHub", SpoofLevel = "999", QuickPin1 = "", QuickPin2 = "", QuickPin3 = "", QuickPin4 = "", WebhookEnabled = false, WebhookCompact = true, WebhookUrl = "", WebhookUserId = "", WebhookSecretPing = false, RemoteEnabled = false, RemoteSiteToken = "", SessionStartUnix = 0, SessionElapsed = 0, SessionRuns = 0, SessionWins = 0, SessionLosses = 0, SessionWaves = 0, LastCountedMatchKey = "", FarmPlacementMode = "AI", MacroAutoPlay = false, MacroAutoEquip = false, MacroAutoSelected = "", UpgradeAfterMacro = false }
+local tbl2 = {Language = "TH", UiScale = 100, ActiveProfile = 0, DailyClearedUtc = "", _loaderSig = "", Enabled = false, AutoHideMenu = false, SeparateModeUnitSets = true, ActiveSetMode = "", TargetMode = "Story", Priority2 = "Daily Challenge", Priority3 = "Infinite", Priority4 = "None", Priority5 = "None", Priority6 = "None", Priority7 = "None", Priority8 = "None", StopDungeonLastLife = true, MaxLossesFallback = 3, Difficulty = "Normal", PlayPartyMode = "Solo", TargetLevel = "namek_infinite", RaidLevel = "None", AutoNextStory = false, ChallengeRewardFilter = "Any", AutoChallenge30m = false, AutoChallengeTiming = "Wait Match End", AutoNextPortal = false, PortalName = "Any", PortalTierOrder = "Highest first", PortalMinTier = 0, PortalMaxTier = 0, PortalSkipTier = 0, PortalExcludeModifiers = {}, PortalExcludeLanes = {}, PortalExcludeTiers = {}, InfinityMansionDifficulty = "Normal", InfinityMansionMaxRoom = 0, SwordsmithTimeFilter = "Auto", SwordsmithAutoSwitch = true, SwordsmithUseBuffDefenses = true, SwordsmithInterruptNight = false, SwordsmithNightTarget = "Night + Blood Moon", SwordsmithInterruptTiming = "Wait Match End", SwordsmithIgnoreNightModifiers = false, SwordsmithExcludeModifiers = {}, SwordsmithAutoPlaceDefenses = true, SwordsmithDefenseTimeFilter = {}, SwordsmithAutoRepairDefenses = true, SwordsmithAutoDiscardBelow = "Off (ปิด)", SwordsmithDefenseStartWave = 1, SwordsmithDefenseRelocateWave = 0, AutoNextFloor = true, EventTowerMaxFloor = 0, ArtifactsStage = "Auto (Active Bonus)", AutoVillageEnabled = false, AutoVillageSellSwords = true, AutoVillageUpgrade = true, AutoVillageFeedForge = true, AutoVillageProfitOnly = true, AutoVillageUpgradeOrder = "Cheapest First", AutoVillageTakeBack = true, AutoVillageMaxForgeOre = 10, AutoVillageBuyShop = false, AutoVillageShopItems = {}, AutoVillageShopMaxPrice = 0, KeepScarletOre = 0, AutoSummonEnabled = false, _InterruptCooldowns = {}, SummonSpeed = "x2", SummonActiveBanner = "Summer2026", AutoSummerShopItems = {}, AutoSummerShopKeepPearls = 0, DungeonMinKeys = 0, DungeonWaitX2Event = false, DisplayCurrencies = {SummerPearls = true, Gems = true, Gold = true, Tickets = true, GemsLegacy = true, DawnCoins = true, ScarletOre = true }, SummonBanners = {Summer2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, EventClover = {Enabled = false, Mode = "x10", UseTickets = true, KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Legacy = {Enabled = false, Mode = "x10", KeepCurrency = 0, AutoExchange = false, KeepGems = 500, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, MistyVillage = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} } }, AutoVoteStart = true, AutoSkipWave = true, AutoReplay = true, AutoLeaveDefeat = false, RestartDelay = 2, LobbyEntryDelay = 4, LeaveMatchDelay = 3, AutoPlace = true, AutoUpgrade = true, LateSpareUpgrade = true, SequentialUpgrade = false, FocusFarm = true, UpgradeMode = "Spend All", NormalZone = "Inner Ring", FarmZone = "Outer Ring", UnitEdgeMode = "Near Path Edge", FarmEdgeMode = "Far from Path", UpgradePriority = "Farm First", AutoAbilities = true, AutoBuffLoop = true, SkillPosMode = "Best Cluster (Most Enemies)", MaxWaveStop = 0, AutoSellFarm = false, SellFarmWave = 0, GemGoal = 0, AutoClaimQuests = true, AutoQuestTabs = {["Daily"] = true, ["Infinite"] = true, ["Story"] = true }, AutoQuestSkipInf = {}, AutoQuestInfRewards = {}, AutoQuestSummonBanner = "EventClover (Ticket > Gems)", AutoQuestMinGems = 0, _ActiveQuestRun = {}, _QuestFailCounts = {}, _DungeonAdapt = {}, _DungeonOrigTeam = {}, PartyEnabled = false, PartyRole = "Auto (อัตโนมัติ)", PartyAutoAccept = true, PartyAutoInviteRoom = true, PartyWaitFullParty = true, PartyReturnMissingMembers = true, PartyDebugLog = false, PartyTargetPlayers = "", PartyMinSize = 2, PartyHubId = "", PartyAutoHub = true, PartyMemberFollowHost = true, AutoRelicCraft = false, TargetRelicId = "", RelicTargetOwned = 1, RelicCraftGoal = 1, UsePathPercent = true, PathPercent = 50, FarmPathPercent = 65, MultiPathMode = "Cover All Paths", MultiPathGroundPct = 50, MultiPathHillPct = 50, MultiPathBuffPct = 50, MultiPathFarmPct = 10, MultiPathRadius = 18, ShowArea = false, UnitRingSize = 14, FarmRing = true, FarmRingSize = 26, HasCustomArea = false, CustomX = 0, CustomY = 0, CustomZ = 0, FollowAllies = false, FollowMode = "Main Carry (Auto)", FollowZone = "Front of Allies", FollowPlayerName = "", FollowRoleFilter = "DPS Only", FollowFallback = "Use Own Path %", FollowIgnoreOffPath = true, WalkToUnits = false, WalkTarget = "Top Damage", WalkTargetSlot = 1, WalkNoclip = true, WalkAutoJump = true, AutoPickCards = true, CardStrategy = "Reward Boost", CardFallback = "Bad first (more pearls)", AntiAfk = true, BlackScreen = false, BlackScreenStartEpoch = 0, FastMode = false, CustomFps = false, FpsLimit = 10, ClearMap = false, HideEntities = {}, IsCustomConfig = false, ShowUnitTelemetry = true, ShowDungeonHud = true, HideIdentity = false, SpoofMode = "Custom Name & Lv", SpoofName = "StreetHub", SpoofLevel = "999", QuickPin1 = "", QuickPin2 = "", QuickPin3 = "", QuickPin4 = "", WebhookEnabled = false, WebhookCompact = true, WebhookUrl = "", WebhookUserId = "", WebhookSecretPing = false, RemoteEnabled = false, RemoteSiteToken = "", SessionStartUnix = 0, SessionElapsed = 0, SessionRuns = 0, SessionWins = 0, SessionLosses = 0, SessionWaves = 0, LastCountedMatchKey = "", FarmPlacementMode = "AI", MacroAutoPlay = false, MacroAutoEquip = false, MacroAutoSelected = "", UpgradeAfterMacro = false }
 local tbl3 = {{Id = "range", Name = "Range", Desc = "+15/25/35% Range (I/II/III)", Keywords = {"range" }, Unit = "%", Step = 15, MaxCap = 200, Tiers = 3, Prio = 2, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "attack", Name = "Attack", Desc = "+12/25/40% Damage (I/II/III)", Keywords = {"attack", "damage", "atk" }, Unit = "%", Step = 15, MaxCap = 300, Tiers = 3, Prio = 4, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "cooldown", Name = "Cooldown", Desc = "-5/10/15% Attack Cooldown (I/II/III)", Keywords = {"cooldown", "spa" }, Unit = "%", Step = 5, MaxCap = 50, Tiers = 3, Prio = 5, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "boss_dmg", Name = "Boss Damage", Desc = "+35/50% Boss Damage (I/II)", Keywords = {"boss damage", "boss dmg" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "yen", Name = "Yen", Desc = "+3000/6000/12000 Yen (I/II/III)", Keywords = {"yen", "cash", "money" }, Unit = "", Step = 3000, MaxCap = 30000, Tiers = 3, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "blessings", Name = "Random Blessings", Desc = "2 Random T1/2 Blessings (I/II)", Keywords = {"blessing" }, Unit = "", Step = 1, MaxCap = 10, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "double_atk", Name = "Double Attack", Desc = "Doubles Damage", Keywords = {"double attack", "doubles damage" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 6, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "base_hp", Name = "Base Shield / HP", Desc = "+25/50% Base Health or Shield", Keywords = {"base health", "base hp", "base shield" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "enemy_hp", Name = "Enemy Health", Desc = "+50/100/200% Enemy HP, +30/70/150% Pearls", Keywords = {"enemy health", "enemy hp" }, Unit = "%", Step = 50, MaxCap = 600, Tiers = 3, Prio = 1, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "enemy_regen", Name = "Enemy Regen", Desc = "+0.5/2.0/5.0% Enemy Regen, +30/70/150% Pearls", Keywords = {"enemy regen", "regen" }, Unit = "%", Step = 0.5, MaxCap = 15, Tiers = 3, Prio = 3, MaxBuff = 2, Never = false, Kind = "Debuff" }, {Id = "enemy_spd", Name = "Enemy Speed", Desc = "+25/50/100% Enemy Speed, +30/70/150% Pearls", Keywords = {"enemy speed" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 3, Prio = 7, MaxBuff = 75, Never = false, Kind = "Debuff" }, {Id = "enemy_shd", Name = "Enemy Shield", Desc = "+3/6/10 Enemy Shield, +30/70/150% Pearls", Keywords = {"enemy shield", "sand armor" }, Unit = "", Step = 3, MaxCap = 30, Tiers = 3, Prio = 8, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "explosive", Name = "Explosive Deaths", Desc = "+6/12/24 Explosion Range, +30/70/150% Pearls", Keywords = {"explosive", "explode" }, Unit = "", Step = 6, MaxCap = 48, Tiers = 3, Prio = 9, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "resistant", Name = "Resistant Enemies", Desc = "+50/100/200 Enemy Resist, +30/70/150% Pearls", Keywords = {"resistant", "enemy resist" }, Unit = "", Step = 50, MaxCap = 400, Tiers = 3, Prio = 10, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "spellproof", Name = "Spellproof Enemies", Desc = "+75/150/300 Magic Resist, +30/70/150% Pearls", Keywords = {"spellproof", "magic resist" }, Unit = "", Step = 75, MaxCap = 600, Tiers = 3, Prio = 11, MaxBuff = 225, Never = false, Kind = "Debuff" }, {Id = "plated", Name = "Plated Enemies", Desc = "+75/150/300 Physical Resist, +30/70/150% Pearls", Keywords = {"plated", "physical resist", "arcane storm" }, Unit = "", Step = 75, MaxCap = 600, Tiers = 3, Prio = 12, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "curses", Name = "Random Curses", Desc = "2 Random T1/2 Curses, +Pearls", Keywords = {"random curse", "curses" }, Unit = "", Step = 1, MaxCap = 10, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "swarm", Name = "Enemy Swarm", Desc = "+More Enemies / Fast Spawn, +Pearls", Keywords = {"swarm", "fast spawn", "double" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 3, Prio = 0, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "inferno", Name = "Inferno / Burning", Desc = "Path Burning, +Pearls", Keywords = {"inferno", "burning", "fire" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 0, MaxBuff = 0, Never = true, Kind = "Debuff" }, {Id = "dodge", Name = "Dodge / Immune", Desc = "Enemy Dodge or Immunity, +Pearls", Keywords = {"dodge", "immune", "evade" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 0, MaxBuff = 0, Never = true, Kind = "Debuff" } }
 local tbl4 = {}
 for i, v in ipairs(tbl3) do
@@ -3787,7 +3787,68 @@ local fn45, fn46, fn47, tbl32, fn48 do
           end
         end)
         return v20
-      end tbl32._getLevelDataSafe = getLevelDataSafe tbl32.DetectMatchMode = function ()
+      end tbl32._getLevelDataSafe = getLevelDataSafe
+      function tbl32.GetArtifactDesiredLevel()
+        local cur = nil
+        pcall(function ()
+          local v21 = tbl32.GetLoader()
+          local svc = v21 and v21.load_client_service("Street Hub", "ArtifactsServiceClient")
+          cur = svc and ((type(svc.current) == "table" and svc.current) or (svc.get_current and svc.get_current()))
+        end)
+        local activeWorlds = (type(cur) == "table" and type(cur.world_ids) == "table") and cur.world_ids or nil
+        local bonusWorlds = (type(cur) == "table" and type(cur.bonus_world_ids) == "table") and cur.bonus_world_ids or nil
+        local pick = tostring(tbl2.ArtifactsStage or "Auto (Active Bonus)")
+        if pick == "Auto (Active Bonus)" then
+          if bonusWorlds and type(bonusWorlds[1]) == "string" and bonusWorlds[1] ~= "" then
+            return bonusWorlds[1]
+          end
+          if activeWorlds and type(activeWorlds[1]) == "string" and activeWorlds[1] ~= "" then
+            return activeWorlds[1]
+          end
+          return nil, "no_active"
+        elseif pick == "Auto (Active Rotation)" then
+          if activeWorlds and type(activeWorlds[1]) == "string" and activeWorlds[1] ~= "" then
+            return activeWorlds[1]
+          end
+          return nil, "no_active"
+        else
+          if activeWorlds and #activeWorlds > 0 then
+            local found = false
+            for _, id in ipairs(activeWorlds) do
+              if id == pick then
+                found = true
+                break
+              end
+            end
+            if not found then
+              return nil, "not_in_rotation"
+            end
+          end
+          return pick
+        end
+      end
+      function tbl32.ShouldReturnForArtifactRotation(currentLevelId)
+        local desired = tbl32.GetArtifactDesiredLevel and tbl32.GetArtifactDesiredLevel() or nil
+        local curId = tostring(currentLevelId or ""):lower()
+        local pick = tostring(tbl2.ArtifactsStage or "Auto (Active Bonus)")
+        if (pick == "Auto (Active Bonus)" or pick == "Auto (Active Rotation)") and desired and curId ~= "" and desired:lower() ~= curId then
+          return true, desired
+        end
+        local expired = false
+        pcall(function ()
+          local v21 = tbl32.GetLoader()
+          local svc = v21 and v21.load_client_service("Street Hub", "ArtifactsServiceClient")
+          local cur = svc and ((type(svc.current) == "table" and svc.current) or (svc.get_current and svc.get_current()))
+          if type(cur) == "table" and tonumber(cur.ends_at) and os.time() >= tonumber(cur.ends_at) then
+            expired = true
+          end
+        end)
+        if expired then
+          return true, desired
+        end
+        return false, desired
+      end
+      tbl32.DetectMatchMode = function ()
         local v21 = getLevelDataSafe()
         if type(v21) ~= "table" then
           return nil
@@ -3808,6 +3869,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
           return "Swordsmith Stage"
         elseif str3:find("summer", 1, true) then
           return "Summer Event"
+        elseif v21._artifact_stage ~= nil or str3:find("^artifact_") or str5:find("^artifact_") or str6:find("(artifact)", 1, true) or str6:find("artifact:", 1, true) then
+          return "Artifacts"
         elseif str4:find("raid", 1, true) or str3:find("raid", 1, true) then
           return "Raid"
         elseif str3:find("daily", 1, true) then
@@ -8274,6 +8337,70 @@ local fn45, fn46, fn47, tbl32, fn48 do
                     end
                   end
                 end
+              elseif v27 == "Artifacts" then
+                local artifactLevelId, artReason = tbl32.GetArtifactDesiredLevel()
+                if not artifactLevelId then
+                  local msg = (artReason == "not_in_rotation") and ("Artifacts: " .. tostring(tbl2.ArtifactsStage) .. " not in active rotation -> Skipping") or "Artifacts: No active stage -> Skipping"
+                  fn23(msg, tbl.Amber)
+                else
+                  local artifactsRule = fn("Artifacts")
+                  local partySize = (artifactsRule and artifactsRule.PartySize) or "Solo"
+                  local flag6 = (partySize == "Find Match" or partySize == "Duo (2)" or partySize == "Trio (3)" or partySize == "Squad (4)")
+                  local v29 = fn83("Artifacts:" .. tostring(artifactLevelId), flag6) tbl32._applyModeTeamAndPreset("Artifacts") n8 = os.clock() + 18
+                  local clientToServer = ReplicatedStorage:FindFirstChild("endpoints") and ReplicatedStorage.endpoints:FindFirstChild("client_to_server")
+                  if v29 then
+                    if loadClientService3 and loadClientService3.current_lobby then
+                      pcall(invokeEndpoint, "request_leave_lobby") task.wait(0.25)
+                    end
+                    local tries = (tbl32._mmState and tbl32._mmState.tries) or 1
+                    local n16 = math.floor(os.clock() - ((tbl32._mmState and tbl32._mmState.attemptAt) or os.clock())) fn23(string.format("Lobby: Matchmaking Artifacts (%s) [ครั้งที่ %d/3 · %ds/120s]...", artifactLevelId, tries, n16), tbl.Accent)
+                    local requestMatchmaking = clientToServer and clientToServer:FindFirstChild("request_matchmaking")
+                    local ok, v30 = requestMatchmaking and pcall(function ()
+                      return requestMatchmaking:InvokeServer(artifactLevelId)
+                    end) or false, nil
+                    if ok and v30 ~= false then
+                      return
+                    end
+                  else
+                    local partyHost = tbl2.PartyEnabled and not (tbl32.IsPartyFollower and tbl32.IsPartyFollower())
+                    fn23("Lobby: Entering Artifacts " .. (partyHost and "Party" or "Solo") .. " (" .. artifactLevelId .. ")...", tbl.Accent)
+                    local openPortalLevelNew = clientToServer and clientToServer:FindFirstChild("open_portal_level_new")
+                    local flag7, result = false, nil
+                    if openPortalLevelNew then
+                      flag7, result = pcall(function ()
+                        return openPortalLevelNew:InvokeServer(artifactLevelId, {difficulty = "Hard", friends_only = not partyHost })
+                      end)
+                    end
+                    if flag7 and result ~= false then
+                      local portals = workspace:FindFirstChild("_PORTALS")
+                      local lobbies = (portals and portals:FindFirstChild("Lobbies")) or portals
+                      for i2 = 1, 12 do
+                        task.wait(0.25)
+                        local v30, v31 = fn78(lobbies)
+                        if v30 and v31 then
+                          if tbl32._waitForPartyInPod and not tbl32._waitForPartyInPod(v30, 8, "Artifacts") then
+                            return
+                          end
+                          local requestStartGame = clientToServer and clientToServer:FindFirstChild("request_start_game")
+                          if requestStartGame then
+                            pcall(function ()
+                              return requestStartGame:InvokeServer(v30.Name)
+                            end)
+                          end
+                          break
+                        end
+                      end
+                      return
+                    end
+                    local requestMatchmaking = clientToServer and clientToServer:FindFirstChild("request_matchmaking")
+                    local ok, v30 = requestMatchmaking and pcall(function ()
+                      return requestMatchmaking:InvokeServer(artifactLevelId)
+                    end) or false, nil
+                    if ok and v30 ~= false then
+                      return
+                    end
+                  end
+                end
               elseif v27 == "Dungeon" then
                 local flag6, v28 = true, nil
                 if tbl32._checkDungeonEntryGate then
@@ -8635,7 +8762,12 @@ local fn45, fn46, fn47, tbl32, fn48 do
           local flag15 = not ((flag8 and tbl2.AutoReplay and not tbl2.AutoLeaveDefeat) or (tbl32._activeEnteredMode == "Swordsmith Stage" and not (type(tbl2.SwordsmithExcludeModifiers) == "table" and next(tbl2.SwordsmithExcludeModifiers) ~= nil)) or (flag7 and flag10 and not flag11))
           local flag16 = (tbl32._pendingSwordsmithNight ~= nil) or (tbl32._activeEnteredMode ~= "Swordsmith Stage" and tbl32.ShouldInterruptForSwordsmithNight and tbl32.ShouldInterruptForSwordsmithNight() ~= nil)
           local pendingInterruptMode = tbl32._pendingInterruptMode or (tbl32.GetInterruptCandidate and select(1, tbl32.GetInterruptCandidate(true, tbl32._activeEnteredMode)))
-          local flag17 = flag11 or flag12 or flag16 or (pendingInterruptMode ~= nil) or (flag15 and tbl2.MaxLossesFallback > 0 and n10 >= tbl2.MaxLossesFallback)
+          local artifactRotated = false
+          if activeEnteredMode == "Artifacts" and tbl32.ShouldReturnForArtifactRotation then
+            local ld = getLevelDataSafe()
+            artifactRotated = tbl32.ShouldReturnForArtifactRotation(type(ld) == "table" and ld.id or nil)
+          end
+          local flag17 = flag11 or flag12 or flag16 or artifactRotated or (pendingInterruptMode ~= nil) or (flag15 and tbl2.MaxLossesFallback > 0 and n10 >= tbl2.MaxLossesFallback)
           if flag17 or flag14 then
             if (not flag12 or flag16 or pendingInterruptMode ~= nil or flag14) and tbl32.RestoreDungeonAdapt then
               local flag18 = (flag16 or pendingInterruptMode ~= nil) and (not flag11) tbl32.RestoreDungeonAdapt(flag18 and "พักแผนแก้เกมเมื่ออยู่ในล็อบบี้" or "ออกจากดันเจี้ยนตามเงื่อนไข", flag18 and {suspend = true } or nil)
@@ -8992,8 +9124,11 @@ local fn45, fn46, fn47, tbl32, fn48 do
         local str4 = type(v26) == "table" and tostring(v26.world or ""):lower() or ""
         local flag5 = (activeEnteredMode == "Misty Tower") or (type(v26) == "table" and (v26._event_tower ~= nil or str3:find("event_tower", 1, true) ~= nil or str4:find("event_tower", 1, true) ~= nil))
         local flag6 = (activeEnteredMode == "Swordsmith Stage") or (not flag5 and type(v26) == "table" and (v26._swordsmith == true or str3:find("^swordsmith") ~= nil or str4:find("^swordsmith") ~= nil))
+        local flagArtifact = (activeEnteredMode == "Artifacts") or (not flag5 and not flag6 and type(v26) == "table" and (v26._artifact_stage == true or str3:find("^artifact_") ~= nil or str4:find("^artifact_") ~= nil))
         if flag6 and activeEnteredMode ~= "Swordsmith Stage" then
           activeEnteredMode = "Swordsmith Stage" tbl32._activeEnteredMode = "Swordsmith Stage" tbl32._detectedRealMode = "Swordsmith Stage"
+        elseif flagArtifact and activeEnteredMode ~= "Artifacts" then
+          activeEnteredMode = "Artifacts" tbl32._activeEnteredMode = "Artifacts" tbl32._detectedRealMode = "Artifacts"
         end
         if (tbl32._removedModes and tbl32._removedModes[activeEnteredMode] == true) or (v24 == 0 and tbl32._enteredTargetMode ~= nil and tbl32.IsModeInPriority and not tbl32.IsModeInPriority(activeEnteredMode, true)) then
           if now >= (tbl32._swSwitchCooldownUntil or 0) then
@@ -9049,7 +9184,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             end
           end
         end
-        if (activeEnteredMode == "Summer Event" or activeEnteredMode == "Swordsmith Stage") and v25.AutoLeaveLowLevel == true and v24 <= 1 and now >= (tbl32._leaveLowCooldownUntil or 0) then
+        if (activeEnteredMode == "Summer Event" or activeEnteredMode == "Swordsmith Stage" or activeEnteredMode == "Artifacts") and v25.AutoLeaveLowLevel == true and v24 <= 1 and now >= (tbl32._leaveLowCooldownUntil or 0) then
           local n16 = tonumber(v25.LowLevelThreshold) or 50
           local n17 = math.max(1, tonumber(v25.LowLevelMinCount) or 2)
           local n18 = 0
@@ -11293,7 +11428,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             end)
           end
           local str4 = tostring(levelData._gamemode or "")
-          local targetMode = (levelData._dungeon ~= nil and "Dungeon") or (levelData._portal_only_level and "Portal") or ({challenge = "Challenge", raid = "Raid", story = "Story", infinite = "Infinite", infinite_tower = "Infinity Castle" })[str4] or (tostring(levelData.id or ""):find("summer", 1, true) and "Summer Event") or (tostring(levelData.id or ""):find("event_tower", 1, true) and "Misty Tower") or (tostring(levelData.id or ""):find("swordsmith", 1, true) and "Swordsmith Stage") or (tbl2.TargetMode or "Match")
+          local targetMode = (levelData._dungeon ~= nil and "Dungeon") or (levelData._portal_only_level and "Portal") or (tostring(levelData.id or ""):find("^artifact_") and "Artifacts") or ({challenge = "Challenge", raid = "Raid", story = "Story", infinite = "Infinite", infinite_tower = "Infinity Castle" })[str4] or (tostring(levelData.id or ""):find("summer", 1, true) and "Summer Event") or (tostring(levelData.id or ""):find("event_tower", 1, true) and "Misty Tower") or (tostring(levelData.id or ""):find("swordsmith", 1, true) and "Swordsmith Stage") or (tbl2.TargetMode or "Match")
           local str5 = tostring(levelData._location_name or levelData.name or levelData.map or (workspace:FindFirstChild("_LOBBIES") and "Lobby") or "Match")
           if levelData._dungeon ~= nil then
             local num2 = type(levelData._dungeon) == "table" and tonumber(levelData._dungeon.depth) or nil str5 = str5 .. (num2 and (" · Dungeon Room (Depth " .. tostring(num2) .. ")") or " · Dungeon Room")
@@ -11968,6 +12103,10 @@ local fn45, fn46, fn47, tbl32, fn48 do
                       if tbl2.TargetMode ~= "Relic Craft" and tbl2.AutoRelicCraft and tostring(tbl2.TargetRelicId or "") ~= "" then
                         return v8, interruptMode, "Relic Active"
                       end
+                    elseif v8 == "Artifacts" then
+                      if tbl32.GetArtifactDesiredLevel and tbl32.GetArtifactDesiredLevel() ~= nil then
+                        return v8, interruptMode, "Artifact Ready"
+                      end
                     elseif v8 == "Summer Event" or v8 == "Normal Challenge" or v8 == "Daily Challenge" then
                       return v8, interruptMode, "Rotation Check"
                     else
@@ -11982,6 +12121,11 @@ local fn45, fn46, fn47, tbl32, fn48 do
                     flag = (tbl32.GetNextQuestAction and tbl32.GetNextQuestAction()) ~= nil
                   elseif v8 == "Relic Craft" then
                     flag = tbl2.AutoRelicCraft == true and tostring(tbl2.TargetRelicId or "") ~= ""
+                  elseif v8 == "Artifacts" then
+                    flag = (tbl32.GetArtifactDesiredLevel and tbl32.GetArtifactDesiredLevel() ~= nil)
+                    if flag then
+                      str3 = "Artifact Ready"
+                    end
                   elseif v8 == "Misty Tower" then
                     pcall(function ()
                       local v10 = tbl32.GetLoader()
@@ -13377,12 +13521,13 @@ end
     local MacroPage = fn31("Macro", 7)
     local Settings = fn31("Settings", 8)
     local v12, v13, v14 = fn33(v9, 1)
-    local tbl33 = {"Auto Quests", "Summer Event", "Swordsmith Stage", "Misty Tower", "Dungeon", "Raid", "Portal", "Daily Challenge", "Normal Challenge", "Story", "Infinite", "Infinity Mansion", "Relic Craft" }
-    local tbl34 = {"None", "Auto Quests", "Summer Event", "Swordsmith Stage", "Misty Tower", "Dungeon", "Raid", "Portal", "Daily Challenge", "Normal Challenge", "Story", "Infinite", "Infinity Mansion", "Relic Craft" }
+    local tbl33 = {"Auto Quests", "Summer Event", "Swordsmith Stage", "Misty Tower", "Artifacts", "Dungeon", "Raid", "Portal", "Daily Challenge", "Normal Challenge", "Story", "Infinite", "Infinity Mansion", "Relic Craft" }
+    local tbl34 = {"None", "Auto Quests", "Summer Event", "Swordsmith Stage", "Misty Tower", "Artifacts", "Dungeon", "Raid", "Portal", "Daily Challenge", "Normal Challenge", "Story", "Infinite", "Infinity Mansion", "Relic Craft" }
     local tbl35 = {"Normal", "Nightmare", "Hard" }
     local tbl36 = {"Solo", "Find Match" }
     local tbl37 = {"namek_level_1", "namek_infinite", "aot_level_1", "aot_level_2", "aot_level_3", "aot_level_4", "aot_level_5", "aot_level_6", "aot_infinite", "tokyo_ghoul_infinite", "chainsaw_infinite", "jjk_infinite", "bleach_infinite", "opm_infinite", "summer2_event" }
     local tbl38 = {"None", "kai_planet_level_2", "kai_planet_level_3", "kai_planet_level_4", "kai_planet_level_5", "marineford_sengoku", "mha_stain", "morioh_level_1" }
+    local tblArtifactStages = {"Auto (Active Bonus)", "Auto (Active Rotation)", "artifact_usopp_ts", "artifact_tengen_2", "artifact_albedo", "artifact_stain", "artifact_jotaro_p6", "artifact_cell" }
     local tbl39 = {"Any", "Star Remnant", "Trait Reroll", "Gems", "Gold", "Risky Dice", "Curse Token", "Star Fruit", "Star Fruit (Blue)", "Star Fruit (Green)", "Star Fruit (Pink)", "Star Fruit (Rainbow)", "Star Fruit (Red)", "Star Fruit Capsule", "Luck Potion" }
     local tbl40 = {"Any", "Sky Portal", "Sky God's Portal", "Explosion Mage's Portal", "Shibuya Portal", "Summer Portal", "Cursed Portal", "Demon Portal", "Eclipse Portal" }
     local tbl41 = {"Highest first", "Lowest first" }
@@ -13460,7 +13605,7 @@ end
           local texture = isImageLabel and ((isImageLabel:IsA("Decal") and isImageLabel.Texture) or (isImageLabel:IsA("ImageLabel") and isImageLabel.Image))
           return (type(texture) == "string" and texture ~= "") and texture or nil
         end
-        for k, v16 in pairs({["Auto Quests"] = {img = fn50(lobbyIcons, "quests") or tbl43["shibuya"] or "rbxassetid://109960511653728" }, ["Summer Event"] = {img = fn50(lobbyIcons, "lobby_summer") or tbl43["lobby_summer"] or tbl43["namek_summer"] or "rbxassetid://133101174159079" }, ["Swordsmith Stage"] = {img = tbl43["swordsmith_night"] or "rbxassetid://86120061748057" }, ["Misty Tower"] = {img = tbl43["swordsmith"] or "rbxassetid://113415457840708" }, ["Dungeon"] = {img = tbl43["overlord_tomb"] or fn50(overrideItemIcons, "dungeon_treasure_gold__MOCK") or "rbxassetid://130761741028264" }, ["Raid"] = {img = tbl43["naruto_raid"] or fn50(lobbyIcons, "raids_area") or "rbxassetid://113156093808169" }, ["Portal"] = {img = tbl43["boros_ship_portal"] or "rbxassetid://79014362536343" }, ["Daily Challenge"] = {img = fn50(lobbyIcons, "challenge_area") or tbl43["hage"] or "rbxassetid://124383872247513" }, ["Normal Challenge"] = {img = tbl43["shibuya"] or fn50(lobbyIcons, "challenge_area") or "rbxassetid://75712424710721" }, ["Story"] = {img = tbl43["namek_cartoon"] or fn50(lobbyIcons, "play_area") or "rbxassetid://109960511653728" }, ["Infinite"] = {img = tbl43["tournament_of_power"] or "rbxassetid://87789090756639" }, ["Infinity Mansion"] = {img = fn50(lobbyIcons, "infinity_castle") or tbl43["7ds_map_cube"] or "rbxassetid://78071429164929" }, ["Relic Craft"] = (itemModels and itemModels:FindFirstChild("asta_clover")) and {mdlId = "asta_clover" } or {img = fn50(overrideItemIcons, "relic_shard") or "rbxassetid://97742247140619" } }) do
+        for k, v16 in pairs({["Auto Quests"] = {img = fn50(lobbyIcons, "quests") or tbl43["shibuya"] or "rbxassetid://109960511653728" }, ["Summer Event"] = {img = fn50(lobbyIcons, "lobby_summer") or tbl43["lobby_summer"] or tbl43["namek_summer"] or "rbxassetid://133101174159079" }, ["Swordsmith Stage"] = {img = tbl43["swordsmith_night"] or "rbxassetid://86120061748057" }, ["Misty Tower"] = {img = tbl43["swordsmith"] or "rbxassetid://113415457840708" }, ["Artifacts"] = {img = fn50(lobbyIcons, "artifacts") or fn50(overrideItemIcons, "artifact_pop_greens") or tbl43["dressrosa"] or "rbxassetid://109960511653728" }, ["Dungeon"] = {img = tbl43["overlord_tomb"] or fn50(overrideItemIcons, "dungeon_treasure_gold__MOCK") or "rbxassetid://130761741028264" }, ["Raid"] = {img = tbl43["naruto_raid"] or fn50(lobbyIcons, "raids_area") or "rbxassetid://113156093808169" }, ["Portal"] = {img = tbl43["boros_ship_portal"] or "rbxassetid://79014362536343" }, ["Daily Challenge"] = {img = fn50(lobbyIcons, "challenge_area") or tbl43["hage"] or "rbxassetid://124383872247513" }, ["Normal Challenge"] = {img = tbl43["shibuya"] or fn50(lobbyIcons, "challenge_area") or "rbxassetid://75712424710721" }, ["Story"] = {img = tbl43["namek_cartoon"] or fn50(lobbyIcons, "play_area") or "rbxassetid://109960511653728" }, ["Infinite"] = {img = tbl43["tournament_of_power"] or "rbxassetid://87789090756639" }, ["Infinity Mansion"] = {img = fn50(lobbyIcons, "infinity_castle") or tbl43["7ds_map_cube"] or "rbxassetid://78071429164929" }, ["Relic Craft"] = (itemModels and itemModels:FindFirstChild("asta_clover")) and {mdlId = "asta_clover" } or {img = fn50(overrideItemIcons, "relic_shard") or "rbxassetid://97742247140619" } }) do
           tbl25.setOptionVisual(k, v16)
         end
         local levels = data and data:FindFirstChild("Levels")
@@ -13503,6 +13648,71 @@ end
               table.insert(tbl38, v16)
             end
           end
+          local function refreshArtifactStages()
+            pcall(function ()
+              local cur = nil
+              pcall(function ()
+                local ldr = tbl32.GetLoader()
+                local svc = ldr and ldr.load_client_service("Street Hub", "ArtifactsServiceClient")
+                cur = svc and ((type(svc.current) == "table" and svc.current) or (svc.get_current and svc.get_current()))
+              end)
+              local activeSet, bonusSet = {}, {}
+              if type(cur) == "table" then
+                if type(cur.world_ids) == "table" then
+                  for _, id in ipairs(cur.world_ids) do
+                    activeSet[tostring(id)] = true
+                  end
+                end
+                if type(cur.bonus_world_ids) == "table" then
+                  for _, id in ipairs(cur.bonus_world_ids) do
+                    bonusSet[tostring(id)] = true
+                  end
+                end
+              end
+              local allIds, seen = {}, {}
+              for id in pairs(activeSet) do
+                if not seen[id] then seen[id] = true table.insert(allIds, id) end
+              end
+              for k, v16 in pairs(tbl47) do
+                if type(k) == "string" and type(v16) == "table" then
+                  local w = v16.world and tbl44[v16.world]
+                  if k:find("^artifact_") or (type(w) == "table" and w._artifact_stage == true) then
+                    if not seen[k] then seen[k] = true table.insert(allIds, k) end
+                  end
+                end
+              end
+              table.sort(allIds, function (a, b)
+                local ba = bonusSet[a] and 2 or (activeSet[a] and 1 or 0)
+                local bb = bonusSet[b] and 2 or (activeSet[b] and 1 or 0)
+                if ba ~= bb then return ba > bb end
+                return a < b
+              end)
+              if #allIds > 0 then
+                table.clear(tblArtifactStages)
+                table.insert(tblArtifactStages, "Auto (Active Bonus)")
+                table.insert(tblArtifactStages, "Auto (Active Rotation)")
+                for _, id in ipairs(allIds) do
+                  table.insert(tblArtifactStages, id)
+                  local v16 = tbl47[id]
+                  if type(v16) == "table" then
+                    local str3 = tostring(v16.map or "")
+                    local world = v16.world and tbl44[v16.world]
+                    if str3 == "" and type(world) == "table" and world.map then
+                      str3 = tostring(world.map)
+                    end
+                    local flag = (str3 ~= "" and (tbl43[str3] or tbl43[str3:lower()])) or nil
+                    local name = (type(world) == "table" and world.name) or ""
+                    local str4 = tostring(v16.name or "")
+                    local title = (name ~= "" and str4 ~= "" and name ~= str4) and (name .. " · " .. str4) or (str4 ~= "" and str4 or id)
+                    local tag = bonusSet[id] and " · ★ BONUS" or (activeSet[id] and " · ACTIVE" or "")
+                    tbl25.setOptionVisual(id, {img = flag, title = title, sub = id .. tag })
+                  end
+                end
+              end
+            end)
+          end
+          tbl32._refreshArtifactStages = refreshArtifactStages
+          refreshArtifactStages()
         end
         local items = data and data:FindFirstChild("Items")
         if items and items:IsA("ModuleScript") then
@@ -13749,6 +13959,10 @@ end
         local visible8 = (arg == "Swordsmith Stage")
         local visible9 = (arg == "Misty Tower")
         local visible10 = (arg == "Auto Quests")
+        local visible11 = (arg == "Artifacts")
+        if visible11 and tbl32._refreshArtifactStages then
+          tbl32._refreshArtifactStages()
+        end
         if story then
           story.Visible = visible
         end
@@ -13756,7 +13970,7 @@ end
           raid.Visible = visible2
         end
         if difficulty then
-          difficulty.Visible = (not visible6 and not visible8 and not visible9 and not visible10)
+          difficulty.Visible = (not visible6 and not visible8 and not visible9 and not visible10 and not visible11)
         end
         if v18 then
           v18.Visible = visible3
@@ -13785,7 +13999,7 @@ end
         end
         for i, v20 in ipairs(tbl55.lowLevelRows or {}) do
           if v20 then
-            v20.Visible = (visible7 or visible8)
+            v20.Visible = (visible7 or visible8 or visible11)
           end
         end
         for i, v20 in ipairs(tbl55.swordsmithRules or {}) do
@@ -13796,6 +14010,11 @@ end
         for i, v20 in ipairs(tbl55.eventTowerRules or {}) do
           if v20 then
             v20.Visible = visible9
+          end
+        end
+        for i, v20 in ipairs(tbl55.artifactRules or {}) do
+          if v20 then
+            v20.Visible = visible11
           end
         end
         if tbl55.buffDefenseRow then
@@ -13858,7 +14077,7 @@ end
         end)) table.insert(v24, tbl25.bind(v20, tbl2, {{"dropdown", "จังหวะออกจากด่าน", "SwordsmithInterruptTiming", {"Wait Match End", "Leave Immediately" }, default = "Wait Match End" } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v21, tbl2, {{"multiselect", "ไม่เอา Modifier ที่ไม่ต้องการ", "SwordsmithExcludeModifiers", tbl56 } })[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"toggle", "วางกับดัก / Defense อัตโนมัติ", "SwordsmithAutoPlaceDefenses" } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"multiselect", "Defense Place Timing (Empty = All)", "SwordsmithDefenseTimeFilter", {"Swordsmith Day", "Swordsmith Night", "Blood Moon", "Other Modes" } } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"toggle", "ซ่อม Defense อัตโนมัติ", "SwordsmithAutoRepairDefenses", default = true } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"dropdown", "ย่อย Defense อัตโนมัติต่ำกว่าระดับที่เลือก", "SwordsmithAutoDiscardBelow", {"Off (ปิด)", "Below B- (C)", "Below B (C..B-)", "Below B+ (C..B)", "Below A- (C..B+)", "Below A (C..A-)", "Below S (C..A+)" }, default = "Off (ปิด)" } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"stepper", "เริ่มวาง Defense ที่ Wave", "SwordsmithDefenseStartWave", 1, 25, 1, " W", default = 1 } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"stepper", "ย้าย Defense ไปกลุ่มยูนิตหลัก", "SwordsmithDefenseRelocateWave", 0, 25, 1, " W", default = 0 } }, refreshAllControls)[1]) tbl55.swordsmithRules = v24
       end tbl55.eventTowerRules = {tbl25.bind(v20, function ()
         return fn("Misty Tower")
-      end, {{"dropdown", "Misty Tower Difficulty", "Difficulty", {"Normal", "Hard" }, default = "Normal" } }, refreshAllControls)[1], tbl25.bind(v20, tbl2, {{"stepper", "Max Floor Stop (0=Unlimited)", "EventTowerMaxFloor", 0, 100, 1, "", default = 0 } }, refreshAllControls)[1] } tbl55.buffDefenseRow = tbl25.bind(v22, tbl2, {{"toggle", "วางในวงบัพ Whetstone / War Drum", "SwordsmithUseBuffDefenses", default = true } }, refreshAllControls)[1] difficulty = fn41(v20, "Difficulty", tbl35, fn44(tbl35, fn(str3).Difficulty or tbl2.Difficulty), function (difficulty2)
+      end, {{"dropdown", "Misty Tower Difficulty", "Difficulty", {"Normal", "Hard" }, default = "Normal" } }, refreshAllControls)[1], tbl25.bind(v20, tbl2, {{"stepper", "Max Floor Stop (0=Unlimited)", "EventTowerMaxFloor", 0, 100, 1, "", default = 0 } }, refreshAllControls)[1] } tbl55.artifactRules = tbl25.bind(v20, tbl2, {{"dropdown", "Artifact Stage", "ArtifactsStage", tblArtifactStages, default = "Auto (Active Bonus)" } }, refreshAllControls) tbl55.buffDefenseRow = tbl25.bind(v22, tbl2, {{"toggle", "วางในวงบัพ Whetstone / War Drum", "SwordsmithUseBuffDefenses", default = true } }, refreshAllControls)[1] difficulty = fn41(v20, "Difficulty", tbl35, fn44(tbl35, fn(str3).Difficulty or tbl2.Difficulty), function (difficulty2)
         fn(str3).Difficulty = difficulty2
         if str3 == tbl2.TargetMode then
           tbl2.Difficulty = difficulty2
