@@ -10283,7 +10283,7 @@ local fn45, fn46, fn47, fn48 do
                 local flag26 = tbl2.FollowAllies and not v32 and n20
                 local flag27 = (not v32 and #tbl48 > 0 and not tbl2.HasCustomArea and not flag26)
                 for i2, v38 in ipairs(farm) do
-                  local flag28 = flag27 and fn84(v38.CFrame.Position) > 0
+                  local flag28 = flag27 and v38.Inner and fn84(v38.CFrame.Position) > 0
                   if flag26 or flag28 or farmZone == "Anywhere" or ((farmZone == "Inner Ring" or flag25) and v38.Inner) or (farmZone == "Outer Ring" and not v38.Inner) then
                     table.insert(tbl53, v38)
                   else
@@ -10362,6 +10362,9 @@ local fn45, fn46, fn47, fn48 do
                           return n40 < n41
                         end
                       end
+                    end
+                    if not v32 and farmZone ~= "Anywhere" and farmZone ~= "Outer Ring" and arg2.Inner ~= arg3.Inner then
+                      return arg2.Inner == true
                     end
                     if flag27 then
                       local v39, v40 = fn84(arg2.CFrame.Position), fn84(arg3.CFrame.Position)
