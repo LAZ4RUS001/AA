@@ -8754,26 +8754,29 @@ local fn45, fn46, fn47, fn48 do
                 local WLO = wloMod and require(wloMod)
                 local levelOrder = type(WLO) == "table" and WLO.LEVEL_ORDER
                 if type(levelOrder) == "table" and #levelOrder > 0 then
-                  local statsSvc = loadClientService2
+                  local ldr = tbl32.GetLoader and tbl32.GetLoader()
+                  local statsSvc = loadClientService5 or (ldr and ldr.load_client_service and ldr.load_client_service("Street Hub", "StatsServiceClient"))
                   local comp = statsSvc and statsSvc.session and statsSvc.session.profile_data and statsSvc.session.profile_data.level_data and statsSvc.session.profile_data.level_data.completed_story_levels
-                  local highestId = nil
-                  for _, id in ipairs(levelOrder) do
-                    if not (type(comp) == "table" and comp[id] ~= nil) then
-                      highestId = id
-                      break
+                  if type(comp) == "table" then
+                    local highestId = nil
+                    for _, id in ipairs(levelOrder) do
+                      if comp[id] == nil then
+                        highestId = id
+                        break
+                      end
                     end
-                  end
-                  if not highestId then
-                    highestId = levelOrder[#levelOrder]
-                  end
-                  if highestId and highestId ~= "" then
-                    if raidLevel ~= highestId then
-                      fn23("Story: Auto Highest -> " .. tostring(highestId), tbl.Accent)
+                    if not highestId then
+                      highestId = levelOrder[#levelOrder]
                     end
-                    raidLevel = highestId
-                    if tbl2.TargetLevel ~= highestId then
-                      tbl2.TargetLevel = highestId
-                      fn9()
+                    if highestId and highestId ~= "" then
+                      if raidLevel ~= highestId then
+                        fn23("Story: Auto Highest -> " .. tostring(highestId), tbl.Accent)
+                      end
+                      raidLevel = highestId
+                      if tbl2.TargetLevel ~= highestId then
+                        tbl2.TargetLevel = highestId
+                        fn9()
+                      end
                     end
                   end
                 end
@@ -8801,10 +8804,11 @@ local fn45, fn46, fn47, fn48 do
                     end
                   end
                   if lastId then
-                    local statsSvc = loadClientService2
+                    local ldr = tbl32.GetLoader and tbl32.GetLoader()
+                    local statsSvc = loadClientService5 or (ldr and ldr.load_client_service and ldr.load_client_service("Street Hub", "StatsServiceClient"))
                     local comp = statsSvc and statsSvc.session and statsSvc.session.profile_data and statsSvc.session.profile_data.level_data and statsSvc.session.profile_data.level_data.completed_story_levels
                     local alreadyDone = type(comp) == "table" and comp[lastId] ~= nil
-                    if not alreadyDone then
+                    if type(comp) == "table" and not alreadyDone then
                       invokeEndpoint("lobby_world_skip", worldId)
                       task.wait(0.35)
                       fn23("Story: Skip World -> " .. tostring(worldId) .. " (" .. tostring(lastId) .. ")", tbl.Emerald)
