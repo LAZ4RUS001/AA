@@ -14438,7 +14438,7 @@ end
       local v16 = fn36(v12, "Stage & Match Loop", 1, tbl.Accent) fn52(v16, "Target Mode", function ()
         return tbl2.TargetMode
       end, function (arg)
-        if fn51(1, arg) and workspace:FindFirstChild("_LOBBIES") ~= nil and tbl32 and tbl32.SwitchModeSet then
+        if fn51(1, arg) and (workspace:FindFirstChild("_LOBBIES") ~= nil or (tbl32 and tbl32.GetLoader and (function() local l = tbl32.GetLoader(); return l and (l.IsLobby == true or l.IsArenaLobby == true) end)())) and tbl32 and tbl32.SwitchModeSet then
           tbl32.SwitchModeSet(arg)
         end
       end, tbl33) tbl25.bind(v16, tbl2, {{"toggle", "Auto Vote Start", "AutoVoteStart" }, {"toggle", "Auto Skip Wave", "AutoSkipWave" }, {"toggle", "Auto Next", "AutoNextStory" }, {"toggle", "Auto Replay on Match End", "AutoReplay" }, {"toggle", "Auto Find Match on End", "AutoFindMatch" }, {"toggle", "Auto Leave on Defeat", "AutoLeaveDefeat" }, {"stepper", "Restart Delay", "RestartDelay", 0, 15, 1, "s" }, {"stepper", "หน่วงเวลาหลังจบเกม (วินาที)", "LobbyEntryDelay", 0, 30, 1, "s" }, {"stepper", "หน่วงเวลากลับ Lobby (วินาที)", "LeaveMatchDelay", 0, 30, 1, "s" } })
@@ -14926,7 +14926,7 @@ end
           end) TextButton12.MouseButton1Click:Connect(function ()
             local flag = (i == 1) and tbl33 or tbl34 fn40("Priority #" .. tostring(i), flag, fn44(flag, tbl2[tbl56[i]]) or 1, function (arg, arg2)
               if fn51(i, arg2) then
-                if i == 1 and workspace:FindFirstChild("_LOBBIES") ~= nil and tbl32 and tbl32.SwitchModeSet then
+                if i == 1 and (workspace:FindFirstChild("_LOBBIES") ~= nil or (tbl32 and tbl32.GetLoader and (function() local l = tbl32.GetLoader(); return l and (l.IsLobby == true or l.IsArenaLobby == true) end)())) and tbl32 and tbl32.SwitchModeSet then
                   tbl32.SwitchModeSet(arg2)
                 end fn9() refreshAllControls() fn55()
               end
