@@ -8013,7 +8013,10 @@ local fn45, fn46, fn47, tbl32, fn48 do
           end
           if tbl2.AutoSummonEnabled and not tbl32._summonLoopRunning then
             tbl32._summonLoopRunning = true task.spawn(function ()
-              while ScreenGui and ScreenGui.Parent and tbl2.AutoSummonEnabled and workspace:FindFirstChild("_LOBBIES") ~= nil do
+              while ScreenGui and ScreenGui.Parent and tbl2.AutoSummonEnabled and (workspace:FindFirstChild("_LOBBIES") ~= nil or (function ()
+                local ldr = tbl32 and tbl32.GetLoader and tbl32.GetLoader()
+                return (ldr and (ldr.IsLobby == true or ldr.IsArenaLobby == true)) == true
+              end)()) do
                 local ok, result = pcall(tbl32.StepAutoSummon)
                 if not ok then
                   fn23("[SummonErr] " .. tostring(result), tbl.Red)
