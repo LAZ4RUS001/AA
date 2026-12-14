@@ -194,8 +194,9 @@ local function fn2(arg, arg2)
   end
   return tbl11
 end
+local tbl32
 local function fn3(arg, arg2)
-  local activeEnteredMode = arg2 or (AAEngine and AAEngine._activeEnteredMode) or tbl2.TargetMode
+  local activeEnteredMode = arg2 or (tbl32 and tbl32._activeEnteredMode) or tbl2.TargetMode
   local v = activeEnteredMode and tbl8[activeEnteredMode]
   if v and v[arg] then
     return v[arg]
@@ -268,7 +269,7 @@ local function fn7()
       end
     end
   end
-  return {Farm = tbl13, Slots = tbl14, SlotModes = tbl16, ModeRules = tbl9, ModeUnitSets = tbl11, Cards = tbl15, UnitPresets = (AAEngine and AAEngine._unitPresets) or (_G.__SH_RT and _G.__SH_RT._savedUnitPresets) or {} }
+  return {Farm = tbl13, Slots = tbl14, SlotModes = tbl16, ModeRules = tbl9, ModeUnitSets = tbl11, Cards = tbl15, UnitPresets = (tbl32 and tbl32._unitPresets) or (_G.__SH_RT and _G.__SH_RT._savedUnitPresets) or {} }
 end
 local function fn8(arg, arg2)
   if type(arg) ~= "table" then
@@ -383,8 +384,8 @@ local function fn8(arg, arg2)
         savedUnitPresets[tostring(k)] = unitPreset
       end
     end _G.__SH_RT = _G.__SH_RT or {} _G.__SH_RT._savedUnitPresets = savedUnitPresets
-    if type(AAEngine) == "table" then
-      AAEngine._unitPresets = savedUnitPresets
+    if type(tbl32) == "table" then
+      tbl32._unitPresets = savedUnitPresets
     end
   end tbl8 = {}
   if type(arg.SlotModes) == "table" then
@@ -2052,8 +2053,8 @@ end } do
     end, function ()
       return tbl2.SeparateModeUnitSets == true
     end) editingModeSet = fn41(arg, "Editing Mode Set", arg2, fn44(arg2, (tbl2.ActiveSetMode ~= "" and tbl2.ActiveSetMode) or tbl2.TargetMode), function (arg5)
-      if AAEngine and AAEngine.SwitchModeSet then
-        AAEngine.SwitchModeSet(arg5)
+      if tbl32 and tbl32.SwitchModeSet then
+        tbl32.SwitchModeSet(arg5)
       end fn9() refreshAllControls()
     end, function ()
       local str3 = tostring(tbl2.ActiveSetMode or "")
@@ -2066,7 +2067,7 @@ end } do
           table.insert(tbl26, v9)
         end
       end fn40(fn25("คัดลอกเซ็ตจากโหมดอื่น") .. " -> " .. tostring(activeSetMode), tbl26, 1, function (arg5, arg6)
-        if AAEngine and AAEngine.CopyModeSet and AAEngine.CopyModeSet(arg6, activeSetMode) then
+        if tbl32 and tbl32.CopyModeSet and tbl32.CopyModeSet(arg6, activeSetMode) then
           refreshAllControls() pcall(fn21, "Mode Set", "คัดลอก " .. tostring(arg6) .. " -> " .. tostring(activeSetMode) .. " แล้ว", tbl.Emerald)
         end
       end)
@@ -2074,7 +2075,7 @@ end } do
   end
 end
 local tbl26, tbl27, tbl28, tbl29, tbl30, tbl31
-local fn45, fn46, fn47, tbl32, fn48 do
+local fn45, fn46, fn47, fn48 do
   local fn49 = function ()
     tbl26 = {} tbl27 = {} tbl28 = {} tbl29 = {} tbl30 = {} tbl31 = {}
     local tbl33 = {} fn45 = function (arg)
