@@ -10366,6 +10366,13 @@ local fn45, fn46, fn47, fn48 do
                     if not v32 and farmZone ~= "Anywhere" and farmZone ~= "Outer Ring" and arg2.Inner ~= arg3.Inner then
                       return arg2.Inner == true
                     end
+                    if not v32 and farmZone ~= "Anywhere" and farmZone ~= "Outer Ring" and not arg2.Inner and not arg3.Inner then
+                      local d2 = arg2.Dist or 0
+                      local d3 = arg3.Dist or 0
+                      if math.abs(d2 - d3) > 4 then
+                        return d2 < d3
+                      end
+                    end
                     if flag27 then
                       local v39, v40 = fn84(arg2.CFrame.Position), fn84(arg3.CFrame.Position)
                       if v39 ~= v40 then
