@@ -8746,6 +8746,45 @@ local fn45, fn46, fn47, fn48 do
             end
             local partyHost = tbl2.PartyEnabled and not (tbl32.IsPartyFollower and tbl32.IsPartyFollower())
             local lockFriendsOnly = flag7 and (not partyHost)
+            if targetMode == "Story" and tbl2.AutoSkipStory then
+              pcall(function ()
+                local src = ReplicatedStorage:FindFirstChild("src")
+                local data = src and src:FindFirstChild("Data")
+                local levelsMod = data and data:FindFirstChild("Levels")
+                local wloMod = data and data:FindFirstChild("WorldLevelOrder")
+                local Levels = levelsMod and require(levelsMod)
+                local WLO = wloMod and require(wloMod)
+                local lvlData = type(Levels) == "table" and Levels[raidLevel]
+                local worldId = type(lvlData) == "table" and lvlData.world
+                if worldId and type(WLO) == "table" and type(WLO.SKIPPABLE_WORLDS) == "table" and WLO.SKIPPABLE_WORLDS[worldId] then
+                  local lastId, maxOrd = nil, -1
+                  for id, d in pairs(Levels) do
+                    if type(d) == "table" and d.world == worldId and not d.infinite and not d.raid and (d.gamemode == nil or d.gamemode == "story") then
+                      local ord = tonumber(d._order or d.order or tostring(id):match("_(%d+)$") or 0) or 0
+                      if ord >= maxOrd then
+                        maxOrd = ord
+                        lastId = id
+                      end
+                    end
+                  end
+                  if lastId then
+                    local statsSvc = loadClientService2
+                    local comp = statsSvc and statsSvc.session and statsSvc.session.profile_data and statsSvc.session.profile_data.level_data and statsSvc.session.profile_data.level_data.completed_story_levels
+                    local alreadyDone = type(comp) == "table" and comp[lastId] ~= nil
+                    if not alreadyDone then
+                      invokeEndpoint("lobby_world_skip", worldId)
+                      task.wait(0.35)
+                      fn23("Story: Skip World -> " .. tostring(worldId) .. " (" .. tostring(lastId) .. ")", tbl.Emerald)
+                    end
+                    if not lvlData.infinite and raidLevel ~= lastId then
+                      raidLevel = lastId
+                      tbl2.TargetLevel = lastId
+                      fn9()
+                    end
+                  end
+                end
+              end)
+            end
             if targetMode == "Story" or targetMode == "Infinite" or targetMode == "Raid" then
               local difficulty = (targetMode == "Infinite" or tostring(raidLevel):lower():find("infinite", 1, true)) and "Hard" or (v27.Difficulty or tbl2.Difficulty or "Normal")
               local requestLockLevel, v29 = invokeEndpoint("request_lock_level", v25.Name, raidLevel, lockFriendsOnly, difficulty)
@@ -14527,7 +14566,7 @@ end
         if fn51(1, arg) and (workspace:FindFirstChild("_LOBBIES") ~= nil or (tbl32 and tbl32.GetLoader and (function() local l = tbl32.GetLoader(); return l and (l.IsLobby == true or l.IsArenaLobby == true) end)())) and tbl32 and tbl32.SwitchModeSet then
           tbl32.SwitchModeSet(arg)
         end
-      end, tbl33) tbl25.bind(v16, tbl2, {{"toggle", "Auto Vote Start", "AutoVoteStart" }, {"toggle", "Auto Skip Wave", "AutoSkipWave" }, {"toggle", "Auto Skip Story", "AutoSkipStory" }, {"toggle", "Auto Next", "AutoNextStory" }, {"toggle", "Auto Replay on Match End", "AutoReplay" }, {"toggle", "Auto Find Match on End", "AutoFindMatch" }, {"toggle", "Auto Leave on Defeat", "AutoLeaveDefeat" }, {"stepper", "Restart Delay", "RestartDelay", 0, 15, 1, "s" }, {"stepper", "หน่วงเวลาหลังจบเกม (วินาที)", "LobbyEntryDelay", 0, 30, 1, "s" }, {"stepper", "หน่วงเวลากลับ Lobby (วินาที)", "LeaveMatchDelay", 0, 30, 1, "s" } })
+      end, tbl33) tbl25.bind(v16, tbl2, {{"toggle", "Auto Vote Start", "AutoVoteStart" }, {"toggle", "Auto Skip Wave", "AutoSkipWave" }, {"toggle", "Auto Next", "AutoNextStory" }, {"toggle", "Auto Replay on Match End", "AutoReplay" }, {"toggle", "Auto Find Match on End", "AutoFindMatch" }, {"toggle", "Auto Leave on Defeat", "AutoLeaveDefeat" }, {"stepper", "Restart Delay", "RestartDelay", 0, 15, 1, "s" }, {"stepper", "หน่วงเวลาหลังจบเกม (วินาที)", "LobbyEntryDelay", 0, 30, 1, "s" }, {"stepper", "หน่วงเวลากลับ Lobby (วินาที)", "LeaveMatchDelay", 0, 30, 1, "s" } })
       local str3 = "Daily Challenge"
       local tbl44 = {"Solo", "Find Match" }
       local tbl45 = {"Current", "Preset S1", "Preset S2", "Preset S3", "Preset S4" }
@@ -14659,6 +14698,9 @@ end
         if story then
           story.Visible = visible
         end
+        if tbl55.skipStoryRow then
+          tbl55.skipStoryRow.Visible = (arg == "Story")
+        end
         if raid then
           raid.Visible = visible2
         end
@@ -14738,7 +14780,7 @@ end
       local v21 = tbl25.createSection(editModeRule, "กรองห้อง & หาตี้ดันเจี้ยน", tbl55._sections)
       local v22 = tbl25.createSection(editModeRule, "กับดัก & วงบัพ", tbl55._sections)
       local v23 = tbl25.createSection(editModeRule, "ทีม & หยุดเวฟ", tbl55._sections) do
-        local v24 = tbl25.bind(v20, tbl2, {{"dropdown", "Story / Inf Level", "TargetLevel", tbl37, id = "story" }, {"dropdown", "Raid Level", "RaidLevel", tbl38, id = "raid" } }, refreshAllControls) story, raid = v24.story, v24.raid
+        local v24 = tbl25.bind(v20, tbl2, {{"dropdown", "Story / Inf Level", "TargetLevel", tbl37, id = "story" }, {"toggle", "Auto Skip Story", "AutoSkipStory", id = "skipStory" }, {"dropdown", "Raid Level", "RaidLevel", tbl38, id = "raid" } }, refreshAllControls) story, tbl55.skipStoryRow, raid = v24.story, v24.skipStory, v24.raid
       end tbl55.summerCards = fn43(v20, "Configure Cards & Buffs", true, function ()
         if v11 then
           v11()
