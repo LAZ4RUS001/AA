@@ -555,15 +555,17 @@ local function fn9()
     end
     if tbl2.SeparateModeUnitSets then
       local str3 = tostring(tbl2.ActiveSetMode or "")
-      if str3 == "" then
+      if str3 == "" or str3 == "All Modes" then
         str3 = tostring((tbl32 and tbl32._activeEnteredMode) or tbl2.TargetMode or "")
       end
       local dungeonAdapt = type(tbl2._DungeonAdapt) == "table" and tbl2._DungeonAdapt or nil
       if not (dungeonAdapt and dungeonAdapt.active == true and str3 == "Dungeon") then
         fn4(str3)
       end
-      if tbl32 and tbl32._activeEnteredMode and tbl32._activeEnteredMode ~= "" and tbl32._activeEnteredMode ~= str3 and tbl2.ActiveSetMode == "" then
-        fn4(tbl32._activeEnteredMode)
+      if tbl32 and tbl32._activeEnteredMode and tbl32._activeEnteredMode ~= "" and tbl32._activeEnteredMode ~= str3 then
+        if not (dungeonAdapt and dungeonAdapt.active == true and tbl32._activeEnteredMode == "Dungeon") then
+          fn4(tbl32._activeEnteredMode)
+        end
       end
     end
   end
