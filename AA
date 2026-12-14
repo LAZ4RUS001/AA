@@ -3100,7 +3100,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             local n14 = math.clamp((tbl2.MultiPathHillPct or 50) + n12, 6, 100)
             local n15 = math.clamp((tbl2.MultiPathBuffPct or 50) + n12, 6, 100)
             local n16 = math.clamp(tbl2.MultiPathFarmPct or 10, 5, 100)
-            local n17 = math.clamp(tbl2.MultiPathRadius or 18, 10, 36) vector3, face, n8, v13 = fn74(n13, n17) v11 = fn74(n14, n17 + 4) v12 = fn74(n15, n17)
+            local n17 = math.clamp(tbl2.MultiPathRadius or 18, 10, 36) vector3, face, n8, v13 = fn74(n13, n17) v11 = vector3 v12 = vector3
             local n18 = n11 * (1 - n16 / 100) v10 = fn65(points, n18) flag3 = (v10 - vector3).Magnitude >= 5 table.insert(tbl43, {Pos = vector3, Face = face, Role = "unit", Step = 0 })
           elseif #tbl41 >= 2 and multiPathMode == "Split Across Paths" then
             local n13 = math.clamp(n9 + n12, 5, 100)
@@ -15320,6 +15320,8 @@ end
         end fn53()
       end }, {"stepper", "Normal Unit Path %", "PathPercent", 5, 100, 5, "%", after = function (val)
         tbl2.MultiPathGroundPct = val
+        tbl2.MultiPathHillPct = val
+        tbl2.MultiPathBuffPct = val
         fn53()
       end }, {"dropdown", "Normal Path Edge", "UnitEdgeMode", tbl44 }, {"dropdown", "Normal Ring Zone", "NormalZone", tbl45, after = fn53 }, {"stepper", "Unit Ring Size (Cyan)", "UnitRingSize", 6, 30, 2, "", after = fn53 } })
       local v20 = fn36(v16, "Maps with 2+ Paths", 2, tbl.Amber) tbl25.bind(v20, tbl2, {{"dropdown", "Multi-Path Placement", "MultiPathMode", {"Cover All Paths", "Split Across Paths", "Default (Single Path)" }, default = "Cover All Paths" }, {"stepper", "Ground units %", "MultiPathGroundPct", 5, 100, 5, "%", default = 50 }, {"stepper", "Hill units %", "MultiPathHillPct", 5, 100, 5, "%", default = 50 }, {"stepper", "Buff units %", "MultiPathBuffPct", 5, 100, 5, "%", default = 50 }, {"stepper", "Farm units %", "MultiPathFarmPct", 5, 100, 5, "%", default = 10 }, {"stepper", "Intersection Reach", "MultiPathRadius", 10, 36, 2, "", default = 18 } }, fn53)
