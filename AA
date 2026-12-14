@@ -1501,6 +1501,8 @@ local function fn34(arg, arg2, arg3)
     n2 = n2 + 1
     return n2
   end, TitleLbl = TextLabel6, Box = Frame16, Backdrop = Frame15 }, function ()
+    local setId = setthreadidentity or (syn and syn.set_thread_identity) or setidentity
+    if type(setId) == "function" then pcall(setId, 8) end
     Frame15.Visible = true
   end
 end
@@ -3068,7 +3070,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
                 end
                 local pct = n16 > 0 and (n20 / n16) or sample.pct
                 local n21 = (pct < 12) and ((12 - pct) * 85) or 0
-                local n22 = (n16 * 2200) + (n17 * 180) + (n18 * 2.5) - (n19 * 14.0) - (math.abs(pct - arg) * 32.0) - n21
+                local n22 = (n16 * 1200) + (n17 * 180) + (n18 * 2.5) - (n19 * 14.0) - (math.abs(pct - arg) * 95.0) - n21
                 if n22 > n14 then
                   n14 = n22 n15 = n16 v14 = pct n13 = (n16 >= 2) and (vector4 / n16) or pos2
                   local v16 = v15.samples[math.max(1, i2 - 3)] or sample pos = v16.pos
@@ -11855,7 +11857,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
             end)
           end
           local str4 = tostring(levelData._gamemode or "")
-          local targetMode = (levelData._dungeon ~= nil and "Dungeon") or (levelData._portal_only_level and "Portal") or (tostring(levelData.id or ""):find("^artifact_") and "Artifacts") or ((levelData._heavens_arena_climb == true or levelData._laneless == true or tostring(levelData.id or ""):find("^heavens_arena")) and "Heaven's Stadium") or ({challenge = "Challenge", raid = "Raid", story = "Story", infinite = "Infinite", infinite_tower = "Infinity Castle" })[str4] or (tostring(levelData.id or ""):find("summer", 1, true) and "Summer Event") or (tostring(levelData.id or ""):find("event_tower", 1, true) and "Misty Tower") or (tostring(levelData.id or ""):find("swordsmith", 1, true) and "Swordsmith Stage") or (tbl2.TargetMode or "Match")
+          local targetMode = (levelData._dungeon ~= nil and "Dungeon") or (levelData._portal_only_level and "Portal") or (tostring(levelData.id or ""):find("^artifact_") and "Artifacts") or ((levelData._heavens_arena_climb == true or levelData._laneless == true or tostring(levelData.id or ""):find("^heavens_arena")) and "Heaven's Stadium") or ((levelData._event_tower ~= nil or tostring(levelData.id or ""):find("event_tower", 1, true)) and "Misty Tower") or ({challenge = "Challenge", raid = "Raid", story = "Story", infinite = "Infinite", infinite_tower = "Infinity Castle" })[str4] or (tostring(levelData.id or ""):find("summer", 1, true) and "Summer Event") or (tostring(levelData.id or ""):find("swordsmith", 1, true) and "Swordsmith Stage") or (tbl2.TargetMode or "Match")
           local str5 = tostring(levelData._location_name or levelData.name or levelData.map or (workspace:FindFirstChild("_LOBBIES") and "Lobby") or "Match")
           if levelData._dungeon ~= nil then
             local num2 = type(levelData._dungeon) == "table" and tonumber(levelData._dungeon.depth) or nil str5 = str5 .. (num2 and (" · Dungeon Room (Depth " .. tostring(num2) .. ")") or " · Dungeon Room")
@@ -11891,6 +11893,12 @@ local fn45, fn46, fn47, tbl32, fn48 do
             end
             if haFloor and haFloor > 0 then
               str5 = str5 .. " Floor " .. tostring(haFloor)
+            end
+          elseif targetMode == "Misty Tower" or levelData._event_tower ~= nil or tostring(levelData.id or ""):find("event_tower", 1, true) then
+            local mtFloor = tonumber(tostring(levelData.id or ""):match("_(%d+)$"))
+              or tonumber(levelData._floor or levelData.floor)
+            if mtFloor and mtFloor > 0 then
+              str5 = str5 .. " Floor " .. tostring(mtFloor)
             end
           end
           local str6 = tostring(levelData._difficulty or tbl2.Difficulty or "Normal")
@@ -14339,6 +14347,17 @@ end
       end)
     end)
     local v15 = nil
+    local pendingRuleMode = nil
+    task.spawn(function ()
+      while ScreenGui and ScreenGui.Parent do
+        if pendingRuleMode ~= nil then
+          local m = pendingRuleMode
+          pendingRuleMode = nil
+          if v15 then pcall(v15, m) end
+        end
+        task.wait(0.05)
+      end
+    end)
     local tbl43 = {"TargetMode", "Priority2", "Priority3", "Priority4", "Priority5", "Priority6", "Priority7", "Priority8" }
     local function fn50()
       local tbl44 = {}
@@ -14400,8 +14419,14 @@ end
           arg4(arg7) fn53() fn9() refreshAllControls()
         end)
       end) TextButton12.MouseButton1Click:Connect(function ()
+        local setId = setthreadidentity or (syn and syn.set_thread_identity) or setidentity
+        if type(setId) == "function" then pcall(setId, 8) end
+        local ok = false
         if v15 then
-          v15(arg3())
+          ok = pcall(v15, arg3())
+        end
+        if not ok then
+          pendingRuleMode = arg3()
         end
       end)
     end do
@@ -15293,7 +15318,10 @@ end
         if arg then
           tbl2.HasCustomArea = false
         end fn53()
-      end }, {"stepper", "Normal Unit Path %", "PathPercent", 5, 100, 5, "%", after = fn53 }, {"dropdown", "Normal Path Edge", "UnitEdgeMode", tbl44 }, {"dropdown", "Normal Ring Zone", "NormalZone", tbl45, after = fn53 }, {"stepper", "Unit Ring Size (Cyan)", "UnitRingSize", 6, 30, 2, "", after = fn53 } })
+      end }, {"stepper", "Normal Unit Path %", "PathPercent", 5, 100, 5, "%", after = function (val)
+        tbl2.MultiPathGroundPct = val
+        fn53()
+      end }, {"dropdown", "Normal Path Edge", "UnitEdgeMode", tbl44 }, {"dropdown", "Normal Ring Zone", "NormalZone", tbl45, after = fn53 }, {"stepper", "Unit Ring Size (Cyan)", "UnitRingSize", 6, 30, 2, "", after = fn53 } })
       local v20 = fn36(v16, "Maps with 2+ Paths", 2, tbl.Amber) tbl25.bind(v20, tbl2, {{"dropdown", "Multi-Path Placement", "MultiPathMode", {"Cover All Paths", "Split Across Paths", "Default (Single Path)" }, default = "Cover All Paths" }, {"stepper", "Ground units %", "MultiPathGroundPct", 5, 100, 5, "%", default = 50 }, {"stepper", "Hill units %", "MultiPathHillPct", 5, 100, 5, "%", default = 50 }, {"stepper", "Buff units %", "MultiPathBuffPct", 5, 100, 5, "%", default = 50 }, {"stepper", "Farm units %", "MultiPathFarmPct", 5, 100, 5, "%", default = 10 }, {"stepper", "Intersection Reach", "MultiPathRadius", 10, 36, 2, "", default = 18 } }, fn53)
       local quickSpotOverride = fn36(v16, "Quick Spot Override", 3, tbl.AccentBright) fn43(quickSpotOverride, "Set Area Here (Stand at Spot)", true, function ()
         tbl32.SetAreaHere()
