@@ -165,7 +165,7 @@ end
 local str = ""
 local str2 = "streethub_aa_config_" .. tostring(localPlayer.UserId) .. ".json"
 local tbl = {Bg = Color3.fromRGB(13, 14, 18), Topbar = Color3.fromRGB(18, 19, 24), TabBar = Color3.fromRGB(15, 16, 21), Card = Color3.fromRGB(20, 19, 25), CardHeader = Color3.fromRGB(30, 24, 30), Control = Color3.fromRGB(18, 17, 23), ControlActive = Color3.fromRGB(60, 20, 28), ControlHover = Color3.fromRGB(42, 22, 30), Accent = Color3.fromRGB(235, 38, 52), AccentBright = Color3.fromRGB(255, 75, 90), Aurora = Color3.fromRGB(245, 105, 45), Frost = Color3.fromRGB(255, 240, 242), Emerald = Color3.fromRGB(16, 185, 129), Amber = Color3.fromRGB(245, 158, 11), Danger = Color3.fromRGB(244, 63, 94), Text = Color3.fromRGB(250, 250, 252), Muted = Color3.fromRGB(175, 170, 180), Subtle = Color3.fromRGB(125, 115, 125), Border = Color3.fromRGB(75, 32, 42) }
-local tbl2 = {Language = "TH", UiScale = 100, ActiveProfile = 0, DailyClearedUtc = "", _loaderSig = "", Enabled = false, AutoHideMenu = false, SeparateModeUnitSets = true, ActiveSetMode = "", TargetMode = "Story", Priority2 = "Daily Challenge", Priority3 = "Infinite", Priority4 = "None", Priority5 = "None", Priority6 = "None", Priority7 = "None", Priority8 = "None", StopDungeonLastLife = true, MaxLossesFallback = 3, Difficulty = "Normal", PlayPartyMode = "Solo", TargetLevel = "namek_infinite", RaidLevel = "None", AutoNextStory = false, ChallengeRewardFilter = "Any", AutoChallenge30m = false, AutoChallengeTiming = "Wait Match End", AutoNextPortal = false, PortalName = "Any", PortalTierOrder = "Highest first", PortalMinTier = 0, PortalMaxTier = 0, PortalSkipTier = 0, PortalExcludeModifiers = {}, PortalExcludeLanes = {}, PortalExcludeTiers = {}, InfinityMansionDifficulty = "Normal", InfinityMansionMaxRoom = 0, SwordsmithTimeFilter = "Auto", SwordsmithAutoSwitch = true, SwordsmithUseBuffDefenses = true, SwordsmithInterruptNight = false, SwordsmithNightTarget = "Night + Blood Moon", SwordsmithInterruptTiming = "Wait Match End", SwordsmithIgnoreNightModifiers = false, SwordsmithExcludeModifiers = {}, SwordsmithAutoPlaceDefenses = true, SwordsmithDefenseTimeFilter = {}, SwordsmithAutoRepairDefenses = true, SwordsmithAutoDiscardBelow = "Off (ปิด)", SwordsmithDefenseStartWave = 1, SwordsmithDefenseRelocateWave = 0, AutoNextFloor = true, EventTowerMaxFloor = 0, ArtifactsStage = "Auto (Active Bonus)", HeavensArenaSubMode = "Stadium Tower (Climb)", HeavensArenaFloor = 0, HeavensArenaMaxFloor = 0, AutoVillageEnabled = false, AutoVillageSellSwords = true, AutoVillageUpgrade = true, AutoVillageFeedForge = true, AutoVillageProfitOnly = true, AutoVillageUpgradeOrder = "Cheapest First", AutoVillageTakeBack = true, AutoVillageMaxForgeOre = 10, AutoVillageBuyShop = false, AutoVillageShopItems = {}, AutoVillageShopMaxPrice = 0, KeepScarletOre = 0, AutoSummonEnabled = false, _InterruptCooldowns = {}, SummonSpeed = "x2", SummonActiveBanner = "Summer2026", AutoSummerShopItems = {}, AutoSummerShopKeepPearls = 0, DungeonMinKeys = 0, DungeonWaitX2Event = false, DisplayCurrencies = {SummerPearls = true, Gems = true, Gold = true, Tickets = true, GemsLegacy = true, DawnCoins = true, ScarletOre = true }, SummonBanners = {Summer2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, EventClover = {Enabled = false, Mode = "x10", UseTickets = true, KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Legacy = {Enabled = false, Mode = "x10", KeepCurrency = 0, AutoExchange = false, KeepGems = 500, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, MistyVillage = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} } }, AutoVoteStart = true, AutoSkipWave = true, AutoReplay = true, AutoFindMatch = false, AutoLeaveDefeat = false, RestartDelay = 2, LobbyEntryDelay = 4, LeaveMatchDelay = 3, AutoPlace = true, AutoUpgrade = true, LateSpareUpgrade = true, SequentialUpgrade = false, FocusFarm = true, UpgradeMode = "Spend All", NormalZone = "Inner Ring", FarmZone = "Outer Ring", UnitEdgeMode = "Near Path Edge", FarmEdgeMode = "Far from Path", UpgradePriority = "Farm First", AutoAbilities = true, AutoBuffLoop = true, SkillPosMode = "Best Cluster (Most Enemies)", MaxWaveStop = 0, AutoSellFarm = false, SellFarmWave = 0, GemGoal = 0, AutoClaimQuests = true, AutoQuestTabs = {["Daily"] = true, ["Infinite"] = true, ["Story"] = true }, AutoQuestSkipInf = {}, AutoQuestInfRewards = {}, AutoQuestSummonBanner = "EventClover (Ticket > Gems)", AutoQuestMinGems = 0, _ActiveQuestRun = {}, _QuestFailCounts = {}, _DungeonAdapt = {}, _DungeonOrigTeam = {}, PartyEnabled = false, PartyRole = "Auto (อัตโนมัติ)", PartyAutoAccept = true, PartyAutoInviteRoom = true, PartyWaitFullParty = true, PartyReturnMissingMembers = true, PartyDebugLog = false, PartyTargetPlayers = "", PartyMinSize = 2, PartyHubId = "", PartyAutoHub = true, PartyMemberFollowHost = true, AutoRelicCraft = false, TargetRelicId = "", RelicTargetOwned = 1, RelicCraftGoal = 1, UsePathPercent = true, PathPercent = 50, FarmPathPercent = 65, MultiPathMode = "Cover All Paths", MultiPathGroundPct = 50, MultiPathHillPct = 50, MultiPathBuffPct = 50, MultiPathFarmPct = 10, MultiPathRadius = 18, ShowArea = false, UnitRingSize = 14, FarmRing = true, FarmRingSize = 26, HasCustomArea = false, CustomX = 0, CustomY = 0, CustomZ = 0, FollowAllies = false, FollowMode = "Main Carry (Auto)", FollowZone = "Front of Allies", FollowPlayerName = "", FollowRoleFilter = "DPS Only", FollowFallback = "Use Own Path %", FollowIgnoreOffPath = true, WalkToUnits = false, WalkTarget = "Top Damage", WalkTargetSlot = 1, WalkNoclip = true, WalkAutoJump = true, AutoPickCards = true, CardStrategy = "Reward Boost", CardFallback = "Bad first (more pearls)", AntiAfk = true, BlackScreen = false, BlackScreenStartEpoch = 0, FastMode = false, CustomFps = false, FpsLimit = 10, ClearMap = false, HideEntities = {}, IsCustomConfig = false, ShowUnitTelemetry = true, ShowDungeonHud = true, HideIdentity = false, SpoofMode = "Custom Name & Lv", SpoofName = "StreetHub", SpoofLevel = "999", QuickPin1 = "", QuickPin2 = "", QuickPin3 = "", QuickPin4 = "", WebhookEnabled = false, WebhookCompact = true, WebhookUrl = "", WebhookUserId = "", WebhookSecretPing = false, RemoteEnabled = false, RemoteSiteToken = "", SessionStartUnix = 0, SessionElapsed = 0, SessionRuns = 0, SessionWins = 0, SessionLosses = 0, SessionWaves = 0, LastCountedMatchKey = "", FarmPlacementMode = "AI", MacroAutoPlay = false, MacroAutoEquip = false, MacroAutoSelected = "", UpgradeAfterMacro = false }
+local tbl2 = {Language = "TH", UiScale = 100, ActiveProfile = 0, DailyClearedUtc = "", _loaderSig = "", Enabled = false, AutoHideMenu = false, SeparateModeUnitSets = true, ActiveSetMode = "", TargetMode = "Story", Priority2 = "Daily Challenge", Priority3 = "Infinite", Priority4 = "None", Priority5 = "None", Priority6 = "None", Priority7 = "None", Priority8 = "None", StopDungeonLastLife = true, MaxLossesFallback = 3, Difficulty = "Normal", PlayPartyMode = "Solo", TargetLevel = "namek_infinite", RaidLevel = "None", AutoNextStory = false, ChallengeRewardFilter = "Any", AutoChallenge30m = false, AutoChallengeTiming = "Wait Match End", AutoNextPortal = false, PortalName = "Any", PortalTierOrder = "Highest first", PortalMinTier = 0, PortalMaxTier = 0, PortalSkipTier = 0, PortalExcludeModifiers = {}, PortalExcludeLanes = {}, PortalExcludeTiers = {}, InfinityMansionDifficulty = "Normal", InfinityMansionMaxRoom = 0, SwordsmithTimeFilter = "Auto", SwordsmithAutoSwitch = true, SwordsmithUseBuffDefenses = true, SwordsmithInterruptNight = false, SwordsmithNightTarget = "Night + Blood Moon", SwordsmithInterruptTiming = "Wait Match End", SwordsmithIgnoreNightModifiers = false, SwordsmithExcludeModifiers = {}, SwordsmithAutoPlaceDefenses = true, SwordsmithDefenseTimeFilter = {}, SwordsmithAutoRepairDefenses = true, SwordsmithAutoDiscardBelow = "Off (ปิด)", SwordsmithDefenseStartWave = 1, SwordsmithDefenseRelocateWave = 0, AutoNextFloor = true, EventTowerMaxFloor = 0, ArtifactsStage = "Auto (Active Bonus)", HeavensArenaSubMode = "Stadium Tower (Climb)", HeavensArenaFloor = 0, HeavensArenaMaxFloor = 0, HeavensArenaAutoDefenses = true, AutoVillageEnabled = false, AutoVillageSellSwords = true, AutoVillageUpgrade = true, AutoVillageFeedForge = true, AutoVillageProfitOnly = true, AutoVillageUpgradeOrder = "Cheapest First", AutoVillageTakeBack = true, AutoVillageMaxForgeOre = 10, AutoVillageBuyShop = false, AutoVillageShopItems = {}, AutoVillageShopMaxPrice = 0, KeepScarletOre = 0, AutoSummonEnabled = false, _InterruptCooldowns = {}, SummonSpeed = "x2", SummonActiveBanner = "Summer2026", AutoSummerShopItems = {}, AutoSummerShopKeepPearls = 0, DungeonMinKeys = 0, DungeonWaitX2Event = false, DisplayCurrencies = {SummerPearls = true, HalloweenCandies = true, Gems = true, Gold = true, Tickets = true, GemsLegacy = true, DawnCoins = true, ScarletOre = true }, TreasuryEventCurrency = "Summer Pearls", SummonBanners = {Summer2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Halloween2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, EventClover = {Enabled = false, Mode = "x10", UseTickets = true, KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Legacy = {Enabled = false, Mode = "x10", KeepCurrency = 0, AutoExchange = false, KeepGems = 500, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, MistyVillage = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} } }, AutoVoteStart = true, AutoSkipWave = true, AutoReplay = true, AutoFindMatch = false, AutoLeaveDefeat = false, RestartDelay = 2, LobbyEntryDelay = 4, LeaveMatchDelay = 3, AutoPlace = true, AutoUpgrade = true, LateSpareUpgrade = true, SequentialUpgrade = false, FocusFarm = true, UpgradeMode = "Spend All", NormalZone = "Inner Ring", FarmZone = "Outer Ring", UnitEdgeMode = "Near Path Edge", FarmEdgeMode = "Far from Path", UpgradePriority = "Farm First", AutoAbilities = true, AutoBuffLoop = true, SkillPosMode = "Best Cluster (Most Enemies)", MaxWaveStop = 0, AutoSellFarm = false, SellFarmWave = 0, GemGoal = 0, AutoClaimQuests = true, AutoQuestTabs = {["Daily"] = true, ["Infinite"] = true, ["Story"] = true }, AutoQuestSkipInf = {}, AutoQuestInfRewards = {}, AutoQuestSummonBanner = "EventClover (Ticket > Gems)", AutoQuestMinGems = 0, _ActiveQuestRun = {}, _QuestFailCounts = {}, _DungeonAdapt = {}, _DungeonOrigTeam = {}, PartyEnabled = false, PartyRole = "Auto (อัตโนมัติ)", PartyAutoAccept = true, PartyAutoInviteRoom = true, PartyWaitFullParty = true, PartyReturnMissingMembers = true, PartyDebugLog = false, PartyTargetPlayers = "", PartyMinSize = 2, PartyHubId = "", PartyAutoHub = true, PartyMemberFollowHost = true, AutoRelicCraft = false, TargetRelicId = "", RelicTargetOwned = 1, RelicCraftGoal = 1, UsePathPercent = true, PathPercent = 50, FarmPathPercent = 65, MultiPathMode = "Cover All Paths", MultiPathGroundPct = 50, MultiPathHillPct = 50, MultiPathBuffPct = 50, MultiPathFarmPct = 10, MultiPathRadius = 18, ShowArea = false, UnitRingSize = 14, FarmRing = true, FarmRingSize = 26, HasCustomArea = false, CustomX = 0, CustomY = 0, CustomZ = 0, FollowAllies = false, FollowMode = "Main Carry (Auto)", FollowZone = "Front of Allies", FollowPlayerName = "", FollowRoleFilter = "DPS Only", FollowFallback = "Use Own Path %", FollowIgnoreOffPath = true, WalkToUnits = false, WalkTarget = "Top Damage", WalkTargetSlot = 1, WalkNoclip = true, WalkAutoJump = true, AutoPickCards = true, CardStrategy = "Reward Boost", CardFallback = "Bad first (more pearls)", AntiAfk = true, BlackScreen = false, BlackScreenStartEpoch = 0, FastMode = false, CustomFps = false, FpsLimit = 10, ClearMap = false, HideEntities = {}, IsCustomConfig = false, ShowUnitTelemetry = true, ShowDungeonHud = true, HideIdentity = false, SpoofMode = "Custom Name & Lv", SpoofName = "StreetHub", SpoofLevel = "999", QuickPin1 = "", QuickPin2 = "", QuickPin3 = "", QuickPin4 = "", WebhookEnabled = false, WebhookCompact = true, WebhookUrl = "", WebhookUserId = "", WebhookSecretPing = false, RemoteEnabled = false, RemoteSiteToken = "", SessionStartUnix = 0, SessionElapsed = 0, SessionRuns = 0, SessionWins = 0, SessionLosses = 0, SessionWaves = 0, LastCountedMatchKey = "", FarmPlacementMode = "AI", MacroAutoPlay = false, MacroAutoEquip = false, MacroAutoSelected = "", UpgradeAfterMacro = false }
 local tbl3 = {{Id = "range", Name = "Range", Desc = "+15/25/35% Range (I/II/III)", Keywords = {"range" }, Unit = "%", Step = 15, MaxCap = 200, Tiers = 3, Prio = 2, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "attack", Name = "Attack", Desc = "+12/25/40% Damage (I/II/III)", Keywords = {"attack", "damage", "atk" }, Unit = "%", Step = 15, MaxCap = 300, Tiers = 3, Prio = 4, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "cooldown", Name = "Cooldown", Desc = "-5/10/15% Attack Cooldown (I/II/III)", Keywords = {"cooldown", "spa" }, Unit = "%", Step = 5, MaxCap = 50, Tiers = 3, Prio = 5, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "boss_dmg", Name = "Boss Damage", Desc = "+35/50% Boss Damage (I/II)", Keywords = {"boss damage", "boss dmg" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "yen", Name = "Yen", Desc = "+3000/6000/12000 Yen (I/II/III)", Keywords = {"yen", "cash", "money" }, Unit = "", Step = 3000, MaxCap = 30000, Tiers = 3, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "blessings", Name = "Random Blessings", Desc = "2 Random T1/2 Blessings (I/II)", Keywords = {"blessing" }, Unit = "", Step = 1, MaxCap = 10, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "double_atk", Name = "Double Attack", Desc = "Doubles Damage", Keywords = {"double attack", "doubles damage" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 6, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "base_hp", Name = "Base Shield / HP", Desc = "+25/50% Base Health or Shield", Keywords = {"base health", "base hp", "base shield" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "enemy_hp", Name = "Enemy Health", Desc = "+50/100/200% Enemy HP, +30/70/150% Pearls", Keywords = {"enemy health", "enemy hp" }, Unit = "%", Step = 50, MaxCap = 600, Tiers = 3, Prio = 1, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "enemy_regen", Name = "Enemy Regen", Desc = "+0.5/2.0/5.0% Enemy Regen, +30/70/150% Pearls", Keywords = {"enemy regen", "regen" }, Unit = "%", Step = 0.5, MaxCap = 15, Tiers = 3, Prio = 3, MaxBuff = 2, Never = false, Kind = "Debuff" }, {Id = "enemy_spd", Name = "Enemy Speed", Desc = "+25/50/100% Enemy Speed, +30/70/150% Pearls", Keywords = {"enemy speed" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 3, Prio = 7, MaxBuff = 75, Never = false, Kind = "Debuff" }, {Id = "enemy_shd", Name = "Enemy Shield", Desc = "+3/6/10 Enemy Shield, +30/70/150% Pearls", Keywords = {"enemy shield", "sand armor" }, Unit = "", Step = 3, MaxCap = 30, Tiers = 3, Prio = 8, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "explosive", Name = "Explosive Deaths", Desc = "+6/12/24 Explosion Range, +30/70/150% Pearls", Keywords = {"explosive", "explode" }, Unit = "", Step = 6, MaxCap = 48, Tiers = 3, Prio = 9, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "resistant", Name = "Resistant Enemies", Desc = "+50/100/200 Enemy Resist, +30/70/150% Pearls", Keywords = {"resistant", "enemy resist" }, Unit = "", Step = 50, MaxCap = 400, Tiers = 3, Prio = 10, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "spellproof", Name = "Spellproof Enemies", Desc = "+75/150/300 Magic Resist, +30/70/150% Pearls", Keywords = {"spellproof", "magic resist" }, Unit = "", Step = 75, MaxCap = 600, Tiers = 3, Prio = 11, MaxBuff = 225, Never = false, Kind = "Debuff" }, {Id = "plated", Name = "Plated Enemies", Desc = "+75/150/300 Physical Resist, +30/70/150% Pearls", Keywords = {"plated", "physical resist", "arcane storm" }, Unit = "", Step = 75, MaxCap = 600, Tiers = 3, Prio = 12, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "curses", Name = "Random Curses", Desc = "2 Random T1/2 Curses, +Pearls", Keywords = {"random curse", "curses" }, Unit = "", Step = 1, MaxCap = 10, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "swarm", Name = "Enemy Swarm", Desc = "+More Enemies / Fast Spawn, +Pearls", Keywords = {"swarm", "fast spawn", "double" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 3, Prio = 0, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "inferno", Name = "Inferno / Burning", Desc = "Path Burning, +Pearls", Keywords = {"inferno", "burning", "fire" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 0, MaxBuff = 0, Never = true, Kind = "Debuff" }, {Id = "dodge", Name = "Dodge / Immune", Desc = "Enemy Dodge or Immunity, +Pearls", Keywords = {"dodge", "immune", "evade" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 0, MaxBuff = 0, Never = true, Kind = "Debuff" } }
 local tbl4 = {}
 for i, v in ipairs(tbl3) do
@@ -11439,7 +11439,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           if resourceLegacyGems <= 0 then
             resourceLegacyGems = tonumber(normalItems.legacy_gems) or tonumber(normalItems.gems_legacy) or 0
           end
-          return {Gems = math.floor(fn89("gem_amount")), Gold = math.floor(fn89("gold_amount")), Pearls = math.floor(fn89("_resourceSummerPearls")), HolidayStars = math.floor(fn89("_resourceHolidayStars")), XP = math.floor(fn89("player_xp")), Rerolls = math.floor(tonumber(tbl51.trait_reroll_tokens) or 0), Keys = math.floor(tonumber(normalItems.dungeon_key) or 0), CurseRerolls = math.floor(tonumber(tbl51.curse_reroll_tokens) or 0), Tickets = math.floor(tonumber(normalItems.summon_ticket) or 0), LegacyGems = math.floor(resourceLegacyGems), DawnCoins = math.floor(tonumber(normalItems.swordsmith_dawn_coin) or 0), ScarletOre = math.floor(tonumber(normalItems.swordsmith_scarlet_ore) or 0) }
+          return {Gems = math.floor(fn89("gem_amount")), Gold = math.floor(fn89("gold_amount")), Pearls = math.floor(fn89("_resourceSummerPearls")), HalloweenCandies = math.floor(fn89("_resourceHalloweenCandies")), HolidayStars = math.floor(fn89("_resourceHolidayStars")), XP = math.floor(fn89("player_xp")), Rerolls = math.floor(tonumber(tbl51.trait_reroll_tokens) or 0), Keys = math.floor(tonumber(normalItems.dungeon_key) or 0), CurseRerolls = math.floor(tonumber(tbl51.curse_reroll_tokens) or 0), Tickets = math.floor(tonumber(normalItems.summon_ticket) or 0), LegacyGems = math.floor(resourceLegacyGems), DawnCoins = math.floor(tonumber(normalItems.swordsmith_dawn_coin) or 0), ScarletOre = math.floor(tonumber(normalItems.swordsmith_scarlet_ore) or 0) }
         end
         local function fn89()
           local tbl51 = fn60() or {}
@@ -12938,23 +12938,133 @@ local fn45, fn46, fn47, tbl32, fn48 do
           pcall(tbl32.InvokeEndpoint, "request_close_village_shop")
         end
       end tbl32.StepAutoPlaceDefenses = function (arg, arg2)
-        if tbl2.SwordsmithAutoPlaceDefenses == false or not arg2 then
+        local isArenaMatch = workspace:FindFirstChild("_arena") ~= nil
+        if isArenaMatch then
+          if tbl2.HeavensArenaAutoDefenses == false or not arg2 then
+            return
+          end
+        elseif tbl2.SwordsmithAutoPlaceDefenses == false or not arg2 then
           return
         end
         local waveNum = workspace:FindFirstChild("_wave_num")
         local n2 = waveNum and waveNum:IsA("ValueBase") and tonumber(waveNum.Value) or 0
-        if n2 < (tonumber(tbl2.SwordsmithDefenseStartWave) or 1) then
+        if not isArenaMatch and n2 < (tonumber(tbl2.SwordsmithDefenseStartWave) or 1) then
           return
         end
         local now = os.clock()
         if now < (tbl32._defenseCooldownUntil or 0) then
           return
         end tbl32._defenseCooldownUntil = now + 2.0
-        local defenseUnits, Defenses, StreetHub, StreetHub2 = nil, nil, nil, nil pcall(function ()
+        local defenseUnits, Defenses, StreetHub, StreetHub2, defensesPanelUi = nil, nil, nil, nil, nil pcall(function ()
           local v8 = tbl32.GetLoader()
           local StreetHub3 = v8 and v8.load_client_service("Street Hub", "GUIService")
-          local defensesPanelUi = StreetHub3 and StreetHub3.defenses_panel_ui defenseUnits = (defensesPanelUi and ((defensesPanelUi.session and defensesPanelUi.session.defense_units) or defensesPanelUi.defenses)) or nil StreetHub = v8 and v8.load_core_service("Street Hub", "PlacementCore") StreetHub2 = v8 and v8.load_core_service("Street Hub", "PathService") Defenses = require(ReplicatedStorage.src.Data.Defenses)
+          defensesPanelUi = StreetHub3 and StreetHub3.defenses_panel_ui defenseUnits = (defensesPanelUi and ((defensesPanelUi.session and defensesPanelUi.session.defense_units) or defensesPanelUi.defenses)) or nil StreetHub = v8 and v8.load_core_service("Street Hub", "PlacementCore") StreetHub2 = v8 and v8.load_core_service("Street Hub", "PathService") Defenses = require(ReplicatedStorage.src.Data.Defenses)
         end)
+        if isArenaMatch and defensesPanelUi and type(defensesPanelUi.slot_frames) == "table" then
+          local arenaMatchKey = tostring(game.JobId) .. ":" .. tostring(tbl32._roundSeq or 1)
+          if tbl32._arenaCapMatchKey ~= arenaMatchKey then
+            tbl32._arenaCapMatchKey = arenaMatchKey
+            tbl32._arenaCapReached = {}
+          end
+          tbl32._arenaCapReached = tbl32._arenaCapReached or {}
+          local arenaItems = {}
+          for slotKey, sf in pairs(defensesPanelUi.slot_frames) do
+            local d = type(sf) == "table" and sf.d or nil
+            if type(d) == "table" and d.unit_uuid and not d.free_wall and not d.training_free then
+              local did = tostring(d.item_id or d.defense_id or d.id or "")
+              local cnt = tonumber(d.count)
+              if cnt == nil and defensesPanelUi.stack_count then
+                local okc, resc = pcall(defensesPanelUi.stack_count, defensesPanelUi, d.unit_uuid)
+                if okc and type(resc) == "number" then cnt = resc end
+              end
+              if (cnt == nil or cnt > 0) and not d.placed and not tbl32._arenaCapReached[did] then
+                table.insert(arenaItems, { slotKey = slotKey, d = d, id = did })
+              end
+            end
+          end
+          if #arenaItems > 0 then
+            local units = workspace:FindFirstChild("_UNITS")
+            local unitPosList, defPosList = {}, {}
+            if units then
+              for _, child in ipairs(units:GetChildren()) do
+                local hb = child:FindFirstChild("_hitbox")
+                local pos = (hb and hb:IsA("BasePart") and hb.Position) or (child:IsA("Model") and child:GetPivot().Position)
+                if pos then
+                  local uid = tbl32._UnitBaseId and tbl32._UnitBaseId(child) or ""
+                  if uid:find("^arena_") then
+                    table.insert(defPosList, pos)
+                  elseif tbl32._StatVal and tbl32._StatVal(child, "player") ~= nil then
+                    table.insert(unitPosList, pos)
+                  end
+                end
+              end
+            end
+            local anchor = arg2.anchor or Vector3.zero
+            local ground = (#(arg2.ground or {}) > 0) and arg2.ground or arg2.hill or {}
+            local function nearAny(list, pos, minD)
+              local md2 = minD * minD
+              for _, p in ipairs(list) do
+                local dx, dz = p.X - pos.X, p.Z - pos.Z
+                if (dx * dx + dz * dz) < md2 then return true end
+              end
+              return false
+            end
+            for _, item in ipairs(arenaItems) do
+              local id = item.id
+              local rTarget = (id == "arena_lighthouse") and 11.5 or 16.5
+              local cands = {}
+              local seenSnap = {}
+              for _, spot in ipairs(ground) do
+                local rawPos = spot.CFrame.Position
+                local pos = rawPos
+                if StreetHub and type(StreetHub.grid_snap) == "function" then
+                  local okS, snapped = pcall(StreetHub.grid_snap, rawPos, 4)
+                  if okS and typeof(snapped) == "Vector3" then pos = snapped end
+                end
+                local sk = string.format("%d:%d", math.floor(pos.X + 0.5), math.floor(pos.Z + 0.5))
+                if not seenSnap[sk] then
+                  seenSnap[sk] = true
+                  local distBase = math.sqrt((pos.X - anchor.X) ^ 2 + (pos.Z - anchor.Z) ^ 2)
+                  if distBase >= 9.0 and not nearAny(defPosList, pos, 3.6) and not nearAny(unitPosList, pos, 2.8) then
+                    local okSpot = true
+                    if StreetHub and type(StreetHub.arena_spot_ok) == "function" then
+                      local okA, resA = pcall(StreetHub.arena_spot_ok, pos)
+                      if okA and resA == false then okSpot = false end
+                    end
+                    if okSpot and id == "arena_barricade" and StreetHub and type(StreetHub.decoy_spot_ok) == "function" then
+                      local okD, resD = pcall(StreetHub.decoy_spot_ok, pos)
+                      if okD and resD == false then okSpot = false end
+                    end
+                    if okSpot then
+                      table.insert(cands, { pos = pos, sc = math.abs(distBase - rTarget) })
+                    end
+                  end
+                end
+              end
+              table.sort(cands, function (a, b) return a.sc < b.sc end)
+              for ci = 1, math.min(6, #cands) do
+                local bestSpot = cands[ci].pos
+                local lookOut = Vector3.new(bestSpot.X * 2 - anchor.X, bestSpot.Y, bestSpot.Z * 2 - anchor.Z)
+                local cf = CFrame.lookAt(bestSpot, lookOut)
+                tbl32._arenaLastAttemptId = id
+                local okPlace, resPlace = tbl32.InvokeEndpoint("spawn_unit", tostring(item.d.unit_uuid), cf)
+                if okPlace and resPlace == true then
+                  pcall(function ()
+                    if defensesPanelUi.after_placed then
+                      defensesPanelUi:after_placed(item.slotKey, item.d.unit_uuid)
+                    end
+                  end)
+                  fn23("Placed Stadium Defense: " .. (id ~= "" and id or "Defense"), tbl.Emerald)
+                  tbl32._defenseCooldownUntil = os.clock() + 0.7
+                  return
+                elseif okPlace and resPlace == false then
+                  tbl32._arenaCapReached[id] = true
+                  break
+                end
+              end
+            end
+          end
+        end
         if type(defenseUnits) ~= "table" or not next(defenseUnits) then
           return
         end
@@ -13528,9 +13638,9 @@ local fn45, fn46, fn47, tbl32, fn48 do
           end
         end
       end tbl32.GetSummonStatus = function ()
-        local tbl40 = {Gems = 0, Gold = 0, SummerPearls = 0, GemsLegacy = 0, DawnCoins = 0, ScarletOre = 0, Tickets = 0, Pity = {Summer2026 = 0, EventClover = 0, Legacy = 0, MistyVillage = 0 } } pcall(function ()
+        local tbl40 = {Gems = 0, Gold = 0, SummerPearls = 0, HalloweenCandies = 0, GemsLegacy = 0, DawnCoins = 0, ScarletOre = 0, Tickets = 0, Pity = {Summer2026 = 0, Halloween2026 = 0, EventClover = 0, Legacy = 0, MistyVillage = 0 } } pcall(function ()
           local stats = localPlayer:FindFirstChild("_stats")
-          local flag, flag2 = false, false
+          local flag, flag2, flagH = false, false, false
           if stats then
             local gemAmount = stats:FindFirstChild("gem_amount")
             if gemAmount then
@@ -13543,6 +13653,10 @@ local fn45, fn46, fn47, tbl32, fn48 do
             local resourceSummerPearls = stats:FindFirstChild("_resourceSummerPearls")
             if resourceSummerPearls then
               tbl40.SummerPearls = tonumber(resourceSummerPearls.Value) or 0 flag = true
+            end
+            local resourceHalloweenCandies = stats:FindFirstChild("_resourceHalloweenCandies")
+            if resourceHalloweenCandies then
+              tbl40.HalloweenCandies = tonumber(resourceHalloweenCandies.Value) or 0 flagH = true
             end
             local resourceGemsLegacy = stats:FindFirstChild("_resourceGemsLegacy")
             if resourceGemsLegacy then
@@ -13558,6 +13672,9 @@ local fn45, fn46, fn47, tbl32, fn48 do
             if not flag and tonumber(profileData.resources.SummerPearls) then
               tbl40.SummerPearls = tonumber(profileData.resources.SummerPearls)
             end
+            if not flagH and tonumber(profileData.resources.HalloweenCandies) then
+              tbl40.HalloweenCandies = tonumber(profileData.resources.HalloweenCandies)
+            end
             if not flag2 and tonumber(profileData.resources.GemsLegacy) then
               tbl40.GemsLegacy = tonumber(profileData.resources.GemsLegacy)
             end
@@ -13565,6 +13682,10 @@ local fn45, fn46, fn47, tbl32, fn48 do
           local capsuleSummer2 = profileData.capsule_pity_data and profileData.capsule_pity_data.capsule_summer2
           if type(capsuleSummer2) == "table" then
             tbl40.Pity.Summer2026 = tonumber(capsuleSummer2.opens_since_mythic_unit) or 0
+          end
+          local capsuleHalloween3 = profileData.capsule_pity_data and profileData.capsule_pity_data.capsule_halloween3
+          if type(capsuleHalloween3) == "table" then
+            tbl40.Pity.Halloween2026 = tonumber(capsuleHalloween3.opens_since_mythic_unit) or 0
           end
           local pityData = profileData.pity_data or {}
           if type(pityData.EventClover) == "table" then
@@ -13645,7 +13766,7 @@ local fn45, fn46, fn47, tbl32, fn48 do
           return
         end
         local v8 = tbl32.GetSummonStatus() tbl32._summonLastPity = tbl32._summonLastPity or {} tbl32._summonUnitSnap = tbl32._summonUnitSnap or {}
-        local tbl40 = {"Summer2026", "EventClover", "Legacy", "MistyVillage" }
+        local tbl40 = {"Summer2026", "Halloween2026", "EventClover", "Legacy", "MistyVillage" }
         for i, v9 in ipairs(tbl40) do
           local v10 = summonBanners[v9]
           if type(v10) == "table" and v10.Enabled then
@@ -13735,6 +13856,8 @@ local fn45, fn46, fn47, tbl32, fn48 do
               local n6, n7 = 0, 50
               if v9 == "Summer2026" then
                 n6, n7 = v8.SummerPearls, 150
+              elseif v9 == "Halloween2026" then
+                n6, n7 = v8.HalloweenCandies, 100
               elseif v9 == "EventClover" then
                 n6, n7 = v8.Gems, 50
               elseif v9 == "Legacy" then
@@ -14533,7 +14656,7 @@ end
         end)) table.insert(v24, tbl25.bind(v20, tbl2, {{"dropdown", "จังหวะออกจากด่าน", "SwordsmithInterruptTiming", {"Wait Match End", "Leave Immediately" }, default = "Wait Match End" } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v21, tbl2, {{"multiselect", "ไม่เอา Modifier ที่ไม่ต้องการ", "SwordsmithExcludeModifiers", tbl56 } })[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"toggle", "วางกับดัก / Defense อัตโนมัติ", "SwordsmithAutoPlaceDefenses" } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"multiselect", "Defense Place Timing (Empty = All)", "SwordsmithDefenseTimeFilter", {"Swordsmith Day", "Swordsmith Night", "Blood Moon", "Other Modes" } } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"toggle", "ซ่อม Defense อัตโนมัติ", "SwordsmithAutoRepairDefenses", default = true } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"dropdown", "ย่อย Defense อัตโนมัติต่ำกว่าระดับที่เลือก", "SwordsmithAutoDiscardBelow", {"Off (ปิด)", "Below B- (C)", "Below B (C..B-)", "Below B+ (C..B)", "Below A- (C..B+)", "Below A (C..A-)", "Below S (C..A+)" }, default = "Off (ปิด)" } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"stepper", "เริ่มวาง Defense ที่ Wave", "SwordsmithDefenseStartWave", 1, 25, 1, " W", default = 1 } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"stepper", "ย้าย Defense ไปกลุ่มยูนิตหลัก", "SwordsmithDefenseRelocateWave", 0, 25, 1, " W", default = 0 } }, refreshAllControls)[1]) tbl55.swordsmithRules = v24
       end tbl55.eventTowerRules = {tbl25.bind(v20, function ()
         return fn("Misty Tower")
-      end, {{"dropdown", "Misty Tower Difficulty", "Difficulty", {"Normal", "Hard" }, default = "Normal" } }, refreshAllControls)[1], tbl25.bind(v20, tbl2, {{"stepper", "Max Floor Stop (0=Unlimited)", "EventTowerMaxFloor", 0, 100, 1, "", default = 0 } }, refreshAllControls)[1] } tbl55.artifactRules = tbl25.bind(v20, tbl2, {{"dropdown", "Artifact Stage", "ArtifactsStage", tblArtifactStages, default = "Auto (Active Bonus)" } }, refreshAllControls) tbl55.heavensArenaRules = tbl25.bind(v20, tbl2, {{"dropdown", "Stadium Sub-Mode", "HeavensArenaSubMode", {"Stadium Tower (Climb)", "Stadium Tower (Fight)", "Stadium Tower (Training)", "Survival", "Rematch (Floor 200)", "Challenge: Cat", "Challenge: Gunner", "Challenge: Remi" }, default = "Stadium Tower (Climb)" }, {"stepper", "Target Floor (0=Auto/Top)", "HeavensArenaFloor", 0, 200, 1, " F", default = 0 }, {"stepper", "Max Floor Stop (0=Unlimited)", "HeavensArenaMaxFloor", 0, 200, 1, " F", default = 0 } }, refreshAllControls) tbl55.buffDefenseRow = tbl25.bind(v22, tbl2, {{"toggle", "วางในวงบัพ Whetstone / War Drum", "SwordsmithUseBuffDefenses", default = true } }, refreshAllControls)[1] difficulty = fn41(v20, "Difficulty", tbl35, fn44(tbl35, fn(str3).Difficulty or tbl2.Difficulty), function (difficulty2)
+      end, {{"dropdown", "Misty Tower Difficulty", "Difficulty", {"Normal", "Hard" }, default = "Normal" } }, refreshAllControls)[1], tbl25.bind(v20, tbl2, {{"stepper", "Max Floor Stop (0=Unlimited)", "EventTowerMaxFloor", 0, 100, 1, "", default = 0 } }, refreshAllControls)[1] } tbl55.artifactRules = tbl25.bind(v20, tbl2, {{"dropdown", "Artifact Stage", "ArtifactsStage", tblArtifactStages, default = "Auto (Active Bonus)" } }, refreshAllControls) tbl55.heavensArenaRules = tbl25.bind(v20, tbl2, {{"dropdown", "Stadium Sub-Mode", "HeavensArenaSubMode", {"Stadium Tower (Climb)", "Stadium Tower (Fight)", "Stadium Tower (Training)", "Survival", "Rematch (Floor 200)", "Challenge: Cat", "Challenge: Gunner", "Challenge: Remi" }, default = "Stadium Tower (Climb)" }, {"stepper", "Target Floor (0=Auto/Top)", "HeavensArenaFloor", 0, 200, 1, " F", default = 0 }, {"stepper", "Max Floor Stop (0=Unlimited)", "HeavensArenaMaxFloor", 0, 200, 1, " F", default = 0 }, {"toggle", "Auto Place Defenses (Stadium)", "HeavensArenaAutoDefenses", default = true } }, refreshAllControls) tbl55.buffDefenseRow = tbl25.bind(v22, tbl2, {{"toggle", "วางในวงบัพ Whetstone / War Drum", "SwordsmithUseBuffDefenses", default = true } }, refreshAllControls)[1] difficulty = fn41(v20, "Difficulty", tbl35, fn44(tbl35, fn(str3).Difficulty or tbl2.Difficulty), function (difficulty2)
         fn(str3).Difficulty = difficulty2
         if str3 == tbl2.TargetMode then
           tbl2.Difficulty = difficulty2
@@ -15394,17 +15517,47 @@ end
       local Frame25 = fn12("Frame", {Position = UDim2.fromOffset(0, 22), Size = UDim2.new(1, 0, 1, - 22), BackgroundTransparency = 1 }, Frame24) fn12("UIGridLayout", {CellSize = UDim2.new(0.5, - 3, 0.5, - 3), CellPadding = UDim2.fromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder }, Frame25)
       local function fn55(arg, arg2, arg3, arg4)
         local Frame26 = fn12("Frame", {BackgroundColor3 = tbl.Control, BackgroundTransparency = 0.34, LayoutOrder = arg4 }, Frame25) fn13(Frame26, 8) fn14(Frame26, tbl.Border, 0.80, 1)
-        local Frame27 = fn12("Frame", {Position = UDim2.fromOffset(4, 8), Size = UDim2.fromOffset(3, 28), BackgroundColor3 = arg3, BorderSizePixel = 0 }, Frame26) fn13(Frame27, 2) fn12("TextLabel", {Position = UDim2.fromOffset(12, 5), Size = UDim2.new(1, - 18, 0, 14), BackgroundTransparency = 1, Font = Enum.Font.GothamMedium, TextSize = 10, TextColor3 = tbl.Muted, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = arg }, Frame26)
+        local Frame27 = fn12("Frame", {Position = UDim2.fromOffset(4, 8), Size = UDim2.fromOffset(3, 28), BackgroundColor3 = arg3, BorderSizePixel = 0 }, Frame26) fn13(Frame27, 2)
+        local TitleLbl16 = fn12("TextLabel", {Position = UDim2.fromOffset(12, 5), Size = UDim2.new(1, - 18, 0, 14), BackgroundTransparency = 1, Font = Enum.Font.GothamMedium, TextSize = 10, TextColor3 = tbl.Muted, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = arg }, Frame26)
+        local IconImg16 = nil
         if arg2 then
-          fn12("ImageLabel", {Position = UDim2.fromOffset(12, 22), Size = UDim2.fromOffset(16, 16), BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, Image = arg2 }, Frame26)
+          IconImg16 = fn12("ImageLabel", {Position = UDim2.fromOffset(12, 22), Size = UDim2.fromOffset(16, 16), BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, Image = arg2 }, Frame26)
         end
         local TextLabel16 = fn12("TextLabel", {Position = UDim2.fromOffset(arg2 and 32 or 12, 20), Size = UDim2.new(1, - ((arg2 and 38 or 18)), 0, 22), BackgroundTransparency = 1, Font = Enum.Font.GothamBlack, TextSize = 14, TextColor3 = tbl.Text, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = "0" }, Frame26)
-        return TextLabel16
+        return TextLabel16, TitleLbl16, IconImg16, Frame26
       end
       local v18 = fn55("เพชร (Gems)", "rbxassetid://71405874061254", tbl.AccentBright, 1)
       local v19 = fn55("ทอง (Gold)", "rbxassetid://100751534594369", tbl.Amber, 2)
-      local Pearls = fn55("Pearls", "rbxassetid://128058918644138", tbl.Frost, 3)
+      local Pearls, PearlsTitle, PearlsIcon, PearlsCard = fn55("Pearls", "rbxassetid://128058918644138", tbl.Frost, 3)
       local v20 = fn55("รีโรล (Rerolls)", nil, tbl.Emerald, 4)
+      local treasuryEventOpts = {
+        { id = "Summer Pearls", label = "Pearls", key = "Pearls", img = "rbxassetid://128058918644138" },
+        { id = "Halloween Candies", label = "Candies", key = "HalloweenCandies", img = "rbxassetid://110927694063409" },
+        { id = "Dawn Coins", label = "Dawn Coins", key = "DawnCoins", img = "rbxassetid://80599629201100" },
+        { id = "Scarlet Ore", label = "Scarlet Ore", key = "ScarletOre", img = "rbxassetid://126703262101424" },
+        { id = "Holiday Stars", label = "Holiday Stars", key = "HolidayStars", img = "rbxassetid://128058918644138" },
+        { id = "Legacy Gems", label = "Legacy Gems", key = "LegacyGems", img = "rbxassetid://71405874061254" },
+        { id = "Summon Tickets", label = "Tickets", key = "Tickets", img = "rbxassetid://128058918644138" },
+        { id = "Dungeon Keys", label = "Keys", key = "Keys", img = "rbxassetid://128058918644138" },
+      }
+      local function getTreasuryEventOpt()
+        local curId = tostring(tbl2.TreasuryEventCurrency or "Summer Pearls")
+        for idx, opt in ipairs(treasuryEventOpts) do
+          if opt.id == curId then return opt, idx end
+        end
+        return treasuryEventOpts[1], 1
+      end
+      if PearlsCard then
+        local clickBtn = fn12("TextButton", {Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", ZIndex = 8 }, PearlsCard)
+        clickBtn.MouseButton1Click:Connect(function ()
+          local _, idx = getTreasuryEventOpt()
+          local nextOpt = treasuryEventOpts[(idx % #treasuryEventOpts) + 1]
+          tbl2.TreasuryEventCurrency = nextOpt.id
+          PearlsTitle.Text = nextOpt.label
+          if PearlsIcon then PearlsIcon.Image = nextOpt.img end
+          fn9()
+        end)
+      end
       local function fn56(arg)
         arg = tonumber(arg) or 0
         if arg >= 1e6 then
@@ -15449,7 +15602,7 @@ end
                 n7 = n7 + n6 n5 = n5 + 1 n6 = n6 + 7
               end
               local n8 = math.max(0, xp - n7)
-              local n9 = math.clamp(n8 / math.max(1, n6), 0, 1) TextLabel7.Text = "LV. " .. tostring(n5) TextLabel8.Text = string.format("%.1f%% · %s / %s XP", n9 * 100, fn56(n8), fn56(n6)) Frame20.Size = UDim2.new(n9, 0, 1, 0) v18.Text = fn56(stats.Gems or 0) v19.Text = fn56(stats.Gold or 0) Pearls.Text = fn56(stats.Pearls or 0) v20.Text = fn56(stats.Rerolls or 0)
+              local n9 = math.clamp(n8 / math.max(1, n6), 0, 1) TextLabel7.Text = "LV. " .. tostring(n5) TextLabel8.Text = string.format("%.1f%% · %s / %s XP", n9 * 100, fn56(n8), fn56(n6)) Frame20.Size = UDim2.new(n9, 0, 1, 0) local evOpt = getTreasuryEventOpt() if PearlsTitle.Text ~= evOpt.label then PearlsTitle.Text = evOpt.label end if PearlsIcon and PearlsIcon.Image ~= evOpt.img then PearlsIcon.Image = evOpt.img end v18.Text = fn56(stats.Gems or 0) v19.Text = fn56(stats.Gold or 0) Pearls.Text = fn56(stats[evOpt.key] or 0) v20.Text = fn56(stats.Rerolls or 0)
               local flag = workspace:FindFirstChild("_LOBBIES") ~= nil
               local levelData = getSnapshot.LevelData
               if flag or type(levelData) ~= "table" then
@@ -15799,7 +15952,7 @@ end
       local function fn57(summonActiveBanner, arg)
         str3 = summonActiveBanner tbl2.SummonActiveBanner = summonActiveBanner TextLabel8.Text = "ตู้: " .. arg .. " (" .. summonActiveBanner .. ")" v25.Visible = (summonActiveBanner == "EventClover") v27.Visible = (summonActiveBanner == "Legacy") v28.Visible = (summonActiveBanner == "Legacy") refreshAllControls() v24()
       end
-      for i, v29 in ipairs({{Id = "Summer2026", Label = "Summer 2026 (Pearls)" }, {Id = "EventClover", Label = "Rate Up (Gems / Ticket)" }, {Id = "Legacy", Label = "Legacy Banner" }, {Id = "MistyVillage", Label = "Misty Village (Dawn Coin)" } }) do
+      for i, v29 in ipairs({{Id = "Summer2026", Label = "Summer 2026 (Pearls)" }, {Id = "Halloween2026", Label = "Halloween 2026 (Candies)" }, {Id = "EventClover", Label = "Rate Up (Gems / Ticket)" }, {Id = "Legacy", Label = "Legacy Banner" }, {Id = "MistyVillage", Label = "Misty Village (Dawn Coin)" } }) do
         local Frame16 = fn12("Frame", {Size = UDim2.new(1, 0, 0, 32), BackgroundColor3 = tbl.Control, BackgroundTransparency = 0.25, LayoutOrder = v22[2]() }, v22[1]) fn13(Frame16, 7) fn15(Frame16, 10, 0, 6, 0)
         local TextLabel9 = fn12("TextLabel", {Size = UDim2.new(1, - 118, 1, 0), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 11.5, TextColor3 = tbl.Text, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = v29.Label }, Frame16)
         local TextButton11 = fn12("TextButton", {Position = UDim2.new(1, - 112, 0.5, - 11), Size = UDim2.fromOffset(60, 22), BackgroundColor3 = tbl.CardHeader, Font = Enum.Font.GothamBold, TextSize = 10.5, TextColor3 = tbl.AccentBright, Text = fn25("ตั้งกฎ"), AutoButtonColor = false }, Frame16) fn26(TextButton11, "ตั้งกฎ") fn13(TextButton11, 5) TextButton11.MouseButton1Click:Connect(function ()
@@ -15820,6 +15973,9 @@ end
             local tbl45 = {}
             if displayCurrencies.SummerPearls ~= false then
               table.insert(tbl45, "Pearls: " .. tostring(v29.SummerPearls))
+            end
+            if displayCurrencies.HalloweenCandies ~= false then
+              table.insert(tbl45, "Candies: " .. tostring(v29.HalloweenCandies or 0))
             end
             if displayCurrencies.Gems ~= false then
               table.insert(tbl45, "Gems: " .. tostring(v29.Gems))
@@ -16817,14 +16973,17 @@ end
       local function fn56(arg, arg2, arg3, arg4, arg5)
         local Frame25 = fn12("Frame", {Size = UDim2.new(1, 0, 0, 60), BackgroundColor3 = tbl.Control, BackgroundTransparency = 0.06, LayoutOrder = arg5, ZIndex = 93 }, Frame24) fn13(Frame25, 9) fn14(Frame25, tbl.Border, 0.25, 1)
         local Frame26 = fn12("Frame", {Position = UDim2.fromOffset(10, 10), Size = UDim2.fromOffset(40, 40), BackgroundColor3 = arg3, BackgroundTransparency = 0.88, ZIndex = 94 }, Frame25) fn13(Frame26, 9) fn14(Frame26, arg3, 0.45, 1)
+        local iconImg11 = nil
         if arg4 then
-          fn12("ImageLabel", {Position = UDim2.fromOffset(7, 7), Size = UDim2.fromOffset(26, 26), BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, Image = arg4, ZIndex = 95 }, Frame26)
-        end fn12("TextLabel", {Position = UDim2.fromOffset(60, 11), Size = UDim2.fromOffset(140, 18), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 12.5, TextColor3 = tbl.Frost, TextXAlignment = Enum.TextXAlignment.Left, Text = arg, ZIndex = 94 }, Frame25) fn12("TextLabel", {Position = UDim2.fromOffset(60, 31), Size = UDim2.fromOffset(140, 14), BackgroundTransparency = 1, Font = Enum.Font.GothamMedium, TextSize = 10, TextColor3 = arg3, TextXAlignment = Enum.TextXAlignment.Left, Text = arg2, ZIndex = 94 }, Frame25)
+          iconImg11 = fn12("ImageLabel", {Position = UDim2.fromOffset(7, 7), Size = UDim2.fromOffset(26, 26), BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, Image = arg4, ZIndex = 95 }, Frame26)
+        end
+        local titleLbl11 = fn12("TextLabel", {Position = UDim2.fromOffset(60, 11), Size = UDim2.fromOffset(140, 18), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 12.5, TextColor3 = tbl.Frost, TextXAlignment = Enum.TextXAlignment.Left, Text = arg, ZIndex = 94 }, Frame25)
+        local subLbl11 = fn12("TextLabel", {Position = UDim2.fromOffset(60, 31), Size = UDim2.fromOffset(140, 14), BackgroundTransparency = 1, Font = Enum.Font.GothamMedium, TextSize = 10, TextColor3 = arg3, TextXAlignment = Enum.TextXAlignment.Left, Text = arg2, ZIndex = 94 }, Frame25)
         local TextLabel11 = fn12("TextLabel", {Position = UDim2.new(1, - 152, 0, 0), Size = UDim2.fromOffset(138, 60), BackgroundTransparency = 1, Font = Enum.Font.GothamBlack, TextSize = 21, TextColor3 = Color3.new(1, 1, 1), TextXAlignment = Enum.TextXAlignment.Right, Text = "0", ZIndex = 94 }, Frame25)
-        return TextLabel11
+        return TextLabel11, titleLbl11, subLbl11, iconImg11
       end
       local gems = fn56("GEMS", "Treasury Balance", tbl.AccentBright, "rbxassetid://71405874061254", 1)
-      local pearls = fn56("PEARLS", "Event Currency", tbl.Frost, "rbxassetid://128058918644138", 2)
+      local pearls, pearlsTitle, pearlsSub, pearlsIcon = fn56("PEARLS", "Event Currency", tbl.Frost, "rbxassetid://128058918644138", 2)
       local gold = fn56("GOLD", "Coin Balance", tbl.Amber, "rbxassetid://100751534594369", 3)
       local function fn57()
         local ok, result = pcall(function ()
@@ -17422,12 +17581,48 @@ end
             end pcall(function ()
               local stats = localPlayer:FindFirstChild("_stats")
               local n2 = stats and stats:FindFirstChild("gem_amount") and tonumber(stats.gem_amount.Value) or 0
-              local n3 = stats and stats:FindFirstChild("_resourceSummerPearls") and tonumber(stats._resourceSummerPearls.Value) or 0
-              local n4 = stats and stats:FindFirstChild("gold_amount") and tonumber(stats.gold_amount.Value) or 0 gems.Text = tostring(math.floor(n2)) pearls.Text = tostring(math.floor(n3)) gold.Text = tostring(math.floor(n4))
+              local n4 = stats and stats:FindFirstChild("gold_amount") and tonumber(stats.gold_amount.Value) or 0
+              gems.Text = tostring(math.floor(n2)) gold.Text = tostring(math.floor(n4))
+              local flag = workspace:FindFirstChild("_LOBBIES") ~= nil or (GameLoader and (GameLoader.IsLobby == true or GameLoader.IsArenaLobby == true))
+              local levelData = (not flag) and GameLoader and type(GameLoader.LevelData) == "table" and GameLoader.LevelData or nil
+              local detectedEv = nil
+              local ldId = levelData and tostring(levelData.id or ""):lower() or ""
+              if (levelData and (levelData._heavens_arena_climb == true or levelData._laneless == true or ldId:find("^heavens_arena"))) or tbl2.TargetMode == "Heaven's Stadium" then
+                detectedEv = "Halloween Candies"
+              elseif (levelData and (levelData._swordsmith == true or levelData._event_tower ~= nil or ldId:find("swordsmith") or ldId:find("event_tower"))) or tbl2.TargetMode == "Swordsmith Stage" or tbl2.TargetMode == "Misty Tower" then
+                detectedEv = "Dawn Coins"
+              elseif (levelData and (levelData._summer_event == true or ldId:find("summer"))) or tbl2.TargetMode == "Summer Event" then
+                detectedEv = "Summer Pearls"
+              end
+              local evPick = detectedEv or tostring(tbl2.TreasuryEventCurrency or "Summer Pearls")
+              local bsMap = {
+                ["Summer Pearls"] = { title = "PEARLS", sub = "Summer Event", img = "rbxassetid://128058918644138", stat = "_resourceSummerPearls" },
+                ["Halloween Candies"] = { title = "CANDIES", sub = "Heaven's Stadium", img = "rbxassetid://110927694063409", stat = "_resourceHalloweenCandies" },
+                ["Dawn Coins"] = { title = "DAWN COINS", sub = "Swordsmith Event", img = "rbxassetid://80599629201100", item = "swordsmith_dawn_coin" },
+                ["Scarlet Ore"] = { title = "SCARLET ORE", sub = "Swordsmith Event", img = "rbxassetid://126703262101424", item = "swordsmith_scarlet_ore" },
+                ["Holiday Stars"] = { title = "STARS", sub = "Holiday Event", img = "rbxassetid://128058918644138", stat = "_resourceHolidayStars" },
+                ["Legacy Gems"] = { title = "LEGACY GEMS", sub = "Legacy Banner", img = "rbxassetid://71405874061254", stat = "_resourceLegacyGems" },
+                ["Summon Tickets"] = { title = "TICKETS", sub = "Summon Tickets", img = "rbxassetid://128058918644138", item = "summon_ticket" },
+                ["Dungeon Keys"] = { title = "KEYS", sub = "Dungeon Keys", img = "rbxassetid://128058918644138", item = "dungeon_key" },
+              }
+              local bsCfg = bsMap[evPick] or bsMap["Summer Pearls"]
+              local evVal = 0
+              if bsCfg.stat then
+                evVal = stats and stats:FindFirstChild(bsCfg.stat) and tonumber(stats[bsCfg.stat].Value) or 0
+              elseif bsCfg.item then
+                local st = tbl32.GetSummonStatus and tbl32.GetSummonStatus() or nil
+                if bsCfg.item == "swordsmith_dawn_coin" then evVal = st and st.DawnCoins or 0
+                elseif bsCfg.item == "swordsmith_scarlet_ore" then evVal = st and st.ScarletOre or 0
+                elseif bsCfg.item == "summon_ticket" then evVal = st and st.Tickets or 0
+                end
+              end
+              pearls.Text = tostring(math.floor(evVal))
+              if pearlsTitle and pearlsTitle.Text ~= bsCfg.title then pearlsTitle.Text = bsCfg.title end
+              if pearlsSub and pearlsSub.Text ~= bsCfg.sub then pearlsSub.Text = bsCfg.sub end
+              if pearlsIcon and pearlsIcon.Image ~= bsCfg.img then pearlsIcon.Image = bsCfg.img end
               local blackScreenStartEpoch = (tbl2.BlackScreenStartEpoch and tbl2.BlackScreenStartEpoch > 0) and tbl2.BlackScreenStartEpoch or os.time()
               local n5 = math.max(0, os.time() - blackScreenStartEpoch)
               local n6, n7, n8 = math.floor(n5 / 3600), math.floor((n5 % 3600) / 60), n5 % 60 TextLabel8.Text = string.format("AFK Time: %02d:%02d:%02d", n6, n7, n8)
-              local flag = workspace:FindFirstChild("_LOBBIES") ~= nil
               local n9 = workspace:FindFirstChild("_wave_num") and tonumber(workspace._wave_num.Value) or 0
               local n10 = workspace:FindFirstChild("_total_waves") and tonumber(workspace._total_waves.Value) or 0
               local levelData = (not flag) and GameLoader and type(GameLoader.LevelData) == "table" and GameLoader.LevelData or nil
@@ -19515,7 +19710,7 @@ end
             for _, d in ipairs(target:GetDescendants()) do
               if d:IsA("TextLabel") then
                 local txt = string.lower(d.Text)
-                if txt:find("cannot place") or txt:find("more than") or txt:find("limit reached") then
+                if txt:find("cannot place") or txt:find("more than") or txt:find("limit reached") or txt:find("only place") or txt:find("per match") then
                   pcall(function()
                     child.Visible = false
                     child:GetPropertyChangedSignal("Visible"):Connect(function()
@@ -19566,6 +19761,33 @@ end
             filterMessageGui(child)
           end
         end)
+        task.spawn(function()
+          local vim = nil
+          pcall(function() vim = game:GetService("VirtualInputManager") end)
+          while ScreenGui and ScreenGui.Parent do
+            if tbl2.Enabled or tbl2.AutoSummonEnabled then
+              pcall(function()
+                local unitInfo = pgui:FindFirstChild("UnitInfo")
+                if unitInfo and unitInfo:IsA("ScreenGui") and unitInfo.Enabled then
+                  local holder = unitInfo:FindFirstChild("holder")
+                  local info1 = holder and holder:FindFirstChild("info1")
+                  local skipLbl = info1 and info1:FindFirstChild("SkipLabel")
+                  if holder and holder.Visible and skipLbl and skipLbl.Visible and tostring(skipLbl.Text):lower():find("click anywhere", 1, true) then
+                    if vim then
+                      vim:SendMouseButtonEvent(100, 100, 0, true, game, 0)
+                      task.wait(0.03)
+                      vim:SendMouseButtonEvent(100, 100, 0, false, game, 0)
+                    else
+                      VirtualUser:CaptureController()
+                      VirtualUser:ClickButton1(Vector2.new(100, 100))
+                    end
+                  end
+                end
+              end)
+            end
+            task.wait(0.45)
+          end
+        end)
       end
       pcall(function()
         local rep = game:GetService("ReplicatedStorage")
@@ -19574,7 +19796,11 @@ end
           local function onMsg(data)
             local msg = (type(data) == "table" and (data[1] or data.message or data.text or data.msg)) or tostring(data or "")
             local str = string.lower(tostring(msg))
-            if str:find("cannot place") or str:find("more than") or str:find("limit") then
+            if str:find("cannot place") or str:find("more than") or str:find("limit") or str:find("only place") or str:find("per match") then
+              if (str:find("only place") or str:find("per match")) and tbl32 and tbl32._arenaLastAttemptId then
+                tbl32._arenaCapReached = tbl32._arenaCapReached or {}
+                tbl32._arenaCapReached[tbl32._arenaLastAttemptId] = true
+              end
               local cap = tonumber(str:match("more than (%d+)")) or 4
               if tbl36 and tbl36._lastPlaceAttempt and tbl36._lastPlaceAttempt.Uuid then
                 tbl36.uniqueLock = tbl36.uniqueLock or {}
