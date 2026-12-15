@@ -13147,6 +13147,25 @@ local fn45, fn46, fn47, fn48 do
             if tbl32._arenaKeepMatchKey ~= arenaMatchKey then
               tbl32._arenaKeepMatchKey = arenaMatchKey
               tbl32._arenaKeepEdgeKey = nil
+              tbl32._arenaWallSealed = false
+              tbl32._arenaPlacedWallEdges = {}
+            end
+            local needWallScan = true
+            if tbl32._arenaWallSealed and type(tbl32._arenaPlacedWallEdges) == "table" and #tbl32._arenaPlacedWallEdges > 0 then
+              local broke = false
+              for _, pw in ipairs(tbl32._arenaPlacedWallEdges) do
+                local okP, _, _, rsnP = pcall(StreetHub.arena_wall_spot_ok, pw.along, pw.gx, pw.gz)
+                if not okP or rsnP ~= "overlap_wall" then
+                  broke = true
+                  break
+                end
+              end
+              if not broke then
+                needWallScan = false
+                tbl32._arenaWallCheckAt = os.clock() + 4.0
+              else
+                tbl32._arenaWallSealed = false
+              end
             end
             local wallSlot = nil
             local wallCount = 0
@@ -13162,7 +13181,7 @@ local fn45, fn46, fn47, fn48 do
                 break
               end
             end
-            if wallSlot and wallCount > 0 then
+            if needWallScan and wallSlot and wallCount > 0 then
               local gridSize = tonumber(StreetHub.ARENA_WALL_GRID) or 16
               local origin = (type(StreetHub.grid_origin) == "function" and StreetHub.grid_origin()) or arg2.anchor or Vector3.zero
               local covers = (type(StreetHub.arena_cover_rects) == "function" and StreetHub.arena_cover_rects()) or {}
@@ -13346,6 +13365,7 @@ local fn45, fn46, fn47, fn48 do
                 addFlowEdge(getNodeId(bk), SNK, 999)
               end
               local gridEdges = {}
+              local edgeProbeCnt = 0
               for cx = MIN_C, MAX_C do
                 for cz = MIN_C, MAX_C do
                   local ck = cKey(cx, cz)
@@ -13359,6 +13379,8 @@ local fn45, fn46, fn47, fn48 do
                           local a, gx, gz = edgeBetween(cx, cz, nx, nz)
                           local ek = a .. ":" .. tostring(gx) .. "," .. tostring(gz)
                           local st = getEdgeStatus(a, gx, gz)
+                          edgeProbeCnt = edgeProbeCnt + 1
+                          if edgeProbeCnt % 45 == 0 then task.wait() end
                           if ek ~= keepEdgeKey and st ~= "walled" then
                             local cap = (st == "open_placeable") and 1 or 999
                             local v = getNodeId(nk)
@@ -13426,19 +13448,30 @@ local fn45, fn46, fn47, fn48 do
                 end
               end
               local placedAnyWall = false
+              local cutLeft = 0
+              tbl32._arenaPlacedWallEdges = tbl32._arenaPlacedWallEdges or {}
               for _, ge in ipairs(gridEdges) do
                 if (reach[ge.u] and not reach[ge.v]) or (reach[ge.v] and not reach[ge.u]) then
-                  if wallCount <= 0 then break end
+                  if wallCount <= 0 then
+                    cutLeft = cutLeft + 1
+                    break
+                  end
                   local okW, remW, okPlaced = tbl32.InvokeEndpoint("request_place_arena_wall", ge.along, ge.gx, ge.gz)
                   if okW and (okPlaced == true or (type(remW) == "number" and remW >= 0)) then
                     placedAnyWall = true
+                    table.insert(tbl32._arenaPlacedWallEdges, { along = ge.along, gx = ge.gx, gz = ge.gz })
                     wallCount = (type(remW) == "number") and remW or (wallCount - 1)
                     fn23(string.format("Stadium Wall: ปิดช่อง (%s %d,%d)", ge.along, ge.gx, ge.gz), tbl.Accent)
                     task.wait(0.15)
+                  else
+                    cutLeft = cutLeft + 1
                   end
                 end
               end
-              tbl32._arenaWallCheckAt = os.clock() + 2.5
+              if cutLeft == 0 then
+                tbl32._arenaWallSealed = true
+              end
+              tbl32._arenaWallCheckAt = os.clock() + 4.0
               if placedAnyWall then
                 fn23("Stadium Walls: ปิดทางเหลือ 1 เส้นทางเรียบร้อย!", tbl.Emerald)
                 tbl32._defenseCooldownUntil = os.clock() + 0.6
@@ -13524,44 +13557,50 @@ local fn45, fn46, fn47, fn48 do
                   seenSnap[sk] = true
                   local distBase = math.sqrt((pos.X - anchor.X) ^ 2 + (pos.Z - anchor.Z) ^ 2)
                   if distBase >= 9.0 and not nearAny(defPosList, pos, 3.6) and not nearAny(unitPosList, pos, 2.8) then
-                    local okSpot = true
-                    if StreetHub and type(StreetHub.arena_spot_ok) == "function" then
-                      local okA, resA = pcall(StreetHub.arena_spot_ok, pos)
-                      if okA and resA == false then okSpot = false end
-                    end
-                    if okSpot and id == "arena_barricade" and StreetHub and type(StreetHub.decoy_spot_ok) == "function" then
-                      local okD, resD = pcall(StreetHub.decoy_spot_ok, pos)
-                      if okD and resD == false then okSpot = false end
-                    end
-                    if okSpot then
-                      local sc = math.abs(distBase - rTarget)
-                      if doorPos then
-                        local distDoor = math.sqrt((pos.X - doorPos.X) ^ 2 + (pos.Z - doorPos.Z) ^ 2)
-                        if id == "arena_lighthouse" then
-                          sc = math.abs(distBase - 11.5) + distDoor * 0.35
-                        else
-                          local lx, lz = doorPos.X - anchor.X, doorPos.Z - anchor.Z
-                          local lLen = math.sqrt(lx * lx + lz * lz)
-                          local px, pz = pos.X - anchor.X, pos.Z - anchor.Z
-                          local perpDist = distDoor
-                          local behindPen = 0
-                          if lLen > 1 then
-                            local ux, uz = lx / lLen, lz / lLen
-                            local proj = px * ux + pz * uz
-                            if proj < 0 then behindPen = 40 end
-                            perpDist = math.abs(px * uz - pz * ux)
-                          end
-                          sc = perpDist * 1.4 + distDoor * 0.6 + behindPen
+                    local sc = math.abs(distBase - rTarget)
+                    if doorPos then
+                      local distDoor = math.sqrt((pos.X - doorPos.X) ^ 2 + (pos.Z - doorPos.Z) ^ 2)
+                      if id == "arena_lighthouse" then
+                        sc = math.abs(distBase - 11.5) + distDoor * 0.35
+                      else
+                        local lx, lz = doorPos.X - anchor.X, doorPos.Z - anchor.Z
+                        local lLen = math.sqrt(lx * lx + lz * lz)
+                        local px, pz = pos.X - anchor.X, pos.Z - anchor.Z
+                        local perpDist = distDoor
+                        local behindPen = 0
+                        if lLen > 1 then
+                          local ux, uz = lx / lLen, lz / lLen
+                          local proj = px * ux + pz * uz
+                          if proj < 0 then behindPen = 40 end
+                          perpDist = math.abs(px * uz - pz * ux)
                         end
+                        sc = perpDist * 1.4 + distDoor * 0.6 + behindPen
                       end
-                      table.insert(cands, { pos = pos, sc = sc })
                     end
+                    table.insert(cands, { pos = pos, sc = sc })
                   end
                 end
               end
               table.sort(cands, function (a, b) return a.sc < b.sc end)
-              for ci = 1, math.min(6, #cands) do
-                local bestSpot = cands[ci].pos
+              local validSpots = {}
+              for ci = 1, math.min(40, #cands) do
+                local pos = cands[ci].pos
+                local okSpot = true
+                if StreetHub and type(StreetHub.arena_spot_ok) == "function" then
+                  local okA, resA = pcall(StreetHub.arena_spot_ok, pos)
+                  if okA and resA == false then okSpot = false end
+                end
+                if okSpot and id == "arena_barricade" and StreetHub and type(StreetHub.decoy_spot_ok) == "function" then
+                  local okD, resD = pcall(StreetHub.decoy_spot_ok, pos)
+                  if okD and resD == false then okSpot = false end
+                end
+                if okSpot then
+                  table.insert(validSpots, pos)
+                  if #validSpots >= 6 then break end
+                end
+              end
+              for ci = 1, #validSpots do
+                local bestSpot = validSpots[ci]
                 local lookOut = Vector3.new(bestSpot.X * 2 - anchor.X, bestSpot.Y, bestSpot.Z * 2 - anchor.Z)
                 if doorPos and id ~= "arena_lighthouse" then
                   local aimDir = Vector3.new(doorPos.X - anchor.X, 0, doorPos.Z - anchor.Z)
