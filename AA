@@ -13574,7 +13574,11 @@ local fn45, fn46, fn47, fn48 do
                           if proj < 0 then behindPen = 40 end
                           perpDist = math.abs(px * uz - pz * ux)
                         end
-                        sc = perpDist * 1.4 + distDoor * 0.6 + behindPen
+                        if id == "arena_air_cannon" then
+                          sc = perpDist * 1.4 + math.abs(distBase - 13.5) * 1.2 + distDoor * 0.15 + behindPen
+                        else
+                          sc = perpDist * 1.4 + distDoor * 0.6 + behindPen
+                        end
                       end
                     end
                     table.insert(cands, { pos = pos, sc = sc })
