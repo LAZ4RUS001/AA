@@ -13161,6 +13161,77 @@ local fn45, fn46, fn47, fn48 do
             if wallSlot and wallCount > 0 then
               local gridSize = tonumber(StreetHub.ARENA_WALL_GRID) or 16
               local origin = (type(StreetHub.grid_origin) == "function" and StreetHub.grid_origin()) or arg2.anchor or Vector3.zero
+              local covers = (type(StreetHub.arena_cover_rects) == "function" and StreetHub.arena_cover_rects()) or {}
+              local MIN_C, MAX_C = -7, 7
+              local function cKey(cx, cz) return tostring(cx) .. "," .. tostring(cz) end
+              local blockedCell = {}
+              for cx = MIN_C, MAX_C do
+                for cz = MIN_C, MAX_C do
+                  local x1 = origin.X + cx * gridSize + 1.5
+                  local z1 = origin.Z + cz * gridSize + 1.5
+                  local x2 = origin.X + (cx + 1) * gridSize - 1.5
+                  local z2 = origin.Z + (cz + 1) * gridSize - 1.5
+                  for _, r in ipairs(covers) do
+                    if type(r) == "table" and r[3] > x1 and r[1] < x2 and r[4] > z1 and r[2] < z2 then
+                      blockedCell[cKey(cx, cz)] = true
+                      break
+                    end
+                  end
+                end
+              end
+              local isBase = {
+                [cKey(-1, -1)] = true, [cKey(0, -1)] = true,
+                [cKey(-1, 0)] = true,  [cKey(0, 0)] = true
+              }
+              local function edgeBetween(cx1, cz1, cx2, cz2)
+                if cx2 == cx1 + 1 and cz2 == cz1 then return "z", cx2, cz1
+                elseif cx2 == cx1 - 1 and cz2 == cz1 then return "z", cx1, cz1
+                elseif cz2 == cz1 + 1 and cx2 == cx1 then return "x", cx1, cz2
+                elseif cz2 == cz1 - 1 and cx2 == cx1 then return "x", cx1, cz1
+                end
+              end
+              local edgeCache = {}
+              local function getEdgeStatus(along, gx, gz)
+                local ek = along .. ":" .. tostring(gx) .. "," .. tostring(gz)
+                if edgeCache[ek] ~= nil then return edgeCache[ek] end
+                local ok, canPlace, _, reason = pcall(StreetHub.arena_wall_spot_ok, along, gx, gz)
+                local st = "open_unplaceable"
+                if ok and canPlace == true then
+                  st = "open_placeable"
+                elseif ok and reason == "overlap_wall" then
+                  st = "walled"
+                end
+                edgeCache[ek] = st
+                return st
+              end
+              local spawnCells = {}
+              local arenaF = workspace:FindFirstChild("_arena")
+              local spawnsF = arenaF and arenaF:FindFirstChild("spawns")
+              if spawnsF then
+                for _, sp in ipairs(spawnsF:GetChildren()) do
+                  local p = sp:IsA("BasePart") and sp.Position or (sp:IsA("Model") and sp:GetPivot().Position)
+                  if p then
+                    local cx = math.clamp(math.floor((p.X - origin.X) / gridSize), MIN_C, MAX_C)
+                    local cz = math.clamp(math.floor((p.Z - origin.Z) / gridSize), MIN_C, MAX_C)
+                    local k = cKey(cx, cz)
+                    if not blockedCell[k] and not isBase[k] then
+                      spawnCells[k] = {cx, cz}
+                    end
+                  end
+                end
+              end
+              if not next(spawnCells) then
+                for cx = MIN_C, MAX_C do
+                  for cz = MIN_C, MAX_C do
+                    if cx == MIN_C or cx == MAX_C or cz == MIN_C or cz == MAX_C then
+                      local k = cKey(cx, cz)
+                      if not blockedCell[k] and not isBase[k] then
+                        spawnCells[k] = {cx, cz}
+                      end
+                    end
+                  end
+                end
+              end
               local unitsF = workspace:FindFirstChild("_UNITS")
               local avgUnitPos = nil
               if unitsF then
@@ -13175,73 +13246,192 @@ local fn45, fn46, fn47, fn48 do
                 end
                 if cntP > 0 then avgUnitPos = sumP / cntP end
               end
-              local ringEdges = {}
-              for i = -2, 1 do
-                table.insert(ringEdges, { along = "x", gx = i, gz = -2, pos = Vector3.new(origin.X + (i + 0.5) * gridSize, origin.Y, origin.Z - 2 * gridSize) })
-                table.insert(ringEdges, { along = "x", gx = i, gz = 2,  pos = Vector3.new(origin.X + (i + 0.5) * gridSize, origin.Y, origin.Z + 2 * gridSize) })
-                table.insert(ringEdges, { along = "z", gx = -2, gz = i, pos = Vector3.new(origin.X - 2 * gridSize, origin.Y, origin.Z + (i + 0.5) * gridSize) })
-                table.insert(ringEdges, { along = "z", gx = 2,  gz = i, pos = Vector3.new(origin.X + 2 * gridSize, origin.Y, origin.Z + (i + 0.5) * gridSize) })
-              end
-              local placeable = {}
-              local hasOverlapUnit = false
-              for _, e in ipairs(ringEdges) do
-                local ok, canPlace, _, reason = pcall(StreetHub.arena_wall_spot_ok, e.along, e.gx, e.gz)
-                if ok and canPlace == true then
-                  table.insert(placeable, e)
-                elseif ok and reason == "overlap_unit" then
-                  hasOverlapUnit = true
+              -- Find 1 open doorway (first placeable edge on a clear path from base to spawn, preferring avgUnitPos)
+              local keepEdgeKey = nil
+              do
+                local q, prev, prevEdge, vis = {}, {}, {}, {}
+                for bk, _ in pairs(isBase) do
+                  local cx, cz = bk:match("^(-?%d+),(-?%d+)$")
+                  vis[bk] = true
+                  table.insert(q, {tonumber(cx), tonumber(cz)})
                 end
-              end
-              if #placeable <= 1 and not hasOverlapUnit then
-                tbl32._arenaWallDoneKey = arenaMatchKey
-              elseif #placeable > 0 then
-                local keepIdx = 1
-                if not hasOverlapUnit then
-                  if avgUnitPos then
-                    local bestD = 1e9
-                    for idx, e in ipairs(placeable) do
-                      local d = (e.pos - avgUnitPos).Magnitude
-                      if d < bestD then
-                        bestD = d
-                        keepIdx = idx
-                      end
+                local dirs = {{1,0},{-1,0},{0,1},{0,-1}}
+                local candidates = {}
+                local head = 1
+                while head <= #q do
+                  local cur = q[head]; head = head + 1
+                  local ck = cKey(cur[1], cur[2])
+                  if spawnCells[ck] then
+                    local trace = ck
+                    local pathEdges = {}
+                    while prev[trace] do
+                      table.insert(pathEdges, 1, prevEdge[trace])
+                      trace = prev[trace]
                     end
-                  else
-                    for idx, e in ipairs(placeable) do
-                      if (e.along == "x" and (e.gx == -1 or e.gx == 0)) or (e.along == "z" and (e.gz == -1 or e.gz == 0)) then
-                        keepIdx = idx
+                    for _, pe in ipairs(pathEdges) do
+                      if getEdgeStatus(pe.along, pe.gx, pe.gz) == "open_placeable" then
+                        table.insert(candidates, pe)
                         break
                       end
                     end
-                  end
-                else
-                  keepIdx = 0
-                end
-                local placedAnyWall = false
-                for idx, e in ipairs(placeable) do
-                  if idx ~= keepIdx then
-                    if wallCount <= 0 then break end
-                    local okW, remW, okPlaced = tbl32.InvokeEndpoint("request_place_arena_wall", e.along, e.gx, e.gz)
-                    if okW and (okPlaced == true or (type(remW) == "number" and remW >= 0)) then
-                      placedAnyWall = true
-                      if type(remW) == "number" then
-                        wallCount = remW
-                      else
-                        wallCount = wallCount - 1
+                    if #candidates >= 8 then break end
+                  else
+                    for _, d in ipairs(dirs) do
+                      local nx, nz = cur[1] + d[1], cur[2] + d[2]
+                      if nx >= MIN_C and nx <= MAX_C and nz >= MIN_C and nz <= MAX_C then
+                        local nk = cKey(nx, nz)
+                        if not vis[nk] and not blockedCell[nk] then
+                          local a, gx, gz = edgeBetween(cur[1], cur[2], nx, nz)
+                          if getEdgeStatus(a, gx, gz) ~= "walled" then
+                            vis[nk] = true
+                            prev[nk] = ck
+                            prevEdge[nk] = { along = a, gx = gx, gz = gz, ek = a .. ":" .. tostring(gx) .. "," .. tostring(gz) }
+                            table.insert(q, {nx, nz})
+                          end
+                        end
                       end
-                      fn23(string.format("Stadium Wall: วางรอบฐาน (%s %d,%d)", e.along, e.gx, e.gz), tbl.Accent)
-                      task.wait(0.15)
                     end
                   end
                 end
-                if not hasOverlapUnit and (wallCount == 0 or placedAnyWall) then
-                  tbl32._arenaWallDoneKey = arenaMatchKey
-                  fn23("Stadium Walls: ปิดทางรอบฐานเหลือ 1 ทางเข้าเรียบร้อย!", tbl.Emerald)
+                if #candidates > 0 then
+                  local bestCand = candidates[1]
+                  if avgUnitPos then
+                    local bestD = 1e9
+                    for _, c in ipairs(candidates) do
+                      local wx = origin.X + (c.along == "x" and (c.gx + 0.5) or c.gx) * gridSize
+                      local wz = origin.Z + (c.along == "z" and (c.gz + 0.5) or c.gz) * gridSize
+                      local d = (Vector3.new(wx, origin.Y, wz) - avgUnitPos).Magnitude
+                      if d < bestD then bestD = d; bestCand = c end
+                    end
+                  end
+                  keepEdgeKey = bestCand.ek
                 end
-                if placedAnyWall then
-                  tbl32._defenseCooldownUntil = os.clock() + 0.6
-                  return
+              end
+              -- Build Edmonds-Karp Min-Cut graph (SRC=1, SNK=2)
+              local SRC, SNK = 1, 2
+              local nodeIds, nextId = {}, 3
+              local function getNodeId(k)
+                local id = nodeIds[k]
+                if not id then id = nextId; nextId = nextId + 1; nodeIds[k] = id end
+                return id
+              end
+              local adj = {}
+              local function addFlowEdge(u, v, cap)
+                adj[u] = adj[u] or {}
+                adj[v] = adj[v] or {}
+                local fwd = { to = v, cap = cap, rev = #adj[v] + 1 }
+                local rev = { to = u, cap = 0, rev = #adj[u] + 1 }
+                table.insert(adj[u], fwd)
+                table.insert(adj[v], rev)
+              end
+              local function addUndirEdge(u, v, cap)
+                addFlowEdge(u, v, cap)
+                addFlowEdge(v, u, cap)
+              end
+              for sk, _ in pairs(spawnCells) do
+                addFlowEdge(SRC, getNodeId(sk), 999)
+              end
+              for bk, _ in pairs(isBase) do
+                addFlowEdge(getNodeId(bk), SNK, 999)
+              end
+              local gridEdges = {}
+              for cx = MIN_C, MAX_C do
+                for cz = MIN_C, MAX_C do
+                  local ck = cKey(cx, cz)
+                  if not blockedCell[ck] then
+                    local u = getNodeId(ck)
+                    for _, d in ipairs({{1,0},{0,1}}) do
+                      local nx, nz = cx + d[1], cz + d[2]
+                      if nx <= MAX_C and nz <= MAX_C then
+                        local nk = cKey(nx, nz)
+                        if not blockedCell[nk] then
+                          local a, gx, gz = edgeBetween(cx, cz, nx, nz)
+                          local ek = a .. ":" .. tostring(gx) .. "," .. tostring(gz)
+                          local st = getEdgeStatus(a, gx, gz)
+                          if ek ~= keepEdgeKey and st ~= "walled" then
+                            local cap = (st == "open_placeable") and 1 or 999
+                            local v = getNodeId(nk)
+                            addUndirEdge(u, v, cap)
+                            if cap == 1 then
+                              table.insert(gridEdges, { u = u, v = v, along = a, gx = gx, gz = gz, ek = ek })
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
                 end
+              end
+              -- Run Edmonds-Karp
+              local totalFlow = 0
+              while totalFlow < 999 do
+                local parentN, parentE = {}, {}
+                local q, head = {SRC}, 1
+                parentN[SRC] = -1
+                local found = false
+                while head <= #q do
+                  local u = q[head]; head = head + 1
+                  if u == SNK then found = true; break end
+                  for idx, e in ipairs(adj[u] or {}) do
+                    if not parentN[e.to] and e.cap > 0 then
+                      parentN[e.to] = u
+                      parentE[e.to] = idx
+                      table.insert(q, e.to)
+                    end
+                  end
+                end
+                if not found then break end
+                local push = 999
+                local cur = SNK
+                while cur ~= SRC do
+                  local p = parentN[cur]
+                  local e = adj[p][parentE[cur]]
+                  if e.cap < push then push = e.cap end
+                  cur = p
+                end
+                cur = SNK
+                while cur ~= SRC do
+                  local p = parentN[cur]
+                  local e = adj[p][parentE[cur]]
+                  e.cap = e.cap - push
+                  adj[cur][e.rev].cap = adj[cur][e.rev].cap + push
+                  cur = p
+                end
+                totalFlow = totalFlow + push
+              end
+              -- Find reachable set from SRC in residual graph
+              local reach = {}
+              do
+                local q, head = {SRC}, 1
+                reach[SRC] = true
+                while head <= #q do
+                  local u = q[head]; head = head + 1
+                  for _, e in ipairs(adj[u] or {}) do
+                    if not reach[e.to] and e.cap > 0 then
+                      reach[e.to] = true
+                      table.insert(q, e.to)
+                    end
+                  end
+                end
+              end
+              local placedAnyWall = false
+              for _, ge in ipairs(gridEdges) do
+                if (reach[ge.u] and not reach[ge.v]) or (reach[ge.v] and not reach[ge.u]) then
+                  if wallCount <= 0 then break end
+                  local okW, remW, okPlaced = tbl32.InvokeEndpoint("request_place_arena_wall", ge.along, ge.gx, ge.gz)
+                  if okW and (okPlaced == true or (type(remW) == "number" and remW >= 0)) then
+                    placedAnyWall = true
+                    wallCount = (type(remW) == "number") and remW or (wallCount - 1)
+                    fn23(string.format("Stadium Wall: ปิดช่อง (%s %d,%d)", ge.along, ge.gx, ge.gz), tbl.Accent)
+                    task.wait(0.15)
+                  end
+                end
+              end
+              tbl32._arenaWallDoneKey = arenaMatchKey
+              if placedAnyWall then
+                fn23("Stadium Walls: ปิดทางเหลือ 1 เส้นทางด้วย Min-Cut เรียบร้อย!", tbl.Emerald)
+                tbl32._defenseCooldownUntil = os.clock() + 0.6
+                return
               end
             end
           end
