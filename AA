@@ -13194,11 +13194,11 @@ local fn45, fn46, fn47, fn48 do
               local function getEdgeStatus(along, gx, gz)
                 local ek = along .. ":" .. tostring(gx) .. "," .. tostring(gz)
                 if edgeCache[ek] ~= nil then return edgeCache[ek] end
-                local ok, _, reason = pcall(StreetHub.arena_wall_spot_ok, along, gx, gz)
+                local ok, canPlace, _, reason = pcall(StreetHub.arena_wall_spot_ok, along, gx, gz)
                 local st = "open_unplaceable"
-                if ok and _ == true then
+                if ok and canPlace == true then
                   st = "open_placeable"
-                elseif reason == "overlap_wall" then
+                elseif ok and reason == "overlap_wall" then
                   st = "walled"
                 end
                 edgeCache[ek] = st
@@ -13220,9 +13220,13 @@ local fn45, fn46, fn47, fn48 do
               end
               local corridors = {
                 { dir = Vector3.new(0, 0, 1),  cells = {{0,1},{0,2},{0,3},{0,4},{0,5}}, entry = {0,0, 0,1} },
+                { dir = Vector3.new(0, 0, 1),  cells = {{-1,1},{-1,2},{-1,3},{-1,4},{-1,5}}, entry = {-1,0, -1,1} },
                 { dir = Vector3.new(0, 0, -1), cells = {{0,-2},{0,-3},{0,-4},{0,-5}}, entry = {0,-1, 0,-2} },
+                { dir = Vector3.new(0, 0, -1), cells = {{-1,-2},{-1,-3},{-1,-4},{-1,-5}}, entry = {-1,-1, -1,-2} },
                 { dir = Vector3.new(1, 0, 0),  cells = {{1,0},{2,0},{3,0},{4,0},{5,0}}, entry = {0,0, 1,0} },
+                { dir = Vector3.new(1, 0, 0),  cells = {{1,-1},{2,-1},{3,-1},{4,-1},{5,-1}}, entry = {0,-1, 1,-1} },
                 { dir = Vector3.new(-1, 0, 0), cells = {{-2,0},{-3,0},{-4,0},{-5,0}}, entry = {-1,0, -2,0} },
+                { dir = Vector3.new(-1, 0, 0), cells = {{-2,-1},{-3,-1},{-4,-1},{-5,-1}}, entry = {-1,-1, -2,-1} },
               }
               local bestCorr, bestScore = nil, -1e9
               for _, corr in ipairs(corridors) do
