@@ -13487,6 +13487,17 @@ local fn45, fn46, fn47, fn48 do
               end
             end
             local anchor = arg2.anchor or Vector3.zero
+            local doorPos = nil
+            if tbl2.HeavensArenaFunnelWalls ~= false and type(tbl32._arenaKeepEdgeKey) == "string" then
+              local ka, kgx, kgz = tbl32._arenaKeepEdgeKey:match("^([xz]):(-?%d+),(-?%d+)$")
+              if ka and StreetHub then
+                local gs = tonumber(StreetHub.ARENA_WALL_GRID) or 16
+                local org = (type(StreetHub.grid_origin) == "function" and StreetHub.grid_origin()) or anchor
+                local wx = org.X + (ka == "x" and (tonumber(kgx) + 0.5) or tonumber(kgx)) * gs
+                local wz = org.Z + (ka == "z" and (tonumber(kgz) + 0.5) or tonumber(kgz)) * gs
+                doorPos = Vector3.new(wx, anchor.Y, wz)
+              end
+            end
             local ground = (#(arg2.ground or {}) > 0) and arg2.ground or arg2.hill or {}
             local function nearAny(list, pos, minD)
               local md2 = minD * minD
@@ -13523,7 +13534,27 @@ local fn45, fn46, fn47, fn48 do
                       if okD and resD == false then okSpot = false end
                     end
                     if okSpot then
-                      table.insert(cands, { pos = pos, sc = math.abs(distBase - rTarget) })
+                      local sc = math.abs(distBase - rTarget)
+                      if doorPos then
+                        local distDoor = math.sqrt((pos.X - doorPos.X) ^ 2 + (pos.Z - doorPos.Z) ^ 2)
+                        if id == "arena_lighthouse" then
+                          sc = math.abs(distBase - 11.5) + distDoor * 0.35
+                        else
+                          local lx, lz = doorPos.X - anchor.X, doorPos.Z - anchor.Z
+                          local lLen = math.sqrt(lx * lx + lz * lz)
+                          local px, pz = pos.X - anchor.X, pos.Z - anchor.Z
+                          local perpDist = distDoor
+                          local behindPen = 0
+                          if lLen > 1 then
+                            local ux, uz = lx / lLen, lz / lLen
+                            local proj = px * ux + pz * uz
+                            if proj < 0 then behindPen = 40 end
+                            perpDist = math.abs(px * uz - pz * ux)
+                          end
+                          sc = perpDist * 1.4 + distDoor * 0.6 + behindPen
+                        end
+                      end
+                      table.insert(cands, { pos = pos, sc = sc })
                     end
                   end
                 end
@@ -13532,6 +13563,12 @@ local fn45, fn46, fn47, fn48 do
               for ci = 1, math.min(6, #cands) do
                 local bestSpot = cands[ci].pos
                 local lookOut = Vector3.new(bestSpot.X * 2 - anchor.X, bestSpot.Y, bestSpot.Z * 2 - anchor.Z)
+                if doorPos and id ~= "arena_lighthouse" then
+                  local aimDir = Vector3.new(doorPos.X - anchor.X, 0, doorPos.Z - anchor.Z)
+                  if aimDir.Magnitude > 1 then
+                    lookOut = bestSpot + aimDir.Unit * 10
+                  end
+                end
                 local cf = CFrame.lookAt(bestSpot, lookOut)
                 tbl32._arenaLastAttemptId = id
                 local okPlace, resPlace = tbl32.InvokeEndpoint("spawn_unit", tostring(item.d.unit_uuid), cf)
