@@ -13161,49 +13161,6 @@ local fn45, fn46, fn47, fn48 do
             if wallSlot and wallCount > 0 then
               local gridSize = tonumber(StreetHub.ARENA_WALL_GRID) or 16
               local origin = (type(StreetHub.grid_origin) == "function" and StreetHub.grid_origin()) or arg2.anchor or Vector3.zero
-              local covers = (type(StreetHub.arena_cover_rects) == "function" and StreetHub.arena_cover_rects()) or {}
-              local MIN_C, MAX_C = -5, 5
-              local function cKey(cx, cz) return tostring(cx) .. "," .. tostring(cz) end
-              local blockedCell = {}
-              for cx = MIN_C, MAX_C do
-                for cz = MIN_C, MAX_C do
-                  local x1 = origin.X + cx * gridSize + 1.5
-                  local z1 = origin.Z + cz * gridSize + 1.5
-                  local x2 = origin.X + (cx + 1) * gridSize - 1.5
-                  local z2 = origin.Z + (cz + 1) * gridSize - 1.5
-                  for _, r in ipairs(covers) do
-                    if type(r) == "table" and r[3] > x1 and r[1] < x2 and r[4] > z1 and r[2] < z2 then
-                      blockedCell[cKey(cx, cz)] = true
-                      break
-                    end
-                  end
-                end
-              end
-              local isBase = {
-                [cKey(-1, -1)] = true, [cKey(0, -1)] = true,
-                [cKey(-1, 0)] = true,  [cKey(0, 0)] = true
-              }
-              local function edgeBetween(cx1, cz1, cx2, cz2)
-                if cx2 == cx1 + 1 and cz2 == cz1 then return "z", cx2, cz1
-                elseif cx2 == cx1 - 1 and cz2 == cz1 then return "z", cx1, cz1
-                elseif cz2 == cz1 + 1 and cx2 == cx1 then return "x", cx1, cz2
-                elseif cz2 == cz1 - 1 and cx2 == cx1 then return "x", cx1, cz1
-                end
-              end
-              local edgeCache = {}
-              local function getEdgeStatus(along, gx, gz)
-                local ek = along .. ":" .. tostring(gx) .. "," .. tostring(gz)
-                if edgeCache[ek] ~= nil then return edgeCache[ek] end
-                local ok, canPlace, _, reason = pcall(StreetHub.arena_wall_spot_ok, along, gx, gz)
-                local st = "open_unplaceable"
-                if ok and canPlace == true then
-                  st = "open_placeable"
-                elseif ok and reason == "overlap_wall" then
-                  st = "walled"
-                end
-                edgeCache[ek] = st
-                return st
-              end
               local unitsF = workspace:FindFirstChild("_UNITS")
               local avgUnitPos = nil
               if unitsF then
@@ -13218,121 +13175,73 @@ local fn45, fn46, fn47, fn48 do
                 end
                 if cntP > 0 then avgUnitPos = sumP / cntP end
               end
-              local corridors = {
-                { dir = Vector3.new(0, 0, 1),  cells = {{0,1},{0,2},{0,3},{0,4},{0,5}}, entry = {0,0, 0,1} },
-                { dir = Vector3.new(0, 0, 1),  cells = {{-1,1},{-1,2},{-1,3},{-1,4},{-1,5}}, entry = {-1,0, -1,1} },
-                { dir = Vector3.new(0, 0, -1), cells = {{0,-2},{0,-3},{0,-4},{0,-5}}, entry = {0,-1, 0,-2} },
-                { dir = Vector3.new(0, 0, -1), cells = {{-1,-2},{-1,-3},{-1,-4},{-1,-5}}, entry = {-1,-1, -1,-2} },
-                { dir = Vector3.new(1, 0, 0),  cells = {{1,0},{2,0},{3,0},{4,0},{5,0}}, entry = {0,0, 1,0} },
-                { dir = Vector3.new(1, 0, 0),  cells = {{1,-1},{2,-1},{3,-1},{4,-1},{5,-1}}, entry = {0,-1, 1,-1} },
-                { dir = Vector3.new(-1, 0, 0), cells = {{-2,0},{-3,0},{-4,0},{-5,0}}, entry = {-1,0, -2,0} },
-                { dir = Vector3.new(-1, 0, 0), cells = {{-2,-1},{-3,-1},{-4,-1},{-5,-1}}, entry = {-1,-1, -2,-1} },
-              }
-              local bestCorr, bestScore = nil, -1e9
-              for _, corr in ipairs(corridors) do
-                local clear = true
-                for _, c in ipairs(corr.cells) do
-                  if blockedCell[cKey(c[1], c[2])] then clear = false; break end
+              local ringEdges = {}
+              for i = -2, 1 do
+                table.insert(ringEdges, { along = "x", gx = i, gz = -2, pos = Vector3.new(origin.X + (i + 0.5) * gridSize, origin.Y, origin.Z - 2 * gridSize) })
+                table.insert(ringEdges, { along = "x", gx = i, gz = 2,  pos = Vector3.new(origin.X + (i + 0.5) * gridSize, origin.Y, origin.Z + 2 * gridSize) })
+                table.insert(ringEdges, { along = "z", gx = -2, gz = i, pos = Vector3.new(origin.X - 2 * gridSize, origin.Y, origin.Z + (i + 0.5) * gridSize) })
+                table.insert(ringEdges, { along = "z", gx = 2,  gz = i, pos = Vector3.new(origin.X + 2 * gridSize, origin.Y, origin.Z + (i + 0.5) * gridSize) })
+              end
+              local placeable = {}
+              local hasOverlapUnit = false
+              for _, e in ipairs(ringEdges) do
+                local ok, canPlace, _, reason = pcall(StreetHub.arena_wall_spot_ok, e.along, e.gx, e.gz)
+                if ok and canPlace == true then
+                  table.insert(placeable, e)
+                elseif ok and reason == "overlap_unit" then
+                  hasOverlapUnit = true
                 end
-                if clear then
-                  local sc = 0
+              end
+              if #placeable <= 1 and not hasOverlapUnit then
+                tbl32._arenaWallDoneKey = arenaMatchKey
+              elseif #placeable > 0 then
+                local keepIdx = 1
+                if not hasOverlapUnit then
                   if avgUnitPos then
-                    local toU = Vector3.new(avgUnitPos.X - origin.X, 0, avgUnitPos.Z - origin.Z)
-                    if toU.Magnitude > 1 then sc = toU.Unit:Dot(corr.dir) end
-                  end
-                  if sc > bestScore then
-                    bestScore = sc
-                    bestCorr = corr
-                  end
-                end
-              end
-              local protectedEdges = {}
-              if bestCorr then
-                local eA, eGx, eGz = edgeBetween(bestCorr.entry[1], bestCorr.entry[2], bestCorr.entry[3], bestCorr.entry[4])
-                if eA then protectedEdges[eA .. ":" .. tostring(eGx) .. "," .. tostring(eGz)] = true end
-                for i = 1, #bestCorr.cells - 1 do
-                  local c1, c2 = bestCorr.cells[i], bestCorr.cells[i + 1]
-                  local a, gx, gz = edgeBetween(c1[1], c1[2], c2[1], c2[2])
-                  if a then protectedEdges[a .. ":" .. tostring(gx) .. "," .. tostring(gz)] = true end
-                end
-              end
-              local function findLeakPath()
-                local q, prev, prevEdge, vis = {}, {}, {}, {}
-                for cx = MIN_C, MAX_C do
-                  for cz = MIN_C, MAX_C do
-                    if cx == MIN_C or cx == MAX_C or cz == MIN_C or cz == MAX_C then
-                      local k = cKey(cx, cz)
-                      if not blockedCell[k] and not isBase[k] then
-                        vis[k] = true
-                        table.insert(q, {cx, cz})
+                    local bestD = 1e9
+                    for idx, e in ipairs(placeable) do
+                      local d = (e.pos - avgUnitPos).Magnitude
+                      if d < bestD then
+                        bestD = d
+                        keepIdx = idx
+                      end
+                    end
+                  else
+                    for idx, e in ipairs(placeable) do
+                      if (e.along == "x" and (e.gx == -1 or e.gx == 0)) or (e.along == "z" and (e.gz == -1 or e.gz == 0)) then
+                        keepIdx = idx
+                        break
                       end
                     end
                   end
+                else
+                  keepIdx = 0
                 end
-                local dirs = {{1,0},{-1,0},{0,1},{0,-1}}
-                local head = 1
-                while head <= #q do
-                  local cur = q[head]; head = head + 1
-                  local ck = cKey(cur[1], cur[2])
-                  if isBase[ck] then
-                    local edges = {}
-                    local trace = ck
-                    while prev[trace] do
-                      table.insert(edges, prevEdge[trace])
-                      trace = prev[trace]
-                    end
-                    return edges
-                  end
-                  for _, d in ipairs(dirs) do
-                    local nx, nz = cur[1] + d[1], cur[2] + d[2]
-                    if nx >= MIN_C and nx <= MAX_C and nz >= MIN_C and nz <= MAX_C then
-                      local nk = cKey(nx, nz)
-                      if not vis[nk] and not blockedCell[nk] then
-                        local a, gx, gz = edgeBetween(cur[1], cur[2], nx, nz)
-                        local ek = a .. ":" .. tostring(gx) .. "," .. tostring(gz)
-                        if not protectedEdges[ek] and getEdgeStatus(a, gx, gz) ~= "walled" then
-                          vis[nk] = true
-                          prev[nk] = ck
-                          prevEdge[nk] = { along = a, gx = gx, gz = gz, ek = ek }
-                          table.insert(q, {nx, nz})
-                        end
-                      end
-                    end
-                  end
-                end
-                return nil
-              end
-              local placedAnyWall = false
-              for _ = 1, wallCount do
-                local leak = findLeakPath()
-                if not leak then
-                  tbl32._arenaWallDoneKey = arenaMatchKey
-                  fn23("Stadium Walls: ปิดทางเหลือ 1 เส้นทางเรียบร้อย!", tbl.Emerald)
-                  break
-                end
-                local placedThisStep = false
-                for _, ed in ipairs(leak) do
-                  if getEdgeStatus(ed.along, ed.gx, ed.gz) == "open_placeable" then
-                    local okW, remW, okPlaced = tbl32.InvokeEndpoint("request_place_arena_wall", ed.along, ed.gx, ed.gz)
+                local placedAnyWall = false
+                for idx, e in ipairs(placeable) do
+                  if idx ~= keepIdx then
+                    if wallCount <= 0 then break end
+                    local okW, remW, okPlaced = tbl32.InvokeEndpoint("request_place_arena_wall", e.along, e.gx, e.gz)
                     if okW and (okPlaced == true or (type(remW) == "number" and remW >= 0)) then
-                      edgeCache[ed.ek] = "walled"
                       placedAnyWall = true
-                      placedThisStep = true
-                      fn23(string.format("Stadium Wall: วางปิดทาง (%s %d,%d)", ed.along, ed.gx, ed.gz), tbl.Accent)
-                      task.wait(0.18)
-                      break
-                    else
-                      edgeCache[ed.ek] = "open_unplaceable"
+                      if type(remW) == "number" then
+                        wallCount = remW
+                      else
+                        wallCount = wallCount - 1
+                      end
+                      fn23(string.format("Stadium Wall: วางรอบฐาน (%s %d,%d)", e.along, e.gx, e.gz), tbl.Accent)
+                      task.wait(0.15)
                     end
                   end
                 end
-                if not placedThisStep then
-                  break
+                if not hasOverlapUnit and (wallCount == 0 or placedAnyWall) then
+                  tbl32._arenaWallDoneKey = arenaMatchKey
+                  fn23("Stadium Walls: ปิดทางรอบฐานเหลือ 1 ทางเข้าเรียบร้อย!", tbl.Emerald)
                 end
-              end
-              if placedAnyWall then
-                tbl32._defenseCooldownUntil = os.clock() + 0.6
-                return
+                if placedAnyWall then
+                  tbl32._defenseCooldownUntil = os.clock() + 0.6
+                  return
+                end
               end
             end
           end
