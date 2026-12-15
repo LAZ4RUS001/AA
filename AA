@@ -13143,7 +13143,11 @@ local fn45, fn46, fn47, fn48 do
         end)
         if isArenaMatch and defensesPanelUi and type(defensesPanelUi.slot_frames) == "table" then
           local arenaMatchKey = tostring(game.JobId) .. ":" .. tostring(tbl32._roundSeq or 1)
-          if tbl2.HeavensArenaFunnelWalls ~= false and tbl32._arenaWallDoneKey ~= arenaMatchKey and StreetHub and type(StreetHub.arena_wall_spot_ok) == "function" then
+          if tbl2.HeavensArenaFunnelWalls ~= false and now >= (tbl32._arenaWallCheckAt or 0) and StreetHub and type(StreetHub.arena_wall_spot_ok) == "function" then
+            if tbl32._arenaKeepMatchKey ~= arenaMatchKey then
+              tbl32._arenaKeepMatchKey = arenaMatchKey
+              tbl32._arenaKeepEdgeKey = nil
+            end
             local wallSlot = nil
             local wallCount = 0
             for _, sf in pairs(defensesPanelUi.slot_frames) do
@@ -13246,9 +13250,15 @@ local fn45, fn46, fn47, fn48 do
                 end
                 if cntP > 0 then avgUnitPos = sumP / cntP end
               end
-              -- Find 1 open doorway (first placeable edge on a clear path from base to spawn, preferring avgUnitPos)
-              local keepEdgeKey = nil
-              do
+              -- Find 1 open doorway (reuse saved doorway for this match if still open, else pick closest to avgUnitPos)
+              local keepEdgeKey = tbl32._arenaKeepEdgeKey
+              if keepEdgeKey then
+                local ka, kgx, kgz = keepEdgeKey:match("^([xz]):(-?%d+),(-?%d+)$")
+                if not ka or getEdgeStatus(ka, tonumber(kgx), tonumber(kgz)) == "walled" then
+                  keepEdgeKey = nil
+                end
+              end
+              if not keepEdgeKey then
                 local q, prev, prevEdge, vis = {}, {}, {}, {}
                 for bk, _ in pairs(isBase) do
                   local cx, cz = bk:match("^(-?%d+),(-?%d+)$")
@@ -13305,6 +13315,7 @@ local fn45, fn46, fn47, fn48 do
                     end
                   end
                   keepEdgeKey = bestCand.ek
+                  tbl32._arenaKeepEdgeKey = keepEdgeKey
                 end
               end
               -- Build Edmonds-Karp Min-Cut graph (SRC=1, SNK=2)
@@ -13427,9 +13438,9 @@ local fn45, fn46, fn47, fn48 do
                   end
                 end
               end
-              tbl32._arenaWallDoneKey = arenaMatchKey
+              tbl32._arenaWallCheckAt = os.clock() + 2.5
               if placedAnyWall then
-                fn23("Stadium Walls: ปิดทางเหลือ 1 เส้นทางด้วย Min-Cut เรียบร้อย!", tbl.Emerald)
+                fn23("Stadium Walls: ปิดทางเหลือ 1 เส้นทางเรียบร้อย!", tbl.Emerald)
                 tbl32._defenseCooldownUntil = os.clock() + 0.6
                 return
               end
