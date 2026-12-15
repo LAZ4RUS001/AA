@@ -165,7 +165,7 @@ end
 local str = ""
 local str2 = "streethub_aa_config_" .. tostring(localPlayer.UserId) .. ".json"
 local tbl = {Bg = Color3.fromRGB(13, 14, 18), Topbar = Color3.fromRGB(18, 19, 24), TabBar = Color3.fromRGB(15, 16, 21), Card = Color3.fromRGB(20, 19, 25), CardHeader = Color3.fromRGB(30, 24, 30), Control = Color3.fromRGB(18, 17, 23), ControlActive = Color3.fromRGB(60, 20, 28), ControlHover = Color3.fromRGB(42, 22, 30), Accent = Color3.fromRGB(235, 38, 52), AccentBright = Color3.fromRGB(255, 75, 90), Aurora = Color3.fromRGB(245, 105, 45), Frost = Color3.fromRGB(255, 240, 242), Emerald = Color3.fromRGB(16, 185, 129), Amber = Color3.fromRGB(245, 158, 11), Danger = Color3.fromRGB(244, 63, 94), Text = Color3.fromRGB(250, 250, 252), Muted = Color3.fromRGB(175, 170, 180), Subtle = Color3.fromRGB(125, 115, 125), Border = Color3.fromRGB(75, 32, 42) }
-local tbl2 = {Language = "TH", UiScale = 100, ActiveProfile = 0, DailyClearedUtc = "", _loaderSig = "", Enabled = false, AutoHideMenu = false, SeparateModeUnitSets = true, ActiveSetMode = "", TargetMode = "Story", Priority2 = "Daily Challenge", Priority3 = "Infinite", Priority4 = "None", Priority5 = "None", Priority6 = "None", Priority7 = "None", Priority8 = "None", StopDungeonLastLife = true, MaxLossesFallback = 3, Difficulty = "Normal", PlayPartyMode = "Solo", TargetLevel = "namek_infinite", RaidLevel = "None", AutoNextStory = false, ChallengeRewardFilter = "Any", AutoChallenge30m = false, AutoChallengeTiming = "Wait Match End", AutoNextPortal = false, PortalName = "Any", PortalTierOrder = "Highest first", PortalMinTier = 0, PortalMaxTier = 0, PortalSkipTier = 0, PortalExcludeModifiers = {}, PortalExcludeLanes = {}, PortalExcludeTiers = {}, InfinityMansionDifficulty = "Normal", InfinityMansionMaxRoom = 0, SwordsmithTimeFilter = "Auto", SwordsmithAutoSwitch = true, SwordsmithUseBuffDefenses = true, SwordsmithInterruptNight = false, SwordsmithNightTarget = "Night + Blood Moon", SwordsmithInterruptTiming = "Wait Match End", SwordsmithIgnoreNightModifiers = false, SwordsmithExcludeModifiers = {}, SwordsmithAutoPlaceDefenses = true, SwordsmithDefenseTimeFilter = {}, SwordsmithAutoRepairDefenses = true, SwordsmithAutoDiscardBelow = "Off (ปิด)", SwordsmithDefenseStartWave = 1, SwordsmithDefenseRelocateWave = 0, AutoNextFloor = true, EventTowerMaxFloor = 0, ArtifactsStage = "Auto (Active Bonus)", HeavensArenaSubMode = "Stadium Tower (Climb)", HeavensArenaFloor = 0, HeavensArenaMaxFloor = 0, HeavensArenaAutoDefenses = true, AutoVillageEnabled = false, AutoVillageSellSwords = true, AutoVillageUpgrade = true, AutoVillageFeedForge = true, AutoVillageProfitOnly = true, AutoVillageUpgradeOrder = "Cheapest First", AutoVillageTakeBack = true, AutoVillageMaxForgeOre = 10, AutoVillageBuyShop = false, AutoVillageShopItems = {}, AutoVillageShopMaxPrice = 0, KeepScarletOre = 0, AutoSummonEnabled = false, _InterruptCooldowns = {}, SummonSpeed = "x2", SummonActiveBanner = "Summer2026", AutoSummerShopItems = {}, AutoSummerShopKeepPearls = 0, DungeonMinKeys = 0, DungeonWaitX2Event = false, DisplayCurrencies = {SummerPearls = true, HalloweenCandies = true, Gems = true, Gold = true, Tickets = true, GemsLegacy = true, DawnCoins = true, ScarletOre = true }, TreasuryEventCurrency = "Summer Pearls", SummonBanners = {Summer2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Halloween2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, EventClover = {Enabled = false, Mode = "x10", UseTickets = true, KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Legacy = {Enabled = false, Mode = "x10", KeepCurrency = 0, AutoExchange = false, KeepGems = 500, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, MistyVillage = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} } }, AutoVoteStart = true, AutoSkipWave = true, AutoSkipStory = true, StoryAutoHighest = false, AutoReplay = true, AutoFindMatch = false, AutoLeaveDefeat = false, RestartDelay = 2, LobbyEntryDelay = 4, LeaveMatchDelay = 3, AutoPlace = true, AutoUpgrade = true, LateSpareUpgrade = true, SequentialUpgrade = false, FocusFarm = true, UpgradeMode = "Spend All", NormalZone = "Inner Ring", FarmZone = "Outer Ring", UnitEdgeMode = "Near Path Edge", FarmEdgeMode = "Far from Path", UpgradePriority = "Farm First", AutoAbilities = true, AutoBuffLoop = true, SkillPosMode = "Best Cluster (Most Enemies)", MaxWaveStop = 0, AutoSellFarm = false, SellFarmWave = 0, GemGoal = 0, AutoClaimQuests = true, AutoQuestTabs = {["Daily"] = true, ["Infinite"] = true, ["Story"] = true }, AutoQuestSkipInf = {}, AutoQuestInfRewards = {}, AutoQuestSummonBanner = "EventClover (Ticket > Gems)", AutoQuestMinGems = 0, _ActiveQuestRun = {}, _QuestFailCounts = {}, _DungeonAdapt = {}, _DungeonOrigTeam = {}, PartyEnabled = false, PartyRole = "Auto (อัตโนมัติ)", PartyAutoAccept = true, PartyAutoInviteRoom = true, PartyWaitFullParty = true, PartyReturnMissingMembers = true, PartyDebugLog = false, PartyTargetPlayers = "", PartyMinSize = 2, PartyHubId = "", PartyAutoHub = true, PartyMemberFollowHost = true, AutoRelicCraft = false, TargetRelicId = "", RelicTargetOwned = 1, RelicCraftGoal = 1, UsePathPercent = true, PathPercent = 50, FarmPathPercent = 65, MultiPathMode = "Cover All Paths", MultiPathGroundPct = 50, MultiPathHillPct = 50, MultiPathBuffPct = 50, MultiPathFarmPct = 10, MultiPathRadius = 18, ShowArea = false, UnitRingSize = 14, FarmRing = true, FarmRingSize = 26, HasCustomArea = false, CustomX = 0, CustomY = 0, CustomZ = 0, FollowAllies = false, FollowMode = "Main Carry (Auto)", FollowZone = "Front of Allies", FollowPlayerName = "", FollowRoleFilter = "DPS Only", FollowFallback = "Use Own Path %", FollowIgnoreOffPath = true, WalkToUnits = false, WalkTarget = "Top Damage", WalkTargetSlot = 1, WalkNoclip = true, WalkAutoJump = true, AutoPickCards = true, CardStrategy = "Reward Boost", CardFallback = "Bad first (more pearls)", AntiAfk = true, BlackScreen = false, BlackScreenStartEpoch = 0, FastMode = false, CustomFps = false, FpsLimit = 10, ClearMap = false, HideEntities = {}, IsCustomConfig = false, ShowUnitTelemetry = true, ShowDungeonHud = true, HideIdentity = false, SpoofMode = "Custom Name & Lv", SpoofName = "StreetHub", SpoofLevel = "999", QuickPin1 = "", QuickPin2 = "", QuickPin3 = "", QuickPin4 = "", WebhookEnabled = false, WebhookCompact = true, WebhookUrl = "", WebhookUserId = "", WebhookSecretPing = false, RemoteEnabled = false, RemoteSiteToken = "", SessionStartUnix = 0, SessionElapsed = 0, SessionRuns = 0, SessionWins = 0, SessionLosses = 0, SessionWaves = 0, LastCountedMatchKey = "", FarmPlacementMode = "AI", MacroAutoPlay = false, MacroAutoEquip = false, MacroAutoSelected = "", UpgradeAfterMacro = false }
+local tbl2 = {Language = "TH", UiScale = 100, ActiveProfile = 0, DailyClearedUtc = "", _loaderSig = "", Enabled = false, AutoHideMenu = false, SeparateModeUnitSets = true, ActiveSetMode = "", TargetMode = "Story", Priority2 = "Daily Challenge", Priority3 = "Infinite", Priority4 = "None", Priority5 = "None", Priority6 = "None", Priority7 = "None", Priority8 = "None", StopDungeonLastLife = true, MaxLossesFallback = 3, Difficulty = "Normal", PlayPartyMode = "Solo", TargetLevel = "namek_infinite", RaidLevel = "None", AutoNextStory = false, ChallengeRewardFilter = "Any", AutoChallenge30m = false, AutoChallengeTiming = "Wait Match End", AutoNextPortal = false, PortalName = "Any", PortalTierOrder = "Highest first", PortalMinTier = 0, PortalMaxTier = 0, PortalSkipTier = 0, PortalExcludeModifiers = {}, PortalExcludeLanes = {}, PortalExcludeTiers = {}, InfinityMansionDifficulty = "Normal", InfinityMansionMaxRoom = 0, SwordsmithTimeFilter = "Auto", SwordsmithAutoSwitch = true, SwordsmithUseBuffDefenses = true, SwordsmithInterruptNight = false, SwordsmithNightTarget = "Night + Blood Moon", SwordsmithInterruptTiming = "Wait Match End", SwordsmithIgnoreNightModifiers = false, SwordsmithExcludeModifiers = {}, SwordsmithAutoPlaceDefenses = true, SwordsmithDefenseTimeFilter = {}, SwordsmithAutoRepairDefenses = true, SwordsmithAutoDiscardBelow = "Off (ปิด)", SwordsmithDefenseStartWave = 1, SwordsmithDefenseRelocateWave = 0, AutoNextFloor = true, EventTowerMaxFloor = 0, ArtifactsStage = "Auto (Active Bonus)", HeavensArenaSubMode = "Stadium Tower (Climb)", HeavensArenaFloor = 0, HeavensArenaMaxFloor = 0, HeavensArenaAutoDefenses = true, HeavensArenaFunnelWalls = true, AutoVillageEnabled = false, AutoVillageSellSwords = true, AutoVillageUpgrade = true, AutoVillageFeedForge = true, AutoVillageProfitOnly = true, AutoVillageUpgradeOrder = "Cheapest First", AutoVillageTakeBack = true, AutoVillageMaxForgeOre = 10, AutoVillageBuyShop = false, AutoVillageShopItems = {}, AutoVillageShopMaxPrice = 0, KeepScarletOre = 0, AutoSummonEnabled = false, _InterruptCooldowns = {}, SummonSpeed = "x2", SummonActiveBanner = "Summer2026", AutoSummerShopItems = {}, AutoSummerShopKeepPearls = 0, DungeonMinKeys = 0, DungeonWaitX2Event = false, DisplayCurrencies = {SummerPearls = true, HalloweenCandies = true, Gems = true, Gold = true, Tickets = true, GemsLegacy = true, DawnCoins = true, ScarletOre = true }, TreasuryEventCurrency = "Summer Pearls", SummonBanners = {Summer2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Halloween2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, EventClover = {Enabled = false, Mode = "x10", UseTickets = true, KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Legacy = {Enabled = false, Mode = "x10", KeepCurrency = 0, AutoExchange = false, KeepGems = 500, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, MistyVillage = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} } }, AutoVoteStart = true, AutoSkipWave = true, AutoSkipStory = true, StoryAutoHighest = false, AutoReplay = true, AutoFindMatch = false, AutoLeaveDefeat = false, RestartDelay = 2, LobbyEntryDelay = 4, LeaveMatchDelay = 3, AutoPlace = true, AutoUpgrade = true, LateSpareUpgrade = true, SequentialUpgrade = false, FocusFarm = true, UpgradeMode = "Spend All", NormalZone = "Inner Ring", FarmZone = "Outer Ring", UnitEdgeMode = "Near Path Edge", FarmEdgeMode = "Far from Path", UpgradePriority = "Farm First", AutoAbilities = true, AutoBuffLoop = true, SkillPosMode = "Best Cluster (Most Enemies)", MaxWaveStop = 0, AutoSellFarm = false, SellFarmWave = 0, GemGoal = 0, AutoClaimQuests = true, AutoQuestTabs = {["Daily"] = true, ["Infinite"] = true, ["Story"] = true }, AutoQuestSkipInf = {}, AutoQuestInfRewards = {}, AutoQuestSummonBanner = "EventClover (Ticket > Gems)", AutoQuestMinGems = 0, _ActiveQuestRun = {}, _QuestFailCounts = {}, _DungeonAdapt = {}, _DungeonOrigTeam = {}, PartyEnabled = false, PartyRole = "Auto (อัตโนมัติ)", PartyAutoAccept = true, PartyAutoInviteRoom = true, PartyWaitFullParty = true, PartyReturnMissingMembers = true, PartyDebugLog = false, PartyTargetPlayers = "", PartyMinSize = 2, PartyHubId = "", PartyAutoHub = true, PartyMemberFollowHost = true, AutoRelicCraft = false, TargetRelicId = "", RelicTargetOwned = 1, RelicCraftGoal = 1, UsePathPercent = true, PathPercent = 50, FarmPathPercent = 65, MultiPathMode = "Cover All Paths", MultiPathGroundPct = 50, MultiPathHillPct = 50, MultiPathBuffPct = 50, MultiPathFarmPct = 10, MultiPathRadius = 18, ShowArea = false, UnitRingSize = 14, FarmRing = true, FarmRingSize = 26, HasCustomArea = false, CustomX = 0, CustomY = 0, CustomZ = 0, FollowAllies = false, FollowMode = "Main Carry (Auto)", FollowZone = "Front of Allies", FollowPlayerName = "", FollowRoleFilter = "DPS Only", FollowFallback = "Use Own Path %", FollowIgnoreOffPath = true, WalkToUnits = false, WalkTarget = "Top Damage", WalkTargetSlot = 1, WalkNoclip = true, WalkAutoJump = true, AutoPickCards = true, CardStrategy = "Reward Boost", CardFallback = "Bad first (more pearls)", AntiAfk = true, BlackScreen = false, BlackScreenStartEpoch = 0, FastMode = false, CustomFps = false, FpsLimit = 10, ClearMap = false, HideEntities = {}, IsCustomConfig = false, ShowUnitTelemetry = true, ShowDungeonHud = true, HideIdentity = false, SpoofMode = "Custom Name & Lv", SpoofName = "StreetHub", SpoofLevel = "999", QuickPin1 = "", QuickPin2 = "", QuickPin3 = "", QuickPin4 = "", WebhookEnabled = false, WebhookCompact = true, WebhookUrl = "", WebhookUserId = "", WebhookSecretPing = false, RemoteEnabled = false, RemoteSiteToken = "", SessionStartUnix = 0, SessionElapsed = 0, SessionRuns = 0, SessionWins = 0, SessionLosses = 0, SessionWaves = 0, LastCountedMatchKey = "", FarmPlacementMode = "AI", MacroAutoPlay = false, MacroAutoEquip = false, MacroAutoSelected = "", UpgradeAfterMacro = false }
 local tbl3 = {{Id = "range", Name = "Range", Desc = "+15/25/35% Range (I/II/III)", Keywords = {"range" }, Unit = "%", Step = 15, MaxCap = 200, Tiers = 3, Prio = 2, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "attack", Name = "Attack", Desc = "+12/25/40% Damage (I/II/III)", Keywords = {"attack", "damage", "atk" }, Unit = "%", Step = 15, MaxCap = 300, Tiers = 3, Prio = 4, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "cooldown", Name = "Cooldown", Desc = "-5/10/15% Attack Cooldown (I/II/III)", Keywords = {"cooldown", "spa" }, Unit = "%", Step = 5, MaxCap = 50, Tiers = 3, Prio = 5, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "boss_dmg", Name = "Boss Damage", Desc = "+35/50% Boss Damage (I/II)", Keywords = {"boss damage", "boss dmg" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "yen", Name = "Yen", Desc = "+3000/6000/12000 Yen (I/II/III)", Keywords = {"yen", "cash", "money" }, Unit = "", Step = 3000, MaxCap = 30000, Tiers = 3, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "blessings", Name = "Random Blessings", Desc = "2 Random T1/2 Blessings (I/II)", Keywords = {"blessing" }, Unit = "", Step = 1, MaxCap = 10, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "double_atk", Name = "Double Attack", Desc = "Doubles Damage", Keywords = {"double attack", "doubles damage" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 6, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "base_hp", Name = "Base Shield / HP", Desc = "+25/50% Base Health or Shield", Keywords = {"base health", "base hp", "base shield" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "enemy_hp", Name = "Enemy Health", Desc = "+50/100/200% Enemy HP, +30/70/150% Pearls", Keywords = {"enemy health", "enemy hp" }, Unit = "%", Step = 50, MaxCap = 600, Tiers = 3, Prio = 1, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "enemy_regen", Name = "Enemy Regen", Desc = "+0.5/2.0/5.0% Enemy Regen, +30/70/150% Pearls", Keywords = {"enemy regen", "regen" }, Unit = "%", Step = 0.5, MaxCap = 15, Tiers = 3, Prio = 3, MaxBuff = 2, Never = false, Kind = "Debuff" }, {Id = "enemy_spd", Name = "Enemy Speed", Desc = "+25/50/100% Enemy Speed, +30/70/150% Pearls", Keywords = {"enemy speed" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 3, Prio = 7, MaxBuff = 75, Never = false, Kind = "Debuff" }, {Id = "enemy_shd", Name = "Enemy Shield", Desc = "+3/6/10 Enemy Shield, +30/70/150% Pearls", Keywords = {"enemy shield", "sand armor" }, Unit = "", Step = 3, MaxCap = 30, Tiers = 3, Prio = 8, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "explosive", Name = "Explosive Deaths", Desc = "+6/12/24 Explosion Range, +30/70/150% Pearls", Keywords = {"explosive", "explode" }, Unit = "", Step = 6, MaxCap = 48, Tiers = 3, Prio = 9, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "resistant", Name = "Resistant Enemies", Desc = "+50/100/200 Enemy Resist, +30/70/150% Pearls", Keywords = {"resistant", "enemy resist" }, Unit = "", Step = 50, MaxCap = 400, Tiers = 3, Prio = 10, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "spellproof", Name = "Spellproof Enemies", Desc = "+75/150/300 Magic Resist, +30/70/150% Pearls", Keywords = {"spellproof", "magic resist" }, Unit = "", Step = 75, MaxCap = 600, Tiers = 3, Prio = 11, MaxBuff = 225, Never = false, Kind = "Debuff" }, {Id = "plated", Name = "Plated Enemies", Desc = "+75/150/300 Physical Resist, +30/70/150% Pearls", Keywords = {"plated", "physical resist", "arcane storm" }, Unit = "", Step = 75, MaxCap = 600, Tiers = 3, Prio = 12, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "curses", Name = "Random Curses", Desc = "2 Random T1/2 Curses, +Pearls", Keywords = {"random curse", "curses" }, Unit = "", Step = 1, MaxCap = 10, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "swarm", Name = "Enemy Swarm", Desc = "+More Enemies / Fast Spawn, +Pearls", Keywords = {"swarm", "fast spawn", "double" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 3, Prio = 0, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "inferno", Name = "Inferno / Burning", Desc = "Path Burning, +Pearls", Keywords = {"inferno", "burning", "fire" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 0, MaxBuff = 0, Never = true, Kind = "Debuff" }, {Id = "dodge", Name = "Dodge / Immune", Desc = "Enemy Dodge or Immunity, +Pearls", Keywords = {"dodge", "immune", "evade" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 0, MaxBuff = 0, Never = true, Kind = "Debuff" } }
 local tbl4 = {}
 for i, v in ipairs(tbl3) do
@@ -13118,7 +13118,10 @@ local fn45, fn46, fn47, fn48 do
       end tbl32.StepAutoPlaceDefenses = function (arg, arg2)
         local isArenaMatch = workspace:FindFirstChild("_arena") ~= nil
         if isArenaMatch then
-          if tbl2.HeavensArenaAutoDefenses == false or not arg2 then
+          if tbl2.HeavensArenaAutoDefenses == false and tbl2.HeavensArenaFunnelWalls == false then
+            return
+          end
+          if not arg2 then
             return
           end
         elseif tbl2.SwordsmithAutoPlaceDefenses == false or not arg2 then
@@ -13140,6 +13143,198 @@ local fn45, fn46, fn47, fn48 do
         end)
         if isArenaMatch and defensesPanelUi and type(defensesPanelUi.slot_frames) == "table" then
           local arenaMatchKey = tostring(game.JobId) .. ":" .. tostring(tbl32._roundSeq or 1)
+          if tbl2.HeavensArenaFunnelWalls ~= false and tbl32._arenaWallDoneKey ~= arenaMatchKey and StreetHub and type(StreetHub.arena_wall_spot_ok) == "function" then
+            local wallSlot = nil
+            local wallCount = 0
+            for _, sf in pairs(defensesPanelUi.slot_frames) do
+              local d = type(sf) == "table" and sf.d or nil
+              if type(d) == "table" and (d.item_id == "arena_wall" or d.free_wall == true) then
+                wallSlot = d
+                wallCount = tonumber(d.count) or 0
+                if wallCount <= 0 and defensesPanelUi.stack_count and d.unit_uuid then
+                  local okc, resc = pcall(defensesPanelUi.stack_count, defensesPanelUi, d.unit_uuid)
+                  if okc and type(resc) == "number" then wallCount = resc end
+                end
+                break
+              end
+            end
+            if wallSlot and wallCount > 0 then
+              local gridSize = tonumber(StreetHub.ARENA_WALL_GRID) or 16
+              local origin = (type(StreetHub.grid_origin) == "function" and StreetHub.grid_origin()) or arg2.anchor or Vector3.zero
+              local covers = (type(StreetHub.arena_cover_rects) == "function" and StreetHub.arena_cover_rects()) or {}
+              local MIN_C, MAX_C = -5, 5
+              local function cKey(cx, cz) return tostring(cx) .. "," .. tostring(cz) end
+              local blockedCell = {}
+              for cx = MIN_C, MAX_C do
+                for cz = MIN_C, MAX_C do
+                  local x1 = origin.X + cx * gridSize + 1.5
+                  local z1 = origin.Z + cz * gridSize + 1.5
+                  local x2 = origin.X + (cx + 1) * gridSize - 1.5
+                  local z2 = origin.Z + (cz + 1) * gridSize - 1.5
+                  for _, r in ipairs(covers) do
+                    if type(r) == "table" and r[3] > x1 and r[1] < x2 and r[4] > z1 and r[2] < z2 then
+                      blockedCell[cKey(cx, cz)] = true
+                      break
+                    end
+                  end
+                end
+              end
+              local isBase = {
+                [cKey(-1, -1)] = true, [cKey(0, -1)] = true,
+                [cKey(-1, 0)] = true,  [cKey(0, 0)] = true
+              }
+              local function edgeBetween(cx1, cz1, cx2, cz2)
+                if cx2 == cx1 + 1 and cz2 == cz1 then return "z", cx2, cz1
+                elseif cx2 == cx1 - 1 and cz2 == cz1 then return "z", cx1, cz1
+                elseif cz2 == cz1 + 1 and cx2 == cx1 then return "x", cx1, cz2
+                elseif cz2 == cz1 - 1 and cx2 == cx1 then return "x", cx1, cz1
+                end
+              end
+              local edgeCache = {}
+              local function getEdgeStatus(along, gx, gz)
+                local ek = along .. ":" .. tostring(gx) .. "," .. tostring(gz)
+                if edgeCache[ek] ~= nil then return edgeCache[ek] end
+                local ok, _, reason = pcall(StreetHub.arena_wall_spot_ok, along, gx, gz)
+                local st = "open_unplaceable"
+                if ok and _ == true then
+                  st = "open_placeable"
+                elseif reason == "overlap_wall" then
+                  st = "walled"
+                end
+                edgeCache[ek] = st
+                return st
+              end
+              local unitsF = workspace:FindFirstChild("_UNITS")
+              local avgUnitPos = nil
+              if unitsF then
+                local sumP, cntP = Vector3.zero, 0
+                for _, child in ipairs(unitsF:GetChildren()) do
+                  local uid = tbl32._UnitBaseId and tbl32._UnitBaseId(child) or ""
+                  if not uid:find("^arena_") and tbl32._StatVal and tbl32._StatVal(child, "player") ~= nil then
+                    local hb = child:FindFirstChild("_hitbox")
+                    local pos = (hb and hb:IsA("BasePart") and hb.Position) or (child:IsA("Model") and child:GetPivot().Position)
+                    if pos then sumP = sumP + pos; cntP = cntP + 1 end
+                  end
+                end
+                if cntP > 0 then avgUnitPos = sumP / cntP end
+              end
+              local corridors = {
+                { dir = Vector3.new(0, 0, 1),  cells = {{0,1},{0,2},{0,3},{0,4},{0,5}}, entry = {0,0, 0,1} },
+                { dir = Vector3.new(0, 0, -1), cells = {{0,-2},{0,-3},{0,-4},{0,-5}}, entry = {0,-1, 0,-2} },
+                { dir = Vector3.new(1, 0, 0),  cells = {{1,0},{2,0},{3,0},{4,0},{5,0}}, entry = {0,0, 1,0} },
+                { dir = Vector3.new(-1, 0, 0), cells = {{-2,0},{-3,0},{-4,0},{-5,0}}, entry = {-1,0, -2,0} },
+              }
+              local bestCorr, bestScore = nil, -1e9
+              for _, corr in ipairs(corridors) do
+                local clear = true
+                for _, c in ipairs(corr.cells) do
+                  if blockedCell[cKey(c[1], c[2])] then clear = false; break end
+                end
+                if clear then
+                  local sc = 0
+                  if avgUnitPos then
+                    local toU = Vector3.new(avgUnitPos.X - origin.X, 0, avgUnitPos.Z - origin.Z)
+                    if toU.Magnitude > 1 then sc = toU.Unit:Dot(corr.dir) end
+                  end
+                  if sc > bestScore then
+                    bestScore = sc
+                    bestCorr = corr
+                  end
+                end
+              end
+              local protectedEdges = {}
+              if bestCorr then
+                local eA, eGx, eGz = edgeBetween(bestCorr.entry[1], bestCorr.entry[2], bestCorr.entry[3], bestCorr.entry[4])
+                if eA then protectedEdges[eA .. ":" .. tostring(eGx) .. "," .. tostring(eGz)] = true end
+                for i = 1, #bestCorr.cells - 1 do
+                  local c1, c2 = bestCorr.cells[i], bestCorr.cells[i + 1]
+                  local a, gx, gz = edgeBetween(c1[1], c1[2], c2[1], c2[2])
+                  if a then protectedEdges[a .. ":" .. tostring(gx) .. "," .. tostring(gz)] = true end
+                end
+              end
+              local function findLeakPath()
+                local q, prev, prevEdge, vis = {}, {}, {}, {}
+                for cx = MIN_C, MAX_C do
+                  for cz = MIN_C, MAX_C do
+                    if cx == MIN_C or cx == MAX_C or cz == MIN_C or cz == MAX_C then
+                      local k = cKey(cx, cz)
+                      if not blockedCell[k] and not isBase[k] then
+                        vis[k] = true
+                        table.insert(q, {cx, cz})
+                      end
+                    end
+                  end
+                end
+                local dirs = {{1,0},{-1,0},{0,1},{0,-1}}
+                local head = 1
+                while head <= #q do
+                  local cur = q[head]; head = head + 1
+                  local ck = cKey(cur[1], cur[2])
+                  if isBase[ck] then
+                    local edges = {}
+                    local trace = ck
+                    while prev[trace] do
+                      table.insert(edges, prevEdge[trace])
+                      trace = prev[trace]
+                    end
+                    return edges
+                  end
+                  for _, d in ipairs(dirs) do
+                    local nx, nz = cur[1] + d[1], cur[2] + d[2]
+                    if nx >= MIN_C and nx <= MAX_C and nz >= MIN_C and nz <= MAX_C then
+                      local nk = cKey(nx, nz)
+                      if not vis[nk] and not blockedCell[nk] then
+                        local a, gx, gz = edgeBetween(cur[1], cur[2], nx, nz)
+                        local ek = a .. ":" .. tostring(gx) .. "," .. tostring(gz)
+                        if not protectedEdges[ek] and getEdgeStatus(a, gx, gz) ~= "walled" then
+                          vis[nk] = true
+                          prev[nk] = ck
+                          prevEdge[nk] = { along = a, gx = gx, gz = gz, ek = ek }
+                          table.insert(q, {nx, nz})
+                        end
+                      end
+                    end
+                  end
+                end
+                return nil
+              end
+              local placedAnyWall = false
+              for _ = 1, wallCount do
+                local leak = findLeakPath()
+                if not leak then
+                  tbl32._arenaWallDoneKey = arenaMatchKey
+                  fn23("Stadium Walls: ปิดทางเหลือ 1 เส้นทางเรียบร้อย!", tbl.Emerald)
+                  break
+                end
+                local placedThisStep = false
+                for _, ed in ipairs(leak) do
+                  if getEdgeStatus(ed.along, ed.gx, ed.gz) == "open_placeable" then
+                    local okW, remW, okPlaced = tbl32.InvokeEndpoint("request_place_arena_wall", ed.along, ed.gx, ed.gz)
+                    if okW and (okPlaced == true or (type(remW) == "number" and remW >= 0)) then
+                      edgeCache[ed.ek] = "walled"
+                      placedAnyWall = true
+                      placedThisStep = true
+                      fn23(string.format("Stadium Wall: วางปิดทาง (%s %d,%d)", ed.along, ed.gx, ed.gz), tbl.Accent)
+                      task.wait(0.18)
+                      break
+                    else
+                      edgeCache[ed.ek] = "open_unplaceable"
+                    end
+                  end
+                end
+                if not placedThisStep then
+                  break
+                end
+              end
+              if placedAnyWall then
+                tbl32._defenseCooldownUntil = os.clock() + 0.6
+                return
+              end
+            end
+          end
+          if tbl2.HeavensArenaAutoDefenses == false then
+            return
+          end
           if tbl32._arenaCapMatchKey ~= arenaMatchKey then
             tbl32._arenaCapMatchKey = arenaMatchKey
             tbl32._arenaCapReached = {}
@@ -14857,7 +15052,7 @@ end
         end)) table.insert(v24, tbl25.bind(v20, tbl2, {{"dropdown", "จังหวะออกจากด่าน", "SwordsmithInterruptTiming", {"Wait Match End", "Leave Immediately" }, default = "Wait Match End" } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v21, tbl2, {{"multiselect", "ไม่เอา Modifier ที่ไม่ต้องการ", "SwordsmithExcludeModifiers", tbl56 } })[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"toggle", "วางกับดัก / Defense อัตโนมัติ", "SwordsmithAutoPlaceDefenses" } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"multiselect", "Defense Place Timing (Empty = All)", "SwordsmithDefenseTimeFilter", {"Swordsmith Day", "Swordsmith Night", "Blood Moon", "Other Modes" } } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"toggle", "ซ่อม Defense อัตโนมัติ", "SwordsmithAutoRepairDefenses", default = true } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"dropdown", "ย่อย Defense อัตโนมัติต่ำกว่าระดับที่เลือก", "SwordsmithAutoDiscardBelow", {"Off (ปิด)", "Below B- (C)", "Below B (C..B-)", "Below B+ (C..B)", "Below A- (C..B+)", "Below A (C..A-)", "Below S (C..A+)" }, default = "Off (ปิด)" } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"stepper", "เริ่มวาง Defense ที่ Wave", "SwordsmithDefenseStartWave", 1, 25, 1, " W", default = 1 } }, refreshAllControls)[1]) table.insert(v24, tbl25.bind(v22, tbl2, {{"stepper", "ย้าย Defense ไปกลุ่มยูนิตหลัก", "SwordsmithDefenseRelocateWave", 0, 25, 1, " W", default = 0 } }, refreshAllControls)[1]) tbl55.swordsmithRules = v24
       end tbl55.eventTowerRules = {tbl25.bind(v20, function ()
         return fn("Misty Tower")
-      end, {{"dropdown", "Misty Tower Difficulty", "Difficulty", {"Normal", "Hard" }, default = "Normal" } }, refreshAllControls)[1], tbl25.bind(v20, tbl2, {{"stepper", "Max Floor Stop (0=Unlimited)", "EventTowerMaxFloor", 0, 100, 1, "", default = 0 } }, refreshAllControls)[1] } tbl55.artifactRules = tbl25.bind(v20, tbl2, {{"dropdown", "Artifact Stage", "ArtifactsStage", tblArtifactStages, default = "Auto (Active Bonus)" } }, refreshAllControls) tbl55.heavensArenaRules = tbl25.bind(v20, tbl2, {{"dropdown", "Stadium Sub-Mode", "HeavensArenaSubMode", {"Stadium Tower (Climb)", "Stadium Tower (Fight)", "Stadium Tower (Training)", "Survival", "Rematch (Floor 200)", "Challenge: Cat", "Challenge: Gunner", "Challenge: Remi" }, default = "Stadium Tower (Climb)" }, {"stepper", "Target Floor (0=Auto/Top)", "HeavensArenaFloor", 0, 200, 1, " F", default = 0 }, {"stepper", "Max Floor Stop (0=Unlimited)", "HeavensArenaMaxFloor", 0, 200, 1, " F", default = 0 }, {"toggle", "Auto Place Defenses (Stadium)", "HeavensArenaAutoDefenses", default = true } }, refreshAllControls) tbl55.buffDefenseRow = tbl25.bind(v22, tbl2, {{"toggle", "วางในวงบัพ Whetstone / War Drum", "SwordsmithUseBuffDefenses", default = true } }, refreshAllControls)[1] difficulty = fn41(v20, "Difficulty", tbl35, fn44(tbl35, fn(str3).Difficulty or tbl2.Difficulty), function (difficulty2)
+      end, {{"dropdown", "Misty Tower Difficulty", "Difficulty", {"Normal", "Hard" }, default = "Normal" } }, refreshAllControls)[1], tbl25.bind(v20, tbl2, {{"stepper", "Max Floor Stop (0=Unlimited)", "EventTowerMaxFloor", 0, 100, 1, "", default = 0 } }, refreshAllControls)[1] } tbl55.artifactRules = tbl25.bind(v20, tbl2, {{"dropdown", "Artifact Stage", "ArtifactsStage", tblArtifactStages, default = "Auto (Active Bonus)" } }, refreshAllControls) tbl55.heavensArenaRules = tbl25.bind(v20, tbl2, {{"dropdown", "Stadium Sub-Mode", "HeavensArenaSubMode", {"Stadium Tower (Climb)", "Stadium Tower (Fight)", "Stadium Tower (Training)", "Survival", "Rematch (Floor 200)", "Challenge: Cat", "Challenge: Gunner", "Challenge: Remi" }, default = "Stadium Tower (Climb)" }, {"stepper", "Target Floor (0=Auto/Top)", "HeavensArenaFloor", 0, 200, 1, " F", default = 0 }, {"stepper", "Max Floor Stop (0=Unlimited)", "HeavensArenaMaxFloor", 0, 200, 1, " F", default = 0 }, {"toggle", "Auto Place Defenses (Stadium)", "HeavensArenaAutoDefenses", default = true }, {"toggle", "Auto Wall Funnel (ปิดทางเหลือ 1 ทาง)", "HeavensArenaFunnelWalls", default = true } }, refreshAllControls) tbl55.buffDefenseRow = tbl25.bind(v22, tbl2, {{"toggle", "วางในวงบัพ Whetstone / War Drum", "SwordsmithUseBuffDefenses", default = true } }, refreshAllControls)[1] difficulty = fn41(v20, "Difficulty", tbl35, fn44(tbl35, fn(str3).Difficulty or tbl2.Difficulty), function (difficulty2)
         fn(str3).Difficulty = difficulty2
         if str3 == tbl2.TargetMode then
           tbl2.Difficulty = difficulty2
