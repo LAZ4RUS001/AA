@@ -9513,40 +9513,76 @@ local fn45, fn46, fn47, fn48 do
           end
           if tbl2.AutoNextPortal and (tbl32._activeEnteredMode == "Portal" or (type(v29) == "table" and (v29._is_map_or_portal_level == true or v29._portal_only_level == true or v29.portal_group ~= nil or tonumber(v29._portal_depth) ~= nil))) then
             local flag20 = type(v29) == "table" and (v29._is_map_or_portal_level == true or v29._portal_only_level == true or v29.portal_group ~= nil or tonumber(v29._portal_depth) ~= nil)
-            local v30 = findBestPortal(flag20)
-            if v30 then
-              if flag20 then
-                invokeEndpoint("set_game_finished_vote", "replay", {item_uuid = v30.uuid }) fn23("Auto Next Portal -> T" .. tostring(v30.tier) .. " (" .. v30.id .. ")", tbl.Emerald)
-              else
+            if now >= (tbl32._finishedVoteAt or 0) then
+              if resultsUI and resultsUI.Enabled then
+                local holder = resultsUI:FindFirstChild("Holder")
+                local finished = resultsUI:FindFirstChild("Finished")
+                local next_ = holder and holder.Visible and ((holder:FindFirstChild("Buttons") and holder.Buttons:FindFirstChild("Next")) or holder:FindFirstChild("Next"))
+                if next_ and (not finished or not finished.Visible) then
+                  fn82(next_)
+                  task.wait(0.25)
+                end
+              end
+              local v30 = findBestPortal(flag20)
+              if v30 and flag20 then
+                local okVote, resVote = invokeEndpoint("set_game_finished_vote", "replay", {item_uuid = v30.uuid })
+                tbl32._finishedVoteAt = os.clock() + ((okVote and resVote ~= false) and 3.5 or 1.5)
+                if okVote and resVote ~= false then
+                  fn23("Auto Next Portal -> T" .. tostring(v30.tier) .. " (" .. v30.id .. ")", tbl.Emerald)
+                else
+                  local anyPortal = findBestPortal(false)
+                  if anyPortal then
+                    if tbl32._flushDungeonWebhook then tbl32._flushDungeonWebhook() end
+                    fn56("teleport_back_to_lobby") fn23("Portal Vote Failed -> Returning to Lobby for Next Portal", tbl.Amber)
+                  else
+                    fn23("Auto Next Portal: Retrying vote...", tbl.Amber)
+                  end
+                end
+              elseif v30 or findBestPortal(false) then
                 if tbl32._flushDungeonWebhook then
                   tbl32._flushDungeonWebhook()
                 end fn56("teleport_back_to_lobby") fn23("Next Portal Ready -> Returning to Lobby", tbl.Emerald)
+              elseif tbl2.AutoReplay then
+                fn83("replay", "NextRetry") fn23("No matching portal -> Voted Replay", tbl.Amber)
+              elseif tbl2.AutoLeaveDefeat then
+                if tbl32._flushDungeonWebhook then
+                  tbl32._flushDungeonWebhook()
+                end fn56("teleport_back_to_lobby") fn23("No matching portal -> Returning to Lobby", tbl.Amber)
               end
-            elseif tbl2.AutoReplay then
-              invokeEndpoint("set_game_finished_vote", "replay") fn23("No matching portal -> Voted Replay", tbl.Amber)
-            elseif tbl2.AutoLeaveDefeat then
-              if tbl32._flushDungeonWebhook then
-                tbl32._flushDungeonWebhook()
-              end fn56("teleport_back_to_lobby") fn23("No matching portal -> Returning to Lobby", tbl.Amber)
             end
+            tbl32._walkAutoTarget = nil v10 = nil tbl35 = {} table.clear(tbl5) table.clear(tbl6)
+            return
           elseif tbl2.AutoNextStory and not sessionCountedAsDefeat and (function ()
             if type(v29) ~= "table" then
               return false
             end
-            if v29.is_raid or v29._swordsmith or v29._summer_event or v29._infinite_tower or v29._portal_only_level or v29._is_map_or_portal_level then
+            if v29.infinite or v29.is_raid or v29._swordsmith or v29._summer_event or v29._infinite_tower or v29._portal_only_level or v29._is_map_or_portal_level or v29._heavens_arena_climb or v29._heavens_arena_mode then
               return false
+            end
+            local isStory = v29._is_actual_storymode == true or v29._is_story == true or (tbl32.DetectMatchMode and tbl32.DetectMatchMode() == "Story") or tostring(v29.id or ""):lower():find("_level_", 1, true) ~= nil
+            if not isStory then
+              return false
+            end
+            local roundVoteKey = tostring(game.JobId) .. ":" .. tostring(tbl32._roundSeq or 1)
+            if tbl32._votedNextStoryKey == roundVoteKey then
+              return true
             end
             local finished = resultsUI and resultsUI:FindFirstChild("Finished")
             local nextLevel = finished and finished:FindFirstChild("NextLevel")
             if finished and finished.Visible and nextLevel and nextLevel:IsA("GuiObject") and not nextLevel.Visible then
               return false
             end
-            local detectMatchMode = tbl32.DetectMatchMode and tbl32.DetectMatchMode()
-            return detectMatchMode == "Story" or v29._is_story == true or tostring(v29.id or ""):lower():find("_level_", 1, true) ~= nil
+            return true
           end)() then
+            local roundVoteKey = tostring(game.JobId) .. ":" .. tostring(tbl32._roundSeq or 1)
             if now >= (tbl32._finishedVoteAt or 0) then
-              fn83("next_story", "NextLevel") fn23("Match finished -> Voted Next Story", tbl.Emerald)
+              fn83("next_story", "NextLevel")
+              tbl32._votedNextStoryKey = roundVoteKey
+              tbl32._finishedVoteAt = os.clock() + 4.0
+              fn23("Match finished -> Voted Next Story", tbl.Emerald)
             end
+            tbl32._walkAutoTarget = nil v10 = nil tbl35 = {} table.clear(tbl5) table.clear(tbl6)
+            return
           elseif (function ()
             if sessionCountedAsDefeat then
               return false
