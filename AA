@@ -12498,14 +12498,17 @@ local fn45, fn46, fn47, fn48 do
           end
           local reqHeaders = {["Content-Type"] = "application/json" }
           local reqBody = HttpService:JSONEncode(tbl57)
+          local reqUrl = v25
           if localBannerName and localBannerBytes then
+            reqUrl = v25 .. (v25:find("?", 1, true) and "&" or "?") .. "with_components=true"
             local boundary = "----StreetHubBoundary" .. tostring(math.random(100000, 999999))
             local mimeType = localBannerName:lower():find("%.png$") and "image/png" or "image/jpeg"
             reqHeaders = {["Content-Type"] = "multipart/form-data; boundary=" .. boundary }
             reqBody = "--" .. boundary .. "\r\nContent-Disposition: form-data; name=\"payload_json\"\r\nContent-Type: application/json\r\n\r\n" .. reqBody .. "\r\n--" .. boundary .. "\r\nContent-Disposition: form-data; name=\"files[0]\"; filename=\"" .. localBannerName .. "\"\r\nContent-Type: " .. mimeType .. "\r\n\r\n" .. localBannerBytes .. "\r\n--" .. boundary .. "--\r\n"
           end
-          local ok, result = pcall(request_, {Url = v25, Method = "POST", Headers = reqHeaders, Body = reqBody })
+          local ok, result = pcall(request_, {Url = reqUrl, Method = "POST", Headers = reqHeaders, Body = reqBody })
           if (not ok or type(result) ~= "table" or (tonumber(result.StatusCode) or 0) < 200 or (tonumber(result.StatusCode) or 0) >= 300) and jsonNoImg then
+            pcall(fn23, "Webhook Banner Fallback: " .. tostring(result and result.StatusCode or ok) .. " " .. tostring(result and result.Body or ""):sub(1, 100), tbl.Amber)
             ok, result = pcall(request_, {Url = v25, Method = "POST", Headers = {["Content-Type"] = "application/json" }, Body = jsonNoImg })
           end
           if not ok or type(result) ~= "table" then
