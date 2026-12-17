@@ -156,6 +156,7 @@ local hui = (gethui and gethui()) or game:GetService("CoreGui") _G.__SH_RT = _G.
 if type(_G.__SH_CLEANUP) == "function" then
   pcall(_G.__SH_CLEANUP) _G.__SH_CLEANUP = nil
 end
+if type(_G.__SH_RT) == "table" then _G.__SH_RT._lastIsLobby = nil end
 for i, v in ipairs({"StreetHubUI", "AAStreetHubUI", "StreetHubCryoUI", "StreetHubAutoFarmUI" }) do
   local v2 = hui:FindFirstChild(v)
   if v2 then
@@ -1258,15 +1259,19 @@ local TextButton7 = fn12("TextButton", {Position = UDim2.new(1, - 22, 1, - 22), 
     end
   end))
 end
+local userMinimized = false
 local function minimizeToBubble()
+  userMinimized = true
   Frame6.Visible = false TextButton.Visible = true
 end
 local function restoreFromBubble()
+  userMinimized = false
   TextButton.Visible = false Frame6.Visible = true
 end TextButton5.MouseButton1Click:Connect(minimizeToBubble) TextButton6.MouseButton1Click:Connect(function ()
   if UserInputService.TouchEnabled then
     minimizeToBubble() fn21("พับหน้าต่างเรียบร้อยแล้ว", "แตะปุ่ม Street Hub ลอยเพื่อเปิดหน้าต่างอีกครั้ง")
   else
+    userMinimized = true
     Frame6.Visible = false TextButton.Visible = false fn21("StreetHub: ซ่อนหน้าต่างแล้ว", "กด LeftControl เพื่อเปิดหรือปิดเมนู")
   end
 end) do
@@ -1309,6 +1314,7 @@ end do
 end fn20(UserInputService.InputBegan:Connect(function (input, gameProcessed)
   if not gameProcessed and (input.KeyCode == Enum.KeyCode.LeftControl or input.KeyCode == Enum.KeyCode.RightControl) then
     if Frame6.Visible then
+      userMinimized = true
       Frame6.Visible = false
     else
       restoreFromBubble()
@@ -12478,6 +12484,18 @@ local fn45, fn46, fn47, fn48 do
           if flag6 then
             table.insert(tbl57.components, {type = 10, content = "<@" .. str15 .. "> Rare/Unit Drop!" })
           end table.insert(tbl57.components, {type = 17, accent_color = n28, components = tbl56 })
+          local jsonNoImg = nil
+          if localBannerName and localBannerBytes then
+            local tblNoImg = {flags = 32768, allowed_mentions = tbl57.allowed_mentions, components = {} }
+            if flag6 then table.insert(tblNoImg.components, {type = 10, content = "<@" .. str15 .. "> Rare/Unit Drop!" }) end
+            local compsNoImg = {}
+            for _, c in ipairs(tbl56) do
+              if c.type ~= 12 then table.insert(compsNoImg, c) end
+            end
+            table.insert(tblNoImg.components, {type = 17, accent_color = n28, components = compsNoImg })
+            jsonNoImg = HttpService:JSONEncode(tblNoImg)
+            tbl57.attachments = {{id = 0, filename = localBannerName } }
+          end
           local reqHeaders = {["Content-Type"] = "application/json" }
           local reqBody = HttpService:JSONEncode(tbl57)
           if localBannerName and localBannerBytes then
@@ -12487,6 +12505,9 @@ local fn45, fn46, fn47, fn48 do
             reqBody = "--" .. boundary .. "\r\nContent-Disposition: form-data; name=\"payload_json\"\r\nContent-Type: application/json\r\n\r\n" .. reqBody .. "\r\n--" .. boundary .. "\r\nContent-Disposition: form-data; name=\"files[0]\"; filename=\"" .. localBannerName .. "\"\r\nContent-Type: " .. mimeType .. "\r\n\r\n" .. localBannerBytes .. "\r\n--" .. boundary .. "--\r\n"
           end
           local ok, result = pcall(request_, {Url = v25, Method = "POST", Headers = reqHeaders, Body = reqBody })
+          if (not ok or type(result) ~= "table" or (tonumber(result.StatusCode) or 0) < 200 or (tonumber(result.StatusCode) or 0) >= 300) and jsonNoImg then
+            ok, result = pcall(request_, {Url = v25, Method = "POST", Headers = {["Content-Type"] = "application/json" }, Body = jsonNoImg })
+          end
           if not ok or type(result) ~= "table" then
             return false, tostring(result)
           end
@@ -18325,11 +18346,13 @@ end
             end
           end pcall(function ()
             local lastIsLobby = workspace:FindFirstChild("_LOBBIES") ~= nil _G.__SH_RT = _G.__SH_RT or {}
-            if _G.__SH_RT._lastIsLobby ~= lastIsLobby then
+            if _G.__SH_RT._lastIsLobby == nil then
+              _G.__SH_RT._lastIsLobby = lastIsLobby
+            elseif _G.__SH_RT._lastIsLobby ~= lastIsLobby then
               local lastIsLobby2 = _G.__SH_RT._lastIsLobby _G.__SH_RT._lastIsLobby = lastIsLobby
               if tbl2.AutoHideMenu == true and not lastIsLobby then
-                -- Keep menu open on match load
-              elseif lastIsLobby2 == false then
+                minimizeToBubble()
+              elseif lastIsLobby2 == false and not userMinimized and tbl2.AutoHideMenu == true then
                 restoreFromBubble()
               end
             end
