@@ -12230,6 +12230,17 @@ local fn45, fn46, fn47, fn48 do
             local GemReward = fn94("GemReward") or math.max(0, v29.Gems - v34.Gems)
             local GoldReward = fn94("GoldReward") or math.max(0, v29.Gold - v34.Gold)
             local ResourceReward = ((tostring(levelData.id or ""):find("summer", 1, true)) and fn94("ResourceReward")) or math.max(0, v29.Pearls - v34.Pearls)
+            local candyReward = math.max(0, (v29.HalloweenCandies or 0) - (v34.HalloweenCandies or 0))
+            if candyReward == 0 and (targetMode == "Heaven's Stadium" or levelData._heavens_arena_climb or levelData._laneless) then
+              pcall(function ()
+                local ldr = tbl32.GetLoader()
+                local guiSvc = ldr and ldr.load_client_service("Street Hub", "GUIService")
+                local ac = guiSvc and guiSvc.results_ui and guiSvc.results_ui._arena_candies
+                if ac and tonumber(ac.amount) and tonumber(ac.amount) > 0 then
+                  candyReward = math.floor(tonumber(ac.amount))
+                end
+              end)
+            end
             local n21 = math.max(0, v29.HolidayStars - v34.HolidayStars)
             local n22 = math.max(0, v29.Rerolls - v34.Rerolls)
             local n23 = (v34.CurseRerolls ~= nil) and math.max(0, (v29.CurseRerolls or 0) - v34.CurseRerolls) or 0
@@ -12245,6 +12256,9 @@ local fn45, fn46, fn47, fn48 do
             end
             if ResourceReward > 0 then
               table.insert(tbl51, "> " .. tbl50.summer_pearls .. " + " .. fn83(ResourceReward) .. " Summer Pearls [" .. fn83(v29.Pearls) .. "]")
+            end
+            if candyReward > 0 then
+              table.insert(tbl51, "> 🎃 + " .. fn83(candyReward) .. " Candies [" .. fn83(v29.HalloweenCandies or 0) .. "]")
             end
             if n21 > 0 then
               table.insert(tbl51, "> ⭐ + " .. fn83(n21) .. " Holiday Stars [" .. fn83(v29.HolidayStars) .. "]")
@@ -12390,6 +12404,9 @@ local fn45, fn46, fn47, fn48 do
             if (flag7 and v29.Pearls > 0) or (whPearlsGain or 0) > 0 then
               table.insert(tbl53, tbl50.summer_pearls .. " Pearls: " .. fn83(v29.Pearls))
             end
+            if (v29.HalloweenCandies or 0) > 0 or targetMode == "Heaven's Stadium" or levelData._heavens_arena_climb or levelData._laneless then
+              table.insert(tbl53, "🎃 Candies: " .. fn83(v29.HalloweenCandies or 0))
+            end
             if (flag6 and (v29.DawnCoins or 0) > 0) or ((v29.DawnCoins or 0) > (v24 and v24.DawnCoins or 0)) then
               table.insert(tbl53, tbl50.dawn_coin .. " Dawn: " .. fn83(v29.DawnCoins))
             end
@@ -12412,10 +12429,13 @@ local fn45, fn46, fn47, fn48 do
             end
           else
             tbl52 = {"> Name: ||" .. str11 .. "||", string.format("> Level: %d ||[%s/%s]||", n21, fn83(n24), fn83(n22)), string.format("> %s %s  ·  %s %s  ·  %s Trait Rerolls: %s", tbl50.gems, fn83(v29.Gems), tbl50.coin, fn83(v29.Gold), tbl50.trait_rerolls, fn83(v29.Rerolls)) }
-            if v29.Pearls > 0 or v29.HolidayStars > 0 or (v29.DawnCoins or 0) > 0 or (v29.ScarletOre or 0) > 0 or (v29.Tickets or 0) > 0 or (v29.LegacyGems or 0) > 0 then
+            if v29.Pearls > 0 or (v29.HalloweenCandies or 0) > 0 or v29.HolidayStars > 0 or (v29.DawnCoins or 0) > 0 or (v29.ScarletOre or 0) > 0 or (v29.Tickets or 0) > 0 or (v29.LegacyGems or 0) > 0 then
               local tbl53 = {}
               if v29.Pearls > 0 then
                 table.insert(tbl53, tbl50.summer_pearls .. " Summer Pearls: " .. fn83(v29.Pearls))
+              end
+              if (v29.HalloweenCandies or 0) > 0 then
+                table.insert(tbl53, "🎃 Candies: " .. fn83(v29.HalloweenCandies))
               end
               if (v29.DawnCoins or 0) > 0 then
                 table.insert(tbl53, tbl50.dawn_coin .. " Dawn Coins: " .. fn83(v29.DawnCoins))
