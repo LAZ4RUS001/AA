@@ -2388,6 +2388,9 @@ local fn45, fn46, fn47, fn48 do
         return loadData
       end
       local function fn56(arg, ...)
+        if arg == "teleport_back_to_lobby" and tbl32 and tbl32.IsPartyFollower and tbl32.IsPartyFollower() then
+          return false
+        end
         local endpoints = ReplicatedStorage:FindFirstChild("endpoints")
         local clientToServer = endpoints and endpoints:FindFirstChild("client_to_server")
         local v8 = clientToServer and clientToServer:FindFirstChild(arg)
@@ -6829,6 +6832,14 @@ local fn45, fn46, fn47, fn48 do
         end
 
         function tbl32.IsPartyFollower()
+          local state = tbl32.GetNativePartyState and tbl32.GetNativePartyState() or nil
+          local activeModeName = tbl32._activeEnteredMode or tbl2.TargetMode
+          local activeRule = activeModeName and fn and fn(activeModeName) or nil
+          if type(activeRule) == "table" and activeRule.PartySize == "Party Only" then
+            if state and state.inParty and not state.isOwner then
+              return true
+            end
+          end
           if not tbl2.PartyEnabled or tbl2.PartyMemberFollowHost == false then
             return false
           end
@@ -6836,8 +6847,7 @@ local fn45, fn46, fn47, fn48 do
           if cfg == "Host (หัวหน้า)" then
             return false
           end
-          local state = tbl32.GetNativePartyState()
-          if state.inParty and not state.isOwner then
+          if state and state.inParty and not state.isOwner then
             return true
           end
           if cfg == "Member (ลูกตี้)" and #Players:GetPlayers() > 1 then
@@ -8215,10 +8225,10 @@ local fn45, fn46, fn47, fn48 do
             if tbl32.StepPartyLobby(now) then
               return
             end
-            if tbl32.IsPartyFollower and tbl32.IsPartyFollower() then
-              n8 = now + 1.0
-              return
-            end
+          end
+          if tbl32.IsPartyFollower and tbl32.IsPartyFollower() then
+            n8 = now + 1.0
+            return
           end
           local tbl43 = {tbl2.TargetMode, tbl2.Priority2, tbl2.Priority3, tbl2.Priority4, tbl2.Priority5, tbl2.Priority6, tbl2.Priority7, tbl2.Priority8 }
           local getInterruptCandidate = tbl32.GetInterruptCandidate and tbl32.GetInterruptCandidate(false, nil) or nil
@@ -9122,6 +9132,14 @@ local fn45, fn46, fn47, fn48 do
               v10 = nil tbl35 = {} table.clear(tbl5) table.clear(tbl6)
               return
             end
+          end
+          if tbl32.IsPartyFollower and tbl32.IsPartyFollower() then
+            if not tbl32._followerWaitLogAt or now >= tbl32._followerWaitLogAt then
+              tbl32._followerWaitLogAt = now + 8
+              fn23("Party Follower: รอหัวหน้าปาร์ตี้กดคำสั่ง...", tbl.Accent)
+            end
+            tbl32._walkAutoTarget = nil v10 = nil tbl35 = {} table.clear(tbl5) table.clear(tbl6) tbl36.upg = {} tbl36.nodes = {} tbl36.streak = {} tbl36.attempts = 0 tbl36.uniqueLock = nil table.clear(tbl39)
+            return
           end
           local v27 = getLevelDataSafe()
           if not sessionCountedAsDefeat then
