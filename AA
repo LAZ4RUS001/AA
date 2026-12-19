@@ -166,7 +166,7 @@ end
 local str = ""
 local str2 = "streethub_aa_config_" .. tostring(localPlayer.UserId) .. ".json"
 local tbl = {Bg = Color3.fromRGB(13, 14, 18), Topbar = Color3.fromRGB(18, 19, 24), TabBar = Color3.fromRGB(15, 16, 21), Card = Color3.fromRGB(20, 19, 25), CardHeader = Color3.fromRGB(30, 24, 30), Control = Color3.fromRGB(18, 17, 23), ControlActive = Color3.fromRGB(60, 20, 28), ControlHover = Color3.fromRGB(42, 22, 30), Accent = Color3.fromRGB(235, 38, 52), AccentBright = Color3.fromRGB(255, 75, 90), Aurora = Color3.fromRGB(245, 105, 45), Frost = Color3.fromRGB(255, 240, 242), Emerald = Color3.fromRGB(16, 185, 129), Amber = Color3.fromRGB(245, 158, 11), Danger = Color3.fromRGB(244, 63, 94), Text = Color3.fromRGB(250, 250, 252), Muted = Color3.fromRGB(175, 170, 180), Subtle = Color3.fromRGB(125, 115, 125), Border = Color3.fromRGB(75, 32, 42) }
-local tbl2 = {Language = "TH", UiScale = 100, ActiveProfile = 0, DailyClearedUtc = "", _loaderSig = "", Enabled = false, AutoHideMenu = false, SeparateModeUnitSets = true, ActiveSetMode = "", TargetMode = "Story", Priority2 = "Daily Challenge", Priority3 = "Infinite", Priority4 = "None", Priority5 = "None", Priority6 = "None", Priority7 = "None", Priority8 = "None", StopDungeonLastLife = true, MaxLossesFallback = 3, Difficulty = "Normal", PlayPartyMode = "Solo", TargetLevel = "namek_infinite", RaidLevel = "None", AutoNextStory = false, ChallengeRewardFilter = "Any", AutoChallenge30m = false, AutoChallengeTiming = "Wait Match End", AutoNextPortal = false, PortalName = "Any", PortalTierOrder = "Highest first", PortalMinTier = 0, PortalMaxTier = 0, PortalSkipTier = 0, PortalExcludeModifiers = {}, PortalExcludeLanes = {}, PortalExcludeTiers = {}, PortalSelectTiers = {}, InfinityMansionDifficulty = "Normal", InfinityMansionMaxRoom = 0, SwordsmithTimeFilter = "Auto", SwordsmithAutoSwitch = true, SwordsmithUseBuffDefenses = true, SwordsmithInterruptNight = false, SwordsmithNightTarget = "Night + Blood Moon", SwordsmithInterruptTiming = "Wait Match End", SwordsmithIgnoreNightModifiers = false, SwordsmithExcludeModifiers = {}, SwordsmithAutoPlaceDefenses = true, SwordsmithDefenseTimeFilter = {}, SwordsmithAutoRepairDefenses = true, SwordsmithAutoDiscardBelow = "Off (ปิด)", SwordsmithDefenseStartWave = 1, SwordsmithDefenseRelocateWave = 0, AutoNextFloor = true, EventTowerMaxFloor = 0, ArtifactsStage = "Auto (Active Bonus)", HeavensArenaSubMode = "Stadium Tower (Climb)", HeavensArenaFloor = 0, HeavensArenaMaxFloor = 0, HeavensArenaAutoDefenses = true, HeavensArenaFunnelWalls = true, HeavensArenaDefenseMode = "วางเส้นตรง (ทางเข้าเดียว)", HeavensArenaBoostMode = "Use Boosts", HeavensArenaBoostCandies = 12, HeavensArenaBoostTeacups = 6, AutoVillageEnabled = false, AutoVillageSellSwords = true, AutoVillageUpgrade = true, AutoVillageFeedForge = true, AutoVillageProfitOnly = true, AutoVillageUpgradeOrder = "Cheapest First", AutoVillageTakeBack = true, AutoVillageMaxForgeOre = 10, AutoVillageBuyShop = false, AutoVillageShopItems = {}, AutoVillageShopMaxPrice = 0, KeepScarletOre = 0, AutoSummonEnabled = false, _InterruptCooldowns = {}, SummonSpeed = "x2", SummonActiveBanner = "Summer2026", AutoSummerShopItems = {}, AutoSummerShopKeepPearls = 0, DungeonMinKeys = 0, DungeonWaitX2Event = false, DisplayCurrencies = {SummerPearls = true, HalloweenCandies = true, Gems = true, Gold = true, Tickets = true, GemsLegacy = true, DawnCoins = true, ScarletOre = true }, TreasuryEventCurrency = "Summer Pearls", SummonBanners = {Summer2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Halloween2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, EventClover = {Enabled = false, Mode = "x10", UseTickets = true, KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Legacy = {Enabled = false, Mode = "x10", KeepCurrency = 0, AutoExchange = false, KeepGems = 500, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, MistyVillage = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} } }, AutoVoteStart = true, AutoSkipWave = true, AutoSkipStory = true, StoryAutoHighest = false, AutoReplay = true, AutoFindMatch = false, AutoLeaveDefeat = false, RestartDelay = 2, LobbyEntryDelay = 4, LeaveMatchDelay = 3, AutoPlace = true, AutoUpgrade = true, LateSpareUpgrade = true, SequentialUpgrade = false, FocusFarm = true, UpgradeMode = "Spend All", NormalZone = "Inner Ring", FarmZone = "Outer Ring", UnitEdgeMode = "Near Path Edge", FarmEdgeMode = "Far from Path", UpgradePriority = "Farm First", AutoAbilities = true, AutoBuffLoop = true, SkillPosMode = "Best Cluster (Most Enemies)", MaxWaveStop = 0, AutoSellFarm = false, SellFarmWave = 0, GemGoal = 0, AutoClaimQuests = true, AutoQuestTabs = {["Daily"] = true, ["Infinite"] = true, ["Story"] = true }, AutoQuestSkipInf = {}, AutoQuestInfRewards = {}, AutoQuestSummonBanner = "EventClover (Ticket > Gems)", AutoQuestMinGems = 0, _ActiveQuestRun = {}, _QuestFailCounts = {}, _DungeonAdapt = {}, _DungeonOrigTeam = {}, PartyEnabled = false, PartyRole = "Auto (อัตโนมัติ)", PartyAutoAccept = true, PartyAutoInviteRoom = true, PartyWaitFullParty = true, PartyReturnMissingMembers = true, PartyDebugLog = false, PartyTargetPlayers = "", PartyMinSize = 2, PartyHubId = "", PartyAutoHub = true, PartyMemberFollowHost = true, AutoRelicCraft = false, TargetRelicId = "", RelicTargetOwned = 1, RelicCraftGoal = 1, UsePathPercent = true, PathPercent = 50, FarmPathPercent = 65, MultiPathMode = "Cover All Paths", MultiPathGroundPct = 50, MultiPathHillPct = 50, MultiPathBuffPct = 50, MultiPathFarmPct = 10, MultiPathRadius = 18, ShowArea = false, UnitRingSize = 14, FarmRing = true, FarmRingSize = 26, HasCustomArea = false, CustomX = 0, CustomY = 0, CustomZ = 0, FollowAllies = false, FollowMode = "Main Carry (Auto)", FollowZone = "Front of Allies", FollowPlayerName = "", FollowRoleFilter = "DPS Only", FollowFallback = "Use Own Path %", FollowIgnoreOffPath = true, WalkToUnits = false, WalkTarget = "Top Damage", WalkTargetSlot = 1, WalkNoclip = true, WalkAutoJump = true, AutoPickCards = true, CardStrategy = "Reward Boost", CardFallback = "Bad first (more pearls)", AntiAfk = true, BlackScreen = false, BlackScreenStartEpoch = 0, FastMode = false, CustomFps = false, FpsLimit = 10, ClearMap = false, HideEntities = {}, IsCustomConfig = false, ShowUnitTelemetry = true, ShowDungeonHud = true, HideIdentity = false, SpoofMode = "Custom Name & Lv", SpoofName = "StreetHub", SpoofLevel = "999", QuickPin1 = "", QuickPin2 = "", QuickPin3 = "", QuickPin4 = "", WebhookEnabled = false, WebhookCompact = true, WebhookUrl = "", WebhookUserId = "", WebhookSecretPing = false, RemoteEnabled = false, RemoteSiteToken = "", SessionStartUnix = 0, SessionElapsed = 0, SessionRuns = 0, SessionWins = 0, SessionLosses = 0, SessionWaves = 0, LastCountedMatchKey = "", FarmPlacementMode = "AI", MacroAutoPlay = false, MacroAutoEquip = false, MacroAutoSelected = "", UpgradeAfterMacro = false }
+local tbl2 = {Language = "TH", UiScale = 100, ActiveProfile = 0, DailyClearedUtc = "", _loaderSig = "", Enabled = false, AutoHideMenu = false, SeparateModeUnitSets = true, ActiveSetMode = "", TargetMode = "Story", Priority2 = "Daily Challenge", Priority3 = "Infinite", Priority4 = "None", Priority5 = "None", Priority6 = "None", Priority7 = "None", Priority8 = "None", StopDungeonLastLife = true, MaxLossesFallback = 3, Difficulty = "Normal", PlayPartyMode = "Solo", TargetLevel = "namek_infinite", RaidLevel = "None", AutoNextStory = false, ChallengeRewardFilter = "Any", AutoChallenge30m = false, AutoChallengeTiming = "Wait Match End", AutoNextPortal = false, PortalName = "Any", PortalTierOrder = "Highest first", PortalMinTier = 0, PortalMaxTier = 0, PortalSkipTier = 0, PortalExcludeModifiers = {}, PortalExcludeLanes = {}, PortalExcludeTiers = {}, PortalSelectTiers = {}, InfinityMansionDifficulty = "Normal", InfinityMansionMaxRoom = 0, SwordsmithTimeFilter = "Auto", SwordsmithAutoSwitch = true, SwordsmithUseBuffDefenses = true, SwordsmithInterruptNight = false, SwordsmithNightTarget = "Night + Blood Moon", SwordsmithInterruptTiming = "Wait Match End", SwordsmithIgnoreNightModifiers = false, SwordsmithExcludeModifiers = {}, SwordsmithAutoPlaceDefenses = true, SwordsmithDefenseTimeFilter = {}, SwordsmithAutoRepairDefenses = true, SwordsmithAutoDiscardBelow = "Off (ปิด)", SwordsmithDefenseStartWave = 1, SwordsmithDefenseRelocateWave = 0, AutoNextFloor = true, EventTowerMaxFloor = 0, ArtifactsStage = "Auto (Active Bonus)", HeavensArenaSubMode = "Stadium Tower (Climb)", HeavensArenaFloor = 0, HeavensArenaMaxFloor = 0, HeavensArenaAutoDefenses = true, HeavensArenaFunnelWalls = true, HeavensArenaDefenseMode = "วางเส้นตรง (ทางเข้าเดียว)", HeavensArenaBoostMode = "Use Boosts", HeavensArenaBoostCandies = 12, HeavensArenaBoostTeacups = 6, AutoVillageEnabled = false, AutoVillageSellSwords = true, AutoVillageUpgrade = true, AutoVillageFeedForge = true, AutoVillageProfitOnly = true, AutoVillageUpgradeOrder = "Cheapest First", AutoVillageTakeBack = true, AutoVillageMaxForgeOre = 10, AutoVillageBuyShop = false, AutoVillageShopItems = {}, AutoVillageShopMaxPrice = 0, KeepScarletOre = 0, AutoSummonEnabled = false, _InterruptCooldowns = {}, SummonSpeed = "x2", SummonActiveBanner = "Summer2026", AutoSummerShopItems = {}, AutoSummerShopKeepPearls = 0, DungeonMinKeys = 0, DungeonWaitX2Event = false, DisplayCurrencies = {SummerPearls = true, HalloweenCandies = true, Gems = true, Gold = true, Tickets = true, GemsLegacy = true, DawnCoins = true, ScarletOre = true }, TreasuryEventCurrency = "Summer Pearls", SummonBanners = {Summer2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Halloween2026 = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, EventClover = {Enabled = false, Mode = "x10", UseTickets = true, KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, Legacy = {Enabled = false, Mode = "x10", KeepCurrency = 0, AutoExchange = false, KeepGems = 500, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} }, MistyVillage = {Enabled = false, Mode = "x10", KeepCurrency = 0, StopAtPity = false, StopPity = 0, StopUnits = {}, WaitForUnit = false, WaitUnits = {} } }, AutoVoteStart = true, AutoSkipWave = true, AutoSkipStory = true, StoryAutoHighest = false, AutoReplay = true, AutoFindMatch = false, AutoLeaveDefeat = false, RestartDelay = 2, LobbyEntryDelay = 4, LeaveMatchDelay = 3, AutoPlace = true, AutoUpgrade = true, LateSpareUpgrade = true, SequentialUpgrade = false, FocusFarm = true, UpgradeMode = "Spend All", NormalZone = "Inner Ring", FarmZone = "Outer Ring", UnitEdgeMode = "Near Path Edge", FarmEdgeMode = "Far from Path", UpgradePriority = "Farm First", AutoAbilities = true, AutoBuffLoop = true, SkillPosMode = "Best Cluster (Most Enemies)", MaxWaveStop = 0, AutoSellFarm = false, SellFarmWave = 0, GemGoal = 0, AutoClaimQuests = true, AutoQuestTabs = {["Daily"] = true, ["Infinite"] = true, ["Story"] = true }, AutoQuestSkipInf = {}, AutoQuestInfRewards = {}, AutoQuestSummonBanner = "EventClover (Ticket > Gems)", AutoQuestMinGems = 0, _ActiveQuestRun = {}, _QuestFailCounts = {}, _DungeonAdapt = {}, _DungeonOrigTeam = {}, PartyEnabled = false, PartyRole = "Auto (อัตโนมัติ)", PartyAutoAccept = true, PartyAutoInviteRoom = true, PartyWaitFullParty = true, PartyReturnMissingMembers = true, PartyDebugLog = false, PartyTargetPlayers = "", PartyMinSize = 2, PartyHubId = "", PartyAutoHub = true, PartyMemberFollowHost = true, AutoRelicCraft = false, TargetRelicId = "", RelicTargetOwned = 1, RelicCraftGoal = 1, UsePathPercent = true, PathPercent = 50, FarmPathPercent = 65, MultiPathMode = "Cover All Paths", MultiPathGroundPct = 50, MultiPathHillPct = 50, MultiPathBuffPct = 50, MultiPathFarmPct = 10, MultiPathRadius = 18, ShowArea = false, UnitRingSize = 14, FarmRing = true, FarmRingSize = 26, HasCustomArea = false, CustomX = 0, CustomY = 0, CustomZ = 0, FollowAllies = false, FollowMode = "Main Carry (Auto)", FollowZone = "Front of Allies", FollowPlayerName = "", FollowRoleFilter = "DPS Only", FollowFallback = "Use Own Path %", FollowIgnoreOffPath = true, WalkToUnits = false, WalkTarget = "Top Damage", WalkTargetSlot = 1, WalkNoclip = true, WalkAutoJump = true, AutoPickCards = true, CardStrategy = "Reward Boost", CardFallback = "Bad first (more pearls)", AntiAfk = true, BlackScreen = false, BlackScreenStartEpoch = 0, FastMode = false, CustomFps = false, FpsLimit = 10, ClearMap = false, HideEntities = {}, IsCustomConfig = false, ShowUnitTelemetry = true, ShowDungeonHud = true, HideIdentity = false, SpoofMode = "Custom Name & Lv", SpoofName = "StreetHub", SpoofLevel = "999", QuickPin1 = "", QuickPin2 = "", QuickPin3 = "", QuickPin4 = "", WebhookEnabled = false, WebhookCompact = true, WebhookUrl = "", WebhookUserId = "", WebhookSecretPing = false, RemoteEnabled = false, RemoteSiteToken = "", SessionStartUnix = 0, SessionElapsed = 0, SessionRuns = 0, SessionWins = 0, SessionLosses = 0, SessionWaves = 0, LastCountedMatchKey = "", KillSwapEnabled = false, KillSwapTarget = 7500, KillSwapSlots = {["1"] = false, ["2"] = false, ["3"] = false, ["4"] = false, ["5"] = false, ["6"] = false }, KillSwapQueue = {}, KillSwapReturnOnComplete = true, AutoPlayAnyMode = false, FarmPlacementMode = "AI", MacroAutoPlay = false, MacroAutoEquip = false, MacroAutoSelected = "", UpgradeAfterMacro = false }
 local tbl3 = {{Id = "range", Name = "Range", Desc = "+15/25/35% Range (I/II/III)", Keywords = {"range" }, Unit = "%", Step = 15, MaxCap = 200, Tiers = 3, Prio = 2, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "attack", Name = "Attack", Desc = "+12/25/40% Damage (I/II/III)", Keywords = {"attack", "damage", "atk" }, Unit = "%", Step = 15, MaxCap = 300, Tiers = 3, Prio = 4, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "cooldown", Name = "Cooldown", Desc = "-5/10/15% Attack Cooldown (I/II/III)", Keywords = {"cooldown", "spa" }, Unit = "%", Step = 5, MaxCap = 50, Tiers = 3, Prio = 5, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "boss_dmg", Name = "Boss Damage", Desc = "+35/50% Boss Damage (I/II)", Keywords = {"boss damage", "boss dmg" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "yen", Name = "Yen", Desc = "+3000/6000/12000 Yen (I/II/III)", Keywords = {"yen", "cash", "money" }, Unit = "", Step = 3000, MaxCap = 30000, Tiers = 3, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "blessings", Name = "Random Blessings", Desc = "2 Random T1/2 Blessings (I/II)", Keywords = {"blessing" }, Unit = "", Step = 1, MaxCap = 10, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "double_atk", Name = "Double Attack", Desc = "Doubles Damage", Keywords = {"double attack", "doubles damage" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 6, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "base_hp", Name = "Base Shield / HP", Desc = "+25/50% Base Health or Shield", Keywords = {"base health", "base hp", "base shield" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Buff" }, {Id = "enemy_hp", Name = "Enemy Health", Desc = "+50/100/200% Enemy HP, +30/70/150% Pearls", Keywords = {"enemy health", "enemy hp" }, Unit = "%", Step = 50, MaxCap = 600, Tiers = 3, Prio = 1, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "enemy_regen", Name = "Enemy Regen", Desc = "+0.5/2.0/5.0% Enemy Regen, +30/70/150% Pearls", Keywords = {"enemy regen", "regen" }, Unit = "%", Step = 0.5, MaxCap = 15, Tiers = 3, Prio = 3, MaxBuff = 2, Never = false, Kind = "Debuff" }, {Id = "enemy_spd", Name = "Enemy Speed", Desc = "+25/50/100% Enemy Speed, +30/70/150% Pearls", Keywords = {"enemy speed" }, Unit = "%", Step = 25, MaxCap = 200, Tiers = 3, Prio = 7, MaxBuff = 75, Never = false, Kind = "Debuff" }, {Id = "enemy_shd", Name = "Enemy Shield", Desc = "+3/6/10 Enemy Shield, +30/70/150% Pearls", Keywords = {"enemy shield", "sand armor" }, Unit = "", Step = 3, MaxCap = 30, Tiers = 3, Prio = 8, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "explosive", Name = "Explosive Deaths", Desc = "+6/12/24 Explosion Range, +30/70/150% Pearls", Keywords = {"explosive", "explode" }, Unit = "", Step = 6, MaxCap = 48, Tiers = 3, Prio = 9, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "resistant", Name = "Resistant Enemies", Desc = "+50/100/200 Enemy Resist, +30/70/150% Pearls", Keywords = {"resistant", "enemy resist" }, Unit = "", Step = 50, MaxCap = 400, Tiers = 3, Prio = 10, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "spellproof", Name = "Spellproof Enemies", Desc = "+75/150/300 Magic Resist, +30/70/150% Pearls", Keywords = {"spellproof", "magic resist" }, Unit = "", Step = 75, MaxCap = 600, Tiers = 3, Prio = 11, MaxBuff = 225, Never = false, Kind = "Debuff" }, {Id = "plated", Name = "Plated Enemies", Desc = "+75/150/300 Physical Resist, +30/70/150% Pearls", Keywords = {"plated", "physical resist", "arcane storm" }, Unit = "", Step = 75, MaxCap = 600, Tiers = 3, Prio = 12, MaxBuff = 200, Never = false, Kind = "Debuff" }, {Id = "curses", Name = "Random Curses", Desc = "2 Random T1/2 Curses, +Pearls", Keywords = {"random curse", "curses" }, Unit = "", Step = 1, MaxCap = 10, Tiers = 2, Prio = 0, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "swarm", Name = "Enemy Swarm", Desc = "+More Enemies / Fast Spawn, +Pearls", Keywords = {"swarm", "fast spawn", "double" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 3, Prio = 0, MaxBuff = 0, Never = false, Kind = "Debuff" }, {Id = "inferno", Name = "Inferno / Burning", Desc = "Path Burning, +Pearls", Keywords = {"inferno", "burning", "fire" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 0, MaxBuff = 0, Never = true, Kind = "Debuff" }, {Id = "dodge", Name = "Dodge / Immune", Desc = "Enemy Dodge or Immunity, +Pearls", Keywords = {"dodge", "immune", "evade" }, Unit = "", Step = 1, MaxCap = 5, Tiers = 1, Prio = 0, MaxBuff = 0, Never = true, Kind = "Debuff" } }
 local tbl4 = {}
 for i, v in ipairs(tbl3) do
@@ -987,7 +987,7 @@ local TextButton = fn12("TextButton", {Name = "MiniLogo", Size = UDim2.fromOffse
   end)
 end
 local v5 = fn19(TextButton, 40) v5.Position = UDim2.new(0.5, - 20, 0.5, - 20) v5.ZIndex = 42
-local tbl18 = {["Auto Buff Rotation (บัพวนอัตโนมัติ)"] = "เปิดระบบบัพวนอัตโนมัติ (100% Buff Uptime)", ["Home & 1-Click"] = "หน้าหลัก & One-Click", ["Farm & Team"] = "ตั้งค่าฟาร์ม & ทีม", ["Placement"] = "ตำแหน่งวางตัว", ["Party"] = "ปาร์ตี้ & หาตี้", ["Party Cluster & Matchmaker"] = "เชื่อมต่อปาร์ตี้ & คลัสเตอร์", ["Enable Party Mode"] = "เปิดระบบปาร์ตี้", ["Party Join Mode"] = "รูปแบบการเข้าร่วม", ["Cluster Code"] = "ใส่โค้ดเดียวกัน (Cluster Code)", ["Public Auto-Match"] = "สุ่มตี้จากบอร์ดสาธารณะ", ["Party Config Code"] = "โค้ดปาร์ตี้ (วางโค้ดที่นี่)", ["Connect / Sync Party Now"] = "เชื่อมต่อ / ซิงค์ปาร์ตี้เดี๋ยวนี้", ["Target Party Mode"] = "โหมดปาร์ตี้เป้าหมาย", ["Auto Hub Server (Keep Party)"] = "ย้ายเข้า AA Hub Server อัตโนมัติ (คงปาร์ตี้ไว้)", ["Create Party Room (Get Code)"] = "สร้างห้องปาร์ตี้ (รับโค้ด)", ["Browse Public Party Board"] = "เปิดดูบอร์ดปาร์ตี้สาธารณะ", ["Sky Portal Team Audit"] = "ตรวจความพร้อมทีม Sky Portal", ["Re-Check Audit & Portals"] = "ตรวจสอบความพร้อมใหม่ & ประตู", ["Live Party Status & Squad"] = "สถานะห้องตี้ & สมาชิกสด", ["Cards & Buffs"] = "การ์ดบัพ (Buff Vote)", ["Status & System"] = "ภาพรวม & ระบบ", ["Dashboard"] = "ภาพรวม & ระบบ", ["Auto Farm"] = "ออโต้ฟาร์ม", ["Team & Units"] = "ทีมตัวละคร", ["Auto Placement"] = "ตั้งค่าวางตัว", ["Portals & Cards"] = "การ์ด & สกิล", ["Unit Inspector"] = "ตั้งค่าและตรวจสอบตัวละคร", ["START FARM"] = "เริ่มฟาร์ม", ["STOP FARM"] = "หยุดฟาร์ม", ["Session Time"] = "เวลาที่ฟาร์ม", ["Current Stage"] = "ด่าน / เวฟ", ["Client FPS"] = "เฟรมเรต (FPS)", ["Ping (ms)"] = "ปิง (ms)", ["Diagnostics & System"] = "ระบบ & ตั้งค่าการตรวจเช็ค", ["Run Self-Test (Remotes & Nodes)"] = "ทดสอบระบบ & สแกนโหนด Remotes", ["Placement Spy (Log Unit Spawns)"] = "บันทึกพิกัดการวางตัวละคร (Spy)", ["Anti-AFK Protection"] = "กันหลุด (Anti-AFK)", ["Auto Claim Quests (Lobby)"] = "เคลมเควสอัตโนมัติ (ในล็อบบี้)", ["Gem Goal Stop (0=Off)"] = "เป้าหมาย Gem (0=ไม่จำกัด)", ["One-Click Farm (Instant Presets)"] = "โปรไฟล์ฟาร์มด่วน (Instant Presets)", ["1-Click: Summer Event (Pearls)"] = "ฟาร์มกิจกรรม (Summer Pearls)", ["1-Click: Farm Gems (Inf · W35)"] = "ฟาร์มเพชร (Infinite · W35)", ["1-Click: Challenge (Fruit/Ticket)"] = "ฟาร์ม Challenge (ผลไม้/ตั๋ว)", ["1-Click: Story Mode (XP/Clear)"] = "ฟาร์มเนื้อเรื่อง (XP/ผ่านด่าน)", ["FPS Limit"] = "จำกัด FPS", ["Live Activity Feed"] = "บันทึกการทำงานสด (Live Feed)", ["Stage & Match Loop"] = "โหมดด่าน & การวนลูปเล่น", ["Target Mode"] = "โหมดหลัก (Priority 1)", ["Priority 2 (Next)"] = "โหมดสำรอง 2 (เมื่อจบโหมดหลัก)", ["Priority 3 (Fallback)"] = "โหมดสำรอง 3 (สำรองเพิ่มเติม)", ["Priority 4 (Last)"] = "โหมดสำรอง 4 (ลำดับสุดท้าย)", ["None"] = "ไม่ใช้ (ปิด)", ["Any"] = "ทั้งหมด (ไม่กรอง)", ["Difficulty"] = "ความยาก", ["Play Party Mode"] = "รูปแบบเข้าห้อง (Party / Solo)", ["Solo"] = "ลงคนเดียว (Solo)", ["Find Match"] = "หาตี้ (Find Match)", ["Party Only"] = "เฉพาะปาร์ตี้ (Party Only)", ["Level & Raid / Challenge"] = "ตั้งค่าด่าน, Raid & Challenge", ["Story / Inf Level"] = "ด่าน Story / Infinite", ["Raid Level"] = "ด่าน Raid", ["Challenge Reward Filter"] = "กรองรางวัล Challenge", ["Auto Next Story"] = "ไปด่านถัดไปอัตโนมัติ (Auto Next)", ["Auto Next"] = "ไปด่านถัดไปอัตโนมัติ", ["Auto Hide Menu in Match"] = "ซ่อนเมนูอัตโนมัติเมื่อเริ่มเกม", ["Leave on Low-Level Players"] = "ออกห้องเมื่อเจอผู้เล่นเลเวลต่ำ", ["Low-Level Threshold (< Lv)"] = "ถือว่าเลเวลต่ำถ้าต่ำกว่า (< Lv)", ["Min Low-Level Players (>=)"] = "จำนวนผู้เล่นเลเวลต่ำที่พบ (>=)", ["Per-Mode Placement & Upgrade Sets"] = "เซ็ตวางตัว & อัปเกรดแยกตามโหมด", ["Separate Sets by Mode / Event"] = "แยกตั้งค่าวางตัวตามโหมด/อีเวนต์", ["Editing Mode Set"] = "กำลังแก้ไขเซ็ตของโหมด", ["Auto Portal Settings"] = "ตั้งค่าลงประตูมิติอัตโนมัติ", ["Auto Next Portal"] = "เปิด/ลงประตูมิติถัดไปอัตโนมัติ", ["Portal Type"] = "เลือกประเภทประตูมิติ", ["Tier Priority"] = "ลำดับเลือกเทียร์", ["Highest first"] = "เทียร์สูงสุดก่อน", ["Lowest first"] = "เทียร์ต่ำสุดก่อน", ["Portal Min Tier (0=Off)"] = "เทียร์ขั้นต่ำ (0=ไม่จำกัด)", ["Portal Max Tier (0=Off)"] = "เทียร์สูงสุด (0=ไม่จำกัด)", ["Skip Tier (0=Off)"] = "ข้ามเทียร์นี้ (0=ไม่ข้าม)", ["Exclude Buffs / Modifiers"] = "ไม่ลงบัพ (Modifiers)", ["Exclude Lanes"] = "ไม่ลงกี่เลน", ["Exclude Tiers"] = "ไม่ลงเทียร์", ["Infinity Mansion Difficulty"] = "ความยาก Infinity Mansion", ["Stop at Room (0=Off)"] = "หยุดเมื่อถึงห้องที่กำหนด (0=ปิด)", ["Mode Options (Click to Configure)"] = "ตั้งค่าโหมด & เงื่อนไขพิเศษ", ["Mode Priority & Failover"] = "ลำดับความสำคัญของแต่ละโหมด", ["All Modes"] = "ทุกโหมด (All Modes)", ["Current Mode"] = "เฉพาะโหมดปัจจุบัน", ["Unit Config Scope"] = "ขอบเขตการตั้งค่าตัวละคร", ["Edit Mode Rule"] = "แก้ไขกฎของโหมดนี้", ["Mode Reward Filter"] = "กรองของรางวัลของโหมด", ["Mode Party Rule"] = "กฎปาร์ตี้ของโหมดนี้", ["Mode Script Preset"] = "พรีเซ็ตสคริปต์สำหรับโหมดนี้", ["Current"] = "ใช้ค่าปัจจุบัน (ไม่เปลี่ยน)", ["Auto Quests"] = "ทำเควสอัตโนมัติ", ["Min Stack / Bar (0=Auto)"] = "สแต็ก/หลอดขั้นต่ำ (0=ออโต้)", ["Quest Tabs to Run"] = "แท็บเควสที่ต้องการทำ", ["Skip Infinite Quests (Wave/Map)"] = "ข้ามเควส Infinite ที่ไม่ต้องการ", ["Infinite Quest Rewards (Only)"] = "เฉพาะของรางวัลเควส Infinite ที่เลือก", ["Quest Summon Method"] = "วิธีสุ่มตัวสำหรับเควส", ["Keep Min Gems (Quest Summon)"] = "เก็บ Gems ขั้นต่ำไว้ (ไม่ใช้สุ่มเควส)", ["Mode Game Team"] = "ทีมในเกม (Slot AA)", ["Dungeon: Retry Lost Room"] = "ดันเจี้ยน: เล่นซ้ำเมื่อแพ้ห้อง", ["Dungeon: On Room Defeat"] = "ดันเจี้ยน: เมื่อแพ้ในห้อง", ["Off (No Retry)"] = "ปิด (ไม่ Retry)", ["Retry (Same Plan)"] = "Retry แผนเดิม", ["AI Adaptive Retry"] = "AI ปรับแผนสู้ & Retry", ["AI Adaptive Retry (After 2 Losses)"] = "AI ปรับแผนสู้ & Retry (หลังแพ้ 2 ครั้ง)", ["Dungeon: Losses Before AI Adapt"] = "แพ้กี่ครั้งก่อน AI ปรับแผนสู้", ["Dungeon: AI Adapt Actions"] = "การกระทำที่ให้ AI ปรับแก้เกม", ["Turn Off AutoSkip"] = "ปิด AutoSkip เวฟ", ["Combat First (FocusFarm Off)"] = "วางตัวดาเมจก่อน (ปิดโฟกัสฟาร์ม)", ["Adjust Path % / Zone"] = "ขยับตำแหน่งวาง % ทางเดิน/โซน", ["Damage Priority & Spend All"] = "เน้นอัปเกรดดาเมจก่อน & ใช้เงินหมด", ["Leave to Lobby for Team Counter"] = "ออกล็อบบี้เพื่อจัดทีมแก้ทาง", ["Dungeon: Team & Unit Counter"] = "ระบบจัดทีมแก้ทางดันเจี้ยน", ["Off (Use Current Team)"] = "ปิด (ใช้ทีมปัจจุบัน)", ["Match Game Loadout (Loadouts 1-6)"] = "สลับทีมตาม Loadout ในเกม (1-6)", ["Smart Swap DPS (Owned Units)"] = "สลับตัวทำดาเมจแก้ทางอัตโนมัติ", ["Dungeon: When to Counter Team"] = "จังหวะที่ให้สลับทีมแก้ทาง", ["Before Room & On Defeat"] = "ก่อนเข้าห้อง & เมื่อแพ้", ["Every Room (In Lobby)"] = "ทุกห้อง (ในล็อบบี้)", ["On Defeat Only"] = "เฉพาะเมื่อแพ้ห้องเท่านั้น", ["Dungeon: Min Unit Level to Swap"] = "เลเวลขั้นต่ำของตัวละครที่จะสลับเข้า", ["Dungeon Settings (Rooms, Bans & Shop)"] = "ตั้งค่าดันเจี้ยน (ห้อง, แบน & ร้านค้า)", ["Apply Preset: Luck + Gold Chest + Low Curse"] = "ใช้พรีเซ็ต: เน้นดวง + กล่องทอง + คำสาปต่ำ", ["Room Priority"] = "ลำดับความสำคัญในการเลือกห้อง", ["Avoid Maps"] = "แบนแมพ (หลีกเลี่ยง)", ["Avoid Curses"] = "แบนคำสาป (หลีกเลี่ยง)", ["Open At Depth"] = "เปิดกล่องที่ความลึกชั้นที่", ["Gold Chests"] = "เก็บกล่องทอง (Gold Chests)", ["Shop Buy Items"] = "ซื้อไอเทมในร้านค้าดันเจี้ยน", ["Accept Shrines"] = "ยอมรับศาลเจ้า / บัพ Shrine", ["Accepted Curses (Shrine)"] = "คำสาป Shrine ที่ยอมรับได้", ["Open Modal"] = "เปิดตั้งค่า >", ["Auto Vote Start"] = "กดเริ่มเกมอัตโนมัติ (Vote Start)", ["Auto Skip Wave"] = "กดข้ามเวฟอัตโนมัติ (Auto Skip)", ["Auto Replay on Match End"] = "เล่นซ้ำทันทีเมื่อจบเกม (Auto Replay)", ["Restart Delay"] = "หน่วงเวลาก่อนเริ่มใหม่ (วินาที)", ["Stop Dungeon at Last Life (1 Star)"] = "หยุดดันเจี้ยนเมื่อเหลือ 1 ดาว (ชีวิตสุดท้าย)", ["Max Losses Before Switch (0=Off)"] = "แพ้ติดต่อกันกี่ครั้งแล้วสลับโหมด (0=ปิด)", ["Wave Limits & Farm Sell"] = "ลิมิตเวฟ & ขายตัวฟาร์มเงิน", ["Auto Sell Farms"] = "ขายยูนิตฟาร์มเงินอัตโนมัติ", ["Sell Farms at Wave (0=Final Wave)"] = "ขายตัวฟาร์มที่เวฟ (0 = ขายเวฟสุดท้าย)", ["Max Wave Stop (0=Off)"] = "หยุดหรือรีเซ็ตเมื่อถึงเวฟที่กำหนด (0 = ปิด)", ["Team Units (Click Card to Configure)"] = "ทีมตัวละคร 6 ช่อง (คลิกการ์ดเพื่อตั้งค่า)", ["Auto Upgrade Priority"] = "ระบบจัดลำดับการอัปเกรด & สกิล", ["Auto Upgrade Units"] = "อัปเกรดตัวละครอัตโนมัติ", ["Focus Farm (Upgrade Farm First)"] = "อัปตัวฟาร์มก่อน (เน้นเงิน)", ["Upgrade Mode"] = "รูปแบบการใช้เงินอัปเกรด", ["Combat Units (Normal)"] = "ตัวละครโจมตี (Combat Units)", ["Auto Place Units"] = "วางตัวละครอัตโนมัติ", ["Use Enemy Spawn Path %"] = "วางตามระยะ % เส้นทางเกิดมอนสเตอร์", ["Normal Unit Path %"] = "ตำแหน่ง % เส้นทางเดินของตัวตี", ["Normal Path Edge"] = "ระยะขอบทางเดินของตัวตี", ["Normal Ring Zone"] = "โซนในวง (ตัวตี)", ["Unit Ring Size (Cyan)"] = "ขนาดวงตัวตี (สีฟ้า)", ["Quick Spot Override"] = "ตั้งจุดวางด่วนแทนที่", ["Set Area Here (Stand at Spot)"] = "ตั้งจุดวางตรงตำแหน่งที่ยืนอยู่", ["Reset to Enemy Spawn Path"] = "รีเซ็ตตามเส้นทางเดินมอนสเตอร์", ["Maps with 2+ Paths"] = "แมพหลายเส้นทาง (2 ทางขึ้นไป)", ["Multi-Path Placement"] = "การวางตัวละครเมื่อมีหลายเส้นทาง", ["Cover All Paths"] = "กระจายครอบคลุมทุกเส้นทาง", ["Split Across Paths"] = "กระจายวางครบทุกเส้นทาง", ["Default (Single Path)"] = "ตามเดิม (เส้นทางหลักทางเดียว)", ["Ground units %"] = "ตำแหน่ง % จุดตัดของตัวพื้นดิน", ["Hill units %"] = "ตำแหน่ง % จุดตัดของตัวบนเนิน", ["Buff units %"] = "ตำแหน่ง % จุดตัดของตัวบัฟ", ["Farm units %"] = "ตำแหน่ง % ตัวฟาร์ม", ["Intersection Reach"] = "รัศมีคำนวณจุดตัดเส้นทาง", ["Farm Units & Visual Rings"] = "ตัวฟาร์ม (Farm Units) & การแสดงวงรัศมี", ["Farm Unit Path %"] = "ตำแหน่งตัวฟาร์ม (% ทางเดิน)", ["Farm Path Edge"] = "ระยะขอบทางเดินของตัวฟาร์ม", ["Farm Ring Zone"] = "โซนในวง (ฟาร์ม)", ["Separate Outer Farm Ring"] = "แยกวงตัวฟาร์ม", ["Farm Ring Size (Frost)"] = "ขนาดวงตัวฟาร์ม (สีขาวน้ำแข็ง)", ["Show Placement Rings"] = "แสดงวงตำแหน่งและรัศมีวางตัวละคร", ["Character Movement"] = "การเดินและเคลื่อนที่ตัวละคร", ["Walk To Placed Units"] = "เดินตามตัวละครที่วาง", ["Walk Through Walls (Noclip)"] = "เดินทะลุกำแพง (Noclip)", ["Auto Jump Obstacles"] = "กระโดดข้ามสิ่งกีดขวางอัตโนมัติ", ["Modifier Cards (Summer / Roguelike)"] = "เลือกการ์ดบัฟ (Summer / Roguelike)", ["Auto Pick Modifier Cards"] = "เลือกการ์ดอัตโนมัติ", ["Card Strategy"] = "แนวทางเลือกการ์ดบัฟ", ["Skills & Match Exit"] = "กดสกิลอัตโนมัติ & ออกจากด่าน", ["Auto Activate Unit Skills"] = "กดสกิลตัวละครอัตโนมัติ", ["Auto Leave on Defeat"] = "ออกจากด่านอัตโนมัติเมื่อแพ้", ["Modifier Cards (Priority & Max Buff)"] = "เลือกการ์ดอัตโนมัติ (ลำดับความสำคัญ & บัฟสูงสุด)", ["Card Presets & Match Counters"] = "พรีเซ็ตการ์ด & ตัวนับรอบ", ["Preset: Safe Clear (Buffs First)"] = "พรีเซ็ต: เน้นบัฟปลอดภัย (ผ่านชัวร์)", ["Preset: Summer Pearls (Reward First)"] = "พรีเซ็ต: เน้นฟาร์มไข่มุก (ของรางวัลก่อน)", ["Scan System Cards & Reset Counts"] = "ดึงการ์ดจากระบบ & รีเซ็ตตัวนับ", ["Open Buff Vote Settings (All Cards)"] = "ตั้งค่าการ์ดทั้งหมด (โหวตบัฟ)", ["Fallback Rule"] = "สำรอง", ["Bad first (more pearls)"] = "ฝั่งแดงก่อน (ได้ไข่มุกเพิ่ม)", ["Good first (safest)"] = "ฝั่งเขียวก่อน (ปลอดภัยสุด)", ["Summer Event"] = "Summer Event", ["Dungeon"] = "Dungeon (ดันเจี้ยน)", ["Raid"] = "Raid (เรด)", ["Portal"] = "Portal (ประตู)", ["Infinity Mansion"] = "Infinity Mansion", ["Daily Challenge"] = "Daily Challenge", ["Normal Challenge"] = "Challenge ปกติ", ["Story"] = "Story (เนื้อเรื่อง)", ["Infinite"] = "Infinite (ไม่สิ้นสุด)", ["Normal"] = "ปกติ", ["Nightmare"] = "Nightmare", ["Hard"] = "ยาก", ["Spend All"] = "ใช้เงินทั้งหมดที่มี", ["By Priority"] = "ตาม Priority", ["Smart 25% Prio"] = "25% P (แนะนำ)", ["Near Path Edge"] = "ชิดขอบทางเดิน", ["Mid Distance"] = "ระยะกลาง", ["Far from Path"] = "ห่างจากทางเดิน", ["Inner Ring"] = "วงแหวนด้านใน (ใกล้จุดเดิน)", ["Ring Center"] = "กลางวง", ["Ring Front"] = "ขอบวงหน้า", ["Ring Back"] = "ขอบวงหลัง", ["Ring Left"] = "ขอบวงซ้าย", ["Ring Right"] = "ขอบวงขวา", ["Outer Ring"] = "วงแหวนด้านนอก (กว้าง)", ["Anywhere"] = "ทั้งหมด", ["Place This Unit"] = "เปิดวางตัวนี้", ["Priority"] = "ลำดับ P", ["Max Placed"] = "จำนวนวาง", ["Upgrade To"] = "อัปถึง Lv", ["Place From Wave"] = "เริ่มวาง W", ["Upgrade From Wave"] = "เริ่มอัป W", ["Sell At Wave (0=Off)"] = "ขายที่ W", ["Auto Skill"] = "กดสกิลออโต้", ["Buff Loop (Staggered Casts)"] = "บัพวน (Buff Loop)", ["Skill From Wave"] = "เริ่มสกิล W", ["Follow Allies (Placement)"] = "วางตามตำแหน่งเพื่อนร่วมทีม", ["Enable Follow Allies (No Farm)"] = "เปิดวางตามคนอื่น (ไม่รวมตัวฟาร์ม)", ["Follow Mode"] = "รูปแบบการตาม (Follow Mode)", ["Ally Spot Position"] = "จุดวางเทียบกลุ่มเพื่อน", ["Front of Allies"] = "ด้านหน้าเพื่อนร่วมทีม", ["Center of Allies"] = "กลางกลุ่มเพื่อน", ["Back of Allies"] = "หลังเพื่อน", ["Around Allies"] = "รอบกลุ่มเพื่อน", ["Target Player"] = "เลือกชื่อผู้เล่นเป้าหมาย", ["Ally Role Filter"] = "กรองสายตัวละครที่ต้องการตาม", ["If Ally Has Not Placed"] = "ถ้าเพื่อนยังไม่วางตัวละคร", ["Ignore Off-Path Allies"] = "ไม่ตามเพื่อนที่อยู่นอกทางเดิน", ["Auto (All)"] = "Auto (ทุกคน)", ["Walk To Placed Units (Target)"] = "เดินตามตัวละครเป้าหมาย", ["Enable Walk To Units"] = "เปิดเดินตามตัวละคร", ["Walk Target Mode"] = "เป้าหมายการเดินไปหา", ["Select Team Unit (Selected Unit)"] = "เลือกตัวละครในทีมเป้าหมาย", ["Configure Cards & Buffs"] = "ตั้งค่าการ์ด & บัพในด่าน", ["Hide Characters / Units"] = "ซ่อนโมเดลตัวละคร / ยูนิต", ["Enemies"] = "ศัตรู (Enemies)", ["Our Units"] = "ตัวเรา (Our Units)", ["Allies"] = "ตัวเพื่อน (Allies)", ["Summons"] = "ยูนิตที่ถูกเสกออกมา", ["< Back (Summer Rules)"] = "← กลับ (กฎ Summer)", ["Enable Discord Webhook"] = "เปิดส่งผลลง Discord Webhook", ["Discord User ID (Unit/Secret Ping)"] = "Discord User ID (แท็กเมื่อได้ตัวลับ)", ["Optional (17-20 digit ID)"] = "ไม่บังคับใส่ (เลขไอดี 17-20 หลัก)", ["Ping on Unit / Secret Drop"] = "แท็กเตือนเมื่อได้ตัวละครระดับ Secret", ["Test Webhook"] = "ทดสอบส่ง Webhook", ["Realtime Unit Takedown & Worth"] = "แสดง Takedown & Worth แบบ Realtime", ["Rule"] = "ตั้งกฎ", ["< Back"] = "< ย้อนกลับ", ["+ Create"] = "+ สร้าง", ["Save"] = "บันทึก", ["Reset"] = "รีเซ็ต", ["Create New Profile"] = "สร้างโปรไฟล์การตั้งค่าใหม่", ["Save as New Profile"] = "บันทึกเป็นโปรไฟล์ใหม่", ["● Farming"] = "● กำลังฟาร์ม", ["● Ready"] = "● พร้อมเล่น", ["● Standby"] = "● สแตนด์บาย", ["Summer Map Filter"] = "กรองแมพ (Summer Bingo)", ["All Maps"] = "ทุกแมพ", ["Uncompleted Bingo Only"] = "เฉพาะแมพที่บิงโกยังไม่เสร็จ", ["Summer Weather Filter"] = "กรองสภาพอากาศอีเวนต์ Summer", ["All Weathers"] = "ทุกสภาพอากาศ", ["Unseen Weathers Only"] = "เฉพาะสภาพอากาศที่ยังไม่เคยเจอ", ["Specific Weather"] = "ระบุสภาพอากาศเฉพาะเจาะจง", ["Selected Weathers"] = "เลือกสภาพอากาศที่ต้องการ", ["Privacy / Identity Spoof"] = "ซ่อนและปลอมชื่อ/เลเวล", ["Hide / Spoof Name & Level"] = "เปิดระบบซ่อน/ปลอมแปลงชื่อ", ["Identity Mode"] = "รูปแบบการปลอมตัวตน", ["Custom Name & Lv"] = "กำหนดชื่อ & เลเวลเอง", ["Hide Completely"] = "ซ่อนทั้งหมด", ["Custom Display Name"] = "ชื่อที่ต้องการแสดง", ["Custom Level"] = "เลเวลที่ต้องการแสดง", ["Surrender / Stop at Wave (0=Off)"] = "ยอมแพ้ / หยุดเมื่อถึงเวฟ (0=ปิด)", ["Action at Stop Wave"] = "การกระทำเมื่อถึงเวฟเป้าหมาย", ["Sell All & Lose (Get Rewards)"] = "ขายตัวทั้งหมดแล้วยอมแพ้ (รับรางวัล)", ["Return to Lobby (No Wait)"] = "กลับ Lobby ทันที", ["Stop Auto Place Only"] = "หยุดวางตัวละครเพิ่มเท่านั้น", ["Manage Profiles"] = "จัดการโปรไฟล์", ["Profile Manager"] = "จัดการโปรไฟล์การตั้งค่า", ["Profile Name..."] = "พิมพ์ชื่อโปรไฟล์ที่นี่...", ["Rename"] = "เปลี่ยนชื่อ", ["Load"] = "ใช้", ["Active"] = "ใช้อยู่", ["Del"] = "ลบ", ["Swap"] = "เปลี่ยน", ["Quick Slots (Click to Load · Swap to Pin Custom Profile)"] = "กดการ์ดเพื่อสลับ / ปักหมุดโปรไฟล์ด่วน", ["Restore System Preset"] = "คืนค่าพรีเซ็ตเริ่มต้นของระบบ", ["Lobby Time Filter (Swordsmith)"] = "ช่วงเวลาเข้าด่าน Swordsmith", ["Auto Switch Stage (In Swordsmith)"] = "ย้ายด่าน Swordsmith อัตโนมัติ", ["Interrupt Other Modes -> Night"] = "แทรกคิวฟาร์มเมื่อเข้าสู่ช่วงกลางคืน", ["Interrupt Mode"] = "รูปแบบการแทรกคิว", ["Auto"] = "อัตโนมัติ (Blood Moon > กลางคืน)", ["Day Only"] = "เฉพาะช่วงกลางวันเท่านั้น", ["Night Only"] = "เฉพาะช่วงกลางคืนเท่านั้น", ["Blood Moon Only"] = "Blood Moon เท่านั้น", ["Night + Blood Moon"] = "กลางคืน + Blood Moon", ["Day + Blood Moon"] = "กลางวัน + Blood Moon", ["Day + Night + Blood Moon"] = "ทั้งหมด (Day + Night + Blood Moon)", ["Wait Match End"] = "รอจบด่านก่อนค่อยสลับ", ["Leave Immediately"] = "ออกจากด่านทันทีเมื่อถึงเวลา", ["Allow All Shrines"] = "รับทุก Shrine ในด่าน", ["Free Shrines Only"] = "รับเฉพาะ Shrine ที่ฟรีและปลอดภัย", ["Misty Tower Difficulty"] = "ความยาก Misty Tower", ["Max Floor Stop (0=Unlimited)"] = "หยุดเมื่อถึงชั้นที่กำหนด (0=ไม่จำกัด)", ["Auto Summon (Lobby)"] = "สุ่มตัวละครอัตโนมัติ (ในล็อบบี้)", ["Auto Village (Lobby)"] = "จัดการหมู่บ้านช่างตีดาบอัตโนมัติ", ["Webhook URL"] = "ลิงก์ Discord Webhook URL", ["Black Screen (AFK 0% GPU)"] = "หน้าจอดำเพื่อประหยัดทรัพยากรการ์ดจอ", ["Fast Mode (Low FX)"] = "โหมดประหยัดสเปก (ปิดเอฟเฟกต์)", ["Custom FPS"] = "จำกัดอัตราเฟรมเรต (FPS)", ["Clear Map Props"] = "ลบของตกแต่งและพรอพในแผนที่", ["Remote Web Control (SiteToken)"] = "ควบคุมสคริปต์ผ่านเว็บ (SiteToken)", ["Enable Remote Web Control"] = "เปิดระบบควบคุมผ่านเว็บ", ["Site Token (dl_...)"] = "รหัสเชื่อมต่อ Site Token", ["Connect / Sync Web Control"] = "เชื่อมต่อ / ซิงค์ข้อมูลกับเว็บ", ["Remote Control Status"] = "สถานะการเชื่อมต่อรีโมต", ["Leave Party Room"] = "ออกจากห้องปาร์ตี้", ["Defense Place Timing (Empty = All)"] = "ช่วงเวลาการวางแนวป้องกัน (ว่าง=ทั้งหมด)", ["Swordsmith Day"] = "กลางวัน (Swordsmith Day)", ["Swordsmith Night"] = "กลางคืน (Swordsmith Night)", ["Blood Moon"] = "คืนพระจันทร์สีเลือด (Blood Moon)", ["Other Modes"] = "ด่านอื่น (นอก Swordsmith)", ["Party Manager"] = "จัดการปาร์ตี้ (Party Manager)", ["Role"] = "บทบาท", ["Members"] = "สมาชิกปาร์ตี้", ["Same Server"] = "เซิร์ฟเดียวกัน", ["In Game Party"] = "ปาร์ตี้ในเกม", ["Status"] = "สถานะ", ["Party Options"] = "ตั้งค่าปาร์ตี้ (Options)", ["Party ID"] = "รหัสปาร์ตี้ (Party ID)", ["Copy"] = "คัดลอก", ["Not in a party"] = "ยังไม่ได้อยู่ในปาร์ตี้", ["Create Party"] = "สร้างปาร์ตี้ (Create Party)", ["You become the owner. Up to 6 players."] = "คุณจะเป็นหัวหน้าห้อง (รองรับสูงสุด 6 คน)", ["Join Party ID"] = "รหัสเข้าร่วมปาร์ตี้", ["Join Party"] = "เข้าร่วมปาร์ตี้ (Join Party)", ["Joins the party with the ID above."] = "กดเพื่อวาร์ปเข้าร่วมห้องตามรหัสปาร์ตี้ด้านบน", ["Min Members To Start"] = "จำนวนสมาชิกขั้นต่ำก่อนเริ่ม", ["Leave Party"] = "ออกจากปาร์ตี้ (Leave Party)", ["Auto Follow Owner"] = "ตามหัวหน้าปาร์ตี้อัตโนมัติ", ["Auto Invite Members"] = "เชิญสมาชิกเข้าปาร์ตี้อัตโนมัติ", ["Auto Accept Owner Invite"] = "รับคำเชิญจากหัวหน้าอัตโนมัติ", ["Wait For Full Party"] = "รอสมาชิกเข้าปาร์ตี้ครบก่อนเริ่ม", ["Return To Lobby For Missing Members"] = "กลับล็อบบี้เมื่อสมาชิกในรอบไม่ครบ", ["Party Debug Log"] = "บันทึก Log ระบบปาร์ตี้ (Debug)", ["Test Connection"] = "ทดสอบการเชื่อมต่อปาร์ตี้", ["Empty slot"] = "ช่องว่าง (ยังไม่มีสมาชิก)", ["Owner"] = "หัวหน้าห้อง", ["Member"] = "ลูกตี้ (สมาชิก)", ["Synced"] = "เชื่อมต่อแล้ว", ["Waiting"] = "กำลังรอ...", ["Not Joined"] = "ยังไม่เข้าตี้", ["Invite!"] = "มีคำเชิญ!", ["Yes"] = "อยู่ด้วยกัน", ["Diff Hub"] = "คนละห้อง", ["In Match"] = "อยู่ในด่าน", ["Kick"] = "เตะออก", ["(You)"] = "(คุณ)", ["In Room · Inviting..."] = "อยู่ในห้อง Hub · กำลังส่งคำเชิญ...", ["Invite"] = "เชิญ", ["Pending"] = "รอรับเชิญ", ["Create a party or paste a Party ID to join one."] = "กด 'สร้างปาร์ตี้' หรือวาง 'รหัสปาร์ตี้' เพื่อเข้าร่วมห้อง" } do
+local tbl18 = {["Auto Buff Rotation (บัพวนอัตโนมัติ)"] = "เปิดระบบบัพวนอัตโนมัติ (100% Buff Uptime)", ["Home & 1-Click"] = "หน้าหลัก & One-Click", ["Farm & Team"] = "ตั้งค่าฟาร์ม & ทีม", ["Placement"] = "ตำแหน่งวางตัว", ["Party"] = "ปาร์ตี้ & หาตี้", ["Kill Swap"] = "สลับปั๊มคิล (Kill Swap)", ["Auto Play (Smart Place)"] = "เล่นอัตโนมัติทุกโหมด (วางตัวอัจฉริยะ)", ["Auto Play + Smart Place (Any Mode)"] = "เล่นอัตโนมัติ (วางตัวอัจฉริยะ)", ["Party Cluster & Matchmaker"] = "เชื่อมต่อปาร์ตี้ & คลัสเตอร์", ["Enable Party Mode"] = "เปิดระบบปาร์ตี้", ["Party Join Mode"] = "รูปแบบการเข้าร่วม", ["Cluster Code"] = "ใส่โค้ดเดียวกัน (Cluster Code)", ["Public Auto-Match"] = "สุ่มตี้จากบอร์ดสาธารณะ", ["Party Config Code"] = "โค้ดปาร์ตี้ (วางโค้ดที่นี่)", ["Connect / Sync Party Now"] = "เชื่อมต่อ / ซิงค์ปาร์ตี้เดี๋ยวนี้", ["Target Party Mode"] = "โหมดปาร์ตี้เป้าหมาย", ["Auto Hub Server (Keep Party)"] = "ย้ายเข้า AA Hub Server อัตโนมัติ (คงปาร์ตี้ไว้)", ["Create Party Room (Get Code)"] = "สร้างห้องปาร์ตี้ (รับโค้ด)", ["Browse Public Party Board"] = "เปิดดูบอร์ดปาร์ตี้สาธารณะ", ["Sky Portal Team Audit"] = "ตรวจความพร้อมทีม Sky Portal", ["Re-Check Audit & Portals"] = "ตรวจสอบความพร้อมใหม่ & ประตู", ["Live Party Status & Squad"] = "สถานะห้องตี้ & สมาชิกสด", ["Cards & Buffs"] = "การ์ดบัพ (Buff Vote)", ["Status & System"] = "ภาพรวม & ระบบ", ["Dashboard"] = "ภาพรวม & ระบบ", ["Auto Farm"] = "ออโต้ฟาร์ม", ["Team & Units"] = "ทีมตัวละคร", ["Auto Placement"] = "ตั้งค่าวางตัว", ["Portals & Cards"] = "การ์ด & สกิล", ["Unit Inspector"] = "ตั้งค่าและตรวจสอบตัวละคร", ["START FARM"] = "เริ่มฟาร์ม", ["STOP FARM"] = "หยุดฟาร์ม", ["Session Time"] = "เวลาที่ฟาร์ม", ["Current Stage"] = "ด่าน / เวฟ", ["Client FPS"] = "เฟรมเรต (FPS)", ["Ping (ms)"] = "ปิง (ms)", ["Diagnostics & System"] = "ระบบ & ตั้งค่าการตรวจเช็ค", ["Run Self-Test (Remotes & Nodes)"] = "ทดสอบระบบ & สแกนโหนด Remotes", ["Placement Spy (Log Unit Spawns)"] = "บันทึกพิกัดการวางตัวละคร (Spy)", ["Anti-AFK Protection"] = "กันหลุด (Anti-AFK)", ["Auto Claim Quests (Lobby)"] = "เคลมเควสอัตโนมัติ (ในล็อบบี้)", ["Gem Goal Stop (0=Off)"] = "เป้าหมาย Gem (0=ไม่จำกัด)", ["One-Click Farm (Instant Presets)"] = "โปรไฟล์ฟาร์มด่วน (Instant Presets)", ["1-Click: Summer Event (Pearls)"] = "ฟาร์มกิจกรรม (Summer Pearls)", ["1-Click: Farm Gems (Inf · W35)"] = "ฟาร์มเพชร (Infinite · W35)", ["1-Click: Challenge (Fruit/Ticket)"] = "ฟาร์ม Challenge (ผลไม้/ตั๋ว)", ["1-Click: Story Mode (XP/Clear)"] = "ฟาร์มเนื้อเรื่อง (XP/ผ่านด่าน)", ["FPS Limit"] = "จำกัด FPS", ["Live Activity Feed"] = "บันทึกการทำงานสด (Live Feed)", ["Stage & Match Loop"] = "โหมดด่าน & การวนลูปเล่น", ["Target Mode"] = "โหมดหลัก (Priority 1)", ["Priority 2 (Next)"] = "โหมดสำรอง 2 (เมื่อจบโหมดหลัก)", ["Priority 3 (Fallback)"] = "โหมดสำรอง 3 (สำรองเพิ่มเติม)", ["Priority 4 (Last)"] = "โหมดสำรอง 4 (ลำดับสุดท้าย)", ["None"] = "ไม่ใช้ (ปิด)", ["Any"] = "ทั้งหมด (ไม่กรอง)", ["Difficulty"] = "ความยาก", ["Play Party Mode"] = "รูปแบบเข้าห้อง (Party / Solo)", ["Solo"] = "ลงคนเดียว (Solo)", ["Find Match"] = "หาตี้ (Find Match)", ["Party Only"] = "เฉพาะปาร์ตี้ (Party Only)", ["Level & Raid / Challenge"] = "ตั้งค่าด่าน, Raid & Challenge", ["Story / Inf Level"] = "ด่าน Story / Infinite", ["Raid Level"] = "ด่าน Raid", ["Challenge Reward Filter"] = "กรองรางวัล Challenge", ["Auto Next Story"] = "ไปด่านถัดไปอัตโนมัติ (Auto Next)", ["Auto Next"] = "ไปด่านถัดไปอัตโนมัติ", ["Auto Hide Menu in Match"] = "ซ่อนเมนูอัตโนมัติเมื่อเริ่มเกม", ["Leave on Low-Level Players"] = "ออกห้องเมื่อเจอผู้เล่นเลเวลต่ำ", ["Low-Level Threshold (< Lv)"] = "ถือว่าเลเวลต่ำถ้าต่ำกว่า (< Lv)", ["Min Low-Level Players (>=)"] = "จำนวนผู้เล่นเลเวลต่ำที่พบ (>=)", ["Per-Mode Placement & Upgrade Sets"] = "เซ็ตวางตัว & อัปเกรดแยกตามโหมด", ["Separate Sets by Mode / Event"] = "แยกตั้งค่าวางตัวตามโหมด/อีเวนต์", ["Editing Mode Set"] = "กำลังแก้ไขเซ็ตของโหมด", ["Auto Portal Settings"] = "ตั้งค่าลงประตูมิติอัตโนมัติ", ["Auto Next Portal"] = "เปิด/ลงประตูมิติถัดไปอัตโนมัติ", ["Portal Type"] = "เลือกประเภทประตูมิติ", ["Tier Priority"] = "ลำดับเลือกเทียร์", ["Highest first"] = "เทียร์สูงสุดก่อน", ["Lowest first"] = "เทียร์ต่ำสุดก่อน", ["Portal Min Tier (0=Off)"] = "เทียร์ขั้นต่ำ (0=ไม่จำกัด)", ["Portal Max Tier (0=Off)"] = "เทียร์สูงสุด (0=ไม่จำกัด)", ["Skip Tier (0=Off)"] = "ข้ามเทียร์นี้ (0=ไม่ข้าม)", ["Exclude Buffs / Modifiers"] = "ไม่ลงบัพ (Modifiers)", ["Exclude Lanes"] = "ไม่ลงกี่เลน", ["Exclude Tiers"] = "ไม่ลงเทียร์", ["Infinity Mansion Difficulty"] = "ความยาก Infinity Mansion", ["Stop at Room (0=Off)"] = "หยุดเมื่อถึงห้องที่กำหนด (0=ปิด)", ["Mode Options (Click to Configure)"] = "ตั้งค่าโหมด & เงื่อนไขพิเศษ", ["Mode Priority & Failover"] = "ลำดับความสำคัญของแต่ละโหมด", ["All Modes"] = "ทุกโหมด (All Modes)", ["Current Mode"] = "เฉพาะโหมดปัจจุบัน", ["Unit Config Scope"] = "ขอบเขตการตั้งค่าตัวละคร", ["Edit Mode Rule"] = "แก้ไขกฎของโหมดนี้", ["Mode Reward Filter"] = "กรองของรางวัลของโหมด", ["Mode Party Rule"] = "กฎปาร์ตี้ของโหมดนี้", ["Mode Script Preset"] = "พรีเซ็ตสคริปต์สำหรับโหมดนี้", ["Current"] = "ใช้ค่าปัจจุบัน (ไม่เปลี่ยน)", ["Auto Quests"] = "ทำเควสอัตโนมัติ", ["Min Stack / Bar (0=Auto)"] = "สแต็ก/หลอดขั้นต่ำ (0=ออโต้)", ["Quest Tabs to Run"] = "แท็บเควสที่ต้องการทำ", ["Skip Infinite Quests (Wave/Map)"] = "ข้ามเควส Infinite ที่ไม่ต้องการ", ["Infinite Quest Rewards (Only)"] = "เฉพาะของรางวัลเควส Infinite ที่เลือก", ["Quest Summon Method"] = "วิธีสุ่มตัวสำหรับเควส", ["Keep Min Gems (Quest Summon)"] = "เก็บ Gems ขั้นต่ำไว้ (ไม่ใช้สุ่มเควส)", ["Mode Game Team"] = "ทีมในเกม (Slot AA)", ["Dungeon: Retry Lost Room"] = "ดันเจี้ยน: เล่นซ้ำเมื่อแพ้ห้อง", ["Dungeon: On Room Defeat"] = "ดันเจี้ยน: เมื่อแพ้ในห้อง", ["Off (No Retry)"] = "ปิด (ไม่ Retry)", ["Retry (Same Plan)"] = "Retry แผนเดิม", ["AI Adaptive Retry"] = "AI ปรับแผนสู้ & Retry", ["AI Adaptive Retry (After 2 Losses)"] = "AI ปรับแผนสู้ & Retry (หลังแพ้ 2 ครั้ง)", ["Dungeon: Losses Before AI Adapt"] = "แพ้กี่ครั้งก่อน AI ปรับแผนสู้", ["Dungeon: AI Adapt Actions"] = "การกระทำที่ให้ AI ปรับแก้เกม", ["Turn Off AutoSkip"] = "ปิด AutoSkip เวฟ", ["Combat First (FocusFarm Off)"] = "วางตัวดาเมจก่อน (ปิดโฟกัสฟาร์ม)", ["Adjust Path % / Zone"] = "ขยับตำแหน่งวาง % ทางเดิน/โซน", ["Damage Priority & Spend All"] = "เน้นอัปเกรดดาเมจก่อน & ใช้เงินหมด", ["Leave to Lobby for Team Counter"] = "ออกล็อบบี้เพื่อจัดทีมแก้ทาง", ["Dungeon: Team & Unit Counter"] = "ระบบจัดทีมแก้ทางดันเจี้ยน", ["Off (Use Current Team)"] = "ปิด (ใช้ทีมปัจจุบัน)", ["Match Game Loadout (Loadouts 1-6)"] = "สลับทีมตาม Loadout ในเกม (1-6)", ["Smart Swap DPS (Owned Units)"] = "สลับตัวทำดาเมจแก้ทางอัตโนมัติ", ["Dungeon: When to Counter Team"] = "จังหวะที่ให้สลับทีมแก้ทาง", ["Before Room & On Defeat"] = "ก่อนเข้าห้อง & เมื่อแพ้", ["Every Room (In Lobby)"] = "ทุกห้อง (ในล็อบบี้)", ["On Defeat Only"] = "เฉพาะเมื่อแพ้ห้องเท่านั้น", ["Dungeon: Min Unit Level to Swap"] = "เลเวลขั้นต่ำของตัวละครที่จะสลับเข้า", ["Dungeon Settings (Rooms, Bans & Shop)"] = "ตั้งค่าดันเจี้ยน (ห้อง, แบน & ร้านค้า)", ["Apply Preset: Luck + Gold Chest + Low Curse"] = "ใช้พรีเซ็ต: เน้นดวง + กล่องทอง + คำสาปต่ำ", ["Room Priority"] = "ลำดับความสำคัญในการเลือกห้อง", ["Avoid Maps"] = "แบนแมพ (หลีกเลี่ยง)", ["Avoid Curses"] = "แบนคำสาป (หลีกเลี่ยง)", ["Open At Depth"] = "เปิดกล่องที่ความลึกชั้นที่", ["Gold Chests"] = "เก็บกล่องทอง (Gold Chests)", ["Shop Buy Items"] = "ซื้อไอเทมในร้านค้าดันเจี้ยน", ["Accept Shrines"] = "ยอมรับศาลเจ้า / บัพ Shrine", ["Accepted Curses (Shrine)"] = "คำสาป Shrine ที่ยอมรับได้", ["Open Modal"] = "เปิดตั้งค่า >", ["Auto Vote Start"] = "กดเริ่มเกมอัตโนมัติ (Vote Start)", ["Auto Skip Wave"] = "กดข้ามเวฟอัตโนมัติ (Auto Skip)", ["Auto Replay on Match End"] = "เล่นซ้ำทันทีเมื่อจบเกม (Auto Replay)", ["Restart Delay"] = "หน่วงเวลาก่อนเริ่มใหม่ (วินาที)", ["Stop Dungeon at Last Life (1 Star)"] = "หยุดดันเจี้ยนเมื่อเหลือ 1 ดาว (ชีวิตสุดท้าย)", ["Max Losses Before Switch (0=Off)"] = "แพ้ติดต่อกันกี่ครั้งแล้วสลับโหมด (0=ปิด)", ["Wave Limits & Farm Sell"] = "ลิมิตเวฟ & ขายตัวฟาร์มเงิน", ["Auto Sell Farms"] = "ขายยูนิตฟาร์มเงินอัตโนมัติ", ["Sell Farms at Wave (0=Final Wave)"] = "ขายตัวฟาร์มที่เวฟ (0 = ขายเวฟสุดท้าย)", ["Max Wave Stop (0=Off)"] = "หยุดหรือรีเซ็ตเมื่อถึงเวฟที่กำหนด (0 = ปิด)", ["Team Units (Click Card to Configure)"] = "ทีมตัวละคร 6 ช่อง (คลิกการ์ดเพื่อตั้งค่า)", ["Auto Upgrade Priority"] = "ระบบจัดลำดับการอัปเกรด & สกิล", ["Auto Upgrade Units"] = "อัปเกรดตัวละครอัตโนมัติ", ["Focus Farm (Upgrade Farm First)"] = "อัปตัวฟาร์มก่อน (เน้นเงิน)", ["Upgrade Mode"] = "รูปแบบการใช้เงินอัปเกรด", ["Combat Units (Normal)"] = "ตัวละครโจมตี (Combat Units)", ["Auto Place Units"] = "วางตัวละครอัตโนมัติ", ["Use Enemy Spawn Path %"] = "วางตามระยะ % เส้นทางเกิดมอนสเตอร์", ["Normal Unit Path %"] = "ตำแหน่ง % เส้นทางเดินของตัวตี", ["Normal Path Edge"] = "ระยะขอบทางเดินของตัวตี", ["Normal Ring Zone"] = "โซนในวง (ตัวตี)", ["Unit Ring Size (Cyan)"] = "ขนาดวงตัวตี (สีฟ้า)", ["Quick Spot Override"] = "ตั้งจุดวางด่วนแทนที่", ["Set Area Here (Stand at Spot)"] = "ตั้งจุดวางตรงตำแหน่งที่ยืนอยู่", ["Reset to Enemy Spawn Path"] = "รีเซ็ตตามเส้นทางเดินมอนสเตอร์", ["Maps with 2+ Paths"] = "แมพหลายเส้นทาง (2 ทางขึ้นไป)", ["Multi-Path Placement"] = "การวางตัวละครเมื่อมีหลายเส้นทาง", ["Cover All Paths"] = "กระจายครอบคลุมทุกเส้นทาง", ["Split Across Paths"] = "กระจายวางครบทุกเส้นทาง", ["Default (Single Path)"] = "ตามเดิม (เส้นทางหลักทางเดียว)", ["Ground units %"] = "ตำแหน่ง % จุดตัดของตัวพื้นดิน", ["Hill units %"] = "ตำแหน่ง % จุดตัดของตัวบนเนิน", ["Buff units %"] = "ตำแหน่ง % จุดตัดของตัวบัฟ", ["Farm units %"] = "ตำแหน่ง % ตัวฟาร์ม", ["Intersection Reach"] = "รัศมีคำนวณจุดตัดเส้นทาง", ["Farm Units & Visual Rings"] = "ตัวฟาร์ม (Farm Units) & การแสดงวงรัศมี", ["Farm Unit Path %"] = "ตำแหน่งตัวฟาร์ม (% ทางเดิน)", ["Farm Path Edge"] = "ระยะขอบทางเดินของตัวฟาร์ม", ["Farm Ring Zone"] = "โซนในวง (ฟาร์ม)", ["Separate Outer Farm Ring"] = "แยกวงตัวฟาร์ม", ["Farm Ring Size (Frost)"] = "ขนาดวงตัวฟาร์ม (สีขาวน้ำแข็ง)", ["Show Placement Rings"] = "แสดงวงตำแหน่งและรัศมีวางตัวละคร", ["Character Movement"] = "การเดินและเคลื่อนที่ตัวละคร", ["Walk To Placed Units"] = "เดินตามตัวละครที่วาง", ["Walk Through Walls (Noclip)"] = "เดินทะลุกำแพง (Noclip)", ["Auto Jump Obstacles"] = "กระโดดข้ามสิ่งกีดขวางอัตโนมัติ", ["Modifier Cards (Summer / Roguelike)"] = "เลือกการ์ดบัฟ (Summer / Roguelike)", ["Auto Pick Modifier Cards"] = "เลือกการ์ดอัตโนมัติ", ["Card Strategy"] = "แนวทางเลือกการ์ดบัฟ", ["Skills & Match Exit"] = "กดสกิลอัตโนมัติ & ออกจากด่าน", ["Auto Activate Unit Skills"] = "กดสกิลตัวละครอัตโนมัติ", ["Auto Leave on Defeat"] = "ออกจากด่านอัตโนมัติเมื่อแพ้", ["Modifier Cards (Priority & Max Buff)"] = "เลือกการ์ดอัตโนมัติ (ลำดับความสำคัญ & บัฟสูงสุด)", ["Card Presets & Match Counters"] = "พรีเซ็ตการ์ด & ตัวนับรอบ", ["Preset: Safe Clear (Buffs First)"] = "พรีเซ็ต: เน้นบัฟปลอดภัย (ผ่านชัวร์)", ["Preset: Summer Pearls (Reward First)"] = "พรีเซ็ต: เน้นฟาร์มไข่มุก (ของรางวัลก่อน)", ["Scan System Cards & Reset Counts"] = "ดึงการ์ดจากระบบ & รีเซ็ตตัวนับ", ["Open Buff Vote Settings (All Cards)"] = "ตั้งค่าการ์ดทั้งหมด (โหวตบัฟ)", ["Fallback Rule"] = "สำรอง", ["Bad first (more pearls)"] = "ฝั่งแดงก่อน (ได้ไข่มุกเพิ่ม)", ["Good first (safest)"] = "ฝั่งเขียวก่อน (ปลอดภัยสุด)", ["Summer Event"] = "Summer Event", ["Dungeon"] = "Dungeon (ดันเจี้ยน)", ["Raid"] = "Raid (เรด)", ["Portal"] = "Portal (ประตู)", ["Infinity Mansion"] = "Infinity Mansion", ["Daily Challenge"] = "Daily Challenge", ["Normal Challenge"] = "Challenge ปกติ", ["Story"] = "Story (เนื้อเรื่อง)", ["Infinite"] = "Infinite (ไม่สิ้นสุด)", ["Normal"] = "ปกติ", ["Nightmare"] = "Nightmare", ["Hard"] = "ยาก", ["Spend All"] = "ใช้เงินทั้งหมดที่มี", ["By Priority"] = "ตาม Priority", ["Smart 25% Prio"] = "25% P (แนะนำ)", ["Near Path Edge"] = "ชิดขอบทางเดิน", ["Mid Distance"] = "ระยะกลาง", ["Far from Path"] = "ห่างจากทางเดิน", ["Inner Ring"] = "วงแหวนด้านใน (ใกล้จุดเดิน)", ["Ring Center"] = "กลางวง", ["Ring Front"] = "ขอบวงหน้า", ["Ring Back"] = "ขอบวงหลัง", ["Ring Left"] = "ขอบวงซ้าย", ["Ring Right"] = "ขอบวงขวา", ["Outer Ring"] = "วงแหวนด้านนอก (กว้าง)", ["Anywhere"] = "ทั้งหมด", ["Place This Unit"] = "เปิดวางตัวนี้", ["Priority"] = "ลำดับ P", ["Max Placed"] = "จำนวนวาง", ["Upgrade To"] = "อัปถึง Lv", ["Place From Wave"] = "เริ่มวาง W", ["Upgrade From Wave"] = "เริ่มอัป W", ["Sell At Wave (0=Off)"] = "ขายที่ W", ["Auto Skill"] = "กดสกิลออโต้", ["Buff Loop (Staggered Casts)"] = "บัพวน (Buff Loop)", ["Skill From Wave"] = "เริ่มสกิล W", ["Follow Allies (Placement)"] = "วางตามตำแหน่งเพื่อนร่วมทีม", ["Enable Follow Allies (No Farm)"] = "เปิดวางตามคนอื่น (ไม่รวมตัวฟาร์ม)", ["Follow Mode"] = "รูปแบบการตาม (Follow Mode)", ["Ally Spot Position"] = "จุดวางเทียบกลุ่มเพื่อน", ["Front of Allies"] = "ด้านหน้าเพื่อนร่วมทีม", ["Center of Allies"] = "กลางกลุ่มเพื่อน", ["Back of Allies"] = "หลังเพื่อน", ["Around Allies"] = "รอบกลุ่มเพื่อน", ["Target Player"] = "เลือกชื่อผู้เล่นเป้าหมาย", ["Ally Role Filter"] = "กรองสายตัวละครที่ต้องการตาม", ["If Ally Has Not Placed"] = "ถ้าเพื่อนยังไม่วางตัวละคร", ["Ignore Off-Path Allies"] = "ไม่ตามเพื่อนที่อยู่นอกทางเดิน", ["Auto (All)"] = "Auto (ทุกคน)", ["Walk To Placed Units (Target)"] = "เดินตามตัวละครเป้าหมาย", ["Enable Walk To Units"] = "เปิดเดินตามตัวละคร", ["Walk Target Mode"] = "เป้าหมายการเดินไปหา", ["Select Team Unit (Selected Unit)"] = "เลือกตัวละครในทีมเป้าหมาย", ["Configure Cards & Buffs"] = "ตั้งค่าการ์ด & บัพในด่าน", ["Hide Characters / Units"] = "ซ่อนโมเดลตัวละคร / ยูนิต", ["Enemies"] = "ศัตรู (Enemies)", ["Our Units"] = "ตัวเรา (Our Units)", ["Allies"] = "ตัวเพื่อน (Allies)", ["Summons"] = "ยูนิตที่ถูกเสกออกมา", ["< Back (Summer Rules)"] = "← กลับ (กฎ Summer)", ["Enable Discord Webhook"] = "เปิดส่งผลลง Discord Webhook", ["Discord User ID (Unit/Secret Ping)"] = "Discord User ID (แท็กเมื่อได้ตัวลับ)", ["Optional (17-20 digit ID)"] = "ไม่บังคับใส่ (เลขไอดี 17-20 หลัก)", ["Ping on Unit / Secret Drop"] = "แท็กเตือนเมื่อได้ตัวละครระดับ Secret", ["Test Webhook"] = "ทดสอบส่ง Webhook", ["Realtime Unit Takedown & Worth"] = "แสดง Takedown & Worth แบบ Realtime", ["Rule"] = "ตั้งกฎ", ["< Back"] = "< ย้อนกลับ", ["+ Create"] = "+ สร้าง", ["Save"] = "บันทึก", ["Reset"] = "รีเซ็ต", ["Create New Profile"] = "สร้างโปรไฟล์การตั้งค่าใหม่", ["Save as New Profile"] = "บันทึกเป็นโปรไฟล์ใหม่", ["● Farming"] = "● กำลังฟาร์ม", ["● Ready"] = "● พร้อมเล่น", ["● Standby"] = "● สแตนด์บาย", ["Summer Map Filter"] = "กรองแมพ (Summer Bingo)", ["All Maps"] = "ทุกแมพ", ["Uncompleted Bingo Only"] = "เฉพาะแมพที่บิงโกยังไม่เสร็จ", ["Summer Weather Filter"] = "กรองสภาพอากาศอีเวนต์ Summer", ["All Weathers"] = "ทุกสภาพอากาศ", ["Unseen Weathers Only"] = "เฉพาะสภาพอากาศที่ยังไม่เคยเจอ", ["Specific Weather"] = "ระบุสภาพอากาศเฉพาะเจาะจง", ["Selected Weathers"] = "เลือกสภาพอากาศที่ต้องการ", ["Privacy / Identity Spoof"] = "ซ่อนและปลอมชื่อ/เลเวล", ["Hide / Spoof Name & Level"] = "เปิดระบบซ่อน/ปลอมแปลงชื่อ", ["Identity Mode"] = "รูปแบบการปลอมตัวตน", ["Custom Name & Lv"] = "กำหนดชื่อ & เลเวลเอง", ["Hide Completely"] = "ซ่อนทั้งหมด", ["Custom Display Name"] = "ชื่อที่ต้องการแสดง", ["Custom Level"] = "เลเวลที่ต้องการแสดง", ["Surrender / Stop at Wave (0=Off)"] = "ยอมแพ้ / หยุดเมื่อถึงเวฟ (0=ปิด)", ["Action at Stop Wave"] = "การกระทำเมื่อถึงเวฟเป้าหมาย", ["Sell All & Lose (Get Rewards)"] = "ขายตัวทั้งหมดแล้วยอมแพ้ (รับรางวัล)", ["Return to Lobby (No Wait)"] = "กลับ Lobby ทันที", ["Stop Auto Place Only"] = "หยุดวางตัวละครเพิ่มเท่านั้น", ["Manage Profiles"] = "จัดการโปรไฟล์", ["Profile Manager"] = "จัดการโปรไฟล์การตั้งค่า", ["Profile Name..."] = "พิมพ์ชื่อโปรไฟล์ที่นี่...", ["Rename"] = "เปลี่ยนชื่อ", ["Load"] = "ใช้", ["Active"] = "ใช้อยู่", ["Del"] = "ลบ", ["Swap"] = "เปลี่ยน", ["Quick Slots (Click to Load · Swap to Pin Custom Profile)"] = "กดการ์ดเพื่อสลับ / ปักหมุดโปรไฟล์ด่วน", ["Restore System Preset"] = "คืนค่าพรีเซ็ตเริ่มต้นของระบบ", ["Lobby Time Filter (Swordsmith)"] = "ช่วงเวลาเข้าด่าน Swordsmith", ["Auto Switch Stage (In Swordsmith)"] = "ย้ายด่าน Swordsmith อัตโนมัติ", ["Interrupt Other Modes -> Night"] = "แทรกคิวฟาร์มเมื่อเข้าสู่ช่วงกลางคืน", ["Interrupt Mode"] = "รูปแบบการแทรกคิว", ["Auto"] = "อัตโนมัติ (Blood Moon > กลางคืน)", ["Day Only"] = "เฉพาะช่วงกลางวันเท่านั้น", ["Night Only"] = "เฉพาะช่วงกลางคืนเท่านั้น", ["Blood Moon Only"] = "Blood Moon เท่านั้น", ["Night + Blood Moon"] = "กลางคืน + Blood Moon", ["Day + Blood Moon"] = "กลางวัน + Blood Moon", ["Day + Night + Blood Moon"] = "ทั้งหมด (Day + Night + Blood Moon)", ["Wait Match End"] = "รอจบด่านก่อนค่อยสลับ", ["Leave Immediately"] = "ออกจากด่านทันทีเมื่อถึงเวลา", ["Allow All Shrines"] = "รับทุก Shrine ในด่าน", ["Free Shrines Only"] = "รับเฉพาะ Shrine ที่ฟรีและปลอดภัย", ["Misty Tower Difficulty"] = "ความยาก Misty Tower", ["Max Floor Stop (0=Unlimited)"] = "หยุดเมื่อถึงชั้นที่กำหนด (0=ไม่จำกัด)", ["Auto Summon (Lobby)"] = "สุ่มตัวละครอัตโนมัติ (ในล็อบบี้)", ["Auto Village (Lobby)"] = "จัดการหมู่บ้านช่างตีดาบอัตโนมัติ", ["Webhook URL"] = "ลิงก์ Discord Webhook URL", ["Black Screen (AFK 0% GPU)"] = "หน้าจอดำเพื่อประหยัดทรัพยากรการ์ดจอ", ["Fast Mode (Low FX)"] = "โหมดประหยัดสเปก (ปิดเอฟเฟกต์)", ["Custom FPS"] = "จำกัดอัตราเฟรมเรต (FPS)", ["Clear Map Props"] = "ลบของตกแต่งและพรอพในแผนที่", ["Remote Web Control (SiteToken)"] = "ควบคุมสคริปต์ผ่านเว็บ (SiteToken)", ["Enable Remote Web Control"] = "เปิดระบบควบคุมผ่านเว็บ", ["Site Token (dl_...)"] = "รหัสเชื่อมต่อ Site Token", ["Connect / Sync Web Control"] = "เชื่อมต่อ / ซิงค์ข้อมูลกับเว็บ", ["Remote Control Status"] = "สถานะการเชื่อมต่อรีโมต", ["Leave Party Room"] = "ออกจากห้องปาร์ตี้", ["Defense Place Timing (Empty = All)"] = "ช่วงเวลาการวางแนวป้องกัน (ว่าง=ทั้งหมด)", ["Swordsmith Day"] = "กลางวัน (Swordsmith Day)", ["Swordsmith Night"] = "กลางคืน (Swordsmith Night)", ["Blood Moon"] = "คืนพระจันทร์สีเลือด (Blood Moon)", ["Other Modes"] = "ด่านอื่น (นอก Swordsmith)", ["Party Manager"] = "จัดการปาร์ตี้ (Party Manager)", ["Role"] = "บทบาท", ["Members"] = "สมาชิกปาร์ตี้", ["Same Server"] = "เซิร์ฟเดียวกัน", ["In Game Party"] = "ปาร์ตี้ในเกม", ["Status"] = "สถานะ", ["Party Options"] = "ตั้งค่าปาร์ตี้ (Options)", ["Party ID"] = "รหัสปาร์ตี้ (Party ID)", ["Copy"] = "คัดลอก", ["Not in a party"] = "ยังไม่ได้อยู่ในปาร์ตี้", ["Create Party"] = "สร้างปาร์ตี้ (Create Party)", ["You become the owner. Up to 6 players."] = "คุณจะเป็นหัวหน้าห้อง (รองรับสูงสุด 6 คน)", ["Join Party ID"] = "รหัสเข้าร่วมปาร์ตี้", ["Join Party"] = "เข้าร่วมปาร์ตี้ (Join Party)", ["Joins the party with the ID above."] = "กดเพื่อวาร์ปเข้าร่วมห้องตามรหัสปาร์ตี้ด้านบน", ["Min Members To Start"] = "จำนวนสมาชิกขั้นต่ำก่อนเริ่ม", ["Leave Party"] = "ออกจากปาร์ตี้ (Leave Party)", ["Auto Follow Owner"] = "ตามหัวหน้าปาร์ตี้อัตโนมัติ", ["Auto Invite Members"] = "เชิญสมาชิกเข้าปาร์ตี้อัตโนมัติ", ["Auto Accept Owner Invite"] = "รับคำเชิญจากหัวหน้าอัตโนมัติ", ["Wait For Full Party"] = "รอสมาชิกเข้าปาร์ตี้ครบก่อนเริ่ม", ["Return To Lobby For Missing Members"] = "กลับล็อบบี้เมื่อสมาชิกในรอบไม่ครบ", ["Party Debug Log"] = "บันทึก Log ระบบปาร์ตี้ (Debug)", ["Test Connection"] = "ทดสอบการเชื่อมต่อปาร์ตี้", ["Empty slot"] = "ช่องว่าง (ยังไม่มีสมาชิก)", ["Owner"] = "หัวหน้าห้อง", ["Member"] = "ลูกตี้ (สมาชิก)", ["Synced"] = "เชื่อมต่อแล้ว", ["Waiting"] = "กำลังรอ...", ["Not Joined"] = "ยังไม่เข้าตี้", ["Invite!"] = "มีคำเชิญ!", ["Yes"] = "อยู่ด้วยกัน", ["Diff Hub"] = "คนละห้อง", ["In Match"] = "อยู่ในด่าน", ["Kick"] = "เตะออก", ["(You)"] = "(คุณ)", ["In Room · Inviting..."] = "อยู่ในห้อง Hub · กำลังส่งคำเชิญ...", ["Invite"] = "เชิญ", ["Pending"] = "รอรับเชิญ", ["Create a party or paste a Party ID to join one."] = "กด 'สร้างปาร์ตี้' หรือวาง 'รหัสปาร์ตี้' เพื่อเข้าร่วมห้อง" } do
   _G.__SH_EN = {["Auto Summon (เลือก Banner)"] = "Auto Summon (Banners)", ["Auto Village (Swordsmith Forge)"] = "Auto Village (Swordsmith Forge)", ["Off (ไม่แทรก)"] = "Off (Don't Interrupt)", ["Interrupt Mode"] = "Interrupt Other Modes", ["Interrupt Other Modes -> Night"] = "Interrupt Other Modes -> Swordsmith", ["จังหวะออกจากด่าน"] = "Interrupt Leave Timing", ["ไม่เอา Modifier ที่ไม่ต้องการ"] = "Exclude Modifiers (Empty = Any)", ["วางกับดัก / Defense อัตโนมัติ"] = "Auto Place Traps / Defenses (Best Spot)", ["ซ่อม Defense อัตโนมัติ"] = "Auto Repair Defenses (In Lobby)", ["ย่อย Defense อัตโนมัติต่ำกว่าระดับที่เลือก"] = "Auto Discard Defense (Below Rank)", ["เริ่มวาง Defense ที่ Wave"] = "Place Defenses From Wave", ["ย้าย Defense ไปกลุ่มยูนิตหลัก"] = "Relocate Defense to Densest Group at Wave (0=Off)", ["ซื้อของใน Village Shop อัตโนมัติ"] = "Village Shop Auto-Buy (Check = Buy)", ["งบสูงสุดต่อชิ้น (0=ไม่จำกัด)"] = "Max Price Per Item in Shop (0=No Limit)", ["ตั้งค่าโหมด & เงื่อนไขพิเศษ"] = "Mode Settings & Conditions", ["กรองห้อง & หาตี้ดันเจี้ยน"] = "Lobby Filter & Matchmaking", ["กับดัก & วงบัพ"] = "Traps & Buff Auras", ["ทีม & หยุดเวฟ"] = "Team & Wave Stop", ["อัปเกรดยูนิตที่มีค่าสแตทต่ำก่อน"] = "Late-Wave Cheap Upgrades (Spare Cash)", ["แสดงแถบสถิติดันเจี้ยน (HUD)"] = "Show Dungeon Stats HUD", ["สรุปข้อมูลผู้เล่นแบบกระชับ"] = "Compact Player Summary (Webhook)", ["ลำดับเลือกห้องดันเจี้ยน"] = "Room Priority Order (Drag or Up/Down)", ["ความเร็วในการสุ่ม (x1, x2, x4, Turbo)"] = "Summon Speed", ["เลือกสกุลเงินที่ต้องการแสดงผล"] = "Display Currencies", ["ตั้งกฎ"] = "Rules", ["Banner Rules"] = "Banner Rules", ["ตั้งค่าเงื่อนไขการสุ่มตู้"] = "Configure Banner Rules", ["เปิด Auto Summon Banner นี้"] = "Enable This Banner", ["รูปแบบการสุ่ม"] = "Summon Mode", ["เก็บสกุลเงินขั้นต่ำไว้ (ไม่สุ่มจนหมด)"] = "Keep Currency Min", ["หยุดเมื่อครบการันตี (Pity)"] = "Stop on Pity Guarantee", ["หยุดเมื่อได้ตัวละครที่ต้องการ"] = "Stop on Units", ["สุ่มเฉพาะตอนมียูนิตเป้าหมายในตู้"] = "Wait for Target Unit", ["ตัวละครที่รอให้เปิดได้"] = "Wait Banner Units", ["ใช้ Summon Ticket ก่อน"] = "Use Summon Tickets First", ["แลก Gems เป็นเหรียญสุ่มตู้ Legacy อัตโนมัติ"] = "Auto Exchange Gems -> Legacy", ["เก็บ Gems ปกติขั้นต่ำไว้"] = "Keep Regular Gems", ["⚡ Smart Preset (ตั้งค่าอัจฉริยะอัตโนมัติ)"] = "⚡ Smart Preset (Optimal Settings)", ["ขายดาบอัตโนมัติ"] = "Auto Sell Swords", ["อัปเกรด Swordsmith & Forge"] = "Upgrade Swordsmith & Forge", ["ลำดับการอัปเกรดสิ่งก่อสร้าง"] = "Upgrade Order", ["ถอนแร่จากเตาเผาอัตโนมัติ"] = "Auto Take Back to Upgrade", ["เติมแร่เข้าเตาเผาอัตโนมัติ"] = "Auto Feed Forge", ["จำกัดแร่สูงสุดในเตา"] = "Max Ore in Forge (0=Full)", ["หลอมเฉพาะตอนได้กำไรเท่านั้น"] = "Profitable Only (Lv.3+)", ["เก็บแร่ Scarlet Ore ขั้นต่ำไว้ (ไม่ใช้ต่ำกว่านี้)"] = "Keep Scarlet Ore (Min)", ["วางในวงบัพ Whetstone / War Drum"] = "Place in Buff Aura (Whetstone/Drum)", ["คัดลอกเซ็ตจากโหมดอื่น"] = "Copy Set From Mode", ["รายชื่อ Relic ทั้งหมด"] = "All Relics", ["รายละเอียด & สูตรการคราฟ Relic"] = "Relic Details & Recipe", ["Auto ฟาร์มวัตถุดิบคราฟ Relic"] = "Auto Farm Mats & Craft", ["หยุดเมื่อมีในกระเป๋าครบ (ชิ้น)"] = "Stop Owned Goal (0=Off)", ["จำนวนที่ต้องการคราฟ (ครั้ง)"] = "Craft Count Goal (0=Off)", ["คราฟ Relic นี้ทันที"] = "Craft Relic Now", ["วางรหัส Config (StreetHub_Config:...)"] = "Paste Config Code (StreetHub_Config:...)", ["Export ทั้งหมด (คัดลอกลงคลิปบอร์ด)"] = "Export All (Copy Short Code)", ["Export เฉพาะ Quick Profile นี้"] = "Export Current Quick Profile", ["Import Config จากรหัส"] = "Import Config from Code", ["คัดลอก Loader Config (_G.StreetHubConfig)"] = "Copy Loader Config (_G.StreetHubConfig)", ["คราฟได้ · คลิกเพื่อเริ่มคราฟ"] = "Craftable · Click to view mats", ["ค้นหา Relic..."] = "Search Relics...", ["ปิดโหมดพักหน้าจอ (Black Screen)"] = "Exit Stealth Mode", ["< ย้อนกลับ"] = "< Back", ["แทรกคิวไปลงด่านกลางคืน / พระจันทร์สีเลือด อัตโนมัติ"] = "Auto Interrupt for Night / Blood Moon", ["เป้าหมายตอนแทรกคิวกลางคืน"] = "Night Interrupt Target", ["แทรกคิวไปลงกลางคืน / Blood Moon"] = "Night / BM Interrupt", ["Off (ไม่แทรก)"] = "Off", ["Off (ปิด)"] = "Off", ["จังหวะออกจากด่าน"] = "Interrupt Leave Timing", ["ไม่เอา Modifier ที่ไม่ต้องการ"] = "Exclude Modifiers (Empty = Ignore)", ["วางกับดัก / Defense อัตโนมัติ"] = "Auto Place Defenses (Best Spot)", ["ซ่อม Defense อัตโนมัติ"] = "Auto Repair Defenses (Lobby)", ["ย่อย Defense อัตโนมัติต่ำกว่าระดับที่เลือก"] = "Auto Discard Defense Below Rank", ["เริ่มวาง Defense ที่ Wave"] = "Start Placing Defenses at Wave", ["ย้าย Defense ไปกลุ่มยูนิตหลัก"] = "Relocate Defense to Densest Units at Wave (0=Off)", ["เริ่มวาง Defense ที่เวฟ"] = "Auto Buy Village Shop", ["ของที่จะซื้อใน Village Shop (เว้นว่าง = ทั้งหมด)"] = "Village Shop Target Items (Empty = All)", ["งบสูงสุดต่อชิ้น (0=ไม่จำกัด)"] = "Village Shop Max Price (0=No Limit)", ["ศาลเจ้ากลางคืน: มอนเลือด +30%, ได้ Dawn Coins เพิ่มเมื่อฆ่า (ความทนทาน: มอนสเตอร์ 7,500 ตัว)"] = "Night Shrine: +30% Enemy HP, bonus Dawn Coins on kill (Durability: 7,500 enemies)", ["ศาลเจ้ากลางคืน: มอนเลือด +15% และฟื้นเลือด 1%/วิ, ได้โบนัส Dawn Coins (ความทนทาน: 7,500 ตัว)"] = "Night Shrine: +15% Enemy HP & 1%/s Regen, bonus Dawn Coins (Durability: 7,500 enemies)", ["ศาลเจ้ากลางคืน: มอนวิ่งเร็ว +20% และเลือด +15%, ได้โบนัส Dawn Coins (ความทนทาน: 7,500 ตัว)"] = "Night Shrine: +20% Enemy Speed & +15% HP, bonus Dawn Coins (Durability: 7,500 enemies)", ["บัพวงออร่า: ตัวละครในระยะพลังโจมตี +5% ถึง +15% (ระยะ 28 · ความทนทาน: 4,000 วินาที)"] = "Aura Buff: Units in range get +5% to +15% Damage (Range 28 · Durability: 4,000s)", ["บัพวงออร่า: ลดค่าวาง/อัปเกรด -5% ถึง -15% & ได้เงินฆ่ามอน +10% ถึง +25% (ความทนทาน: 5,400 วินาที)"] = "Aura Buff: -5% to -15% Place/Upgrade Cost & +10% to +25% Kill Money (Durability: 5,400s)", ["บัพวงออร่า: ตัวละครในระยะได้ระยะโจมตี +8% ถึง +20% (ระยะออร่า 44 · ความทนทาน: 5,400 วินาที)"] = "Aura Buff: Units in range get +8% to +20% Range (Aura Range 44 · Durability: 5,400s)", ["บัพวงออร่า: พลังโจมตี +10% ถึง +25% (คุ้มค่าที่สุดสำหรับสายทำดาเมจ · ความทนทาน: 5,400 วินาที)"] = "Aura Buff: +10% to +25% Attack Damage (Best value for DPS · Durability: 5,400s)", ["บัพวงออร่า: ลดคูลดาวน์โจมตี -8% ถึง -20% (ใช้คู่กับหินลับมีดดีที่สุด · ความทนทาน: 5,400 วินาที)"] = "Aura Buff: -8% to -20% Attack Cooldown (Best paired with Whetstone · Durability: 5,400s)", ["กระถางธูปพิษ: วางพิษหมู่ + ซ้อนสถานะ Wisteria (โจมตีตัวบินได้เมื่อวางบนเนิน · ความทนทาน: 4,000 วินาที)"] = "Hybrid AoE Poison + Wisteria stacks (Hits Flying when placed on hill · Durability: 4,000s)", ["กับดักทางเดิน: ดาเมจ + สถานะเลือดไหล 10 วิ, โดนตัวบิน (ทนทานได้ 1,000 ตัวก่อนพัง)"] = "Road Trap: Damage + 10s Bleed, hits Flying (Durability: 1,000 enemies before breaking)", ["กับดักทางเดิน: สตั้นกระเด็นถอยหลัง 2 วิ, โดนบอสและตัวบิน (ทนทานได้ 625 ตัว · บอสลดความทนทาน 10)"] = "Road Trap: 2s Knockback, affects Bosses & Flying (Durability: 625 enemies · Boss costs 10)", ["สรุปข้อมูลผู้เล่นแบบกระชับ"] = "Compact Webhook Player Summary", ["ตั้งค่าโหมด & เงื่อนไขพิเศษ"] = "Mode & Stage Settings", ["กรองห้อง & หาตี้ดันเจี้ยน"] = "Room Filter & Party", ["กับดัก & วงบัพ"] = "Defenses & Buffs", ["ทีม & หยุดเวฟ"] = "Team & Stop Rules", ["ตัวบัพ / Slow Loop (Buff/Slow)"] = "Buff / Slow Loop (Buffer / Rukia)", ["ขั้นต่ำกุญแจก่อนลงดันเจี้ยน"] = "Min Keys to Enter Dungeon (0=Off)", ["รออีเวนต์ x2 กล่องดันเจี้ยน"] = "Wait for 2x Dungeon Chest Event Only", ["🛒 Summer Event Shop (ร้านค้าซัมเมอร์)"] = "🛒 Summer Event Shop (Auto-Buy)", ["ซื้อไอเทมอีเวนต์อัตโนมัติในร้านค้า"] = "Summer Shop Items (Check = Auto-Buy)", ["เหลือ Summer Pearls ขั้นต่ำไว้"] = "Keep Summer Pearls Min", ["Dungeon Key | กุญแจลงดันเจี้ยน"] = "Dungeon Run Key (Summer Merchant)", ["Star Remnant / Trait Reroll | เศษรีโรล (Remnant / Reroll)"] = "Star Remnant / Trait Reroll (Summer Merchant)", ["Stat Cube / Perfect Stat Cube | ลูกบาศก์รีสเตตัส"] = "Stat Cube / Perfect Stat Cube (Summer Merchant)", ["Sunny Star (Capsule - 150 Pearls) | กาชาซัมเมอร์"] = "Sunny Star Capsule (150 Pearls - Summer Market)", ["Summer Cosmetics / Items (5000 Pearls) | ของแต่งตัว/ไอเทม"] = "Summer Market Exclusive Items (5,000 Pearls)", ["Defense Place Timing (Empty = All)"] = "Defense Place Timing (Empty = All)", ["Swordsmith Day"] = "Swordsmith Day", ["Swordsmith Night"] = "Swordsmith Night", ["Blood Moon"] = "Blood Moon", ["Other Modes"] = "Other Modes (Non-Swordsmith)" }
 end
 local function fn25(arg)
@@ -1349,7 +1349,7 @@ end) TextLabel3 = fn12("TextLabel", {Position = UDim2.fromOffset(30, 0), Size = 
   end
 end fn12("TextLabel", {Position = UDim2.new(1, - 172, 0, 0), Size = UDim2.fromOffset(154, 30), BackgroundTransparency = 1, Font = Enum.Font.GothamMedium, TextSize = 10, TextColor3 = tbl.Subtle, TextXAlignment = Enum.TextXAlignment.Right, Text = "LeftControl to hide", ZIndex = 7 }, Frame12)
 local Frame14 = fn12("Frame", {Position = UDim2.fromOffset(126, 56), Size = UDim2.new(1, - 134, 1, - 90), BackgroundTransparency = 1, ZIndex = 3 }, Frame6)
-local tbl21 = {["Home & 1-Click"] = {Kind = "home", ShortTH = "หน้าหลัก", ShortEN = "Main" }, ["Farm & Team"] = {Kind = "team", ShortTH = "ฟาร์ม/ทีม", ShortEN = "Team" }, ["Placement"] = {Kind = "place", ShortTH = "วางตัว", ShortEN = "Place" }, ["Party"] = {Kind = "party", ShortTH = "ปาร์ตี้", ShortEN = "Party" }, ["Cards & Buffs"] = {Kind = "cards", ShortTH = "การ์ดบัพ", ShortEN = "Cards" }, ["Relic"] = {Kind = "relic", ShortTH = "Relic", ShortEN = "Relic" }, ["Macro"] = {Kind = "macro", ShortTH = "มาโคร", ShortEN = "Macro" }, ["Settings"] = {Kind = "settings", ShortTH = "ตั้งค่า", ShortEN = "Settings" } }
+local tbl21 = {["Home & 1-Click"] = {Kind = "home", ShortTH = "หน้าหลัก", ShortEN = "Main" }, ["Farm & Team"] = {Kind = "team", ShortTH = "ฟาร์ม/ทีม", ShortEN = "Team" }, ["Placement"] = {Kind = "place", ShortTH = "วางตัว", ShortEN = "Place" }, ["Party"] = {Kind = "party", ShortTH = "ปาร์ตี้", ShortEN = "Party" }, ["Cards & Buffs"] = {Kind = "cards", ShortTH = "การ์ดบัพ", ShortEN = "Cards" }, ["Relic"] = {Kind = "relic", ShortTH = "Relic", ShortEN = "Relic" }, ["Macro"] = {Kind = "macro", ShortTH = "มาโคร", ShortEN = "Macro" }, ["Kill Swap"] = {Kind = "killswap", ShortTH = "ปั๊มคิล", ShortEN = "KillSwap" }, ["Settings"] = {Kind = "settings", ShortTH = "ตั้งค่า", ShortEN = "Settings" } }
 local function fn29(arg, arg2)
   local tbl22 = {}
   local function fn30(arg3, arg4, arg5, arg6, arg7, arg8, arg9)
@@ -1374,6 +1374,8 @@ local function fn29(arg, arg2)
     fn30(2, 4, 16, 2, 1) fn30(11, 2, 4, 6, 2) fn30(2, 10, 16, 2, 1) fn30(5, 8, 4, 6, 2) fn30(2, 16, 16, 2, 1) fn30(12, 14, 4, 6, 2)
   elseif arg2 == "macro" then
     fn30(3, 4, 14, 12, 3, 0, true) fn30(7, 7, 6, 6, 2, 0, false)
+  elseif arg2 == "killswap" then
+    fn30(3, 2, 14, 12, 7, 0, true) fn30(6, 6, 3, 3, 2) fn30(11, 6, 3, 3, 2) fn30(9, 10, 2, 2, 1) fn30(6, 14, 2, 4, 1) fn30(9, 14, 2, 4, 1) fn30(12, 14, 2, 4, 1)
   else
     fn30(2, 5, 11, 13, 2, - 8, true) fn30(7, 2, 11, 13, 2, 6, false)
   end
@@ -8087,7 +8089,7 @@ local fn45, fn46, fn47, fn48 do
             pcall(tbl32.StopMacroPlayback)
           end
         end
-        if not tbl2.Enabled then
+        if not tbl2.Enabled and not tbl2.AutoPlayAnyMode then
           return
         end
         if tbl2.GemGoal and tbl2.GemGoal > 0 then
@@ -8236,6 +8238,17 @@ local fn45, fn46, fn47, fn48 do
             n8 = now + 1.0
             return
           end
+          if tbl2.KillSwapEnabled and tbl32.StepKillSwapLobby then
+            local okKs, swappedKs = pcall(tbl32.StepKillSwapLobby)
+            if okKs and swappedKs then
+              n8 = now + 1.5
+              return
+            end
+          end
+          if tbl2.AutoPlayAnyMode or tbl2.TargetMode == "Auto Play (Smart Place)" then
+            n8 = now + 1.0
+            return
+          end
           local tbl43 = {tbl2.TargetMode, tbl2.Priority2, tbl2.Priority3, tbl2.Priority4, tbl2.Priority5, tbl2.Priority6, tbl2.Priority7, tbl2.Priority8 }
           local getInterruptCandidate = tbl32.GetInterruptCandidate and tbl32.GetInterruptCandidate(false, nil) or nil
           if getInterruptCandidate then
@@ -8243,7 +8256,7 @@ local fn45, fn46, fn47, fn48 do
           end
           local flag5 = false
           for i, v27 in ipairs(tbl43) do
-            if v27 and v27 ~= "" and v27 ~= "None" and not isModeBlocked(v27, now) then
+            if v27 and v27 ~= "" and v27 ~= "None" and v27 ~= "Auto Play (Smart Place)" and not isModeBlocked(v27, now) then
               local inArenaLobbyOnly = false
               pcall(function ()
                 local ldr = tbl32.GetLoader and tbl32.GetLoader()
@@ -8937,11 +8950,19 @@ local fn45, fn46, fn47, fn48 do
           local autoskipWaves = settings_ and settings_:FindFirstChild("autoskip_waves")
           if autoskipWaves and autoskipWaves:IsA("BoolValue") and not autoskipWaves.Value then
             autoskipWaves.Value = true
+            tbl32._autoSkipForcedOn = true
           end
           local voteSkip = playerGui and playerGui:FindFirstChild("VoteSkip")
           if voteSkip and voteSkip:IsA("ScreenGui") and voteSkip.Enabled and now >= (tbl32._voteSkipAt or 0) then
             tbl32._voteSkipAt = now + 3.0 invokeEndpoint("vote_wave_skip")
           end
+        elseif tbl32._autoSkipForcedOn then
+          local settings_ = localPlayer:FindFirstChild("_settings")
+          local autoskipWaves = settings_ and settings_:FindFirstChild("autoskip_waves")
+          if autoskipWaves and autoskipWaves:IsA("BoolValue") and autoskipWaves.Value then
+            autoskipWaves.Value = false
+          end
+          tbl32._autoSkipForcedOn = false
         end
         if tbl2.AutoSkipStory and playerGui then
           local st = localPlayer:FindFirstChild("_settings")
@@ -9742,7 +9763,7 @@ local fn45, fn46, fn47, fn48 do
                 fn83("replay", "NextRetry") fn23("Match finished -> Voted Replay", tbl.Emerald)
               end
             end
-          elseif tbl2.AutoLeaveDefeat or (tbl2.AutoNextStory and not sessionCountedAsDefeat) then
+          elseif tbl2.AutoLeaveDefeat and sessionCountedAsDefeat then
             local n17 = math.max(0, tonumber(tbl2.LeaveMatchDelay) or 0)
             if n17 > 0 then
               fn23("รอ " .. tostring(n17) .. "s ก่อนกลับ Lobby...", tbl.Amber) task.wait(n17)
@@ -9811,7 +9832,7 @@ local fn45, fn46, fn47, fn48 do
             tbl32._haMatchFloor = f
           end
         end
-        if (tbl32._removedModes and tbl32._removedModes[activeEnteredMode] == true) or (v24 == 0 and tbl32._enteredTargetMode ~= nil and tbl32.IsModeInPriority and not tbl32.IsModeInPriority(activeEnteredMode, true)) then
+        if tbl32._removedModes and tbl32._removedModes[activeEnteredMode] == true then
           if now >= (tbl32._swSwitchCooldownUntil or 0) then
             tbl32._swSwitchCooldownUntil = now + 20 fn23("โหมด " .. tostring(activeEnteredMode) .. " ถูกนำออกจากคิวลำดับโหมด", tbl.Amber)
             if tbl32.RestoreDungeonAdapt then
@@ -9894,7 +9915,7 @@ local fn45, fn46, fn47, fn48 do
             return
           end
         end
-        local maxWaveStop = (v25.MaxWaveStop and v25.MaxWaveStop > 0) and v25.MaxWaveStop or ((activeEnteredMode ~= "Heaven's Stadium") and (tbl2.MaxWaveStop or 0) or 0)
+        local maxWaveStop = (v25.MaxWaveStop and v25.MaxWaveStop > 0) and v25.MaxWaveStop or ((activeEnteredMode == "Infinite") and (tbl2.MaxWaveStop or 0) or 0)
         local stopWaveAction = (v25.MaxWaveStop and v25.MaxWaveStop > 0 and v25.StopWaveAction) or "Sell All & Lose (Get Rewards)"
         local activeQuestRun = type(tbl2._ActiveQuestRun) == "table" and tbl2._ActiveQuestRun or nil
         if activeQuestRun and (tonumber(activeQuestRun.expiresAt) or 0) > os.time() and (tonumber(activeQuestRun.targetWave) or 0) > 0 then
@@ -10041,6 +10062,11 @@ local fn45, fn46, fn47, fn48 do
           elseif v24 > n14 then
             tbl36.streak = {}
           end tbl36.attempts = 0 n14 = v24
+          if tbl2.KillSwapEnabled and tbl2.KillSwapReturnOnComplete ~= false and tbl32.CheckKillSwapInMatch then
+            if tbl32.CheckKillSwapInMatch(now) then
+              return
+            end
+          end
           if v10 and now >= n15 then
             local n20 = 0
             for i, v28 in ipairs(v10.ground) do
@@ -10326,6 +10352,7 @@ local fn45, fn46, fn47, fn48 do
           else
             n18 = (v24 <= 1) and 1 or math.min(math.max(1, n22), math.min(5, v24))
           end
+          local isAutoPlayOrder = (tbl2.AutoPlayAnyMode == true) or (tbl2.TargetMode == "Auto Play (Smart Place)")
           local anchor = v10.anchor
           if #tbl44 > 0 then
             local vector = Vector3.zero
@@ -10333,6 +10360,15 @@ local fn45, fn46, fn47, fn48 do
               vector = vector + v29
             end anchor = vector / #tbl44
           end table.sort(v23, function (arg, arg2)
+            local cfgA, cfgB = fn3(arg.Slot), fn3(arg2.Slot)
+            local priority = (cfgA and tonumber(cfgA.Priority)) or arg.Slot or 99
+            local priority2 = (cfgB and tonumber(cfgB.Priority)) or arg2.Slot or 99
+            if isAutoPlayOrder then
+              if priority ~= priority2 then
+                return priority < priority2
+              end
+              return (arg.Slot or 99) < (arg2.Slot or 99)
+            end
             local v29, v30 = isFarmUnit(arg.UnitId), isFarmUnit(arg2.UnitId)
             if v29 ~= v30 then
               if tbl2.FocusFarm then
@@ -10341,11 +10377,12 @@ local fn45, fn46, fn47, fn48 do
                 return not v29
               end
             end
-            local priority = (tbl7[arg.Slot] and tbl7[arg.Slot].Priority) or arg.Slot
-            local priority2 = (tbl7[arg2.Slot] and tbl7[arg2.Slot].Priority) or arg2.Slot
-            return priority < priority2
+            if priority ~= priority2 then
+              return priority < priority2
+            end
+            return (arg.Slot or 99) < (arg2.Slot or 99)
           end) flag11 = false
-          if tbl2.FocusFarm then
+          if tbl2.FocusFarm and not isAutoPlayOrder then
             for i, v29 in ipairs(v23) do
               if isFarmUnit(v29.UnitId) then
                 local v30 = fn3(v29.Slot)
@@ -10362,7 +10399,7 @@ local fn45, fn46, fn47, fn48 do
             end
           end
           local flag14, n25 = false, 99
-          if #tbl44 == 0 then
+          if #tbl44 == 0 and not isAutoPlayOrder then
             for i, v29 in ipairs(v23) do
               local str5 = tostring((loadData[v29.UnitId] and loadData[v29.UnitId].name) or v29.UnitId or ""):lower()
               if str5:find("elyssia", 1, true) then
@@ -10379,15 +10416,19 @@ local fn45, fn46, fn47, fn48 do
           local v29 = fn58() tbl45 = {}
           for i, v30 in ipairs(v23) do
             local v31 = fn3(v30.Slot)
-            local flag15 = (not v31) or (v31.Enabled ~= false)
+            local isKsSlot = (tbl2.KillSwapEnabled == true) and type(tbl2.KillSwapSlots) == "table" and (tbl2.KillSwapSlots[tostring(v30.Slot)] == true)
+            local flag15 = isKsSlot or (not v31) or (v31.Enabled ~= false)
             local v32 = isFarmUnit(v30.UnitId)
-            local startWave = (tbl32._dungeonAdaptFastPlace and not v32 and 1) or ((v31 and v31.StartWave) or 1)
+            local startWave = (isKsSlot and 1) or (tbl32._dungeonAdaptFastPlace and not v32 and 1) or ((v31 and v31.StartWave) or 1)
             local v33 = loadData[v30.UnitId]
             local v34 = tbl32._getUnitPlaceCap(v30, v33, tbl36.uniqueLock)
             if v32 then
               v34 = math.min(v34, 4)
             end
             local n26 = math.min(v34, (v31 and v31.MaxCount) or v34)
+            if isKsSlot and n26 < 1 then
+              n26 = math.max(1, v34)
+            end
             if v32 then
               n26 = math.min(n26, 4)
             end
@@ -10839,7 +10880,7 @@ local fn45, fn46, fn47, fn48 do
                       tbl39[v30.Uuid] = now + 1.5
                       break
                     end tbl36.attempts = tbl36.attempts + 1
-                    if not tbl2.Enabled or not tbl2.AutoPlace or (tbl2.FarmPlacementMode == "Macro") then
+                    if (not tbl2.Enabled and not tbl2.AutoPlayAnyMode) or not tbl2.AutoPlace or (tbl2.FarmPlacementMode == "Macro") then
                       break
                     end tbl36._lastPlaceAttempt = {Uuid = v30.Uuid, At = os.clock(), Count = n27 + n33 }
                     local spawnUnit, v39 = invokeEndpoint("spawn_unit", v30.Uuid, v38.CFrame)
@@ -11359,7 +11400,7 @@ local fn45, fn46, fn47, fn48 do
           local flag4 = (v30 == nil) or (tostring(v30) ~= "" and tostring(v30) ~= "nil")
           local isBuffer = isBuffUnit(v26, v29) or isSlowLoopUnit(v26, v29)
           local buffEnabled = (tbl2.AutoBuffLoop == true and isBuffer) or ((tbl2.Enabled or tbl2.AutoBuffLoop == true) and v28 and v28.BuffLoop == true)
-          local skillGate = (not tbl2.Enabled) or (not v28) or (v28.AutoSkill ~= false and v23 >= (v28.SkillWave or 1))
+          local skillGate = (not tbl2.Enabled and not tbl2.AutoPlayAnyMode) or (not v28) or (v28.AutoSkill ~= false and v23 >= (v28.SkillWave or 1))
           if flag4 and buffEnabled and skillGate then
             local stats = v25:FindFirstChild("_stats")
             local flag5 = (stats and stats:FindFirstChild("unit_bar") ~= nil) or false
@@ -14801,9 +14842,10 @@ end
     local Relic = fn31("Relic", 5)
     local Summon = fn31("Summon", 6)
     local MacroPage = fn31("Macro", 7)
-    local Settings = fn31("Settings", 8)
+    local KillSwapPage = fn31("Kill Swap", 8)
+    local Settings = fn31("Settings", 9)
     local v12, v13, v14 = fn33(v9, 1)
-    local tbl33 = {"Auto Quests", "Summer Event", "Swordsmith Stage", "Misty Tower", "Artifacts", "Heaven's Stadium", "Dungeon", "Raid", "Portal", "Daily Challenge", "Normal Challenge", "Story", "Infinite", "Infinity Mansion", "Relic Craft" }
+    local tbl33 = {"Auto Play (Smart Place)", "Auto Quests", "Summer Event", "Swordsmith Stage", "Misty Tower", "Artifacts", "Heaven's Stadium", "Dungeon", "Raid", "Portal", "Daily Challenge", "Normal Challenge", "Story", "Infinite", "Infinity Mansion", "Relic Craft" }
     local tbl34 = {"None", "Auto Quests", "Summer Event", "Swordsmith Stage", "Misty Tower", "Artifacts", "Heaven's Stadium", "Dungeon", "Raid", "Portal", "Daily Challenge", "Normal Challenge", "Story", "Infinite", "Infinity Mansion", "Relic Craft" }
     local tbl35 = {"Normal", "Nightmare", "Hard" }
     local tbl36 = {"Solo", "Find Match" }
@@ -15134,7 +15176,25 @@ end
         if fn51(1, arg) and (workspace:FindFirstChild("_LOBBIES") ~= nil or (tbl32 and tbl32.GetLoader and (function() local l = tbl32.GetLoader(); return l and (l.IsLobby == true or l.IsArenaLobby == true) end)())) and tbl32 and tbl32.SwitchModeSet then
           tbl32.SwitchModeSet(arg)
         end
-      end, tbl33) tbl25.bind(v16, tbl2, {{"toggle", "Auto Vote Start", "AutoVoteStart" }, {"toggle", "Auto Skip Wave", "AutoSkipWave" }, {"toggle", "Auto Next", "AutoNextStory" }, {"toggle", "Auto Replay on Match End", "AutoReplay" }, {"toggle", "Auto Find Match on End", "AutoFindMatch" }, {"toggle", "Auto Leave on Defeat", "AutoLeaveDefeat" }, {"stepper", "Restart Delay", "RestartDelay", 0, 15, 1, "s" }, {"stepper", "หน่วงเวลาหลังจบเกม (วินาที)", "LobbyEntryDelay", 0, 30, 1, "s" }, {"stepper", "หน่วงเวลากลับ Lobby (วินาที)", "LeaveMatchDelay", 0, 30, 1, "s" } })
+      end, tbl33) tbl25.bind(v16, tbl2, {{"toggle", "Auto Play + Smart Place (Any Mode)", "AutoPlayAnyMode", default = false, after = function (on)
+        if on then
+          tbl2.AutoPlace = true
+          tbl2.AutoUpgrade = true
+          tbl2.LateSpareUpgrade = true
+          tbl2.AutoAbilities = true
+          tbl2.AutoBuffLoop = true
+          tbl2.FarmPlacementMode = "AI"
+          if refreshAllControls then pcall(refreshAllControls) end
+          pcall(fn21, "Auto Play (ทุกโหมด)", "เปิดเล่นอัตโนมัติ + วางตัวอัจฉริยะแล้ว (อิงสวิตช์ Auto Vote/Skip ตามที่ตั้งไว้)", tbl.Emerald)
+        end
+      end }, {"toggle", "Auto Vote Start", "AutoVoteStart" }, {"toggle", "Auto Skip Wave", "AutoSkipWave", after = function (on)
+        local settings_ = localPlayer:FindFirstChild("_settings")
+        local autoskipWaves = settings_ and settings_:FindFirstChild("autoskip_waves")
+        if autoskipWaves and autoskipWaves:IsA("BoolValue") then
+          autoskipWaves.Value = (on == true)
+        end
+        tbl32._autoSkipForcedOn = (on == true)
+      end }, {"toggle", "Auto Next", "AutoNextStory" }, {"toggle", "Auto Replay on Match End", "AutoReplay" }, {"toggle", "Auto Find Match on End", "AutoFindMatch" }, {"toggle", "Auto Leave on Defeat", "AutoLeaveDefeat" }, {"stepper", "Restart Delay", "RestartDelay", 0, 15, 1, "s" }, {"stepper", "หน่วงเวลาหลังจบเกม (วินาที)", "LobbyEntryDelay", 0, 30, 1, "s" }, {"stepper", "หน่วงเวลากลับ Lobby (วินาที)", "LeaveMatchDelay", 0, 30, 1, "s" } })
       local str3 = "Daily Challenge"
       local tbl44 = {"Solo", "Find Match", "Party Only" }
       local tbl45 = {"Current", "Preset S1", "Preset S2", "Preset S3", "Preset S4" }
@@ -17902,7 +17962,7 @@ end
       local tbl45 = {}
       local function fn59()
         local tbl46 = {}
-        for i, v23 in ipairs({"_map", "Map", "MAP", "_water_blocks" }) do
+        for i, v23 in ipairs({"_map", "Map", "MAP", "_water_blocks", "_barrier", "Bounds" }) do
           local v24 = workspace:FindFirstChild(v23)
           if v24 then
             table.insert(tbl46, v24)
@@ -17929,11 +17989,12 @@ end
         if arg:IsA("BasePart") then
           if arg:GetAttribute("__shOrigTrans") == nil then
             arg:SetAttribute("__shOrigTrans", arg.Transparency) arg:SetAttribute("__shOrigShadow", arg.CastShadow)
+            arg:SetAttribute("__shOrigCollide", arg.CanCollide) arg:SetAttribute("__shOrigQuery", arg.CanQuery) arg:SetAttribute("__shOrigTouch", arg.CanTouch)
           end
           if not clearedMapBackup[arg] then
-            clearedMapBackup[arg] = {Trans = arg:GetAttribute("__shOrigTrans"), Shadow = arg:GetAttribute("__shOrigShadow") }
+            clearedMapBackup[arg] = {Trans = arg:GetAttribute("__shOrigTrans"), Shadow = arg:GetAttribute("__shOrigShadow"), Collide = arg:GetAttribute("__shOrigCollide"), Query = arg:GetAttribute("__shOrigQuery"), Touch = arg:GetAttribute("__shOrigTouch") }
           end pcall(function ()
-            arg.Transparency = 1 arg.LocalTransparencyModifier = 1 arg.CastShadow = false
+            arg.Transparency = 1 arg.LocalTransparencyModifier = 1 arg.CastShadow = false arg.CanCollide = false arg.CanQuery = false arg.CanTouch = false
           end)
         elseif arg:IsA("Decal") or arg:IsA("Texture") then
           if arg:GetAttribute("__shOrigTrans") == nil then
@@ -17980,6 +18041,11 @@ end
                 if v24.Shadow ~= nil then
                   k.CastShadow = v24.Shadow
                 end
+                if k:IsA("BasePart") then
+                  if v24.Collide ~= nil then k.CanCollide = v24.Collide end
+                  if v24.Query ~= nil then k.CanQuery = v24.Query end
+                  if v24.Touch ~= nil then k.CanTouch = v24.Touch end
+                end
                 if v24.Enabled ~= nil then
                   k.Enabled = v24.Enabled
                 end
@@ -18002,6 +18068,15 @@ end
                 pcall(function ()
                   descendant.CastShadow = attribute2
                 end) descendant:SetAttribute("__shOrigShadow", nil)
+              end
+              if descendant:IsA("BasePart") then
+                for _, attrInfo in ipairs({{"__shOrigCollide", "CanCollide"}, {"__shOrigQuery", "CanQuery"}, {"__shOrigTouch", "CanTouch"}}) do
+                  local av = descendant:GetAttribute(attrInfo[1])
+                  if av ~= nil then
+                    pcall(function () descendant[attrInfo[2]] = av end)
+                    descendant:SetAttribute(attrInfo[1], nil)
+                  end
+                end
               end
               local attribute3 = descendant:GetAttribute("__shOrigEnabled")
               if attribute3 ~= nil then
@@ -19044,6 +19119,417 @@ end
           end
           task.wait(0.4)
         end
+      end)
+    end do
+      -- =========================================================
+      -- KILL SWAP ENGINE & UI (Auto Takedown Swapper)
+      -- =========================================================
+      local KS_MAX_QUEUE = 50
+      local function ksCallEndpoint(epName, ...)
+        local args = {...}
+        local ldr = tbl32.GetLoader and tbl32.GetLoader()
+        if not ldr then
+          local okL, L = pcall(require, ReplicatedStorage.src.Loader)
+          if okL then ldr = L end
+        end
+        if ldr and type(ldr.load_client_service) == "function" then
+          local okSvc, epClient = pcall(ldr.load_client_service, "Street Hub", "EndpointsClient")
+          if okSvc and type(epClient) == "table" and type(epClient.invoke_server) == "function" then
+            local ok2, res2 = pcall(epClient.invoke_server, epName, table.unpack(args))
+            if ok2 then return true, res2 end
+          end
+        end
+        local endpoints = ReplicatedStorage:FindFirstChild("endpoints")
+        local cts = endpoints and endpoints:FindFirstChild("client_to_server")
+        local r = cts and cts:FindFirstChild(epName)
+        if r and r:IsA("RemoteFunction") then
+          local ok2, res2 = pcall(function() return r:InvokeServer(table.unpack(args)) end)
+          return ok2, res2
+        end
+        if r and r:IsA("RemoteEvent") then
+          local ok2 = pcall(function() r:FireServer(table.unpack(args)) end)
+          return ok2, nil
+        end
+        return false, nil
+      end
+      local function ksGetCollection()
+        local owned, equipped = nil, nil
+        pcall(function ()
+          local ldr = tbl32.GetLoader and tbl32.GetLoader()
+          if not ldr then
+            local ok, L = pcall(require, ReplicatedStorage.src.Loader)
+            if ok then ldr = L end
+          end
+          if not ldr then return end
+          for _, svcName in ipairs({"ItemInventoryServiceClient", "StatsServiceClient", "EndpointsClient"}) do
+            local ok, svc = pcall(ldr.load_client_service, "Street Hub", svcName)
+            if ok and type(svc) == "table" and type(svc.session) == "table" then
+              local col = (svc.session.collection and svc.session.collection.collection_profile_data)
+                or (svc.session.profile_data and svc.session.profile_data.collection)
+              if type(col) == "table" then
+                if not owned and type(col.owned_units) == "table" then owned = col.owned_units end
+                if not equipped and type(col.equipped_units) == "table" then equipped = col.equipped_units end
+              end
+            end
+          end
+        end)
+        return owned or {}, equipped or {}
+      end
+      local function ksGetUnitsData()
+        if type(loadData) == "table" and next(loadData) ~= nil then return loadData end
+        local d = nil
+        pcall(function ()
+          local ldr = tbl32.GetLoader and tbl32.GetLoader()
+          if ldr and ldr.load_data then d = ldr.load_data("Street Hub", "Units") end
+        end)
+        if type(d) ~= "table" then
+          pcall(function ()
+            local src = ReplicatedStorage:FindFirstChild("src")
+            local data = src and src:FindFirstChild("Data")
+            local u = data and data:FindFirstChild("Units")
+            if u then d = require(u) end
+          end)
+        end
+        return type(d) == "table" and d or {}
+      end
+      local function ksUnitName(uData, ownedEntry)
+        local uid = ownedEntry and ownedEntry.unit_id
+        local meta = uid and uData and uData[uid]
+        local n = tostring((type(meta) == "table" and meta.name) or uid or "Unknown")
+        if ownedEntry and ownedEntry.shiny then n = "✨ " .. n end
+        return n
+      end
+      local function ksUnitTrait(ownedEntry)
+        local tr = ownedEntry and type(ownedEntry.traits) == "table" and ownedEntry.traits[1]
+        if type(tr) == "table" and tr.trait then
+          local s = tostring(tr.trait)
+          return s:sub(1, 1):upper() .. s:sub(2)
+        end
+        return ""
+      end
+      local function ksEnsureCfg()
+        if type(tbl2.KillSwapSlots) ~= "table" then
+          tbl2.KillSwapSlots = {["1"] = false, ["2"] = false, ["3"] = false, ["4"] = false, ["5"] = false, ["6"] = false }
+        end
+        if type(tbl2.KillSwapQueue) ~= "table" then
+          tbl2.KillSwapQueue = {}
+        end
+        if tonumber(tbl2.KillSwapTarget) == nil or tonumber(tbl2.KillSwapTarget) < 1 then
+          tbl2.KillSwapTarget = 7500
+        end
+      end
+      ksEnsureCfg()
+      local function ksEquippedSet(equipped)
+        local s = {}
+        for i = 1, 6 do
+          local u = equipped[tostring(i)] or equipped[i]
+          if type(u) == "string" and u ~= "" then s[u] = i end
+        end
+        return s
+      end
+      local function ksHasPendingQueue(owned, equipped, target)
+        local eqSet = ksEquippedSet(equipped)
+        for _, uuid in ipairs(tbl2.KillSwapQueue) do
+          local oe = owned[uuid]
+          if type(oe) == "table" and not eqSet[uuid] and (tonumber(oe.total_takedowns) or 0) < target then
+            return uuid, oe
+          end
+        end
+        return nil, nil
+      end
+      local ksSwapping = false
+      tbl32.StepKillSwapLobby = function ()
+        if ksSwapping or not tbl2.KillSwapEnabled then return false end
+        local ldrCheck = tbl32.GetLoader and tbl32.GetLoader()
+        if workspace:FindFirstChild("_LOBBIES") == nil and not (ldrCheck and ldrCheck.IsArenaLobby == true) then return false end
+        ksEnsureCfg()
+        local target = math.max(1, math.floor(tonumber(tbl2.KillSwapTarget) or 7500))
+        local owned, equipped = ksGetCollection()
+        if not next(owned) then return false end
+        local uData = ksGetUnitsData()
+        local didAny = false
+        ksSwapping = true
+        local okRun, runErr = pcall(function ()
+          for slot = 1, 6 do
+            if tbl2.KillSwapSlots[tostring(slot)] == true then
+              owned, equipped = ksGetCollection()
+              local eqSet = ksEquippedSet(equipped)
+              local eqUuid = equipped[tostring(slot)] or equipped[slot]
+              local eqEntry = (type(eqUuid) == "string" and eqUuid ~= "") and owned[eqUuid] or nil
+              local eqTd = eqEntry and (tonumber(eqEntry.total_takedowns) or 0) or 0
+              local needsSwap = (eqEntry == nil) or (eqTd >= target)
+              if needsSwap then
+                local candUuid, candEntry = nil, nil
+                for _, qUuid in ipairs(tbl2.KillSwapQueue) do
+                  local oe = owned[qUuid]
+                  if type(oe) == "table" and not eqSet[qUuid] and (tonumber(oe.total_takedowns) or 0) < target then
+                    candUuid, candEntry = qUuid, oe
+                    break
+                  end
+                end
+                if candUuid and candEntry then
+                  if type(eqUuid) == "string" and eqUuid ~= "" then
+                    pcall(ksCallEndpoint, "unequip_unit", eqUuid)
+                    for _ = 1, 10 do
+                      task.wait(0.15)
+                      local _, eqNow = ksGetCollection()
+                      if not ksEquippedSet(eqNow)[eqUuid] then break end
+                    end
+                  end
+                  local equippedOk = false
+                  for _ = 1, 3 do
+                    pcall(ksCallEndpoint, "equip_unit", candUuid)
+                    task.wait(0.32)
+                    local _, eqNow = ksGetCollection()
+                    if ksEquippedSet(eqNow)[candUuid] then
+                      equippedOk = true
+                      break
+                    end
+                  end
+                  if equippedOk then
+                    didAny = true
+                    local cTd = math.floor(tonumber(candEntry.total_takedowns) or 0)
+                    fn23(string.format("Kill Swap [ช่อง %d]: สลับเป็น %s (%d/%d)", slot, ksUnitName(uData, candEntry), cTd, target), tbl.Emerald)
+                  else
+                    fn23(string.format("Kill Swap [ช่อง %d]: ใส่ตัว %s ไม่สำเร็จ (กำลังลองใหม่)", slot, ksUnitName(uData, candEntry)), tbl.Amber)
+                  end
+                end
+              end
+            end
+          end
+        end)
+        ksSwapping = false
+        if not okRun then
+          pcall(fn23, "Kill Swap error: " .. tostring(runErr), tbl.Danger)
+        end
+        return didAny
+      end
+      tbl32.CheckKillSwapInMatch = function (nowClk)
+        if not tbl2.KillSwapEnabled or tbl2.KillSwapReturnOnComplete == false then return false end
+        if tbl32.IsPartyFollower and tbl32.IsPartyFollower() then return false end
+        local clk = nowClk or os.clock()
+        if clk < (tbl32._ksCheckAt or 0) then return false end
+        tbl32._ksCheckAt = clk + 3.0
+        ksEnsureCfg()
+        local target = math.max(1, math.floor(tonumber(tbl2.KillSwapTarget) or 7500))
+        local owned, equipped = ksGetCollection()
+        if not next(owned) then return false end
+        local pendingUuid = ksHasPendingQueue(owned, equipped, target)
+        if not pendingUuid then return false end
+        for slot = 1, 6 do
+          if tbl2.KillSwapSlots[tostring(slot)] == true then
+            local eqUuid = equipped[tostring(slot)] or equipped[slot]
+            local eqEntry = (type(eqUuid) == "string" and eqUuid ~= "") and owned[eqUuid] or nil
+            local eqTd = eqEntry and (tonumber(eqEntry.total_takedowns) or 0) or 0
+            if eqEntry and eqTd >= target then
+              tbl32._ksCheckAt = clk + 15.0
+              fn23(string.format("Kill Swap: ช่อง %d ครบ %d Takedown -> กลับ Lobby เพื่อสลับตัว!", slot, target), tbl.Amber)
+              local okTp = pcall(fn56, "teleport_back_to_lobby")
+              if not okTp then
+                pcall(ksCallEndpoint, "teleport_back_to_lobby")
+              end
+              return true
+            end
+          end
+        end
+        return false
+      end
+      _G.__SH_RT = _G.__SH_RT or {}
+      _G.__SH_RT.StepKillSwapLobby = tbl32.StepKillSwapLobby
+      _G.__SH_RT.CheckKillSwapInMatch = tbl32.CheckKillSwapInMatch
+
+      local ksCol1, ksCol2 = fn32(KillSwapPage, 2)
+      local ksSetCard = fn36(ksCol1, "Kill Swap Settings (สลับตัวปั๊ม Takedown)", 1, tbl.Accent)
+      local ksQueueCard = fn36(ksCol1, "คิวตัวละคร (สูงสุด 50 ตัว)", 2, tbl.Emerald)
+      local ksInvCard = fn36(ksCol2, "เพิ่มยูนิตจากกระเป๋า (Inventory)", 1, tbl.Aurora)
+
+      tbl25.bind(ksSetCard, tbl2, {
+        {"toggle", "เปิดใช้งาน Kill Swap", "KillSwapEnabled", default = false },
+        {"stepper", "เป้าหมาย Takedown", "KillSwapTarget", 100, 100000, 500, "", default = 7500 },
+        {"toggle", "กลับ Lobby ทันทีเมื่อครบเป้า", "KillSwapReturnOnComplete", default = true },
+      }, refreshAllControls)
+
+      fn12("TextLabel", {Size = UDim2.new(1, 0, 0, 18), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 11.5, TextColor3 = tbl.Muted, TextXAlignment = Enum.TextXAlignment.Left, Text = "เลือกช่องทีมที่จะสลับ (Slots 1–6)", LayoutOrder = ksSetCard[2]() }, ksSetCard[1])
+      local slotRow = fn12("Frame", {Size = UDim2.new(1, 0, 0, 30), BackgroundTransparency = 1, LayoutOrder = ksSetCard[2]() }, ksSetCard[1])
+      local slotLayout = Instance.new("UIListLayout")
+      slotLayout.FillDirection = Enum.FillDirection.Horizontal
+      slotLayout.Padding = UDim.new(0, 6)
+      slotLayout.Parent = slotRow
+      local slotBtns = {}
+      local function refreshSlotBtns()
+        ksEnsureCfg()
+        for i = 1, 6 do
+          local btn = slotBtns[i]
+          if btn then
+            local on = tbl2.KillSwapSlots[tostring(i)] == true
+            btn.BackgroundColor3 = on and tbl.Emerald or tbl.Bg
+            btn.TextColor3 = on and Color3.fromRGB(10, 14, 22) or tbl.Muted
+          end
+        end
+      end
+      for i = 1, 6 do
+        local btn = fn12("TextButton", {Size = UDim2.new(1/6, -5, 1, 0), BackgroundColor3 = tbl.Bg, Font = Enum.Font.GothamBlack, TextSize = 12, TextColor3 = tbl.Muted, Text = tostring(i), AutoButtonColor = false }, slotRow)
+        fn13(btn, 6) fn14(btn, tbl.Border, 0.5, 1)
+        slotBtns[i] = btn
+        btn.MouseButton1Click:Connect(function ()
+          ksEnsureCfg()
+          local k = tostring(i)
+          tbl2.KillSwapSlots[k] = not (tbl2.KillSwapSlots[k] == true)
+          fn9()
+          refreshSlotBtns()
+        end)
+      end
+      refreshSlotBtns()
+      table.insert(tbl20, refreshSlotBtns)
+
+      local ksQueueCountLbl = fn12("TextLabel", {Size = UDim2.new(1, 0, 0, 18), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 11.5, TextColor3 = tbl.Frost, TextXAlignment = Enum.TextXAlignment.Left, Text = "ในคิว: 0 / 50 ตัว", LayoutOrder = ksQueueCard[2]() }, ksQueueCard[1])
+      local ksQueueScroll = fn12("ScrollingFrame", {Size = UDim2.new(1, 0, 0, 225), BackgroundColor3 = tbl.Bg, BorderSizePixel = 0, ScrollBarThickness = 4, ScrollBarImageColor3 = tbl.Accent, CanvasSize = UDim2.new(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, LayoutOrder = ksQueueCard[2]() }, ksQueueCard[1])
+      fn13(ksQueueScroll, 8) fn14(ksQueueScroll, tbl.Border, 0.55, 1) fn15(ksQueueScroll, 6, 6, 6, 6) fn16(ksQueueScroll, 4)
+
+      local ksQueueBtnRow = fn12("Frame", {Size = UDim2.new(1, 0, 0, 28), BackgroundTransparency = 1, LayoutOrder = ksQueueCard[2]() }, ksQueueCard[1])
+      local ksBtnLayout = Instance.new("UIListLayout")
+      ksBtnLayout.FillDirection = Enum.FillDirection.Horizontal
+      ksBtnLayout.Padding = UDim.new(0, 6)
+      ksBtnLayout.Parent = ksQueueBtnRow
+      local ksSwapNowBtn = fn12("TextButton", {Size = UDim2.new(0.5, -3, 1, 0), BackgroundColor3 = tbl.Emerald, Font = Enum.Font.GothamBold, TextSize = 11.5, TextColor3 = Color3.fromRGB(10, 14, 22), Text = "สลับทันที (Lobby)", AutoButtonColor = false }, ksQueueBtnRow)
+      fn13(ksSwapNowBtn, 6)
+      local ksClearBtn = fn12("TextButton", {Size = UDim2.new(0.5, -3, 1, 0), BackgroundColor3 = tbl.Danger, Font = Enum.Font.GothamBold, TextSize = 11.5, TextColor3 = Color3.new(1, 1, 1), Text = "ล้างคิวทั้งหมด", AutoButtonColor = false }, ksQueueBtnRow)
+      fn13(ksClearBtn, 6)
+
+      local ksRefreshAll
+      local ksSearchBox = fn12("TextBox", {Size = UDim2.new(1, 0, 0, 28), BackgroundColor3 = tbl.Bg, ClipsDescendants = true, Font = Enum.Font.GothamMedium, TextSize = 11.5, TextColor3 = tbl.Text, TextXAlignment = Enum.TextXAlignment.Left, PlaceholderText = "ค้นหาชื่อยูนิตในกระเป๋า...", PlaceholderColor3 = tbl.Subtle, ClearTextOnFocus = false, Text = "", LayoutOrder = ksInvCard[2]() }, ksInvCard[1])
+      fn13(ksSearchBox, 6) fn14(ksSearchBox, tbl.Border, 0.55, 1) fn15(ksSearchBox, 8, 0, 8, 0)
+      local ksRefreshInvBtn = fn43(ksInvCard, "รีเฟรชรายการกระเป๋า (Refresh Inventory)", false, function ()
+        if ksRefreshAll then pcall(ksRefreshAll) end
+      end)
+      local ksInvScroll = fn12("ScrollingFrame", {Size = UDim2.new(1, 0, 0, 360), BackgroundColor3 = tbl.Bg, BorderSizePixel = 0, ScrollBarThickness = 4, ScrollBarImageColor3 = tbl.Accent, CanvasSize = UDim2.new(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, LayoutOrder = ksInvCard[2]() }, ksInvCard[1])
+      fn13(ksInvScroll, 8) fn14(ksInvScroll, tbl.Border, 0.55, 1) fn15(ksInvScroll, 6, 6, 6, 6) fn16(ksInvScroll, 4)
+
+      local ksSearchText = ""
+      local function ksClearScroll(sf)
+        for _, ch in ipairs(sf:GetChildren()) do
+          if ch:IsA("GuiObject") then ch:Destroy() end
+        end
+      end
+      ksRefreshAll = function ()
+        ksEnsureCfg()
+        local target = math.max(1, math.floor(tonumber(tbl2.KillSwapTarget) or 7500))
+        local owned, equipped = ksGetCollection()
+        local uData = ksGetUnitsData()
+        local eqSet = ksEquippedSet(equipped)
+        local inQueue = {}
+        for idx, uuid in ipairs(tbl2.KillSwapQueue) do inQueue[uuid] = idx end
+
+        ksQueueCountLbl.Text = string.format("ในคิว: %d / %d ตัว · เป้า: %s", #tbl2.KillSwapQueue, KS_MAX_QUEUE, tostring(target))
+        ksClearScroll(ksQueueScroll)
+        if #tbl2.KillSwapQueue == 0 then
+          fn12("TextLabel", {Size = UDim2.new(1, 0, 0, 26), BackgroundTransparency = 1, Font = Enum.Font.GothamMedium, TextSize = 11, TextColor3 = tbl.Subtle, Text = "ยังไม่มีตัวละครในคิว — กดเพิ่มจากฝั่งขวา" }, ksQueueScroll)
+        else
+          for idx, uuid in ipairs(tbl2.KillSwapQueue) do
+            local oe = owned[uuid]
+            local td = oe and math.floor(tonumber(oe.total_takedowns) or 0) or 0
+            local name = oe and ksUnitName(uData, oe) or ("Missing (" .. tostring(uuid):sub(1, 8) .. ")")
+            local eqSlot = eqSet[uuid]
+            local done = oe and td >= target
+            local row = fn12("Frame", {Size = UDim2.new(1, 0, 0, 32), BackgroundColor3 = tbl.Control, BackgroundTransparency = 0.25, LayoutOrder = idx }, ksQueueScroll)
+            fn13(row, 6) fn15(row, 8, 0, 6, 0)
+            local tag = done and " [DONE]" or (eqSlot and (" [S" .. tostring(eqSlot) .. "]") or "")
+            fn12("TextLabel", {Size = UDim2.new(1, -46, 1, 0), BackgroundTransparency = 1, Font = Enum.Font.GothamMedium, TextSize = 11, TextColor3 = done and tbl.Emerald or (eqSlot and tbl.Amber or tbl.Frost), TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = string.format("%d. %s%s · %d/%d", idx, name, tag, td, target) }, row)
+            local delBtn = fn12("TextButton", {Position = UDim2.new(1, -36, 0.5, -10), Size = UDim2.fromOffset(34, 20), BackgroundColor3 = tbl.Danger, Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = Color3.new(1, 1, 1), Text = "ลบ", AutoButtonColor = false }, row)
+            fn13(delBtn, 5)
+            local rmIdx = idx
+            delBtn.MouseButton1Click:Connect(function ()
+              table.remove(tbl2.KillSwapQueue, rmIdx)
+              fn9()
+              ksRefreshAll()
+            end)
+          end
+        end
+
+        ksClearScroll(ksInvScroll)
+        local invList = {}
+        local qLower = ksSearchText:lower()
+        for uuid, oe in pairs(owned) do
+          if type(oe) == "table" then
+            local name = ksUnitName(uData, oe)
+            if qLower == "" or name:lower():find(qLower, 1, true) or tostring(oe.unit_id or ""):lower():find(qLower, 1, true) then
+              local tr = ksUnitTrait(oe)
+              local td = math.floor(tonumber(oe.total_takedowns) or 0)
+              local lv = tonumber(oe.level)
+              table.insert(invList, { uuid = uuid, name = name, trait = tr, td = td, lv = lv, eq = eqSet[uuid] })
+            end
+          end
+        end
+        table.sort(invList, function (a, b)
+          if a.td ~= b.td then return a.td < b.td end
+          return a.name < b.name
+        end)
+        local maxShow = math.min(#invList, 120)
+        if maxShow == 0 then
+          fn12("TextLabel", {Size = UDim2.new(1, 0, 0, 26), BackgroundTransparency = 1, Font = Enum.Font.GothamMedium, TextSize = 11, TextColor3 = tbl.Subtle, Text = "ไม่พบยูนิตในกระเป๋า" }, ksInvScroll)
+        else
+          for i = 1, maxShow do
+            local it = invList[i]
+            local added = inQueue[it.uuid] ~= nil
+            local row = fn12("Frame", {Size = UDim2.new(1, 0, 0, 34), BackgroundColor3 = tbl.Control, BackgroundTransparency = 0.25, LayoutOrder = i }, ksInvScroll)
+            fn13(row, 6) fn15(row, 8, 0, 6, 0)
+            local subParts = {}
+            if it.lv then table.insert(subParts, "Lv." .. tostring(it.lv)) end
+            if it.trait ~= "" then table.insert(subParts, it.trait) end
+            table.insert(subParts, "TD " .. tostring(it.td))
+            local sub = table.concat(subParts, " · ")
+            fn12("TextLabel", {Position = UDim2.fromOffset(0, 2), Size = UDim2.new(1, -66, 0, 16), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = it.eq and tbl.Amber or tbl.Frost, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = it.name .. (it.eq and (" [S" .. tostring(it.eq) .. "]") or "") }, row)
+            fn12("TextLabel", {Position = UDim2.fromOffset(0, 17), Size = UDim2.new(1, -66, 0, 14), BackgroundTransparency = 1, Font = Enum.Font.GothamMedium, TextSize = 10, TextColor3 = tbl.Muted, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = sub }, row)
+            local addBtn = fn12("TextButton", {Position = UDim2.new(1, -58, 0.5, -11), Size = UDim2.fromOffset(56, 22), BackgroundColor3 = added and tbl.CardHeader or tbl.Emerald, Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = added and tbl.Muted or Color3.fromRGB(10, 14, 22), Text = added and "ในคิวแล้ว" or "+ เพิ่ม", AutoButtonColor = false }, row)
+            fn13(addBtn, 5)
+            addBtn.MouseButton1Click:Connect(function ()
+              if inQueue[it.uuid] then return end
+              if #tbl2.KillSwapQueue >= KS_MAX_QUEUE then
+                fn21("Kill Swap", "คิวเต็มแล้ว (สูงสุด 50 ตัว)", tbl.Amber)
+                return
+              end
+              table.insert(tbl2.KillSwapQueue, it.uuid)
+              fn9()
+              ksRefreshAll()
+            end)
+          end
+        end
+      end
+      local ksSearchVer = 0
+      ksSearchBox:GetPropertyChangedSignal("Text"):Connect(function ()
+        ksSearchText = tostring(ksSearchBox.Text or "")
+        ksSearchVer += 1
+        local myVer = ksSearchVer
+        task.delay(0.12, function ()
+          if myVer == ksSearchVer and ksRefreshAll then pcall(ksRefreshAll) end
+        end)
+      end)
+      tbl32.RefreshKillSwapUI = ksRefreshAll
+      ksClearBtn.MouseButton1Click:Connect(function ()
+        tbl2.KillSwapQueue = {}
+        fn9()
+        ksRefreshAll()
+      end)
+      ksSwapNowBtn.MouseButton1Click:Connect(function ()
+        local ldrCheck = tbl32.GetLoader and tbl32.GetLoader()
+        if workspace:FindFirstChild("_LOBBIES") == nil and not (ldrCheck and ldrCheck.IsArenaLobby == true) then
+          fn21("Kill Swap", "ต้องอยู่ใน Lobby เพื่อสลับตัวละคร", tbl.Amber)
+          return
+        end
+        local prev = tbl2.KillSwapEnabled
+        tbl2.KillSwapEnabled = true
+        task.spawn(function ()
+          local swapped = tbl32.StepKillSwapLobby()
+          tbl2.KillSwapEnabled = prev
+          ksRefreshAll()
+          fn21("Kill Swap", swapped and "สลับตัวละครเรียบร้อย!" or "ไม่มีตัวที่ต้องสลับตอนนี้", swapped and tbl.Emerald or tbl.Amber)
+        end)
+      end)
+      KillSwapPage:GetPropertyChangedSignal("Visible"):Connect(function ()
+        if KillSwapPage.Visible then ksRefreshAll() end
+      end)
+      task.delay(2, function ()
+        if KillSwapPage and KillSwapPage.Parent then pcall(ksRefreshAll) end
       end)
     end do
       -- =========================================================
